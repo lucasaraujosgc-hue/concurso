@@ -367,7 +367,7 @@ Uma entidade religiosa adquiriu, de fornecedor do regime regular, cadeiras desti
 - correta, desde que os bens estejam vinculados às finalidades essenciais da entidade.
 - incorreta, pois a imunidade dos templos se restringe aos impostos sobre o patrimônio.
 - correta apenas em relação ao IBS, pois a CBS é contribuição e não se sujeita às imunidades do art. 150, VI.
-> Art. 9º, § 4º, da LC 214. É a positivação do entendimento de que a imunidade subjetiva protege a entidade como contribuinte de direito, e não como contribuinte de fato. A última alternativa erra porque o art. 149-B da CF estende à CBS as imunidades do art. 150, VI.
+> Art. 9º, § 4º, da LC 214. É a positivação do entendimento de que a imunidade subjetiva protege a entidade como contribuinte de direito, e não como contribuinte de fato. E não há diferença entre IBS e CBS: o art. 149-B da CF estende à CBS as imunidades do art. 150, VI.
 ??? ces 2
 Em relação aos créditos de IBS e CBS relativos às operações anteriores, de acordo com a LC nº 214/2025,
 = são mantidos se a operação seguinte tiver alíquota zero e anulados, em regra, se for isenta ou imune.

@@ -112,7 +112,7 @@ De acordo com a Constituição Federal, o critério da universalidade, aplicáve
 - ter alíquotas crescentes conforme o aumento da base de cálculo.
 - ter alíquotas uniformes em todo o território nacional.
 - respeitar a essencialidade dos bens adquiridos com a renda.
-> A segunda alternativa define **generalidade**; a terceira, progressividade.
+> Alcançar todas as **pessoas** é generalidade; alíquotas crescentes com a base, progressividade. Universalidade olha para as **rendas**.
 ??? fgv 3
 Um contribuinte teve, em fevereiro de 2026, rendimentos tributáveis sujeitos à incidência mensal de R$ 6.000,00. O imposto apurado pela tabela progressiva, após as deduções, foi de R$ 574,29. Considerando a redução instituída pela Lei nº 15.270/2025, de 978,62 − (0,133145 × rendimentos), o imposto a reter é de, aproximadamente,
 = R$ 394,54.

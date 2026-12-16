@@ -271,7 +271,7 @@ Assinale a opção em que a forma verbal está de acordo com a norma-padrão.
 - Analisou-se os recursos.
 - Os recursos se analisavam.
 - Analisam-se os recursos.
-> O sujeito passivo é *os recursos* (plural) e o tempo é o pretérito perfeito. A segunda opção é passiva **analítica**.
+> O sujeito passivo é *os recursos* (plural) e o tempo é o pretérito perfeito. *Foram analisados* é passiva **analítica**.
 ??? ces 2
 Considere a colocação pronominal nas frases.
 I. Não me enviaram a notificação.
@@ -576,7 +576,7 @@ A palavra ou expressão destacada está grafada corretamente em:
 - A reunião ocorrerá daqui HÁ dois dias.
 - O pagamento deve ser feito hoje, SE NÃO haverá multa.
 - O processo trata ACERCA DE três anos da mesma empresa.
-> *Por que* = por qual motivo. Corrija: *porquê*; *a*; *senão*; a última mistura *acerca de* e *há cerca de*.
+> *Por que* = por qual motivo. Corrija: *porquê*; *a*; *senão* (do contrário); e *há cerca de* três anos (tempo), não *acerca de* (a respeito de).
 ??? ces 2
 Em "O auditor — que já conhecia a empresa — pediu novos documentos", os travessões poderiam ser substituídos, sem prejuízo da correção e do sentido, por
 = vírgulas.

@@ -15,11 +15,12 @@ for (const l of content.lessons) {
   if (l.blocks.length < 6) errors.push(`${l.id}: aula curta demais`);
   for (const q of l.qs) {
     if (!['fgv', 'ces'].includes(q.b)) errors.push(`${q.id}: banca ${q.b}`);
-    if (/\b(letra|alternativa) [A-E]\b/i.test(q.x ?? '')) errors.push(`${q.id}: a explicação cita letra, mas as alternativas são embaralhadas`);
+    if (/\b(letra|alternativa|opção) [A-E]\b|\b(primeira|segunda|terceira|quarta|quinta|última) (opção|alternativa)\b/i.test(q.x ?? '')) errors.push(`${q.id}: a explicação cita a posição, mas as alternativas são embaralhadas`);
   }
 }
-const qids = new Set<string>();
+const qids = new Set<string>(content.lessons.flatMap((l) => l.qs.map((q) => q.id)));
 for (const q of content.banco) {
+  if (/\b(letra|alternativa|opção) [A-E]\b|\b(primeira|segunda|terceira|quarta|quinta|última) (opção|alternativa)\b/i.test(q.x ?? '')) errors.push(`${q.id}: a explicação cita a posição da alternativa`);
   if (qids.has(q.id)) errors.push(`questão repetida no banco: ${q.id}`);
   qids.add(q.id);
   if (q.a.length < 2) errors.push(`${q.id}: poucas alternativas`);

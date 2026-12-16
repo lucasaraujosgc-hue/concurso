@@ -464,7 +464,7 @@ Sobre as modalidades de extinção do crédito tributário, assinale a afirmativ
 - A dação em pagamento pode recair sobre quaisquer bens, na forma da lei.
 - O pagamento da penalidade pecuniária ilide o pagamento integral do tributo.
 - O pagamento da última parcela faz presumir a quitação das anteriores.
-> CTN, art. 170 (admite créditos vencidos ou **vincendos**). Transação sempre exige lei (art. 171); dação só de imóveis (156, XI); arts. 157 e 158 desmentem as duas últimas.
+> CTN, art. 170 (admite créditos vencidos ou **vincendos**). Transação sempre exige lei (art. 171); dação só de imóveis (156, XI); penalidade não substitui o tributo (157), e pagar uma parcela não faz presumir as outras (158).
 ??? ces 2
 Conforme o Código Tributário Nacional, na redação dada pela LC nº 236/2026, a mediação tributária
 = será conduzida por terceiro sem poder decisório, e o cumprimento do acordo extingue o crédito.

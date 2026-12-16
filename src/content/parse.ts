@@ -210,6 +210,26 @@ function parseQuestion(chunk: string[], lesson: string, n: number, err: (m: stri
   };
 }
 
+/** Questões extras (content/questoes/*.md): blocos "=== id-da-aula" seguidos de questões no mesmo formato das aulas. */
+export function parseExtras(text: string, err: (m: string) => void): Question[] {
+  return text
+    .replace(/\r/g, '')
+    .split(/^=== /m)
+    .slice(1)
+    .flatMap((raw) => {
+      const id = raw.slice(0, raw.indexOf('\n')).trim();
+      return raw
+        .split(/^\?\?\? /m)
+        .slice(1)
+        .flatMap((c, i) => {
+          const lines = c.split('\n');
+          const q = parseQuestion(lines, id, i + 1, (m) => err(m.startsWith(id) ? m : `${id}, questão extra ${i + 1}: ${m}`));
+          // o id vem do enunciado, para o histórico resistir a mudanças de ordem
+          return q ? [{ ...q, id: `${id}.x${hash(q.q)}` }] : [];
+        });
+    });
+}
+
 export function parseLessons(text: string, err: (m: string) => void): Lesson[] {
   const out: Lesson[] = [];
   for (const raw of text.replace(/\r/g, '').split(/^=== /m).slice(1)) {

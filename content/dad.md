@@ -305,7 +305,7 @@ Considere as tabelas EMPRESA(cnpj, nome) e NOTA(numero, cnpj, valor). Para lista
 - SELECT e.nome, SUM(n.valor) FROM nota n LEFT JOIN empresa e ON n.cnpj = e.cnpj GROUP BY e.cnpj, e.nome;
 - SELECT e.nome, SUM(n.valor) FROM empresa e, nota n GROUP BY e.cnpj, e.nome;
 - SELECT e.nome, n.valor FROM empresa e LEFT JOIN nota n ON n.cnpj = e.cnpj WHERE n.valor > 0;
-> `LEFT JOIN` a partir de EMPRESA preserva quem não tem nota; `COALESCE` mostra 0. A terceira preserva as **notas**.
+> `LEFT JOIN` a partir de EMPRESA preserva quem não tem nota; `COALESCE` mostra 0. Partindo de NOTA, o `LEFT JOIN` preservaria as **notas**, não as empresas.
 
 === dad-analise
 t: Análise e visualização de dados, BI, big data e nuvem

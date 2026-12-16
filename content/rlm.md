@@ -78,7 +78,7 @@ Considere a afirmação: "Se a empresa emite nota fiscal, então ela recolhe o i
 - Se a empresa recolhe o imposto, então ela emite nota fiscal.
 - A empresa emite nota fiscal e não recolhe o imposto.
 - A empresa emite nota fiscal ou recolhe o imposto.
-> Contrapositiva: inverte e nega. A quarta alternativa é a **negação** da afirmação.
+> Contrapositiva: inverte e nega. "Emite **e não** recolhe" é a **negação** da afirmação.
 ??? ces 2
 A negação da proposição "Todos os contribuintes pagaram o tributo e nenhum recorreu" é
 = Algum contribuinte não pagou o tributo ou algum recorreu.
