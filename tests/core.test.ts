@@ -139,6 +139,23 @@ test('importador: prova em colunas no padrão da Cesgranrio', () => {
   assert.deepEqual(q[6].a, ['10', '20', '30', '40', '50']);
 });
 
+test('importador: prova no padrão da FGV, com títulos em caixa baixa e texto para várias questões', () => {
+  const pg = (n: number, t: string) => `SECRETARIA DA FAZENDA FGV CONHECIMENTO\n${t}\nAUDITOR FISCAL TIPO 1 – BRANCA – PÁGINA ${n}`;
+  const q = parseExam(
+    [
+      pg(2, `Língua Portuguesa\nAtenção! Leia o texto a seguir e responda às duas próximas questões.\nHá quem veja no imposto apenas a perda. Esquece que a rua iluminada, a escola e a vacina saem do mesmo cofre, e que o preço de não pagá-las é maior.\n1\nO autor defende que o imposto\n${alts('custeia')}\n2\nNo trecho, "Esquece" tem sujeito\n${alts('oculto')}\n3\nAssinale a frase correta.\n(A) Um.\n(B) Dois.\n(C) Três.\n(D) Quatro.\n(E) O relatório foi entregue ao Ministério da\nEconomia`),
+      pg(3, `Direito Tributário\n4\nJoão deixou de pagar o IPVA. A dívida\n${alts('prescreve.')}\n5\nA lei Alfa criou taxa. Sobre a hipótese, analise os itens a seguir.\nI. É inconstitucional.\nII. Exige poder de polícia.\nEstá correto o que se afirma em\n(A) I, apenas.\n(B) II, apenas.\n(C) I e II.\n(D) nenhum.\n(E) depende de lei complementar.\nFluência em Dados`),
+      pg(4, `6\nEm SQL, o filtro de grupos é\n(A) WHERE\n(B) HAVING\n(C) ORDER BY\n(D) GROUP BY\n(E) LIMIT`),
+    ].join('\f'),
+  );
+  assert.deepEqual(q.map((x) => `${x.n}${x.s}`), ['1por', '2por', '3por', '4tri', '5tri', '6dad']);
+  assert.ok(q[0].x && q[1].x === q[0].x && !q[2].x);
+  assert.equal(q[2].a[4], 'O relatório foi entregue ao Ministério da Economia');
+  assert.equal(q[4].a[4], 'depende de lei complementar.');
+  assert.match(q[4].q, /\nI\. É inconstitucional\.\nII\. Exige/);
+  assert.deepEqual(q[5].a, ['WHERE', 'HAVING', 'ORDER BY', 'GROUP BY', 'LIMIT']);
+});
+
 const only = (t: string, n: number) => {
   const k = parseKeys(t, n);
   assert.equal(k.length, 1);

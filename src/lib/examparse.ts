@@ -41,13 +41,16 @@ const HEADS: [RegExp, string][] = [
 ];
 /** Títulos que encerram a disciplina anterior, mas não têm correspondente nas aulas. */
 const OTHER = /^(prova de )?(conhecimentos? (especificos?|basicos?|gerais|complementares)|legislacao( [ivx]+| especifica| institucional| aplicada)?|atualidades|etica( .*)?|direito (civil|penal|empresarial|comercial|processual|financeiro|do trabalho)( .*)?|governanca( .*)?|lingua espanhola|espanhol|arquivologia)$/;
-/** Título de disciplina: linha curta, em maiúsculas ou sozinha, com o nome da matéria. Devolve '' se a matéria não existe aqui. */
+const isUpper = (t: string) => t.replace(/[^\p{Lu}]/gu, '').length >= 0.7 * t.replace(/[^\p{L}]/gu, '').length;
+/** Título de disciplina: linha curta, em maiúsculas ou com iniciais maiúsculas, com o nome da matéria. Devolve '' se a matéria não existe aqui. */
 export function headOf(line: string): string | null {
   const t = line.replace(/[^\p{L} ]/gu, ' ').trim();
   if (t.length < 5 || t.length > 90 || /[.;:?,]$/.test(line.trim())) return null;
-  const up = t.replace(/[^\p{Lu}]/gu, '').length / t.replace(/ /g, '').length;
-  if (up < 0.7 && t.split(/\s+/).length > 6) return null;
-  if (up < 0.15) return null;
+  if (!isUpper(t)) {
+    // "Direito Tributário", "Língua Portuguesa": poucas palavras, as principais com inicial maiúscula
+    const w = t.split(/\s+/);
+    if (w.length > 7 || !w.filter((x) => x.length > 3).every((x) => /^\p{Lu}/u.test(x))) return null;
+  }
   const n = norm(t);
   return HEADS.find(([r]) => r.test(n))?.[1] ?? (OTHER.test(n.trim()) ? '' : null);
 }
@@ -205,7 +208,9 @@ export function parseExam(text: string): Parsed[] {
     for (; i < lim; i++) {
       const prev = lines[i - 1];
       const l = lines[i];
-      if (junk(i) || headOf(l) !== null || CONTEXT.test(norm(l))) break;
+      if (junk(i) || CONTEXT.test(norm(l))) break;
+      // "Economia" pode ser título ou o fim de "Ministério da / Economia"
+      if (headOf(l) !== null && (isUpper(l) || /[.;:!?)”"]$/.test(prev) || ALONE.test(lines[i + 1] ?? ''))) break;
       if (/^\p{Ll}/u.test(l) || /[-,]$/.test(prev)) continue;
       if (/[.;:!?)\]”"]$/.test(prev) || prev.length < wide * 0.6) break;
     }
