@@ -1,0 +1,87 @@
+export type BlockType = 'h2' | 'h3' | 'p' | 'ul' | 'ol' | 'table' | 'trap' | 'tip' | 'law' | 'formula' | 'code';
+
+export interface Block {
+  /** estável: deriva do texto, para as anotações à caneta continuarem no lugar */
+  id: string;
+  t: BlockType;
+  html: string;
+}
+
+export interface Card {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface Question {
+  id: string;
+  /** banca: fgv, ces (Cesgranrio), fcc… */
+  b: string;
+  /** dificuldade 1–3 */
+  n: number;
+  /** enunciado (HTML seguro) */
+  q: string;
+  /** alternativas em HTML seguro; a primeira é sempre a correta */
+  a: string[];
+  /** explicação (HTML seguro) */
+  x?: string;
+  /** aula a que pertence */
+  l?: string;
+  /** origem, quando a questão é de prova real */
+  src?: string;
+  year?: number;
+  /** alternativas em ordem fixa (provas importadas, "todas as anteriores") */
+  fix?: boolean;
+  /** disciplina, quando não foi possível ligar a uma aula */
+  s?: string;
+}
+
+export interface Lesson {
+  id: string;
+  s: string;
+  t: string;
+  m: number;
+  k: string[];
+  f: string;
+  blocks: Block[];
+  cards: Card[];
+  qs: Question[];
+}
+
+export interface EditalTopic {
+  t: string;
+  l: string[];
+}
+export interface EditalSubject {
+  t: string;
+  part: string;
+  /** nº de questões e peso de cada uma */
+  q: number;
+  p: number;
+  topics: EditalTopic[];
+}
+export interface EditalPart {
+  id: string;
+  t: string;
+  /** mínimo, em % dos pontos da parte */
+  min: number;
+  /** duração oficial, em minutos */
+  time: number;
+}
+export interface Edital {
+  id: string;
+  nome: string;
+  curto: string;
+  banca: string;
+  situacao: string;
+  base: string;
+  fonte: string;
+  parts: EditalPart[];
+  subjects: EditalSubject[];
+}
+
+export interface Content {
+  lessons: Lesson[];
+  editais: Edital[];
+  banco: Question[];
+}
