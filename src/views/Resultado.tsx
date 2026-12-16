@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { editalById } from '../content';
 import { Bar, Cab, Html, Icon, pct } from '../components/ui';
+import { gist } from '../lib/bank';
 import { br, hm, iso } from '../lib/dates';
 import { model } from '../lib/engine';
 import type { SimDoc } from '../lib/session';
@@ -94,7 +95,7 @@ export default function Resultado({ id }: { id: string }) {
             <span className="bolha" style={{ color: a === 0 ? 'var(--fiscal)' : 'var(--carimbo)', borderColor: 'currentColor' }}>
               {i + 1}
             </span>
-            <span className="grow sm">{q!.q.replace(/<table[\s\S]*<\/table>/g, '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').slice(0, 150)}…</span>
+            <span className="grow sm">{gist(q!.q, 150)}</span>
             <Icon n="vai" />
           </summary>
           <div style={{ padding: '4px 16px 18px' }}>

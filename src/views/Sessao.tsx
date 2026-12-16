@@ -3,6 +3,7 @@ import { bancaName, lessonById, subjectOf } from '../content';
 import type { Question } from '../content/types';
 import { InkBar, Sheets } from '../components/Ink';
 import { Dialog, Html, Icon, pct } from '../components/ui';
+import { gist } from '../lib/bank';
 import { useClock } from '../lib/clock';
 import { answer, model, PASS, qDoc } from '../lib/engine';
 import { go, toast } from '../lib/router';
@@ -417,7 +418,7 @@ function Fim({ s }: { s: Session }) {
               <details className="disc" key={id}>
                 <summary>
                   <Icon n="vai" />
-                  <Html as="span" className="grow sm" h={q.q.replace(/<table[\s\S]*<\/table>/g, '').replace(/<[^>]+>/g, ' ').slice(0, 170) + '…'} />
+                  <span className="grow sm">{gist(q.q, 170)}</span>
                 </summary>
                 <div style={{ padding: '0 16px 16px' }}>
                   <Html className="enun" h={q.q} />

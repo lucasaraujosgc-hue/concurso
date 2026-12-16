@@ -74,6 +74,10 @@ export const saveSession = (s: Session | null) => {
 
 function shuffle(q: Question): number[] {
   const o = q.a.map((_, i) => i);
+  if (q.fix !== undefined) {
+    o.splice(q.fix, 0, o.shift()!);
+    return o;
+  }
   for (let i = o.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [o[i], o[j]] = [o[j], o[i]];

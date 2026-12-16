@@ -30,8 +30,8 @@ export interface Question {
   /** origem, quando a questão é de prova real */
   src?: string;
   year?: number;
-  /** alternativas em ordem fixa (provas importadas, "todas as anteriores") */
-  fix?: boolean;
+  /** posição da correta na prova, quando a ordem não pode mudar ("todas as anteriores", "as opções A e B") */
+  fix?: number;
   /** disciplina, quando não foi possível ligar a uma aula */
   s?: string;
 }

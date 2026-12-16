@@ -992,6 +992,25 @@ blockquote {
 .enun pre {
   margin: 12px 0;
 }
+.apoio {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background: var(--folha);
+  border: 1px solid var(--regua);
+  border-radius: 4px;
+}
+.apoio summary {
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-height: 32px;
+  cursor: pointer;
+}
+.apoio p {
+  font-size: 1rem;
+}
+.apoio p + p {
+  margin-top: 2px;
+}
 .alts {
   margin-top: 18px;
   display: grid;

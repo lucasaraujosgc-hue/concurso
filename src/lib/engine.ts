@@ -312,6 +312,8 @@ export const weakLessons = (m = model()) =>
   [...m.by.values()].filter((x) => x.m !== null && x.ev >= 1.5 && x.m < PASS).sort((a, b) => (b.w + 0.002) * (1 - b.m!) - (a.w + 0.002) * (1 - a.m!));
 
 const rnd = (n: number) => Math.random() * n;
+/** As questões do Exame da OAB são da FGV: contam como a banca do concurso quando ela é a FGV. */
+const sameBoard = (b: string, fav?: string) => b === fav || (fav === 'fgv' && b === 'oab');
 /** Escolhe n questões: pesa o edital, a dificuldade sua, o tempo sem ver e a banca do concurso principal. */
 export function pick(n: number, opt: { lessons?: string[]; studied?: boolean; banca?: string; unseen?: boolean; avoid?: Set<string>; filter?: (q: Question) => boolean } = {}, m = model()): string[] {
   const now = Date.now();
@@ -326,7 +328,7 @@ export function pick(n: number, opt: { lessons?: string[]; studied?: boolean; ba
       const age = last ? (now - last[0]) / DAY : Infinity;
       const fresh = !last ? 1 : age < 2 ? 0.05 : last[1] ? (age < 14 ? 0.2 : age < 45 ? 0.5 : 0.8) : age < 5 ? 0.35 : 0.95;
       const need = ((st?.w ?? 0) + 0.003) * (1.15 - (st?.m ?? 0.45));
-      return { q, st, u: need * fresh * (q.b === fav ? 1.25 : 1) * (0.75 + rnd(0.5)), seen: !!last };
+      return { q, st, u: need * fresh * (sameBoard(q.b, fav) ? 1.25 : 1) * (0.75 + rnd(0.5)), seen: !!last };
     })
     .filter((x) => !(opt.studied && !x.st?.d.st) && !(opt.unseen && x.seen));
   const out: string[] = [];
@@ -356,7 +358,7 @@ export function lessonQuestions(id: string, n: number, m = model()) {
     .map((q) => {
       const last = qDoc(q.id).h?.at(-1);
       const age = last ? Math.min(90, (now - last[0]) / DAY) : 0;
-      return { id: q.id, u: (!last ? 50 : last[1] ? age * 0.5 : 60) + (q.b === fav ? 6 : 0) + (q.src ? 0 : 8) + rnd(6) };
+      return { id: q.id, u: (!last ? 50 : last[1] ? age * 0.5 : 60) + (sameBoard(q.b, fav) ? 6 : 0) + (q.src ? 0 : 8) + rnd(6) };
     })
     .sort((a, b) => b.u - a.u)
     .slice(0, n)

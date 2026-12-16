@@ -33,7 +33,9 @@ Para mexer no código: `npm run dev:server` em um terminal e `npm run dev` em ou
 
 ## Importar provas
 
-Em **Questões → Importar prova**, escolha o PDF da prova e o do gabarito (baixados do site da banca). O sistema separa as questões, casa com o gabarito, liga cada uma à aula correspondente e mostra tudo para você conferir antes de salvar. Se o gabarito trouxer vários cargos, cole só o seu.
+Em **Questões → Importar prova**, escolha o PDF da prova e o do gabarito (baixados do site da banca). O sistema separa as questões e os textos de apoio, casa com o gabarito, liga cada uma à aula correspondente e mostra tudo para você conferir antes de salvar. Se o gabarito trouxer vários cargos ou tipos de prova, ele pergunta qual é o seu.
+
+Dois limites: figuras e fórmulas em imagem não vêm junto (a questão aparece marcada na conferência), e PDF escaneado precisa passar antes por um OCR.
 
 As provas das bancas não estão no repositório: elas têm dono, e a importação é para o seu estudo. Boas fontes para começar:
 
@@ -87,6 +89,10 @@ Enunciado
 > explicação
 ```
 
+Para só acrescentar questões a aulas que já existem, use `content/questoes/*.md`: uma linha `=== id-da-aula` e, abaixo, as questões no mesmo formato. Assim o histórico das questões antigas não muda.
+
+Como as alternativas são embaralhadas na tela, a explicação não deve citar letra nem posição ("a segunda alternativa").
+
 `npm run validate` confere o formato, as referências e os editais. O build para se houver erro.
 
 ## Dados e cópia de segurança
@@ -96,5 +102,5 @@ Tudo é salvo primeiro no aparelho e sincronizado com o servidor (SQLite em `/da
 ## Créditos
 
 - As aulas e as questões sem indicação de origem foram escritas com IA (Claude) a partir da legislação e da jurisprudência citadas em cada aula. Confira a lei antes da prova.
-- Questões reais do Exame da OAB (FGV): [legal-nlp/oab-exams](https://github.com/legal-nlp/oab-exams), licença MIT (`content/banco/LICENCA-OAB.txt`).
+- 205 questões reais do Exame da OAB (FGV), com comentários próprios: [legal-nlp/oab-exams](https://github.com/legal-nlp/oab-exams), licença MIT (`content/banco/LICENCA-OAB.txt`).
 - Fontes Atkinson Hyperlegible (Braille Institute) e Zilla Slab (Mozilla), licença SIL OFL.

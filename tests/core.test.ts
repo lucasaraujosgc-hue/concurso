@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { inline, parseBody, parseLessons } from '../src/content/parse';
+import { inline, parseBody, parseExtras, parseLessons } from '../src/content/parse';
 import { decode, encode, simplify } from '../src/lib/ink';
-import { classifier, parseExam, parseKey } from '../src/lib/examparse';
+import { classifier, guessKey, parseExam, parseKeys } from '../src/lib/examparse';
 import { mergeDoc } from '../shared/merge.mjs';
 import { loadContent } from '../scripts/load';
 
@@ -93,17 +93,82 @@ test('importador: lê questões, texto de apoio, disciplina e gabarito', () => {
   const q = parseExam(PROVA);
   assert.deepEqual(q.map((x) => x.n), [1, 2, 3, 4]);
   assert.ok(q.every((x) => x.a.length === 5));
-  assert.match(q[0].q, /cidades antigas[\s\S]*as cidades são/);
-  assert.match(q[1].q, /impostos/);
+  assert.match(q[0].x!, /impostos e de cidades antigas/);
+  assert.equal(q[0].q, 'De acordo com o texto, as cidades são');
+  assert.match(q[1].x!, /impostos/);
+  assert.equal(q[2].x, undefined);
   assert.equal(q[0].a[4], 'pequenas e muito distantes.');
   assert.equal(q[1].a[2], 'predicativo.');
   assert.equal(q[2].s, 'tri');
   assert.match(q[2].q, /considere as afirmativas\.\nI\. O prazo/);
   assert.equal(q[0].s, 'por');
-  assert.deepEqual([...parseKey('1-A 2-C 3-* 4-B', 4)], [[1, 0], [2, 2], [3, -1], [4, 1]]);
-  assert.deepEqual([...parseKey('001 - D 002 - E\n003 - A', 3)], [[1, 3], [2, 4], [3, 0]]);
-  assert.deepEqual([...parseKey('1 2 3 4\nD A * B', 4)], [[1, 3], [2, 0], [3, -1], [4, 1]]);
-  assert.deepEqual([...parseKey('ABCDE', 5)], [[1, 0], [2, 1], [3, 2], [4, 3], [5, 4]]);
+});
+
+// Texto inventado, com a diagramação da Cesgranrio: instruções com a), b), c), d) na capa, colunas fora de
+// ordem, numeração de linhas do texto, cabeçalho em toda página e RASCUNHO na vertical.
+const folha = (n: number, t: string) => `${n}\nÓRGÃO\nAUDITOR FISCAL - TECNOLOGIA DA INFORMAÇÃO PROVA 2\n${t}`;
+const alts = (t: string) => 'ABCDE'.split('').map((l) => `(${l}) ${t} ${l.toLowerCase()}`).join('\n');
+const CES = [
+  `LEIA ATENTAMENTE AS INSTRUÇÕES ABAIXO.
+01 - O candidato recebeu o seguinte material:
+a) este caderno, com a distribuição:
+1 a 10 1,0 cada 11 a 15 1,0 cada
+b) cartão-resposta.
+02 - Verifique se o material está em ordem.
+08 - Será eliminado o candidato que:
+a) usar telefone;
+b) sair com o caderno;
+c) não entregar o cartão;
+d) não assinar a lista.
+09 - Reserve os 30 minutos finais.`,
+  folha(2, `LÍNGUA PORTUGUESA\nTexto I\nAs estradas do sal\nO sal já foi moeda, e as rotas por onde ele pas-\nsava viraram estradas, feiras e cidades inteiras,\ncujos nomes ainda guardam a lembrança do comércio.\nQuem cobrava pelo caminho enriquecia.\n1\nSegundo o texto, o sal (l. 2-3)\n${alts('foi')}\n5\n10\n15\n2\nA expressão destacada indica\n${alts('ideia')}`),
+  folha(3, `4\nNo Texto II, o autor defende\n${alts('tese')}\n5\nA concordância está correta em\n${alts('frase')}\n3\nEm "viraram estradas", o verbo é\n${alts('verbo')}\nR\nA\nSC\nU\nN\nH\nO\nTexto II\nO imposto do sal pesava mais sobre quem tinha menos, e por isso virou assunto de revolta em mais de um país, em épocas bem diferentes.`),
+  folha(4, `LEGISLAÇÃO\n6\nEstá correto o que se afirma em\n${alts('item')}\nDIREITO TRIBUTÁRIO\n7\nO valor do imposto, em reais, é\n(A) 10\n(B) 20\n(C) 30\n(D) 40\n(E) 50`),
+].join('\f');
+
+test('importador: prova em colunas no padrão da Cesgranrio', () => {
+  const q = parseExam(CES);
+  assert.deepEqual(q.map((x) => x.n), [1, 2, 3, 4, 5, 6, 7]);
+  assert.equal(q[0].q, 'Segundo o texto, o sal (l. 2-3)');
+  assert.match(q[0].x!, /passava\nviraram/);
+  assert.equal(q[1].q, 'A expressão destacada indica');
+  assert.equal(q[0].a[4], 'foi e');
+  assert.match(q[3].x!, /imposto do sal/);
+  assert.equal(q[2].a[4], 'verbo e');
+  assert.deepEqual(q.map((x) => x.s), ['por', 'por', 'por', 'por', 'por', undefined, 'tri']);
+  assert.deepEqual(q[6].a, ['10', '20', '30', '40', '50']);
+});
+
+const only = (t: string, n: number) => {
+  const k = parseKeys(t, n);
+  assert.equal(k.length, 1);
+  return [...k[0].m];
+};
+test('gabarito: formatos simples', () => {
+  assert.deepEqual(only('1-A 2-C 3-* 4-B', 4), [[1, 0], [2, 2], [3, -1], [4, 1]]);
+  assert.deepEqual(only('1-a 2-c 3-b', 3), [[1, 0], [2, 2], [3, 1]]);
+  assert.deepEqual(only('001 - D 002 - E\n003 - A', 3), [[1, 3], [2, 4], [3, 0]]);
+  assert.deepEqual(only('1 2 3 4\nD A Anulada B', 4), [[1, 3], [2, 0], [3, -1], [4, 1]]);
+  assert.deepEqual(only('ABCDE', 5), [[1, 0], [2, 1], [3, 2], [4, 3], [5, 4]]);
+  assert.deepEqual(only('Questão\nGabarito\n1\nA\n2\nC\n3\nwww.site.com.br\nE\n4\nB', 4), [[1, 0], [2, 2], [3, 4], [4, 1]]);
+  assert.deepEqual(only('B\n01\nC\n02\nA\n03', 3), [[1, 1], [2, 2], [3, 0]]);
+});
+test('gabarito com vários cargos: separa as versões e junta a parte comum', () => {
+  const k = parseKeys('CONHECIMENTOS BÁSICOS\n1 - A 2 - B 3 - Anulada\nCONHECIMENTOS ESPECÍFICOS\nPROVA 1 PROVA 2 PROVA 3\nAUDITOR\nANALISTA\nTÉCNICO\n4 - C 4 - D 4 - E\n5 - A 5 - B 5 - C', 5);
+  assert.deepEqual(k.map((x) => x.t), ['PROVA 1', 'PROVA 2', 'PROVA 3']);
+  assert.deepEqual([...k[1].m], [[1, 0], [2, 1], [3, -1], [4, 3], [5, 1]]);
+  assert.equal(guessKey(k, CES, [1, 2, 3, 4, 5]), 1);
+  const c = parseKeys('CARGO: AUDITOR FISCAL\n1 2 3\nA B C\nCARGO: ANALISTA\n1 2 3\nC B A', 3);
+  assert.deepEqual(c.map((x) => [...x.m.values()].join('')), ['012', '210']);
+  assert.equal(guessKey(c, 'prova qualquer', [1, 2, 3]), -1);
+});
+
+test('questões extras entram na aula indicada', () => {
+  const errs: string[] = [];
+  const q = parseExtras('=== tri-conceito\n??? fgv 2\nE?\n= certa\n- w\n- x\n- y\n- z\n> porque', (m) => errs.push(m));
+  assert.deepEqual(errs, []);
+  assert.equal(q[0].l, 'tri-conceito');
+  assert.match(q[0].id, /^tri-conceito\.x/);
 });
 
 test('classificador liga a questão à aula certa', () => {

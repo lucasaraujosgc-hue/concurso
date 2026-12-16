@@ -3,11 +3,14 @@ import { BANCAS, LESSONS, SUBJECTS, lessonById, subjectOf } from '../content';
 import { Cab, Icon } from '../components/ui';
 import { api, useNet } from '../lib/api';
 import type { BankDoc } from '../lib/bank';
-import { classifier, parseExam, parseKey, type Parsed } from '../lib/examparse';
+import { bestText, classifier, guessKey, parseExam, parseKeys, type KeyVersion, type Parsed } from '../lib/examparse';
 import { toast } from '../lib/router';
 import { list, put, useVersion } from '../lib/store';
 
 type Row = Parsed & { off?: boolean };
+const PICTURE = /\b(figura|gr[áa]fico|diagrama|imagem|charge|tirinha|quadrinhos?|mapa|fluxograma|organograma)\b/i;
+const blank = (r: Row) => r.a.some((x) => !x.trim());
+const letter = (c: number | null | undefined) => (c === undefined || c === null ? '?' : c < 0 ? '*' : 'ABCDE'[c]);
 
 export default function Importar() {
   useVersion();
@@ -18,6 +21,7 @@ export default function Importar() {
   const [b, setB] = useState('ces');
   const [year, setYear] = useState('');
   const [rows, setRows] = useState<Row[] | null>(null);
+  const [keys, setKeys] = useState<{ ks: KeyVersion[]; hint: number; on: number }>({ ks: [], hint: -1, on: -1 });
   const [busy, setBusy] = useState('');
   const [err, setErr] = useState('');
   const file = useRef<HTMLInputElement>(null);
@@ -31,12 +35,11 @@ export default function Importar() {
     setBusy(what === 'prova' ? 'Lendo a prova…' : 'Lendo o gabarito…');
     try {
       const r = await api<{ flow: string; raw: string }>('/pdf', { method: 'POST', body: f, headers: { 'Content-Type': 'application/pdf' } });
-      if (what === 'gabarito') setKey(r.raw);
+      if (r.raw.replace(/\s/g, '').length < 120) setErr('Este PDF só tem a imagem das páginas, sem texto para ler. Procure o arquivo original no site da banca ou passe-o antes por um aplicativo de OCR.');
+      else if (what === 'gabarito') setKey(r.raw);
       else {
-        // as bancas diagramam em colunas: fica o modo de leitura que rende mais questões
-        const a = parseExam(r.flow);
-        const z = parseExam(r.raw);
-        setText(z.length > a.length ? r.raw : r.flow);
+        // as bancas diagramam em colunas: fica a ordem de leitura que rende mais questões completas
+        setText(bestText([r.raw, r.flow]).text);
         if (!t) setT(f.name.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' '));
       }
     } catch (e: any) {
@@ -47,20 +50,35 @@ export default function Importar() {
   function read() {
     const qs = parseExam(text);
     if (!qs.length) return setErr('Não encontrei questões numeradas com alternativas (A) a (E) neste texto.');
-    const k = parseKey(key, qs.at(-1)!.n);
+    const ks = parseKeys(key, qs.length);
+    const on = ks.length === 1 ? 0 : -1;
     setErr('');
+    setKeys({ ks, hint: guessKey(ks, text, qs.map((q) => q.n)), on });
     setRows(
       qs.map((q) => {
         const c = classify(q.q + ' ' + q.a.join(' '), q.s);
-        return { ...q, c: k.get(q.n) ?? null, l: c.l, s: c.s ?? q.s };
+        const r: Row = { ...q, c: ks[on]?.m.get(q.n) ?? null, l: c.l, s: c.s ?? q.s };
+        return blank(r) ? { ...r, off: true } : r;
       }),
     );
+    window.scrollTo(0, 0);
+  }
+  function choose(on: number) {
+    setKeys((k) => ({ ...k, on }));
+    setRows((r) => r!.map((x) => ({ ...x, c: keys.ks[on]?.m.get(x.n) ?? null })));
   }
   const edit = (i: number, p: Partial<Row>) => setRows((r) => r!.map((x, j) => (j === i ? { ...x, ...p } : x)));
   const ready = rows?.filter((r) => !r.off && r.c !== null) ?? [];
   function save() {
     const id = Date.now().toString(36);
-    put(`bank:${id}`, { t: t.trim() || 'Prova importada', b, year: Number(year) || undefined, qs: ready.map((r) => ({ n: r.n, q: r.q, a: r.a, c: r.c!, l: r.l, s: r.s })) });
+    const xs = [...new Set(ready.flatMap((r) => (r.x?.trim() ? [r.x] : [])))];
+    put(`bank:${id}`, {
+      t: t.trim() || 'Prova importada',
+      b,
+      year: Number(year) || undefined,
+      xs,
+      qs: ready.map((r) => ({ n: r.n, q: r.q, a: r.a, c: r.c!, l: r.l, s: r.s, x: r.x?.trim() ? xs.indexOf(r.x) : undefined })),
+    });
     toast(`${ready.filter((r) => r.c! >= 0).length} questões importadas.`);
     setRows(null);
     setText('');
@@ -122,7 +140,7 @@ export default function Importar() {
               </button>
             </div>
             <input ref={keyFile} type="file" accept="application/pdf" hidden onChange={(e) => e.target.files?.[0] && void pdf(e.target.files[0], 'gabarito').finally(() => (e.target.value = ''))} />
-            <textarea rows={3} aria-label="Gabarito" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Ou cole: 1-A 2-C 3-B… (use * para anulada). Se o PDF tiver vários cargos, deixe só o seu." />
+            <textarea rows={3} aria-label="Gabarito" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Ou cole: 1-A 2-C 3-B… (use * para anulada). Se houver vários cargos ou tipos de prova, você escolhe o seu no próximo passo." />
           </div>
           <button className="btn p" disabled={text.trim().length < 80} onClick={read}>
             Ler questões
@@ -142,6 +160,37 @@ export default function Importar() {
               Salvar {ready.length} questões
             </button>
           </div>
+          {keys.ks.length > 1 && (
+            <div className="caixa stack" style={{ marginBottom: 12 }}>
+              <label className="campo">
+                <span>Este gabarito tem {keys.ks.length} versões. Qual é a da sua prova?</span>
+                <select value={keys.on} onChange={(e) => choose(Number(e.target.value))}>
+                  <option value={-1}>Escolha o cargo, o tipo ou o número da prova</option>
+                  {[...keys.ks.keys()]
+                    .sort((a, z) => Number(z === keys.hint) - Number(a === keys.hint))
+                    .map((i) => (
+                      <option key={i} value={i}>
+                        {keys.ks[i].t}
+                        {i === keys.hint ? ' (parece ser esta)' : ''}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              {keys.on >= 0 && (
+                <p className="sm dim">
+                  Confira com o PDF: {rows.slice(0, 12).map((r) => `${r.n}-${letter(keys.ks[keys.on].m.get(r.n))}`).join(', ')}…
+                </p>
+              )}
+            </div>
+          )}
+          {rows.some((r) => !r.l && !r.s && !r.off) && (
+            <p className="row wrap sm" style={{ marginBottom: 12 }}>
+              <span className="grow">{rows.filter((r) => !r.l && !r.s && !r.off).length} questões não se parecem com nenhuma aula daqui.</span>
+              <button className="btn mini" onClick={() => setRows((z) => z!.map((r) => (r.l || r.s ? r : { ...r, off: true })))}>
+                Não importar essas
+              </button>
+            </p>
+          )}
           {rows.map((r, i) => (
             <details className="disc" key={i} style={r.off ? { opacity: 0.5 } : undefined}>
               <summary>
@@ -153,10 +202,17 @@ export default function Importar() {
                   <br />
                   <span className="dim">
                     {r.a.length} alternativas. {r.c === null ? 'Sem gabarito' : r.c < 0 ? 'Anulada' : `Gabarito ${'ABCDE'[r.c]}`}. {r.l ? lessonById.get(r.l)?.t : r.s ? subjectOf(r.s).t : 'Sem assunto'}
+                    {blank(r) ? '. Alternativa vazia: deve ser figura ou fórmula' : PICTURE.test(r.q) ? '. Cita uma figura, que não vem junto' : ''}
                   </span>
                 </span>
               </summary>
               <div className="stack" style={{ padding: '4px 16px 16px' }}>
+                {r.x !== undefined && (
+                  <label className="campo">
+                    <span>Texto de apoio</span>
+                    <textarea rows={4} value={r.x} onChange={(e) => edit(i, { x: e.target.value })} />
+                  </label>
+                )}
                 <textarea rows={6} value={r.q} onChange={(e) => edit(i, { q: e.target.value })} aria-label="Enunciado" />
                 {r.a.map((x, j) => (
                   <div className="row" key={j}>
