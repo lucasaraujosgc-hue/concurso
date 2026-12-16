@@ -487,7 +487,7 @@ Em 1º/1/2026, uma empresa arrendou um imóvel por 2 anos, com pagamentos anuais
 > VP = 121.000 ÷ 1,1 + 121.000 ÷ 1,21 = 110.000 + 100.000 = 210.000. Depreciação = 105.000. Juros = 10% × 210.000 = **21.000**.
 ??? ces 2
 De acordo com o CPC 04, o ativo intangível com vida útil indefinida
-= não deve ser amortizado, mas deve ser submetido a teste de recuperabilidade pelo menos uma vez ao ano.
+= não deve ser amortizado, mas testado quanto à recuperabilidade todo ano.
 - deve ser amortizado em até dez anos.
 - deve ser amortizado pelo método linear, em prazo fixado pela legislação fiscal.
 - não deve ser amortizado nem testado quanto à recuperabilidade.

@@ -51,7 +51,7 @@ Com pouco tempo no dia, o que vem primeiro? :: Reforços e revisões vencidas, a
 Errou por ler errado: reler a teoria resolve? :: Não. É caso de treinar mais questões.
 ??? fgv 1
 Um candidato releu três vezes o mesmo capítulo e se sente seguro. Segundo as pesquisas sobre aprendizagem citadas nesta aula, a melhor próxima ação é
-= fechar o material e tentar explicar o conteúdo ou resolver questões sobre ele.
+= fechar o material e tentar explicar o conteúdo.
 - reler o capítulo pela quarta vez, com marca-texto.
 - procurar outro material sobre o mesmo tema.
 - passar ao capítulo seguinte, sem testar o que aprendeu.
@@ -59,7 +59,7 @@ Um candidato releu três vezes o mesmo capítulo e se sente seguro. Segundo as p
 > A familiaridade da releitura engana. Testar-se mostra o que de fato ficou.
 ??? fgv 1
 Você tem só 30 minutos hoje. No guia do dia, constam duas revisões vencidas, um reforço e uma aula nova de 50 minutos. O mais eficiente é
-= fazer o reforço e uma revisão, deixando a aula nova para outro dia.
+= fazer o reforço e uma revisão, adiando a aula nova.
 - começar a aula nova e parar no meio.
 - não estudar, pois o tempo é insuficiente.
 - só reler as marcações de uma aula antiga.
@@ -67,7 +67,7 @@ Você tem só 30 minutos hoje. No guia do dia, constam duas revisões vencidas, 
 > Revisões atrasadas "esfriam" o que já custou tempo. A aula nova pode esperar; a memória, não.
 ??? fgv 1
 Ao corrigir um simulado, o candidato percebeu que errou seis questões por ler o comando errado ("INCORRETA"). O tratamento mais adequado é
-= treinar questões com atenção ao comando, sublinhando a palavra-chave do enunciado.
+= treinar com atenção ao comando do enunciado.
 - reler toda a teoria dos assuntos dessas questões.
 - ignorar os erros, pois o conteúdo é conhecido.
 - trocar de material de estudo.
@@ -125,7 +125,7 @@ Não lembro o número do artigo. O que faço? :: Cito só a lei ou o princípio;
 Por que não se deve assinar a folha? :: Identificação anula a prova.
 ??? ces 1
 Ao responder a uma questão discursiva com três subitens, a estratégia que mais favorece a pontuação é
-= tratar cada subitem em parágrafo próprio, na ordem do enunciado, com a resposta já na primeira frase.
+= tratar cada subitem em parágrafo próprio, na ordem do enunciado.
 - escrever um texto único, deixando a conclusão de todos os subitens para o final.
 - desenvolver bem dois subitens e omitir o terceiro, por falta de espaço.
 - começar por longa introdução histórica sobre o tema.
@@ -133,7 +133,7 @@ Ao responder a uma questão discursiva com três subitens, a estratégia que mai
 > O espelho tem um item para cada subitem. Facilite a vida de quem procura.
 ??? fgv 1
 No caso de não se lembrar do número exato do artigo que fundamenta a resposta, o candidato deve
-= citar a lei e o instituto jurídico, sem indicar o número do artigo.
+= citar a lei e o instituto, sem o número do artigo.
 - indicar um número aproximado.
 - deixar o subitem em branco.
 - informar que não se lembra do número.

@@ -63,7 +63,7 @@ A Súmula Vinculante nº 31 do Supremo Tribunal Federal estabelece que é incons
 > Locar é obrigação de **dar**, e não de fazer. As demais atividades são tributadas pelo ISS, segundo o próprio STF.
 ??? fgv 2
 Para atrair empresas de tecnologia, um Município reduziu a alíquota do ISS sobre o desenvolvimento de softwares para 1%. À luz da LC nº 116/2003, a lei municipal é
-= nula, pois a alíquota mínima é de 2%, vedada a concessão de benefício que resulte em carga tributária inferior.
+= nula, pois resulta em carga inferior à alíquota mínima de 2%.
 - válida, pois o Município tem autonomia para fixar suas alíquotas.
 - válida, desde que o benefício tenha prazo máximo de cinco anos.
 - nula, pois a alíquota do ISS é fixada por resolução do Senado Federal.
@@ -146,7 +146,7 @@ Uma construtora com sede em Salvador executou a reforma de um prédio em Juazeir
 > LC 116/2003, art. 3º, III. É uma das principais exceções à regra do estabelecimento prestador.
 ??? fgv 2
 Uma operadora de planos de saúde, com estabelecimento prestador no Município A, tem clientes residentes no Município B, que pretende cobrar o ISS com base no domicílio dos tomadores. Conforme o entendimento do STF, o imposto é devido ao Município
-= A, pois foram declaradas inconstitucionais as normas que deslocaram a incidência para o domicílio do tomador.
+= A, pois o STF afastou as normas que deslocavam a incidência para o tomador.
 - B, pois a LC nº 157/2016 adotou o critério do domicílio do tomador.
 - A e ao Município B, na proporção definida pela LC nº 175/2020.
 - B, desde que o contrato tenha sido celebrado pela internet.
@@ -222,7 +222,7 @@ ITBI pode ser progressivo? :: Não (Súmula 656 do STF).
 Incide ITBI na usucapião? :: Não. É aquisição originária.
 ??? ces 2
 Uma empresa cuja única atividade é a locação de imóveis próprios recebeu dos sócios, em integralização de capital social, três prédios, pelo valor exato do capital subscrito. Segundo tese fixada pelo STF em 2026, sobre essa transmissão
-= não incide ITBI, pois a imunidade na integralização de capital independe da atividade preponderante, ressalvada simulação ou fraude.
+= não incide ITBI, qualquer que seja a atividade preponderante.
 - incide ITBI, pois a atividade preponderante da empresa é imobiliária.
 - incide ITBI apenas se a receita de locação superar 50% da receita total.
 - não incide ITBI, mas incide ITD, por se tratar de transmissão gratuita.
@@ -230,7 +230,7 @@ Uma empresa cuja única atividade é a locação de imóveis próprios recebeu d
 > Tema 1.348 (RE 1.495.108). A ressalva da atividade preponderante aplica-se só a fusão, incorporação, cisão e extinção.
 ??? fgv 2
 Lei municipal de 2024 estabeleceu alíquotas de IPTU de 1% para imóveis com área de até 100 m² e de 2% para os de área superior. Segundo o STF, essa lei é
-= inconstitucional, pois a área do imóvel não figura entre os critérios constitucionais de diferenciação de alíquotas do imposto.
+= inconstitucional, pois a área do imóvel não é critério previsto na Constituição.
 - constitucional, pois a EC nº 29/2000 autorizou a progressividade em qualquer critério.
 - constitucional, pois a metragem é indicador de capacidade contributiva.
 - inconstitucional, pois o IPTU não admite alíquotas diferenciadas.
@@ -309,7 +309,7 @@ A Câmara de um Município aprovou lei concedendo isenção de ISS, em caráter 
 > Art. 14, caput. Além disso, deve atender à LDO e a uma das condições dos incisos I ou II.
 ??? fgv 2
 Um Município pretende ajuizar milhares de execuções fiscais de pequeno valor, sem qualquer providência anterior de cobrança. De acordo com a tese fixada pelo STF no Tema 1.184, o ajuizamento dependerá, em regra, de
-= prévia tentativa de conciliação ou adoção de solução administrativa e de protesto do título.
+= tentativa de conciliação e protesto prévio do título.
 - autorização legislativa específica para cada devedor.
 - decisão do Tribunal de Contas autorizando a cobrança judicial.
 - comprovação de que o devedor possui bens imóveis.

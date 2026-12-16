@@ -161,7 +161,7 @@ Banco indicado para analisar rede de sócios e empresas? :: Banco em grafo, como
 Teorema CAP: as três letras? :: Consistência, disponibilidade e tolerância a partição.
 ??? fgv 2
 Considere a tabela NOTA(numero, cnpj_emitente, razao_social_emitente, valor), cuja chave primária é "numero". Sabe-se que o CNPJ determina a razão social. A tabela
-= está na segunda forma normal, mas não na terceira, por haver dependência transitiva.
+= está na segunda forma normal, mas não na terceira.
 - não está na primeira forma normal, por haver atributo multivalorado.
 - está na terceira forma normal.
 - não está na segunda forma normal, por haver dependência parcial.
@@ -169,7 +169,7 @@ Considere a tabela NOTA(numero, cnpj_emitente, razao_social_emitente, valor), cu
 > Chave **simples** não permite dependência parcial. numero → cnpj → razão social é **transitiva**.
 ??? ces 2
 Em um banco de dados relacional, o relacionamento entre AUDITOR e PROCESSO em que um auditor pode atuar em vários processos e um processo pode ter vários auditores é implementado por meio de
-= uma tabela associativa com as chaves estrangeiras das duas tabelas.
+= uma tabela associativa com as duas chaves estrangeiras.
 - uma chave estrangeira na tabela AUDITOR.
 - uma chave estrangeira na tabela PROCESSO.
 - uma chave primária comum às duas tabelas.
@@ -399,7 +399,7 @@ Em um data warehouse, o usuário analisa a arrecadação anual por Estado e, em 
 > Desce na hierarquia geográfica: **mais** detalhe.
 ??? fgv 2
 Sobre arquiteturas de dados, é correto afirmar que, em um data lake,
-= os dados são armazenados em formato bruto, e o esquema é aplicado no momento da leitura.
+= os dados ficam em formato bruto, com esquema aplicado na leitura.
 - só se armazenam dados estruturados, previamente transformados.
 - os dados são normalizados até a terceira forma normal.
 - o esquema é definido antes da carga dos dados.
@@ -609,7 +609,7 @@ Um modelo para detectar fraudes foi testado com 2.000 declarações, das quais 1
 > Precisão = 60/150 = **0,40**. *Recall* = 60/100 = **0,60**.
 ??? fgv 2
 Uma secretaria deseja identificar grupos de empresas com comportamento de faturamento semelhante, sem classes previamente definidas. A técnica adequada é
-= agrupamento (clustering), como o algoritmo k-means.
+= agrupamento, como o *k-means*.
 - classificação, como a árvore de decisão.
 - regressão linear múltipla.
 - classificação, como a regressão logística.
@@ -705,7 +705,7 @@ Um órgão quer que seu assistente virtual responda a dúvidas com base em norma
 > RAG atualiza a **base**, sem retreinar, e permite **citar** o documento.
 ??? fgv 2
 Um sistema de IA sugeriu a autuação de uma empresa. Segundo os princípios de uso ético da inteligência artificial e a política da Receita Federal, o auditor-fiscal deve
-= analisar criticamente a sugestão e decidir, com motivação própria, se há infração.
+= analisar criticamente a sugestão e decidir com motivação própria.
 - lavrar o auto, pois a decisão do sistema é vinculante.
 - encaminhar a sugestão ao contribuinte como auto de infração.
 - descartar a sugestão, pois é vedado o uso de IA em fiscalização.
@@ -808,7 +808,7 @@ Um servidor recebeu ligação de pessoa que se identificou como técnico do supo
 > *Voice phishing*. Suporte legítimo **nunca** pede senha.
 ??? ces 2
 Uma empresa faz backup completo aos domingos e incremental nos demais dias. Após falha na quarta-feira, antes do backup desse dia, a restauração exigirá
-= o backup completo de domingo e os incrementais de segunda e de terça.
+= o completo de domingo e os incrementais de segunda e terça.
 - apenas o backup completo de domingo.
 - o backup completo de domingo e o incremental de terça.
 - apenas os incrementais de segunda e de terça.

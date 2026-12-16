@@ -335,7 +335,7 @@ Um empregado com salário de R$ 3.000,00, em 2026, terá desconto de contribuiç
 > 7,5% × 1.621,00 = 121,58; 9% × (2.902,84 − 1.621,00) = 115,37; 12% × (3.000 − 2.902,84) = 11,66. Soma = **248,61**. Atalho: 12% × 3.000 − 111,40 = 248,60.
 ??? fgv 3
 Sobre as contribuições para a seguridade social, assinale a afirmativa correta.
-= O RAT incide sobre a remuneração de empregados e avulsos, não alcançando a dos contribuintes individuais.
+= O RAT incide sobre a remuneração de empregados e avulsos, não de autônomos.
 - A contribuição patronal sobre a folha é limitada ao teto do salário de contribuição.
 - O produto das contribuições sobre a folha pode custear despesas de saúde e assistência.
 - O empregador doméstico recolhe 20% sobre a remuneração do empregado.
@@ -484,7 +484,7 @@ Uma empresa contratou prestadora de serviços de vigilância, mediante cessão d
 > Lei 8.212, art. 31: 11% × 80.000 = 8.800. Quem compensa é a **prestadora**.
 ??? fgv 2
 Um empresário descontou a contribuição previdenciária dos salários de seus empregados e não a repassou à Previdência Social. Antes do início da ação fiscal, espontaneamente, declarou e confessou o débito, sem efetuar o pagamento. Em relação ao crime do art. 168-A do Código Penal,
-= não há extinção da punibilidade, pois a lei exige também o pagamento das contribuições.
+= não há extinção da punibilidade, pois faltou o pagamento.
 - extingue-se a punibilidade, pois a confissão espontânea é suficiente.
 - não há crime, pois o simples inadimplemento é atípico.
 - não há crime, por ausência de dolo específico de apropriação.

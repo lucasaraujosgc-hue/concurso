@@ -99,7 +99,7 @@ Em março de 2026, um sócio residente no Brasil recebeu R$ 70.000,00 de dividen
 > O limite de R$ 50 mil é por **mesma PJ, mesma PF, mesmo mês**. Alfa superou: 10% sobre o **total** (70.000), e não sobre o excedente. Beta não superou: sem retenção.
 ??? fgv 2
 Uma profissional liberal recebeu, em janeiro, honorários de R$ 8.000,00 pagos por pessoas físicas. O Imposto de Renda sobre esses valores deverá ser
-= recolhido pela própria profissional, por meio do recolhimento mensal obrigatório (carnê-leão).
+= recolhido pela própria profissional, no carnê-leão.
 - retido na fonte pelas pessoas físicas pagadoras.
 - pago exclusivamente na declaração de ajuste anual.
 - recolhido como tributação definitiva, à alíquota de 15%.
@@ -107,7 +107,7 @@ Uma profissional liberal recebeu, em janeiro, honorários de R$ 8.000,00 pagos p
 > Pessoa física não faz retenção. O carnê-leão é antecipação do ajuste anual, com dedução de livro-caixa.
 ??? fgv 1
 De acordo com a Constituição Federal, o critério da universalidade, aplicável ao Imposto de Renda, significa que o imposto deve
-= alcançar todas as rendas e proventos auferidos, qualquer que seja a sua denominação ou origem.
+= alcançar todas as rendas, qualquer que seja a denominação.
 - alcançar todas as pessoas que aufiram renda, sem privilégios.
 - ter alíquotas crescentes conforme o aumento da base de cálculo.
 - ter alíquotas uniformes em todo o território nacional.
@@ -208,7 +208,7 @@ Considere os seguintes valores da empresa Gama, no lucro real anual: lucro líqu
 > 1.000.000 + 90.000 (CSLL) + 10.000 (multa punitiva) − 200.000 (MEP) = **900.000**.
 ??? fgv 3
 Uma pessoa jurídica vendeu ao seu sócio controlador, por R$ 300.000,00, imóvel cujo valor de mercado era de R$ 1.000.000,00. Para fins de IRPJ, essa operação caracteriza
-= distribuição disfarçada de lucros, devendo a diferença entre o valor de mercado e o de alienação ser adicionada ao lucro líquido.
+= distribuição disfarçada de lucros, com adição da diferença ao lucro líquido.
 - distribuição regular de dividendos, isenta de tributação.
 - doação, sujeita exclusivamente ao ITCMD.
 - perda de capital dedutível na apuração do lucro real.
@@ -216,7 +216,7 @@ Uma pessoa jurídica vendeu ao seu sócio controlador, por R$ 300.000,00, imóve
 > DL 1.598/1977, arts. 60 e 62: alienação de bem do ativo, por valor notoriamente inferior ao de mercado, a pessoa ligada. Está no edital da Receita também em Auditoria (item 2.7).
 ??? fgv 2
 Sobre os juros sobre o capital próprio pagos em 2026 por empresa tributada pelo lucro real a sócio pessoa física, é correto afirmar que
-= são dedutíveis, observados os limites legais, e sujeitam-se à retenção de Imposto de Renda de 17,5%.
+= são dedutíveis, dentro dos limites, com retenção de 17,5%.
 - são indedutíveis e isentos para o beneficiário.
 - são dedutíveis sem qualquer limite e sujeitam-se à retenção de 15%.
 - são dedutíveis e tributados apenas na declaração de ajuste anual.
@@ -297,7 +297,7 @@ Em 2026, uma sociedade de prestação de serviços em geral, no lucro presumido,
 > 5.000.000 × 32% = 1.600.000; 3.000.000 × 35,2% = 1.056.000. Total = **2.656.000**. Quem aplica 35,2% sobre tudo chega a 2.816.000.
 ??? fgv 2
 A fiscalização constatou que a escrituração de uma empresa tributada pelo lucro real era imprestável para identificar a movimentação financeira, mas conseguiu apurar a receita bruta. Nessa situação, a autoridade deverá
-= arbitrar o lucro, aplicando sobre a receita bruta os percentuais do lucro presumido acrescidos de 20%.
+= arbitrar o lucro, com os percentuais do presumido acrescidos de 20%.
 - desconsiderar a receita apurada e tributar apenas os depósitos bancários.
 - aplicar o lucro presumido, sem acréscimo, por ser menos oneroso.
 - exigir multa isolada, vedada a apuração do imposto.
@@ -368,7 +368,7 @@ Como o ganho de MEP afeta o lucro real? :: É excluído.
 Prazo mínimo de dedução fiscal do goodwill? :: 60 meses (1/60 ao mês), após incorporação, fusão ou cisão.
 ??? fgv 2
 Uma companhia brasileira controla empresa operacional no exterior que apurou lucro em 2026 e não distribuiu dividendos. Para fins de IRPJ e CSLL, esse lucro
-= deverá ser computado na apuração da controladora em 31 de dezembro de 2026, ainda que não distribuído.
+= será computado em 31 de dezembro de 2026, ainda que não distribuído.
 - só será tributado quando efetivamente distribuído à controladora.
 - é isento, pois já sofreu tributação no país de origem.
 - deverá ser tributado exclusivamente na fonte, à alíquota de 15%.
@@ -376,7 +376,7 @@ Uma companhia brasileira controla empresa operacional no exterior que apurou luc
 > Lei 12.973/2014, art. 77. O regime de disponibilização (caixa) é da **coligada**, e não da controlada. O imposto pago no exterior é compensável.
 ??? fgv 3
 Em relação às regras brasileiras de preços de transferência instituídas pela Lei nº 14.596/2023, assinale a afirmativa correta.
-= Adotam o princípio arm's length, exigindo a comparação com os termos que seriam estabelecidos entre partes não relacionadas em transações comparáveis.
+= Adotam o princípio *arm's length*, com comparação a transações entre partes independentes.
 - Mantêm as margens de lucro fixas previstas na legislação anterior, por atividade econômica.
 - Aplicam-se às transações entre empresas do mesmo grupo situadas no Brasil.
 - Vedam a utilização de métodos baseados na margem líquida ou na divisão do lucro.

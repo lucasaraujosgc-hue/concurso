@@ -147,7 +147,7 @@ Sobre os métodos de valoração aduaneira previstos no Acordo sobre a Implement
 > Os métodos são **sequenciais**. Invertem-se só o 4º e o 5º. Preço de revenda é o **dedutivo**. Valores mínimos são vedados.
 ??? fgv 2
 Uma indústria exportou, em caráter definitivo, peças a comprador estrangeiro, que, três anos depois, as revendeu a uma empresa brasileira. No retorno ao Brasil, segundo a legislação e o entendimento do STF, o Imposto de Importação
-= incide, pois a mercadoria nacional exportada que retorna é considerada estrangeira, salvo exceções legais não configuradas no caso.
+= incide, pois a mercadoria nacional que retorna é, em regra, considerada estrangeira.
 - não incide, pois a mercadoria foi produzida no Brasil.
 - não incide, pois a equiparação de mercadoria nacional a estrangeira foi declarada inconstitucional.
 - incide, com alíquota reduzida à metade.
@@ -155,7 +155,7 @@ Uma indústria exportou, em caráter definitivo, peças a comprador estrangeiro,
 > DL 37/1966, art. 1º, § 1º, e STF, ADPF 400. As exceções são consignação não vendida, defeito técnico, mudança de regras, guerra ou calamidade e fatores alheios à vontade do exportador.
 ??? fgv 2
 Resolução do Comitê Executivo de Gestão da Câmara de Comércio Exterior elevou a alíquota do Imposto de Exportação de determinado produto, com vigência imediata. A medida é
-= constitucional, pois a lei pode atribuir à Camex a competência para alterar a alíquota, e o imposto é exceção às anterioridades.
+= constitucional, pois a lei pode atribuir essa competência à Camex.
 - inconstitucional, por ser a competência privativa do Presidente da República.
 - inconstitucional, por ofensa à anterioridade nonagesimal.
 - constitucional, desde que convertida em lei no prazo de 120 dias.
@@ -400,7 +400,7 @@ Denúncia espontânea livra do perdimento? :: Não.
 Descaminho exige lançamento definitivo? :: Não. É crime formal.
 ??? fgv 2
 Fiscalização verificou que a importadora Alfa declarou operar por conta própria, mas não comprovou origem, disponibilidade e transferência dos recursos empregados. As mercadorias já haviam sido revendidas. Nessa situação, cabe
-= multa equivalente ao valor aduaneiro das mercadorias, em substituição ao perdimento.
+= multa de 100% do valor aduaneiro, em lugar do perdimento.
 - apenas multa de 10% do valor da operação, por cessão de nome.
 - perdimento dos bens em poder dos adquirentes finais, em qualquer caso.
 - multa de 1% do valor aduaneiro, por informação inexata.
@@ -408,7 +408,7 @@ Fiscalização verificou que a importadora Alfa declarou operar por conta própr
 > DL 1.455/1976, art. 23, V e §§ 2º e 3º: interposição **presumida** e mercadoria **não localizada ou revendida**: multa de 100% do valor aduaneiro. A multa de 1% foi revogada.
 ??? fgv 3
 Um agente de carga foi autuado em 2019 por atraso em prestar informações sobre carga transportada. Impugnou a multa, e o processo permaneceu quatro anos sem nenhum andamento na primeira instância. Segundo o entendimento vinculante do STJ,
-= ocorreu prescrição intercorrente, pois a infração tem natureza administrativa, voltada ao controle aduaneiro.
+= ocorreu prescrição intercorrente, pois a infração é administrativa.
 - não ocorreu prescrição, pois a impugnação suspende a exigibilidade do crédito tributário.
 - não ocorreu prescrição, pois a Lei nº 9.873/1999 não se aplica a matéria aduaneira.
 - ocorreu decadência, por falta de decisão em 360 dias.
@@ -424,7 +424,7 @@ Em fevereiro de 2026, uma importadora informou código NCM incorreto na declara�
 > A revogação alcançou a MP 2.158-35/2001, art. 84, e a Lei 10.833/2003, art. 69. A infração que a sucede (LC 214, art. 341-G) ainda depende de regulamentação.
 ??? fgv 2
 Aplicada em auto de infração a pena de perdimento de mercadoria, o interessado que discorda da medida, segundo a legislação vigente, poderá
-= impugná-la em 20 dias e, vencido, recorrer à segunda instância administrativa no âmbito do próprio centro de julgamento de penalidades aduaneiras.
+= impugná-la em 20 dias e, vencido, recorrer à segunda instância do Cejul.
 - impugná-la em 30 dias perante a Delegacia de Julgamento, com recurso ao Carf.
 - apenas ajuizar ação, por se tratar de instância única administrativa.
 - recorrer diretamente ao Carf, sem impugnação.
@@ -543,7 +543,7 @@ Determinado produto é vendido no mercado interno do país exportador por US$ 60
 > Margem = 60 − 50 = 10; relativa: 10 ÷ **50** (preço de **exportação**) = 20%. Dumping compara preços, não custo.
 ??? fgv 2
 Um surto imprevisto de importações de calçados, de várias origens e sem prática desleal, causou prejuízo grave à indústria nacional. A medida de defesa comercial cabível é
-= a salvaguarda, aplicada a todas as origens, com caráter temporário e compromisso de ajuste da indústria.
+= a salvaguarda, aplicada a todas as origens, em caráter temporário.
 - o direito antidumping, restrito aos países de maior volume exportado.
 - a medida compensatória, proporcional ao prejuízo apurado.
 - o compromisso de preços com os exportadores.
@@ -551,7 +551,7 @@ Um surto imprevisto de importações de calçados, de várias origens e sem prá
 > Sem prática desleal, resta a **salvaguarda**, não discriminatória. Exige prejuízo **grave** e plano de ajuste.
 ??? fgv 3
 Sobre a natureza e os efeitos dos direitos antidumping definitivos, é correto afirmar que
-= não têm natureza tributária, são cobrados pela Receita Federal e integram a base de cálculo do IBS e da CBS incidentes na importação.
+= não são tributos, mas integram a base do IBS e da CBS na importação.
 - são adicionais do Imposto de Importação e sujeitam-se à anterioridade nonagesimal.
 - são aplicados pela Receita Federal, após investigação da Camex.
 - vigoram por prazo indeterminado, enquanto persistir o preço inferior ao valor normal.

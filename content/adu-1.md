@@ -111,7 +111,7 @@ Na conferência de um navio, o conhecimento de carga registrava 200 caixas de um
 > Regulamento Aduaneiro, art. 47. O conhecimento é o documento que prova posse ou propriedade.
 ??? fgv 2
 Uma associação de produtores pediu proteção contra importações com prática de dumping. No Brasil, a investigação, a decisão de aplicar a medida definitiva e a sua cobrança competem, respectivamente,
-= à Secretaria de Comércio Exterior, ao Comitê Executivo de Gestão da Camex e à Receita Federal.
+= à Secretaria de Comércio Exterior, ao Gecex/Camex e à Receita Federal.
 - à Receita Federal, à Secretaria de Comércio Exterior e ao Banco Central.
 - à Receita Federal, ao Ministro da Fazenda e à Procuradoria da Fazenda Nacional.
 - ao Ministério das Relações Exteriores, à Camex e à Receita Federal.
@@ -119,7 +119,7 @@ Uma associação de produtores pediu proteção contra importações com prátic
 > Decom/Secex investiga; Gecex aplica; a Receita arrecada no despacho. O Cade cuida de concorrência interna.
 ??? fgv 3
 Mercadorias importadas foram descarregadas e recebidas pelo depositário, sem ressalva, em recinto alfandegado. Dez dias depois, antes do registro da declaração, constatou-se a falta de parte da carga. Os tributos relativos à mercadoria extraviada serão exigidos, em regra,
-= do depositário, mediante lançamento de ofício, salvo pagamento espontâneo pelo importador ou pelo responsável.
+= do depositário, salvo pagamento espontâneo dos tributos.
 - do transportador, que responde até a entrega ao importador.
 - do importador, único contribuinte do Imposto de Importação.
 - de ninguém, pois não houve despacho nem ingresso na economia nacional.
@@ -236,7 +236,7 @@ Abandono por interrupção do despacho? :: 60 dias.
 O que comprova a exportação? :: A averbação do embarque.
 ??? fgv 3
 No curso do despacho, a fiscalização constatou subavaliação, arbitrou o preço e condicionou o prosseguimento ao pagamento da diferença de tributos. O importador impetrou mandado de segurança com base na Súmula 323 do STF. Segundo a jurisprudência do Supremo, a exigência é
-= constitucional, pois o pagamento da diferença arbitrada é condição para o desembaraço, e não meio coercitivo de cobrança.
+= constitucional, pois o pagamento da diferença é condição para o desembaraço.
 - inconstitucional, por configurar sanção política.
 - inconstitucional, salvo se a mercadoria estiver sujeita a perdimento.
 - constitucional, desde que a diferença já esteja inscrita em dívida ativa.
@@ -244,7 +244,7 @@ No curso do despacho, a fiscalização constatou subavaliação, arbitrou o pre�
 > STF, **Tema 1.042** (RE 1.090.591). A Súmula 323 trata de apreender mercadoria para forçar a cobrança de débitos, situação distinta.
 ??? fgv 2
 A empresa Litoral contratou a importadora Porto para promover, em nome desta, o despacho de mercadorias que a própria Litoral negociou e pagou ao fornecedor estrangeiro. A operação deve ser declarada como importação
-= por conta e ordem de terceiro, sendo a Litoral responsável solidária pelo Imposto de Importação.
+= por conta e ordem, sendo a Litoral responsável solidária pelo imposto.
 - por encomenda, sendo a Litoral encomendante predeterminada.
 - por conta própria da Porto, única responsável pelos tributos.
 - por encomenda, com responsabilidade apenas subsidiária da Litoral.
@@ -252,7 +252,7 @@ A empresa Litoral contratou a importadora Porto para promover, em nome desta, o 
 > Os **recursos** são do adquirente: conta e ordem. DL 37/1966, art. 32, p. único, III. Na encomenda, o importador compra com dinheiro próprio e revende.
 ??? fgv 2
 Mercadoria descarregada em recinto alfandegado de zona primária permaneceu 110 dias sem registro de declaração. Ainda não foi aplicada a pena de perdimento. Nessa situação, o importador
-= ainda pode iniciar o despacho, pagando os tributos com juros e multa de mora e as despesas de permanência.
+= ainda pode iniciar o despacho, pagando tributos, acréscimos e despesas.
 - perdeu definitivamente o direito ao despacho, desde o 90º dia.
 - pode iniciar o despacho sem acréscimos, pois o prazo é de 120 dias.
 - deve aguardar o leilão e arrematar a mercadoria.
@@ -370,7 +370,7 @@ Empresa brasileira importou, em admissão temporária, uma perfuratriz para exec
 > Prestar serviço a terceiro é **utilização econômica**: 1% × 30 meses = 30% de 400.000 = **120.000**.
 ??? fgv 3
 A respeito do termo de responsabilidade firmado em regimes aduaneiros especiais, é correto afirmar que
-= constitui título representativo de direito líquido e certo da Fazenda quanto às obrigações fiscais suspensas, mas não dispensa a lavratura de auto de infração para exigir penalidades.
+= formaliza os tributos suspensos, mas não abrange as penalidades.
 - abrange tributos e multas, dispensando, em qualquer caso, novo lançamento.
 - só é exigido nos regimes em que há pagamento proporcional de tributos.
 - transfere ao transportador a condição de contribuinte do imposto.
@@ -378,7 +378,7 @@ A respeito do termo de responsabilidade firmado em regimes aduaneiros especiais,
 > Regulamento Aduaneiro, arts. 758 e seguintes. O TR formaliza os **tributos**; multa é sanção e exige auto de infração. A garantia pode ser cumulada.
 ??? fgv 3
 No regime da LC nº 214/2025, uma indústria que exporta parte de sua produção e utiliza drawback terá o IBS e a CBS incidentes na importação dos insumos
-= suspensos, se o regime for o drawback na modalidade suspensão, pois as modalidades isenção e restituição não se aplicam a esses tributos.
+= suspensos, desde que o regime seja o drawback na modalidade suspensão.
 - isentos, em qualquer das modalidades, por se tratar de incentivo à exportação.
 - restituídos, após a exportação, na modalidade restituição.
 - devidos em qualquer caso, pois o drawback se limita ao Imposto de Importação.
@@ -486,7 +486,7 @@ Uma empresa brasileira vendeu máquinas a cliente estrangeiro, que as deixará n
 > DAC é **exportação ficta**. O afiançado serve a companhias de transporte internacional; o especial, a peças de reposição; o franco, a países vizinhos.
 ??? fgv 2
 Sobre as Zonas de Processamento de Exportação, considerando a legislação vigente, é correto afirmar que
-= a empresa instalada pode vender no mercado interno, com o pagamento dos tributos incidentes e dos que estavam suspensos, sem percentual mínimo de exportação.
+= a venda no mercado interno é permitida, sem percentual mínimo de exportação.
 - a empresa instalada deve exportar ao menos 80% de sua receita bruta anual.
 - são consideradas zona secundária para efeito de controle aduaneiro.
 - é permitida a transferência de plantas industriais já instaladas em outra região do País.

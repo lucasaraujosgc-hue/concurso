@@ -94,7 +94,7 @@ Uma mineradora extrai minério de ferro em Minas Gerais e exporta toda a produç
 > CF, art. 153, § 6º, VII (cobrança na extração independentemente da destinação, até 1%), combinado com o limite mais baixo da LC 214, art. 422, § 2º (0,25%). Para 2027, a Lei 15.588/2026 fixou alíquota zero, o que não muda a regra.
 ??? ces 3
 Suponha que medida provisória publicada em novembro de 2026 tenha fixado alíquotas do Imposto Seletivo para cobrança a partir de fevereiro de 2027. Conforme a Constituição Federal, essa cobrança em 2027
-= só será possível se a medida provisória tiver sido convertida em lei até o último dia do exercício em que foi editada.
+= só será possível se a medida provisória tiver sido convertida em lei até o fim de 2026.
 - será possível ainda que a conversão em lei ocorra em março de 2027.
 - é vedada, pois medida provisória não pode tratar de matéria tributária.
 - independe de conversão em lei, bastando o decurso de noventa dias.
@@ -174,7 +174,7 @@ Compete ao Comitê Gestor do Imposto sobre Bens e Serviços, conforme a Constitu
 > Art. 156-B, III. Alíquota de referência é do Senado; instituição é por lei complementar; a CBS é da RFB; a cobrança judicial fica com as procuradorias dos entes (coordenadas pelo Comitê).
 ??? ces 2
 Sobre a composição do Conselho Superior do Comitê Gestor do IBS, é correto afirmar que
-= há 27 membros representando o conjunto dos Municípios e do DF, dos quais 14 são eleitos com votos de igual valor e 13 com votos ponderados pela população.
+= há 27 membros dos Municípios e do DF, parte eleita por votos iguais e parte por votos ponderados.
 - há 27 membros representando o conjunto dos Municípios e do DF, todos eleitos com votos ponderados pela população.
 - há 26 membros representando os Estados, sem participação do Distrito Federal.
 - a União indica o presidente e um terço dos membros.
@@ -282,7 +282,7 @@ A fiscalização constatou que a empresa Delta deixou de recolher R$ 100.000,00 
 > Fraude: multa de 100% = 100.000 (art. 341-F). Pagamento integral no prazo da impugnação: redução de 50% (art. 341-H). Resultado: **50.000**, além do tributo e dos juros.
 ??? fgv 3
 Sobre os órgãos julgadores do contencioso administrativo do IBS, assinale a afirmativa correta.
-= Os representantes dos contribuintes integram as Câmaras Recursais e a Câmara Superior, mas não as Câmaras de Julgamento de primeira instância.
+= Os representantes dos contribuintes não integram a primeira instância de julgamento.
 - As Câmaras de Julgamento são compostas paritariamente por servidores e representantes dos contribuintes.
 - A segunda instância é composta exclusivamente por servidores de carreira dos Estados e dos Municípios.
 - A divergência de interpretação entre IBS e CBS é resolvida pela Câmara Superior do IBS.
@@ -366,7 +366,7 @@ Em quantas parcelas o saldo credor de ICMS é compensado com IBS? :: 240 mensais
 O que é o seguro-receita? :: 5% do IBS destinados aos entes com maior perda relativa de receita.
 ??? fgv 2
 Um Estado concedeu, em 2021, benefício fiscal oneroso de ICMS a uma indústria, por prazo certo até 2032. Com a redução gradual do imposto a partir de 2029, a perda econômica da indústria será
-= compensada com recursos do Fundo de Compensação de Benefícios Fiscais ou Financeiro-Fiscais, custeado pela União.
+= compensada com o Fundo de Compensação de Benefícios Fiscais, custeado pela União.
 - compensada com recursos do Fundo Nacional de Desenvolvimento Regional, custeado pelos Estados.
 - suportada pela indústria, pois não há direito adquirido a regime tributário.
 - compensada por meio de alíquota reduzida do IBS, a ser fixada pelo Estado concedente.
@@ -469,7 +469,7 @@ Pedro, domiciliado em Salvador/BA, faleceu deixando aplicações financeiras em 
 > CF, art. 155, § 1º, I e II. Imóveis: situação do bem. Bens móveis, títulos e créditos: domicílio do de cujus. A sede do banco é irrelevante, e o local do inventário deixou de ser o critério.
 ??? fgv 2
 Lei de determinado Estado prevê alíquota única de 4% para o ITCMD, qualquer que seja o valor transmitido. Após a EC nº 132/2023, essa previsão é
-= incompatível com a Constituição, que passou a impor a progressividade em razão do valor do quinhão, do legado ou da doação.
+= incompatível com a Constituição, que passou a impor a progressividade do imposto.
 - compatível com a Constituição, pois a progressividade do ITCMD é faculdade do legislador estadual.
 - compatível com a Constituição, desde que a alíquota não ultrapasse o limite fixado pelo Senado.
 - incompatível com a Constituição, pois a alíquota do ITCMD deve ser fixada por lei complementar.
@@ -536,7 +536,7 @@ O MEI pode optar pelo regime regular de IBS/CBS? :: Não.
 Para quem o Simples híbrido tende a ser vantajoso? :: Para quem vende a outras empresas (B2B).
 ??? fgv 2
 A empresa Sigma, optante pelo Simples Nacional, vende 90% da sua produção a indústrias do regime regular e tem perdido clientes porque gera pouco crédito. A alternativa prevista na legislação para que seus clientes aproveitem crédito integral, sem que Sigma deixe o Simples Nacional, é
-= optar por apurar e recolher o IBS e a CBS pelo regime regular, mantendo os demais tributos no regime único.
+= optar pelo regime regular só quanto ao IBS e à CBS, mantendo os demais no regime único.
 - requerer ao CGSN autorização para destacar crédito presumido nas notas fiscais.
 - transferir aos clientes os créditos acumulados nas suas aquisições.
 - aderir ao programa de conformidade, que garante crédito pela alíquota-padrão.
@@ -552,7 +552,7 @@ Em relação ao microempreendedor individual (MEI) no contexto da reforma tribut
 > O MEI tem recolhimento fixo e não dispõe da opção pelo regime regular. Nanoempreendedor é outra figura: pessoa física com receita inferior a 50% do limite do MEI e **não** optante pelo MEI.
 ??? ces 2
 O optante pelo Simples Nacional que recolhe o IBS e a CBS dentro do regime único
-= não se apropria de créditos desses tributos, mas gera ao adquirente do regime regular crédito equivalente ao valor devido no regime único.
+= não se apropria de créditos, mas gera crédito equivalente ao valor devido no regime único.
 - apropria-se de créditos integrais, mas não gera crédito aos adquirentes.
 - apropria-se de créditos e gera crédito integral aos adquirentes.
 - não se apropria de créditos nem gera qualquer crédito aos adquirentes.

@@ -78,7 +78,7 @@ Nos termos do art. 145, § 3º, da Constituição Federal, incluído pela Emenda
 > Literalidade do art. 145, § 3º. A neutralidade existe, mas é princípio informador do IBS (art. 156-A, § 1º) — e da CBS por extensão. Essa troca é a pegadinha mais comum.
 ??? fgv 2
 Sobre a relação entre a CBS e o IBS no modelo adotado pelo Brasil, assinale a afirmativa correta.
-= O modelo é de IVA dual: são dois tributos, com titulares distintos, que observam as mesmas regras quanto a fatos geradores, bases de cálculo, hipóteses de não incidência, sujeitos passivos, imunidades, regimes e creditamento.
+= O modelo é de IVA dual: dois tributos, de titulares distintos, com as mesmas regras essenciais de incidência, base e creditamento.
 - O modelo é de IVA único, instituído pela União e partilhado com os demais entes por meio do Comitê Gestor.
 - A CBS é cumulativa e o IBS é não cumulativo, razão pela qual os créditos de um não são utilizados na compensação do outro.
 - A CBS incide na origem e o IBS no destino, de modo a preservar a receita dos Estados produtores.
@@ -155,7 +155,7 @@ Qual anterioridade vale para a CBS? :: Só a nonagesimal (art. 195, § 6º).
 Nas compras públicas, para quem vai o IBS/CBS? :: Integralmente para o ente contratante (art. 149-C).
 ??? fgv 2
 O Estado X editou lei reduzindo à metade a sua alíquota de IBS exclusivamente para operações com equipamentos de informática, a fim de atrair empresas do setor. À luz da Constituição Federal, essa lei é
-= inconstitucional, pois a alíquota fixada pelo ente deve ser a mesma para todas as operações com bens e serviços, ressalvadas as hipóteses previstas na própria Constituição.
+= inconstitucional, pois a alíquota do ente deve ser a mesma para todas as operações, salvo as exceções da Constituição.
 - constitucional, pois cada ente federativo pode fixar a sua alíquota própria por lei específica.
 - constitucional, desde que a redução seja autorizada pelo Comitê Gestor do IBS.
 - inconstitucional, pois apenas resolução do Senado Federal pode fixar a alíquota do IBS de cada Estado.
@@ -171,7 +171,7 @@ De acordo com a Constituição Federal, o Imposto sobre Bens e Serviços
 > Art. 156-A, § 1º, VII. O IBS é cobrado "por fora" (não integra a própria base), é imune nas exportações com manutenção de créditos e não é seletivo — essa função cabe ao Imposto Seletivo.
 ??? fgv 3
 A União pretende majorar, por lei ordinária publicada em 20 de outubro, a alíquota da CBS. Considerando as regras constitucionais de limitação ao poder de tributar, a nova alíquota poderá ser exigida
-= após decorridos noventa dias da publicação da lei, ainda que no mesmo exercício financeiro ou no início do seguinte, sem necessidade de observar a anterioridade anual.
+= após noventa dias da publicação da lei, sem necessidade de observar a anterioridade anual.
 - a partir de 1º de janeiro do exercício seguinte, observada apenas a anterioridade anual.
 - imediatamente, por se tratar de contribuição destinada à seguridade social.
 - somente a partir do segundo exercício financeiro seguinte, por se tratar de tributo instituído por lei complementar.
@@ -179,7 +179,7 @@ A União pretende majorar, por lei ordinária publicada em 20 de outubro, a alí
 > A CBS é contribuição do art. 195 da CF, sujeita apenas à anterioridade nonagesimal (art. 195, § 6º). Já o IBS, por ser imposto fora da lista de exceções do art. 150, § 1º, observa as duas anterioridades. O fato de o tributo ser instituído por LC não impede que a alíquota seja fixada por lei ordinária.
 ??? ces 2
 Em relação ao crédito no IBS, a Constituição Federal estabelece que o imposto será não cumulativo, compensando-se o devido com o montante cobrado nas operações em que o contribuinte seja adquirente, excetuadas
-= exclusivamente as consideradas de uso ou consumo pessoal, especificadas em lei complementar, e as hipóteses previstas na Constituição.
+= as de uso ou consumo pessoal especificadas em lei complementar e as hipóteses constitucionais.
 - as aquisições de bens destinados ao ativo permanente e ao uso e consumo do estabelecimento.
 - as aquisições de energia elétrica e de serviços de comunicação não empregados na atividade-fim.
 - as aquisições de bens que não se integrem fisicamente ao produto final.
@@ -267,7 +267,7 @@ Regra residual do local da operação (serviços em geral)? :: Domicílio princi
 Pagamento antes da entrega gera imposto? :: Sim, a título de antecipação, a cada pagamento.
 ??? fgv 2
 A sociedade Alfa Consultoria, com sede em Recife/PE, prestou serviço de assessoria estratégica, de forma inteiramente remota, à empresa Beta, com domicílio principal em Feira de Santana/BA. Considerando a LC nº 214/2025, as alíquotas do IBS aplicáveis à operação serão
-= as do Estado da Bahia e do Município de Feira de Santana, pois, nos serviços em geral, o local da operação é o domicílio principal do adquirente.
+= as da Bahia e de Feira de Santana, pois, nos serviços em geral, vale o domicílio do adquirente.
 - as do Estado de Pernambuco e do Município de Recife, pois o serviço se considera prestado no estabelecimento do prestador.
 - a alíquota de referência nacional, por se tratar de operação interestadual.
 - as de Pernambuco e Feira de Santana, cabendo ao Estado de origem a parcela estadual.
@@ -283,7 +283,7 @@ Nos termos da LC nº 214/2025, NÃO constitui hipótese de incidência do IBS e 
 > Art. 6º, II: a transferência entre estabelecimentos do mesmo contribuinte está fora da incidência, embora exija documento fiscal. Todas as demais são operações onerosas (a permuta é "troca", expressamente listada no art. 4º).
 ??? fgv 2
 Uma empresa do regime regular cedeu gratuitamente a um de seus diretores um automóvel de luxo para uso pessoal permanente. Em relação ao IBS e à CBS, é correto afirmar que
-= haverá incidência, pois a lei alcança o fornecimento não oneroso de bens para uso e consumo pessoal de administradores, calculando-se o tributo sobre o valor de mercado.
+= haverá incidência sobre o valor de mercado, por se tratar de fornecimento para uso pessoal.
 - não haverá incidência, pois a lei só alcança operações onerosas.
 - não haverá incidência, pois o bem integra o ativo não circulante da pessoa jurídica.
 - haverá incidência apenas do IBS, por se tratar de bem material.
@@ -370,7 +370,7 @@ Uma entidade religiosa adquiriu, de fornecedor do regime regular, cadeiras desti
 > Art. 9º, § 4º, da LC 214. É a positivação do entendimento de que a imunidade subjetiva protege a entidade como contribuinte de direito, e não como contribuinte de fato. A última alternativa erra porque o art. 149-B da CF estende à CBS as imunidades do art. 150, VI.
 ??? ces 2
 Em relação aos créditos de IBS e CBS relativos às operações anteriores, de acordo com a LC nº 214/2025,
-= são mantidos quando a operação subsequente estiver sujeita a alíquota zero e anulados, em regra, quando for isenta ou imune.
+= são mantidos se a operação seguinte tiver alíquota zero e anulados, em regra, se for isenta ou imune.
 - são anulados quando a operação subsequente estiver sujeita a alíquota zero e mantidos quando for isenta.
 - são sempre mantidos, qualquer que seja o tratamento da operação subsequente.
 - são sempre anulados quando a operação subsequente for desonerada, inclusive nas exportações.
@@ -471,7 +471,7 @@ De acordo com a LC nº 214/2025, NÃO integra a base de cálculo do IBS e da CBS
 > Art. 12, § 2º, I: cálculo "por fora". Juros, desconto condicional, transporte e IS integram a base.
 ??? fgv 2
 Suponha que, na avaliação quinquenal, a soma das alíquotas de referência estimadas do IBS e da CBS para 2033 resulte em percentual superior a 26,5%. Nesse caso, a LC nº 214/2025 determina que
-= o Poder Executivo da União encaminhe projeto de lei complementar propondo a redução de tratamentos favorecidos, de modo que a soma não ultrapasse aquele percentual.
+= o Executivo proponha projeto de lei complementar que reduza tratamentos favorecidos.
 - as alíquotas sejam automaticamente reduzidas a 26,5%, com rateio da perda entre os entes federativos.
 - o Comitê Gestor do IBS suspenda a devolução personalizada (cashback) até o reequilíbrio.
 - o Senado Federal revogue, por resolução, os regimes diferenciados com menor custo-benefício.
@@ -550,7 +550,7 @@ E pelo fornecedor nacional que não emite nota? :: Solidariamente.
 Grupo econômico, por si só, gera solidariedade no IBS/CBS? :: Não (LC 214, art. 24, § 3º).
 ??? fgv 2
 Marta, pessoa física, auferiu no ano anterior R$ 310.000,00 com a locação de dois imóveis comerciais de sua propriedade. Quanto ao IBS e à CBS, Marta
-= não é contribuinte do regime regular em razão das locações, pois, embora supere o limite de receita, não possui mais de três imóveis locados.
+= não é contribuinte do regime regular, pois não possui mais de três imóveis locados.
 - é contribuinte do regime regular, pois a receita de locação ultrapassou R$ 240.000,00.
 - é contribuinte apenas do IBS, pois a CBS não alcança pessoas físicas.
 - é isenta, pois a locação de imóvel comercial não constitui operação com bem ou serviço.

@@ -189,7 +189,7 @@ Na Lei nº 14.133/2021, para a aquisição de bens e serviços comuns, a modalid
 > Art. 6º, XLI. O valor deixou de definir a modalidade.
 ??? ces 3
 Em razão de enchente, um Município contratou, sem licitação, empresa para serviços emergenciais, pelo prazo de um ano. Encerrado o prazo, persistindo a necessidade, a Administração pretende celebrar nova contratação direta com a mesma empresa, pelo mesmo fundamento. Essa pretensão é
-= ilegal, pois a lei veda a recontratação de empresa já contratada com base nessa hipótese de dispensa.
+= ilegal, pois é vedado recontratar a mesma empresa nessa hipótese.
 - legal, desde que haja nova pesquisa de preços.
 - legal, desde que o novo prazo não ultrapasse seis meses.
 - ilegal, pois o prazo da contratação emergencial é de 180 dias.
@@ -197,7 +197,7 @@ Em razão de enchente, um Município contratou, sem licitação, empresa para se
 > Art. 75, VIII. O STF (ADI 6890) interpretou a vedação: aplica-se à recontratação fundada na **mesma situação** emergencial que ultrapasse o prazo máximo de 1 ano.
 ??? fgv 2
 Quanto à sequência de fases da licitação, a Lei nº 14.133/2021 estabelece, como regra, que
-= a habilitação sucede o julgamento das propostas, podendo antecedê-lo mediante ato motivado e previsão no edital.
+= a habilitação sucede o julgamento das propostas.
 - a habilitação antecede sempre a apresentação das propostas.
 - a habilitação sucede a homologação.
 - o julgamento é posterior à fase recursal.
@@ -299,7 +299,7 @@ Durante a execução de um contrato, lei elevou a alíquota de tributo incidente
 > Art. 134: alteração dos preços, para mais ou menos, com comprovada repercussão. Fato da **administração** é conduta do contratante **dentro** do contrato.
 ??? ces 2
 A sanção de impedimento de licitar e contratar, aplicada por um Município, impede a empresa de contratar
-= com a Administração direta e indireta desse Município, pelo prazo máximo de três anos.
+= com a Administração direta e indireta do Município, por até três anos.
 - com todos os entes federativos, pelo prazo máximo de três anos.
 - com todos os entes federativos, pelo prazo de três a seis anos.
 - apenas com o órgão que aplicou a sanção, pelo prazo máximo de dois anos.
@@ -384,7 +384,7 @@ Caducidade do decreto de utilidade pública? :: 5 anos (interesse social: 2 anos
 Quem legisla sobre desapropriação? :: A União.
 ??? fgv 2
 Uma concessionária de rodovia vem descumprindo reiteradamente as metas contratuais, apesar de notificada. Apurada a inadimplência em processo administrativo, com ampla defesa, o poder concedente poderá extinguir a concessão por
-= caducidade, declarada por decreto, independentemente de indenização prévia.
+= caducidade, por decreto, sem indenização prévia.
 - encampação, mediante lei autorizativa específica.
 - rescisão, por iniciativa judicial da concessionária.
 - reversão, com indenização prévia.
@@ -400,7 +400,7 @@ Diante de enchente de grandes proporções, a autoridade municipal utilizou, por
 > CF, art. 5º, XXV: iminente perigo público, indenização **ulterior**, se houver dano.
 ??? fgv 2
 Em relação aos bens públicos, é correto afirmar que
-= os dominicais podem ser alienados, observadas as exigências da lei, mas não se sujeitam a usucapião.
+= os dominicais podem ser alienados, na forma da lei, mas não usucapidos.
 - os de uso especial podem ser alienados independentemente de desafetação.
 - os dominicais podem ser adquiridos por usucapião, por não estarem afetados.
 - os de uso comum do povo não admitem cobrança pelo uso.
@@ -477,7 +477,7 @@ Multa da LGPD se aplica a órgão público? :: Não. As demais sanções, sim, n
 Que informações fiscais podem ser divulgadas? :: Representação penal, dívida ativa, parcelamento ou moratória e benefícios fiscais de pessoa jurídica.
 ??? fgv 2
 Um cidadão solicitou a uma autarquia federal, com base na Lei nº 12.527/2011, cópia de contratos firmados com fornecedores, sem explicar a razão do pedido. O órgão indeferiu por falta de motivação. O indeferimento é
-= ilegal, pois são vedadas exigências relativas aos motivos determinantes da solicitação.
+= ilegal, pois não se pode exigir o motivo da solicitação.
 - legal, pois o interessado deve demonstrar interesse direto na informação.
 - ilegal, pois o acesso só poderia ser negado por decisão da CGU.
 - legal, pois autarquias não se sujeitam à Lei de Acesso à Informação.
@@ -485,7 +485,7 @@ Um cidadão solicitou a uma autarquia federal, com base na Lei nº 12.527/2011, 
 > Art. 10, § 3º. Basta identificar o requerente e especificar a informação.
 ??? fgv 2
 A Receita Federal utiliza dados pessoais de contribuintes em sistema de seleção de declarações para fiscalização. À luz da LGPD, esse tratamento
-= dispensa consentimento, por se destinar ao cumprimento de competência legal, com observância da finalidade pública.
+= dispensa consentimento, por atender a competência legal do órgão.
 - depende de consentimento específico e destacado do titular.
 - está fora do alcance da lei, por se tratar de órgão público.
 - só pode alcançar dados anonimizados.

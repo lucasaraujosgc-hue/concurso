@@ -129,7 +129,7 @@ A empresa Beta, tributada pelo lucro real, obteve em um mês receita bruta de ve
 > Débito: (1.000.000 − 200.000) × 7,6% = 60.800. Crédito: 400.000 × 7,6% = 30.400. Saldo: **30.400**.
 ??? fgv 3
 Em outubro de 2026, o Supremo Tribunal Federal concluiu o julgamento do Tema 118 da repercussão geral, fixando entendimento de que
-= o ISS não integra a base de cálculo do PIS e da Cofins, por ser ingresso que apenas transita pelo patrimônio do contribuinte.
+= o ISS não integra a base do PIS e da Cofins, por não ser receita do contribuinte.
 - o ISS integra a base de cálculo do PIS e da Cofins, por compor o preço do serviço.
 - o ICMS volta a integrar a base de cálculo do PIS e da Cofins.
 - o PIS e a Cofins não incidem sobre a prestação de serviços.
@@ -137,7 +137,7 @@ Em outubro de 2026, o Supremo Tribunal Federal concluiu o julgamento do Tema 118
 > RE 592.616. Mesmo raciocínio do Tema 69 (ICMS): valor destinado ao Município não é receita nem faturamento do prestador.
 ??? fgv 2
 Para fins de creditamento no regime não cumulativo do PIS e da Cofins, o STJ definiu que o conceito de insumo deve ser aferido à luz
-= dos critérios da essencialidade ou da relevância do bem ou serviço para a atividade econômica do contribuinte.
+= da essencialidade ou relevância para a atividade do contribuinte.
 - da integração física do bem ao produto final, como no IPI.
 - de toda e qualquer despesa dedutível na apuração do IRPJ.
 - da lista taxativa fixada em instrução normativa da Receita Federal.
@@ -298,7 +298,7 @@ Alíquota, base e início da Cide-Digital? :: 5% da receita bruta mensal, a part
 O que o STF excluiu no decreto do IOF de 2025? :: A incidência sobre o risco sacado.
 ??? fgv 2
 Uma indústria emprestou R$ 1 milhão a outra empresa do mesmo grupo, ambas não financeiras. Quanto ao IOF, essa operação
-= é tributada, pois o imposto alcança mútuos entre pessoas jurídicas, ainda que não integrantes do sistema financeiro.
+= é tributada, pois o IOF alcança mútuos entre empresas não financeiras.
 - não é tributada, pois o IOF se restringe a operações praticadas por instituições financeiras.
 - não é tributada, por se tratar de empresas do mesmo grupo econômico.
 - é tributada, sendo contribuinte a empresa mutuante.
@@ -306,7 +306,7 @@ Uma indústria emprestou R$ 1 milhão a outra empresa do mesmo grupo, ambas não
 > Lei 9.779/1999, art. 13, e STF, Tema 104 (RE 590.186). Contribuinte é o **tomador**; a mutuante é responsável pelo recolhimento.
 ??? fgv 2
 Em relação ao Imposto sobre a Propriedade Territorial Rural (ITR), é correto afirmar que
-= suas alíquotas variam conforme a área total e o grau de utilização do imóvel, de modo a desestimular propriedades improdutivas.
+= suas alíquotas variam conforme a área total e o grau de utilização do imóvel.
 - sua base de cálculo inclui construções, instalações e culturas permanentes.
 - incide sobre pequenas glebas rurais, ainda que o proprietário não possua outro imóvel.
 - sua arrecadação pertence integralmente à União, salvo convênio com o Estado.
@@ -314,7 +314,7 @@ Em relação ao Imposto sobre a Propriedade Territorial Rural (ITR), é correto 
 > CF, art. 153, § 4º, I, e Lei 9.393/1996, art. 11. A base é a terra **nua**; 50% ou 100% ao **Município**.
 ??? fgv 3
 Uma plataforma estrangeira de publicidade obteve, no último ano, receita global de 900 milhões de euros e receita de R$ 80 milhões com anúncios exibidos a usuários no Brasil, apurando prejuízo no País. Em relação à Cide-Digital instituída pela Lei nº 15.588/2026, a empresa
-= não é contribuinte, pois os limites de receita global e de receita no Brasil são cumulativos, e o segundo não foi atingido.
+= não é contribuinte, pois não atingiu o limite de receita no Brasil.
 - é contribuinte, pois superou o limite de receita global.
 - não é contribuinte, pois o prejuízo afasta a incidência.
 - é contribuinte, à alíquota de 5% sobre o lucro atribuível ao Brasil.
@@ -322,7 +322,7 @@ Uma plataforma estrangeira de publicidade obteve, no último ano, receita global
 > Exigem-se 750 milhões de euros **e** R$ 100 milhões em serviços digitais no Brasil. A base é a **receita bruta**, e o domicílio no exterior não impede a cobrança: o pagador no Brasil retém.
 ??? fgv 3
 Decreto presidencial instituiu a cobrança de IOF sobre operações que a lei não define como de crédito, câmbio, seguro ou títulos. À luz da Constituição Federal, o decreto é
-= inconstitucional, pois o Poder Executivo pode alterar as alíquotas do IOF, mas não criar novas hipóteses de incidência.
+= inconstitucional, pois o Executivo altera alíquotas, mas não cria incidência.
 - constitucional, pois o IOF é exceção ao princípio da legalidade.
 - constitucional, desde que observada a anterioridade nonagesimal.
 - inconstitucional, pois o IOF só pode ser alterado por lei complementar.

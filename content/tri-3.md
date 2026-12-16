@@ -144,7 +144,7 @@ Decisão vinculante do STF e do STJ vincula o Fisco? :: Sim (CTN, art. 194-A). P
 Entidade imune pode ser fiscalizada? :: Sim.
 ??? fgv 2
 No curso de procedimento fiscal regularmente instaurado, auditor-fiscal requisitou diretamente a uma instituição financeira, por considerá-los indispensáveis, extratos da conta da empresa fiscalizada. Segundo a jurisprudência do STF, a requisição é
-= legítima, pois não há quebra de sigilo, mas transferência de informações sigilosas ao Fisco, que permanece obrigado a preservá-las.
+= legítima, pois há transferência de dados ao Fisco, e não quebra de sigilo.
 - ilegítima, pois o acesso a dados bancários está sujeito a reserva de jurisdição.
 - legítima apenas se precedida de autorização do Ministério Público.
 - ilegítima, salvo se a empresa já tiver sido condenada por crime tributário.
@@ -168,7 +168,7 @@ Uma empresa tem débito tributário objeto de execução fiscal em que já foi e
 > CTN, art. 206. A mesma solução vale para créditos não vencidos ou com exigibilidade suspensa.
 ??? fgv 3
 A Procuradoria verificou, após o ajuizamento da execução fiscal e antes da sentença dos embargos, que a Certidão de Dívida Ativa indicava como devedora pessoa diversa do real contribuinte. Nessa hipótese, a Fazenda Pública
-= não poderá substituir a certidão para alterar o sujeito passivo, devendo efetuar novo lançamento, se ainda possível.
+= não poderá alterar o sujeito passivo por substituição da certidão.
 - poderá substituir a certidão até a decisão de primeira instância, corrigindo o sujeito passivo.
 - poderá requerer a inclusão do real contribuinte a qualquer tempo, sem nova certidão.
 - poderá substituir a certidão até o trânsito em julgado, por se tratar de erro material.
@@ -242,7 +242,7 @@ Hipóteses de nulidade do art. 59 do Decreto 70.235? :: Incompetência e preteri
 Ajuizar ação com o mesmo objeto tem que efeito? :: Renúncia à via administrativa.
 ??? fgv 2
 Uma empresa foi intimada de auto de infração de IRPJ em 02/03/2026 (segunda-feira). Considerando a legislação do processo administrativo fiscal federal vigente nessa data, o prazo para impugnação é de
-= 20 dias úteis, contados com exclusão do dia do início e inclusão do dia do vencimento.
+= 20 dias úteis, excluído o dia do início.
 - 30 dias corridos, contados da data da intimação.
 - 30 dias úteis, contados da lavratura do auto.
 - 15 dias úteis, contados da juntada da intimação ao processo.
@@ -347,7 +347,7 @@ A empresa Zeta possui créditos tributários federais em situação irregular no
 > Art. 11, § 2º, I: o critério "substancial" exige valor ≥ R$ 15 milhões **e** equivalente a mais de 100% do patrimônio conhecido. R$ 22 milhões < R$ 40 milhões.
 ??? ces 1
 Entre os direitos do contribuinte previstos na LC nº 225/2026 inclui-se o de
-= não ser obrigado a apresentar documentos que a administração tributária já possua.
+= não reapresentar documentos que a administração já possua.
 - obter a suspensão de qualquer cobrança mediante simples requerimento.
 - ter reduzidas as multas em 75%, independentemente de pagamento.
 - compensar créditos com débitos de terceiros.
@@ -355,7 +355,7 @@ Entre os direitos do contribuinte previstos na LC nº 225/2026 inclui-se o de
 > Arts. 3º e 4º. O dever de prestar informações permanece (art. 5º).
 ??? fgv 3
 Um contribuinte, notificado pela Fazenda Pública para pagar crédito ainda não definitivamente constituído, transferiu todos os seus bens para o nome de terceiros. Em relação à medida cautelar fiscal, é correto afirmar que
-= pode ser requerida desde logo, pois a transferência de bens a terceiros, após a notificação, dispensa a prévia constituição do crédito.
+= pode ser requerida desde logo, em razão da transferência de bens a terceiros.
 - só pode ser requerida após a inscrição do crédito em dívida ativa.
 - só pode ser requerida no curso da execução fiscal.
 - depende de caução prestada pela Fazenda Pública.
@@ -363,7 +363,7 @@ Um contribuinte, notificado pela Fazenda Pública para pagar crédito ainda não
 > Lei 8.397/1992, art. 1º, p. único, c/c art. 2º, V, "b". É medida **judicial**, sem caução pela Fazenda.
 ??? ces 2
 O programa de conformidade previsto na LC nº 225/2026 destinado aos intervenientes nas operações de comércio exterior, com foco na segurança da cadeia de suprimentos internacional, é o
-= Programa Operador Econômico Autorizado (OEA).
+= Programa OEA.
 - Programa Confia.
 - Programa Sintonia.
 - Cadastro de Bons Pagadores.
@@ -435,7 +435,7 @@ Descaminho × contrabando? :: Descaminho: mercadoria permitida, ilude o tributo.
 Limite da insignificância em tributos federais? :: R$ 20 mil.
 ??? fgv 2
 Um empresário prestou declaração falsa à Receita Federal, reduzindo o imposto devido. O auto de infração foi impugnado e o processo administrativo ainda não foi concluído. O Ministério Público ofereceu denúncia por crime do art. 1º, I, da Lei nº 8.137/1990. Segundo o STF, a denúncia é
-= prematura, pois não se tipifica crime material contra a ordem tributária antes do lançamento definitivo do tributo.
+= prematura, pois ainda não há lançamento definitivo do tributo.
 - cabível, pois as instâncias administrativa e penal são independentes.
 - cabível, pois o crime é formal e se consuma com a declaração falsa.
 - prematura, pois a ação penal depende de representação do Secretário da Receita Federal.
@@ -539,7 +539,7 @@ Da arrecadação do IPVA sobre veículos licenciados em seu território, pertenc
 > Art. 158, III.
 ??? fgv 2
 Um Município reteve na fonte Imposto de Renda sobre pagamento efetuado a empresa privada pela prestação de serviços. A titularidade dessa receita é
-= do próprio Município, pois lhe pertence o imposto retido na fonte sobre rendimentos pagos, a qualquer título, inclusive a pessoas jurídicas contratadas.
+= do próprio Município, inclusive o retido de pessoas jurídicas contratadas.
 - da União, pois a Constituição só atribui ao Município o imposto retido de seus servidores.
 - da União, devendo 25,5% retornar por meio do FPM.
 - do Estado em que se localiza o Município.
@@ -547,7 +547,7 @@ Um Município reteve na fonte Imposto de Renda sobre pagamento efetuado a empres
 > CF, art. 158, I, e STF, Tema 1.130 (RE 1.293.453).
 ??? ces 2
 Um Estado da Federação instituiu programa que devolve a empresas parte do ICMS já recolhido aos cofres estaduais, calculando a cota-parte dos Municípios somente sobre o valor líquido da devolução. Segundo o STF, a prática é
-= inconstitucional, pois a parcela dos Municípios incide sobre a receita efetivamente arrecadada e não pode ser reduzida por incentivo estadual.
+= inconstitucional, pois a parcela dos Municípios não pode ser reduzida por incentivo estadual.
 - constitucional, pois os Estados têm autonomia para conceder benefícios de ICMS.
 - constitucional, desde que o programa tenha sido aprovado por convênio.
 - inconstitucional, pois o Estado não pode conceder qualquer benefício financeiro.

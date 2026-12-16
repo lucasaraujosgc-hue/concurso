@@ -58,7 +58,7 @@ Para qual Estado vai o ICMS da importação? :: O do destinatário legal da oper
 Software é ICMS ou ISS? :: ISS (ADI 5659).
 ??? ces 1
 Uma rede varejista transferiu mercadorias de seu depósito em Feira de Santana/BA para sua loja em Aracaju/SE. Quanto ao ICMS, essa transferência
-= não constitui fato gerador do imposto, assegurada a manutenção dos créditos das operações anteriores.
+= não constitui fato gerador do imposto, mantidos os créditos das operações anteriores.
 - constitui fato gerador do imposto, devido à alíquota de 12%.
 - constitui fato gerador do imposto, devido à alíquota interna da Bahia.
 - não constitui fato gerador do imposto, devendo ser estornados os créditos anteriores.
@@ -74,7 +74,7 @@ Uma indústria baiana vendeu geladeiras, sujeitas ao IPI, a uma loja que as reve
 > Os três requisitos estão presentes (contribuintes, mercadoria para comercialização e fato gerador dos dois impostos): o IPI não integra a base. Se a venda fosse a consumidor final, a base seria 55.000.
 ??? ces 2
 Lei de um Estado concedeu isenção de ICMS a determinado produto, sem prévia deliberação do Conselho Nacional de Política Fazendária (Confaz). Segundo a Constituição Federal e a LC nº 24/1975, essa isenção é
-= inconstitucional, pois depende de convênio celebrado e ratificado pelos Estados e pelo Distrito Federal.
+= inconstitucional, pois a isenção de ICMS depende de convênio entre os Estados.
 - constitucional, pois o Estado tem competência para legislar sobre o ICMS.
 - constitucional, se a lei estadual tiver prazo determinado.
 - constitucional, se aprovada por maioria absoluta da Assembleia Legislativa.
@@ -278,7 +278,7 @@ A antecipação parcial do ICMS prevista no art. 12-A da Lei nº 7.014/1996 apli
 > Art. 12-A, caput e § 1º. Quem encerra a fase é a antecipação ou substituição tributária dos produtos do Anexo I (art. 9º).
 ??? ces 2
 Em fiscalização de um supermercado baiano, o auditor constatou que o valor das vendas informado pelas administradoras de cartão de crédito era superior ao declarado pelo contribuinte. De acordo com a Lei nº 7.014/1996, essa diferença
-= autoriza presumir a realização de operações tributáveis sem pagamento do imposto, ressalvada ao contribuinte a prova em contrário.
+= autoriza presumir operações sem pagamento do imposto, admitida prova em contrário.
 - comprova, de forma absoluta, a sonegação fiscal, dispensando a lavratura de auto de infração.
 - não pode ser utilizada, pois as informações das administradoras são protegidas por sigilo bancário.
 - autoriza apenas a aplicação de multa por descumprimento de obrigação acessória.
@@ -381,7 +381,7 @@ Uma empresa baiana foi autuada por erro na aplicação da alíquota, com documen
 > Multa de 60% (art. 42, II) = 6.000. Pagamento **integral** no prazo da impugnação: redução de 90% (art. 45, § 1º) → sobra 10% = **600**.
 ??? ces 3
 Contribuinte sob o regime de conta-corrente fiscal deixou de recolher a antecipação parcial em determinado mês, mas comprovou que as mercadorias foram vendidas com tributação normal e o ICMS pago nas saídas. Segundo a Lei nº 7.014/1996,
-= dispensa-se a exigência do tributo que deveria ter sido antecipado, aplicando-se a multa de 60%.
+= dispensa-se o tributo antecipado, aplicando-se a multa de 60%.
 - exige-se o tributo antecipado, com multa de 60%, sem direito a crédito.
 - não há qualquer penalidade, pois não houve prejuízo ao erário.
 - exige-se o tributo antecipado, dispensando-se a multa.
@@ -700,7 +700,7 @@ Antes de qualquer outro ato, um contribuinte recebeu, pelo Domicílio Tributári
 > Art. 26. Está em linha com o CTN, art. 194, § 2º (autorregularização), incluído pela LC 236/2026.
 ??? ces 2
 Nos termos da Lei estadual nº 11.631/2009, as taxas cobradas no âmbito do Poder Executivo da Bahia têm como hipóteses de incidência
-= o exercício regular do poder de polícia e a prestação, efetiva ou potencial, de serviços públicos específicos e divisíveis.
+= o poder de polícia e os serviços públicos específicos e divisíveis.
 - a valorização imobiliária e o exercício regular do poder de polícia.
 - a utilização de bens públicos e a prestação de serviços públicos indivisíveis.
 - a prestação de serviços do Poder Judiciário e a realização de obras públicas.

@@ -110,7 +110,7 @@ Condição de Marshall-Lerner? :: A desvalorização melhora a balança se a som
 Déficit em transações correntes significa o quê? :: Uso de poupança externa: absorção maior que a renda.
 ??? fgv 2
 Os países Alfa e Beta usam apenas trabalho. Em Alfa, gastam-se 4 horas para produzir 1 tonelada de trigo e 2 horas para produzir 1 rolo de tecido. Em Beta, 6 horas para o trigo e 4 horas para o tecido. Considerando a teoria de David Ricardo, é correto afirmar que
-= Beta tem vantagem comparativa em trigo, e ambos ganham se 1 tonelada de trigo for trocada por um valor entre 1,5 e 2 rolos de tecido.
+= Beta tem vantagem comparativa em trigo, e Alfa, em tecido.
 - não há ganho com o comércio, pois Alfa tem vantagem absoluta nos dois bens.
 - Alfa tem vantagem comparativa em trigo, pois gasta menos horas que Beta nesse bem.
 - Beta deve especializar-se em tecido, bem em que sua desvantagem absoluta é menor.
@@ -142,7 +142,7 @@ Um país abundante em trabalho pouco qualificado e escasso em capital abre-se ao
 > A abertura eleva o preço do bem exportado, intensivo no fator **abundante** (trabalho), e derruba o do importado, intensivo em capital. O fator escasso perde.
 ??? fgv 2
 Comparando uma cota de importação com uma tarifa que gere o mesmo volume importado, em concorrência perfeita e país pequeno, é correto afirmar que a cota
-= produz o mesmo efeito sobre o preço interno, mas a receita que caberia ao governo é apropriada por quem detém a licença de importação.
+= tem o mesmo efeito sobre o preço, mas a renda fica com o detentor da licença.
 - não altera o preço interno, pois limita apenas quantidades.
 - gera arrecadação maior que a da tarifa equivalente.
 - beneficia o consumidor, que passa a comprar o produto nacional mais barato.
@@ -282,7 +282,7 @@ Escritório brasileiro de engenharia instalou uma filial em Lisboa para atender 
 > Estabelecer-se no território do cliente é modo 3. Se o projeto fosse enviado por e-mail, modo 1; se o engenheiro viajasse para prestar o serviço, modo 4. O TRIMs trata de bens.
 ??? fgv 3
 Dois países em desenvolvimento, membros da OMC, assinam acordo que reduz em 30% as tarifas recíprocas de uma lista que cobre um quinto de seu comércio bilateral. A compatibilidade desse acordo com o sistema multilateral apoia-se
-= na Cláusula de Habilitação, pois o art. XXIV do GATT exige liberalização de substancialmente todo o comércio.
+= na Cláusula de Habilitação, pois a liberalização é apenas parcial.
 - no art. XXIV do GATT, que admite acordos preferenciais parciais entre quaisquer membros.
 - no art. XX do GATT, que trata das exceções gerais.
 - no princípio da nação mais favorecida, que autoriza vantagens restritas a um parceiro.
@@ -290,7 +290,7 @@ Dois países em desenvolvimento, membros da OMC, assinam acordo que reduz em 30%
 > Acordo **parcial** não cabe no art. XXIV. Entre países em desenvolvimento, vale a Cláusula de Habilitação. O SGP é **não recíproco** e parte de países desenvolvidos.
 ??? fgv 2
 Quanto ao sistema de solução de controvérsias da OMC, é correto afirmar que
-= o relatório do painel é adotado pelo Órgão de Solução de Controvérsias, salvo se houver consenso em sentido contrário.
+= o relatório do painel é adotado, salvo se houver consenso em contrário.
 - empresas prejudicadas podem requerer diretamente a instalação de painel.
 - a apelação permite o reexame amplo dos fatos e das provas.
 - a suspensão de concessões independe de autorização, se o relatório for favorável ao reclamante.
@@ -435,7 +435,7 @@ No Mercosul, as Resoluções, as Decisões e as Diretrizes são editadas, respec
 > Protocolo de Ouro Preto. A ordem foi trocada de propósito: GMC **resolve**, CMC **decide**, CCM emite **diretriz**.
 ??? fgv 3
 O país A cobra 30% de tarifa de qualquer origem sobre um bem que custa 100 em seu território, 80 no país B e 70 no país C. A e B formam uma união aduaneira e mantêm a tarifa de 30% para C. Em consequência, ocorre
-= desvio de comércio, pois A deixa de importar de C, fornecedor mais eficiente, e passa a importar de B.
+= desvio de comércio, pois A troca o fornecedor mais eficiente por B.
 - criação de comércio, pois A deixa de produzir o bem e passa a importá-lo de B.
 - criação de comércio, pois o preço ao consumidor de A diminui.
 - nenhum efeito, pois A continua a produzir o bem internamente.
@@ -443,7 +443,7 @@ O país A cobra 30% de tarifa de qualquer origem sobre um bem que custa 100 em s
 > Antes: C = 70 × 1,3 = 91, menor que 100 e que B (104). Depois: B = 80, menor que 91. O consumidor até paga menos, mas o bloco perde eficiência: o custo real subiu de 70 para 80.
 ??? fgv 2
 Sobre o sistema de solução de controvérsias do Mercosul, nos termos do Protocolo de Olivos, é correto afirmar que
-= o recurso ao Tribunal Permanente de Revisão limita-se a questões de direito tratadas no laudo e às interpretações jurídicas nele desenvolvidas.
+= o recurso ao Tribunal Permanente de Revisão limita-se a questões de direito.
 - o Tribunal Permanente de Revisão só pode atuar depois de laudo de tribunal arbitral *ad hoc*.
 - a parte pode submeter o mesmo objeto, simultaneamente, ao Mercosul e à OMC.
 - a intervenção do Grupo Mercado Comum é etapa obrigatória.
@@ -451,7 +451,7 @@ Sobre o sistema de solução de controvérsias do Mercosul, nos termos do Protoc
 > As partes podem ir diretamente ao TPR por acordo; a escolha do foro é excludente; a fase do GMC é opcional; as opiniões consultivas não vinculam.
 ??? fgv 3
 Uma empresa brasileira importa máquina da Alemanha e pretende usar a preferência do Acordo Provisório de Comércio entre Mercosul e União Europeia. Para isso, é necessário que
-= o produto esteja abrangido pela desgravação, seja originário nos termos do acordo e haja prova de origem, sem prejuízo dos demais tributos incidentes na importação.
+= o produto esteja na lista de desgravação e haja prova de sua origem.
 - todos os Estados-Membros da União Europeia tenham ratificado o Acordo de Parceria em seus parlamentos.
 - a máquina seja transportada em navio de bandeira de um dos países signatários.
 - o importador obtenha autorização prévia do Conselho do Mercado Comum.
@@ -568,7 +568,7 @@ Em certo período, a taxa de câmbio passou de R$ 5,00 para R$ 5,50 por dólar, 
 > 1,10 × 1,00 ÷ 1,10 = 1. A desvalorização nominal apenas compensou a inflação: é a PPC **relativa**. A competitividade não mudou.
 ??? fgv 2
 Exportador brasileiro apresentou ao banco, no prazo, documentos em estrita conformidade com a carta de crédito irrevogável. Antes do pagamento, o importador informou ao banco emissor que a mercadoria chegou com defeito e pediu a recusa. À luz da UCP 600, o banco emissor
-= deve honrar o crédito, pois lida com documentos, e não com as mercadorias a que se referem.
+= deve honrar o crédito, pois lida com documentos, e não com mercadorias.
 - deve recusar o pagamento, em razão da exceção do contrato não cumprido.
 - deve suspender o pagamento até a perícia da mercadoria.
 - pode revogar a carta, por se tratar de faculdade do tomador.
@@ -584,7 +584,7 @@ Uma indústria obteve adiantamento em reais de um banco autorizado a operar em c
 > Antes do embarque: ACC. Depois do embarque, seria ACE. O *forfaiting* é a cessão de recebíveis sem regresso.
 ??? fgv 3
 Durante uma tempestade, o comandante mandou lançar ao mar dez contêineres para evitar o naufrágio. O navio e os demais contêineres chegaram intactos ao porto. Nessa situação, o prejuízo
-= será rateado entre o armador e todos os donos de cargas, inclusive as que chegaram intactas, por se tratar de avaria grossa.
+= será rateado entre o armador e todos os donos de cargas, por se tratar de avaria grossa.
 - será suportado só pelos donos dos contêineres lançados ao mar, por se tratar de avaria particular.
 - será suportado exclusivamente pelo armador, por ato de seu preposto.
 - será coberto apenas se contratada a cláusula A do seguro de carga.
@@ -707,7 +707,7 @@ Ordem da RGI 3? :: Posição mais específica; característica essencial; últim
 A CISG regula a validade do contrato e a propriedade? :: Não. Trata da formação e das obrigações das partes.
 ??? fgv 2
 Empresa de Salvador comprou equipamentos de fornecedor chinês na condição CIF Salvador (Incoterms 2020). Após o embarque em Xangai, o navio naufragou em alto-mar. Nessa situação,
-= o risco já era do comprador, desde a entrega a bordo no porto de embarque, cabendo-lhe acionar o seguro contratado pelo vendedor.
+= o risco já era do comprador, desde a entrega a bordo no porto de embarque.
 - o risco ainda era do vendedor, que contratou e pagou o frete até o porto de destino.
 - o risco era do vendedor, pois o CIF obriga a entregar a mercadoria desembaraçada no destino.
 - o prejuízo será dividido igualmente, por ausência de culpa das partes.
@@ -723,7 +723,7 @@ O vendedor deseja assumir todos os riscos e custos até entregar a mercadoria j�
 > DPU (*Delivered at Place Unloaded*) é o único em que o vendedor **descarrega**. No DAP, entrega pronta para descarregar; no DDP, faz o desembaraço de importação.
 ??? fgv 3
 Um importador trouxe, em um único contêiner, bicicletas novas, desmontadas, sem selim, para montagem no Brasil. Na classificação fiscal, as mercadorias devem ser tratadas como
-= bicicletas, pois o artigo incompleto e desmontado que apresente a característica essencial do completo classifica-se como este.
+= bicicletas, pois já apresentam a característica essencial do artigo completo.
 - partes e peças, cada uma em sua própria posição, por estarem desmontadas.
 - partes e peças, pois a ausência do selim impede o uso como bicicleta.
 - sortido, classificado na posição da peça de maior valor.
@@ -739,7 +739,7 @@ Na Nomenclatura Comum do Mercosul, o código 8517.13.00 identifica telefones int
 > O SH vai até o **sexto** dígito. O zero no item e no subitem mostra que o Mercosul não desdobrou a subposição.
 ??? fgv 3
 Um sortido acondicionado para venda a retalho contém macarrão (70% do valor), molho de tomate e queijo ralado, para preparo de uma refeição. Nenhuma posição o descreve de forma mais específica. A classificação deve seguir
-= a posição do macarrão, por ser o artigo que confere ao conjunto a característica essencial.
+= a posição do macarrão, que dá ao conjunto a característica essencial.
 - a posição que estiver em último lugar na ordem numérica entre as três.
 - a posição de cada produto, separadamente, por serem de capítulos diferentes.
 - a posição do produto de maior alíquota, em proteção ao interesse fazendário.

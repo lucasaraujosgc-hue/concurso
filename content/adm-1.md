@@ -96,7 +96,7 @@ Um Município aplicou multa a restaurante por descumprimento de normas sanitári
 > O restaurante está sob **sujeição geral**; a contratada tem **vínculo especial** com a Administração.
 ??? fgv 3
 Conforme a jurisprudência do STF, a delegação do poder de polícia, por meio de lei, a pessoa jurídica de direito privado integrante da Administração Indireta é
-= constitucional, se tiver capital social majoritariamente público e prestar exclusivamente serviço público de atuação própria do Estado em regime não concorrencial.
+= constitucional, se tiver capital majoritariamente público e atuar em regime não concorrencial.
 - inconstitucional, pois o poder de polícia é indelegável.
 - constitucional, desde que restrita às fases de consentimento e fiscalização.
 - constitucional também para concessionárias de serviço público.
@@ -198,7 +198,7 @@ Um particular obteve licença para funcionamento de estabelecimento e, posterior
 > Cassação: culpa do beneficiário. Caducidade: **norma superveniente** torna inadmissível a situação antes permitida.
 ??? fgv 2
 Autoridade incompetente, por não haver delegação válida, praticou ato cuja competência não é exclusiva. Não houve lesão ao interesse público nem prejuízo a terceiros. Nesse caso, o ato
-= poderá ser convalidado pela autoridade competente, com efeitos retroativos.
+= poderá ser convalidado, com efeitos retroativos.
 - é nulo e não admite convalidação.
 - poderá ser convalidado, com efeitos apenas futuros.
 - deverá ser revogado pela autoridade competente.
@@ -206,7 +206,7 @@ Autoridade incompetente, por não haver delegação válida, praticou ato cuja c
 > Lei 9.784, art. 55. Ratificação do vício de competência **relativo** à pessoa, com efeito *ex tunc*.
 ??? ces 2
 De acordo com a jurisprudência do STF, o ato de concessão inicial de aposentadoria de servidor público é classificado como ato
-= complexo, que se aperfeiçoa com o registro pelo Tribunal de Contas.
+= complexo, que se aperfeiçoa com o registro.
 - simples, que se aperfeiçoa com a publicação.
 - composto, em que o registro é mera condição de eficácia.
 - discricionário, sujeito à conveniência da Administração.
@@ -280,7 +280,7 @@ A distribuição interna de competências entre órgãos de uma mesma pessoa jur
 > Na **descentralização**, há outra pessoa jurídica, sem hierarquia.
 ??? fgv 2
 A União pretende criar entidade com personalidade jurídica de direito privado, capital exclusivamente público, para explorar atividade econômica de relevante interesse coletivo. Deverá
-= obter autorização em lei específica e registrar os atos constitutivos de uma empresa pública.
+= criar empresa pública, com autorização em lei específica.
 - criar, diretamente por lei específica, uma autarquia.
 - criar, por decreto, uma sociedade de economia mista.
 - obter autorização em lei complementar para instituir fundação pública.
@@ -379,7 +379,7 @@ Um servidor federal faltou ao serviço, sem justificativa, por 62 dias alternado
 > Arts. 132, III, e 139. Abandono exige ausência **intencional** por mais de 30 dias **consecutivos**.
 ??? fgv 2
 João foi demitido após processo disciplinar. Três anos depois, decisão judicial invalidou a demissão. Seu cargo está ocupado por Pedro, estável, que antes exercia outro cargo na mesma entidade. Nessa situação, ocorrerão
-= a reintegração de João e a recondução de Pedro ao cargo de origem, sem direito a indenização.
+= a reintegração de João e a recondução de Pedro, sem indenização.
 - a reversão de João e o aproveitamento de Pedro.
 - a recondução de João e a reintegração de Pedro.
 - a readaptação de João e a disponibilidade de Pedro, com indenização.
@@ -387,7 +387,7 @@ João foi demitido após processo disciplinar. Três anos depois, decisão judic
 > Art. 28, § 2º, e CF, art. 41, § 2º. João recebe todas as vantagens do período.
 ??? fgv 3
 Em processo administrativo disciplinar, a comissão concluiu pela demissão do servidor, que se defendeu pessoalmente, sem advogado. Paralelamente, ele foi absolvido na ação penal por insuficiência de provas. É correto afirmar que
-= a ausência de advogado não invalida o processo e a absolvição penal não impede a demissão.
+= a absolvição penal, no caso, não impede a demissão.
 - a ausência de advogado invalida o processo, por ofensa à ampla defesa.
 - a absolvição penal, qualquer que seja o fundamento, impede a demissão.
 - o processo deveria ter ficado suspenso até o fim da ação penal.
@@ -460,7 +460,7 @@ Amizade íntima gera impedimento ou suspeição? :: Suspeição.
 Decisão coordenada não se aplica a quê? :: Licitação, poder sancionador e autoridades de Poderes distintos.
 ??? fgv 2
 Após recurso de um administrado contra multa de R$ 5 mil, a autoridade superior entendeu que o valor correto seria de R$ 8 mil. Segundo a Lei nº 9.784/1999, a majoração é
-= possível, desde que o recorrente seja cientificado para formular suas alegações antes da decisão.
+= possível, desde que o recorrente seja antes cientificado para alegar.
 - vedada, pois não se admite reformatio in pejus em processo administrativo.
 - possível, independentemente de manifestação do recorrente.
 - vedada, pois a multa já estava definitivamente constituída.
@@ -476,7 +476,7 @@ Em 2018, a Administração federal concedeu vantagem pecuniária mensal a servid
 > Art. 54, § 1º. Só a **má-fé** afastaria a decadência.
 ??? ces 1
 Nos termos da Lei nº 9.784/1999, NÃO pode ser objeto de delegação
-= a decisão de recursos administrativos.
+= a decisão de recursos.
 - a assinatura de convênios.
 - a homologação de férias.
 - a expedição de certidões.
@@ -567,7 +567,7 @@ Durante diligência, um auditor-fiscal, por imprudência ao dirigir viatura ofic
 > Tema 940: o agente é parte **ilegítima** na ação da vítima (teoria da dupla garantia).
 ??? fgv 3
 Um detento cometeu suicídio em estabelecimento prisional, após sinais de transtorno conhecidos pela administração. À luz da jurisprudência do STF, o Estado
-= responde, pois a inobservância do dever específico de proteção gera responsabilidade objetiva.
+= responde, pois houve omissão quanto a dever específico de proteção.
 - não responde, por se tratar de culpa exclusiva da vítima.
 - responde apenas se provada a culpa de agente determinado.
 - não responde, pois a omissão estatal gera responsabilidade apenas subjetiva.

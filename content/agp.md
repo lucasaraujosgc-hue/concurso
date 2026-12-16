@@ -154,7 +154,7 @@ Ao elaborar sua matriz SWOT, uma secretaria de fazenda listou a defasagem tecnol
 > Sistemas próprios: ambiente **interno**. Lei: ambiente **externo**.
 ??? fgv 2
 No Balanced Scorecard adaptado ao setor público, é correto afirmar que
-= a perspectiva da sociedade ou do cidadão ocupa, em geral, posição de destaque, e os recursos financeiros são meio para alcançá-la.
+= a perspectiva da sociedade costuma ganhar destaque sobre a financeira.
 - a perspectiva financeira permanece no topo, pois o objetivo é o superávit.
 - as perspectivas são independentes entre si.
 - os indicadores limitam-se a resultados passados.
@@ -225,7 +225,7 @@ Treinamento × desenvolvimento? :: Cargo atual, curto prazo × futuro, longo pra
 Necessidades de McClelland? :: Realização, poder e afiliação.
 ??? fgv 2
 Segundo Herzberg, para elevar a satisfação de uma equipe que já tem boa remuneração e boas condições de trabalho, o gestor deve
-= ampliar o reconhecimento e a responsabilidade nas tarefas.
+= ampliar o reconhecimento pelas tarefas.
 - conceder novo aumento salarial.
 - melhorar o mobiliário e a iluminação.
 - tornar mais rígidas as normas de supervisão.
@@ -407,7 +407,7 @@ De acordo com o Plano Diretor da Reforma do Aparelho do Estado (1995), a arrecad
 > São atividades em que se exerce o **poder extroverso** do Estado.
 ??? fgv 2
 A respeito dos modelos de administração pública, assinale a afirmativa correta.
-= O modelo gerencial apoia-se no burocrático, do qual conserva, com flexibilização, princípios como a admissão por mérito.
+= O modelo gerencial conserva princípios do burocrático, como a admissão por mérito.
 - O modelo gerencial rejeita todos os princípios da administração burocrática.
 - O modelo burocrático caracteriza-se pelo controle a posteriori de resultados.
 - O modelo patrimonialista distingue claramente o patrimônio público do privado.
@@ -496,7 +496,7 @@ Segundo a tipologia de Lowi, a criação de imposto progressivo sobre altas rend
 > Ganhadores e perdedores são **identificáveis**: conflito elevado. Na distributiva, o custo é difuso.
 ??? fgv 2
 Um servidor que atua na fiscalização de empresas de um setor passou, nas horas vagas, a prestar consultoria remunerada a uma dessas empresas, sem causar prejuízo ao erário. À luz da Lei nº 12.813/2013, a situação
-= configura conflito de interesses, independentemente de lesão ao patrimônio público.
+= configura conflito de interesses, ainda que sem lesão ao patrimônio.
 - não configura conflito de interesses, por ausência de prejuízo.
 - não configura conflito de interesses, se exercida fora do expediente.
 - configura conflito apenas se houver uso de informação sigilosa.

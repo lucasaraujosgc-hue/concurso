@@ -172,7 +172,7 @@ Efeito temporal da decisão em ADI? :: Ex tunc, salvo modulação.
 A decisão em ADI vincula o legislador? :: Não.
 ??? fgv 2
 O Governador do Estado X pretende questionar, no Supremo Tribunal Federal, lei do Estado Y que concede benefício fiscal de ICMS sem convênio, com prejuízo à arrecadação de X. A ação direta de inconstitucionalidade é
-= cabível, desde que demonstrada a pertinência temática, evidenciada pelo reflexo da lei nos interesses do Estado X.
+= cabível, se demonstrada a pertinência temática com os interesses do Estado X.
 - incabível, pois Governador só pode impugnar leis de seu próprio Estado.
 - cabível, independentemente de pertinência temática, por ser o Governador legitimado universal.
 - incabível, pois lei estadual só se submete ao controle do Tribunal de Justiça.
@@ -286,7 +286,7 @@ A autorização para abertura de créditos suplementares, incluída na própria 
 > Art. 165, § 8º. A segunda exceção é a contratação de operações de crédito, ainda que por antecipação de receita.
 ??? fgv 2
 Um Estado editou lei destinando 5% da arrecadação do ICMS ao financiamento de programa habitacional. Segundo a Constituição e a jurisprudência do STF, a lei é
-= inconstitucional, por vincular receita de imposto a despesa específica fora das exceções constitucionais.
+= inconstitucional, por vincular receita de imposto a despesa específica.
 - constitucional, por se tratar de despesa social relevante.
 - constitucional, desde que o programa esteja previsto no plano plurianual.
 - inconstitucional, pois só lei complementar poderia fixar a vinculação.
@@ -302,7 +302,7 @@ Para atender despesas imprevisíveis e urgentes decorrentes de calamidade públi
 > Art. 167, § 3º, c/c art. 62. Indicação de recursos é facultativa.
 ??? fgv 3
 Considere o projeto de lei orçamentária anual da União. Uma emenda parlamentar pretende criar despesa indicando como fonte a anulação de dotação destinada ao pagamento de pessoal. A emenda
-= não pode ser aprovada, pois a anulação de dotações de pessoal e encargos não serve como fonte de recursos.
+= não pode ser aprovada, pois dotação de pessoal não pode ser anulada para esse fim.
 - pode ser aprovada, desde que compatível com a lei de diretrizes orçamentárias.
 - pode ser aprovada, se a despesa criada for de capital.
 - não pode ser aprovada, pois parlamentar não pode emendar o projeto de lei orçamentária.
@@ -378,7 +378,7 @@ Como se paga a desapropriação para reforma agrária? :: Em títulos da dívida
 Plano diretor é obrigatório para quais cidades? :: Mais de 20 mil habitantes.
 ??? ces 2
 Lei estadual concedeu isenção de ICMS exclusivamente a uma sociedade de economia mista que explora atividade econômica em concorrência com empresas privadas. Nos termos da Constituição Federal, o benefício é
-= inconstitucional, pois essas entidades não poderão gozar de privilégios fiscais não extensivos às do setor privado.
+= inconstitucional, pois o privilégio não é extensivo ao setor privado.
 - constitucional, em razão da imunidade recíproca.
 - constitucional, por se tratar de entidade da administração indireta.
 - inconstitucional, pois sociedades de economia mista não são contribuintes do ICMS.
@@ -386,7 +386,7 @@ Lei estadual concedeu isenção de ICMS exclusivamente a uma sociedade de econom
 > Art. 173, § 2º. Além disso, isenção de ICMS depende de convênio.
 ??? fgv 2
 Diante de grave instabilidade institucional que ameaçava a ordem pública em local determinado, o Presidente da República, ouvidos os Conselhos competentes, decretou estado de defesa por trinta dias. Quanto ao Congresso Nacional, é correto afirmar que
-= o decreto deve ser submetido à sua apreciação em vinte e quatro horas, decidindo-se por maioria absoluta.
+= deverá receber o decreto em 24 horas e decidir por maioria absoluta.
 - deveria ter autorizado previamente a decretação, por maioria absoluta.
 - será apenas comunicado, sem poder rejeitar a medida.
 - deverá apreciar o decreto no prazo de sessenta dias, por maioria simples.

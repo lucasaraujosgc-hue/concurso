@@ -345,7 +345,7 @@ No modelo IS-LM para uma economia fechada, uma política fiscal expansionista, m
 > IS desloca-se para a direita. Os juros mais altos causam *crowding out* **parcial**.
 ??? fgv 2
 Diferentemente dos planos que o antecederam, o Plano Real caracterizou-se por
-= promover a desindexação por meio de uma unidade de conta, sem congelamento de preços.
+= desindexar por meio de uma unidade de conta, sem congelamento.
 - congelar preços e salários por prazo indeterminado.
 - bloquear ativos financeiros dos poupadores.
 - adotar, desde o início, o regime de câmbio flutuante.
@@ -439,7 +439,7 @@ Em um ano, o governo obteve receitas não financeiras de 800 bilhões, realizou 
 > Primário: 800 − 830 = −30. Nominal: −30 − 120 = **−150**.
 ??? fgv 2
 A devolução personalizada de tributos (cashback) para famílias de baixa renda, prevista na reforma tributária do consumo, relaciona-se principalmente à função
-= distributiva, por atenuar a regressividade da tributação sobre o consumo.
+= distributiva, por atenuar a regressividade do consumo.
 - alocativa, por prover bens públicos.
 - estabilizadora, por conter a inflação.
 - alocativa, por corrigir externalidades negativas.

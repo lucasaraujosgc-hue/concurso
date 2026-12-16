@@ -80,7 +80,7 @@ Segundo a Constituição do Estado da Bahia, sempre que for veiculada publicidad
 > Art. 289, no capítulo "Do Negro".
 ??? ces 2
 Durante atendimento em repartição pública, um usuário ofendeu a dignidade de uma servidora, usando expressões relativas à cor de sua pele. De acordo com a legislação vigente, a conduta configura
-= crime de injúria racial, previsto na Lei nº 7.716/1989, punido com reclusão de dois a cinco anos e multa.
+= crime de injúria racial, previsto na Lei nº 7.716/1989.
 - crime de injúria simples, previsto no Código Penal, de ação privada.
 - contravenção penal, punida com prisão simples.
 - crime de injúria racial, que depende de representação da vítima.
@@ -88,7 +88,7 @@ Durante atendimento em repartição pública, um usuário ofendeu a dignidade de
 > Lei 14.532/2023: art. 2º-A da Lei 7.716. A ação penal é pública **incondicionada**.
 ??? ces 2
 Para os efeitos do Estatuto da Igualdade Racial (Lei nº 12.288/2010), considera-se população negra o conjunto de pessoas que
-= se autodeclaram pretas e pardas, conforme o quesito cor ou raça usado pelo IBGE, ou que adotam autodefinição análoga.
+= se autodeclaram pretas e pardas, conforme o quesito do IBGE.
 - comprovam ascendência africana até a terceira geração.
 - são assim identificadas por comissão de especialistas.
 - descendem de comunidades remanescentes de quilombos.

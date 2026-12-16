@@ -60,7 +60,7 @@ Ceticismo profissional? :: Postura questionadora, alerta a indícios de distorç
 O auditor externo divide responsabilidade com a auditoria interna? :: Não. A responsabilidade pela opinião é só dele.
 ??? fgv 1
 O objetivo da auditoria independente de demonstrações contábeis é
-= aumentar o grau de confiança dos usuários, mediante a expressão de opinião sobre sua elaboração, em todos os aspectos relevantes, conforme a estrutura de relatório aplicável.
+= aumentar o grau de confiança dos usuários nas demonstrações contábeis.
 - detectar todas as fraudes e erros cometidos pela administração.
 - assegurar a viabilidade futura da entidade.
 - elaborar as demonstrações contábeis em conjunto com a administração.
@@ -76,7 +76,7 @@ Uma firma de auditoria foi convidada a auditar empresa cuja escrituração cont�
 > O auditor avaliaria o próprio trabalho. É vedado, e não há salvaguarda suficiente quando o serviço é relevante.
 ??? fgv 2
 Em relação ao controle interno, constitui limitação inerente, que nem um sistema bem desenhado consegue eliminar,
-= o conluio entre empregados para burlar os controles.
+= o conluio entre empregados.
 - a ausência de segregação de funções.
 - a falta de manuais de procedimentos.
 - o acesso irrestrito aos estoques.
@@ -145,7 +145,7 @@ Teste de existência vai em qual direção? :: Do registro para o documento (det
 O que é materialidade para execução? :: Valor inferior à materialidade global, para margem de segurança contra distorções não detectadas.
 ??? fgv 2
 Durante o planejamento, o auditor concluiu que os controles internos sobre as receitas de uma empresa são ineficazes e que o risco inerente é elevado. Para manter o risco de auditoria em nível aceitável, ele deverá
-= reduzir o risco de detecção, aumentando a extensão dos procedimentos substantivos.
+= reduzir o risco de detecção, com mais procedimentos substantivos.
 - aumentar o risco de detecção, reduzindo a extensão dos testes.
 - reduzir o risco inerente, solicitando ajustes à administração.
 - emitir relatório com ressalva, independentemente de outros testes.
@@ -153,7 +153,7 @@ Durante o planejamento, o auditor concluiu que os controles internos sobre as re
 > O auditor não altera os riscos inerente e de controle: eles são da entidade. Só o de detecção está em suas mãos.
 ??? ces 2
 Segundo as normas de auditoria, a diferença entre fraude e erro está
-= no caráter intencional da ação subjacente à distorção.
+= no caráter intencional da ação.
 - no valor da distorção causada.
 - no nível hierárquico de quem praticou a ação.
 - no fato de a distorção ter sido corrigida.
@@ -264,7 +264,7 @@ Na determinação do tamanho de uma amostra para testes de detalhes, provoca o a
 > Os demais fatores **reduzem** a amostra (NBC TA 530, Apêndice 3).
 ??? fgv 2
 Um auditor enviou cartas a 50 clientes, pedindo que confirmassem, por escrito, o saldo devido, concordando ou não com o valor informado. Dez não responderam. Em relação a estes, o auditor deverá
-= executar procedimentos alternativos, como o exame de recebimentos posteriores.
+= executar procedimentos alternativos sobre esses saldos.
 - considerar os saldos confirmados, pela ausência de discordância.
 - emitir relatório com ressalva.
 - solicitar que a empresa obtenha as respostas e as encaminhe.
@@ -442,7 +442,7 @@ Em levantamento quantitativo de um exercício, a fiscalização apurou, para det
 > Saídas presumidas = 200 + 1.500 − 250 = 1.450. Com nota: 1.350. Diferença: **100** vendidas sem nota.
 ??? fgv 2
 Ao examinar o balanço de uma empresa, o auditor-fiscal verificou que duplicatas de fornecedores quitadas em novembro permaneciam registradas no passivo em 31 de dezembro. A conduta autoriza
-= presumir omissão de receitas, ressalvada à empresa a prova da improcedência da presunção.
+= presumir omissão de receitas, admitida prova em contrário.
 - glosar, de forma definitiva, todas as compras do fornecedor.
 - arbitrar obrigatoriamente o lucro do período.
 - presumir, de forma absoluta, a ocorrência de sonegação fiscal.
@@ -450,7 +450,7 @@ Ao examinar o balanço de uma empresa, o auditor-fiscal verificou que duplicatas
 > Passivo fictício: Lei 9.430, art. 40, e RIR, art. 293. Presunção **relativa**.
 ??? fgv 2
 No curso de procedimento fiscal, a empresa foi intimada a apresentar extratos bancários e não atendeu. A autoridade requisitou os dados diretamente à instituição financeira, por considerá-los indispensáveis. À luz da LC nº 105/2001 e da jurisprudência do STF, a requisição é
-= válida, independentemente de autorização judicial, mantido o sigilo fiscal sobre os dados.
+= válida, mantido o sigilo sobre os dados transferidos.
 - inválida, pois a quebra de sigilo bancário exige ordem judicial.
 - válida, desde que previamente autorizada pelo Ministério Público.
 - inválida, pois só é cabível em investigação criminal.

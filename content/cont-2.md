@@ -276,7 +276,7 @@ Uma empresa apurou: lucro líquido de R$ 200 mil; ganho de R$ 30 mil em ativos f
 > 200 + 30 − 10 = **220**. Aportes e dividendos são transações com **sócios** e não integram o resultado abrangente.
 ??? fgv 2
 Com a vigência da NBC TG 51 (CPC 51), para exercícios iniciados a partir de 1º de janeiro de 2027, a demonstração do resultado deverá
-= classificar receitas e despesas em categorias operacional, de investimento e de financiamento, apresentando o lucro operacional como subtotal.
+= classificar receitas e despesas em categorias, com subtotal de lucro operacional.
 - eliminar a apresentação do custo dos produtos vendidos.
 - apresentar itens extraordinários em linha própria, após o resultado financeiro.
 - incluir a equivalência patrimonial de coligadas no lucro operacional.
@@ -452,7 +452,7 @@ Provisão indedutível hoje gera qual tributo diferido? :: Ativo fiscal diferido
 Subvenção para compra de máquina é reconhecida quando? :: Ao longo da vida útil do bem, no resultado.
 ??? fgv 2
 Em 2026, uma empresa identificou que deixou de contabilizar, em 2024, despesa de depreciação de valor relevante. De acordo com o CPC 23, a correção deverá ser feita
-= de forma retrospectiva, com ajuste do saldo de abertura do patrimônio líquido e reapresentação dos valores comparativos.
+= de forma retrospectiva, com reapresentação dos comparativos.
 - no resultado de 2026, como despesa do período.
 - de forma prospectiva, pela vida útil remanescente.
 - apenas em notas explicativas.

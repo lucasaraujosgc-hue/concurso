@@ -84,7 +84,7 @@ Nos termos da Constituição Federal, NÃO será objeto de deliberação a propo
 > Art. 60, § 4º, II. O voto **obrigatório**, a república e o presidencialismo não constam da lista expressa.
 ??? fgv 2
 O art. 5º, XIII, da Constituição dispõe que é livre o exercício de qualquer trabalho, ofício ou profissão, atendidas as qualificações profissionais que a lei estabelecer. De acordo com a classificação de José Afonso da Silva, trata-se de norma de eficácia
-= contida, com aplicabilidade direta e imediata, mas passível de restrição pelo legislador.
+= contida, com aplicação imediata, mas passível de restrição por lei.
 - limitada, de princípio programático, sem produção de efeitos antes da lei.
 - plena, insuscetível de qualquer restrição infraconstitucional.
 - limitada, de princípio institutivo, dependente de lei para existir.
@@ -315,7 +315,7 @@ Compete aos Municípios, segundo a Constituição Federal,
 > Art. 30, I. Gás canalizado: Estados (art. 25, § 2º). Desapropriação: União legisla; Município **declara e executa**.
 ??? fgv 3
 Um Estado deixou de entregar aos Municípios, no prazo constitucional, as quotas do ICMS e do IPVA que lhes pertencem. Em tal hipótese, a intervenção federal
-= é cabível e pode ser decretada de ofício pelo Presidente da República, com apreciação do Congresso Nacional.
+= é cabível e pode ser decretada de ofício pelo Presidente da República.
 - é cabível, mas depende de requisição do Supremo Tribunal Federal.
 - é cabível, mas depende de representação do Procurador-Geral da República acolhida pelo STF.
 - não é cabível, por se tratar de matéria financeira.
@@ -416,7 +416,7 @@ Em 2026, um professor da rede estadual foi aprovado em concurso para o cargo de 
 > A EC 138/2025 retirou a exigência de cargo técnico ou científico. Não há limite constitucional de 60 horas, e o teto incide sobre cada vínculo.
 ??? fgv 2
 Um Prefeito nomeou seu sobrinho para cargo em comissão de assessor administrativo na Secretaria de Obras. Segundo a Súmula Vinculante nº 13, a nomeação é
-= inconstitucional, pois sobrinho é parente de terceiro grau da autoridade nomeante.
+= inconstitucional, pois sobrinho é parente de terceiro grau.
 - constitucional, pois a vedação alcança parentes até o segundo grau.
 - constitucional, na ausência de lei municipal que a proíba.
 - constitucional, pois cargos em comissão são de livre nomeação.
@@ -424,7 +424,7 @@ Um Prefeito nomeou seu sobrinho para cargo em comissão de assessor administrati
 > Tio e sobrinho: 3º grau, colateral. A exigência de qualificação só é discutida em cargos de natureza **política** (secretários).
 ??? fgv 2
 Maria, auditora fiscal estável, foi eleita vereadora do Município onde trabalha. Havendo compatibilidade de horários, ela
-= perceberá as vantagens do cargo efetivo, sem prejuízo da remuneração do mandato.
+= perceberá a remuneração do cargo e a do mandato.
 - será afastada do cargo, com remuneração apenas do mandato.
 - será afastada do cargo, podendo optar por uma das remunerações.
 - deverá exonerar-se do cargo efetivo.
@@ -432,7 +432,7 @@ Maria, auditora fiscal estável, foi eleita vereadora do Município onde trabalh
 > Art. 38, III. Se **não** houver compatibilidade, afasta-se e opta.
 ??? ces 2
 Invalidada por sentença judicial a demissão de servidor estável, ele será reintegrado. O eventual ocupante da vaga, se estável, será
-= reconduzido ao cargo de origem, sem direito a indenização, aproveitado em outro cargo ou posto em disponibilidade.
+= reconduzido ao cargo de origem, sem direito a indenização.
 - exonerado, com indenização proporcional ao tempo de serviço.
 - mantido no cargo, criando-se vaga excedente.
 - reconduzido ao cargo de origem, com direito a indenização.
@@ -551,7 +551,7 @@ Um deputado estadual apresentou projeto de lei concedendo isenção de IPVA a de
 > Tema 682 (ARE 743.480). A reserva do art. 61, § 1º, II, "b", vale só para **Territórios**. A sanção, aliás, nunca convalida vício de iniciativa.
 ??? fgv 2
 O Tribunal de Contas da União constatou ilegalidade em contrato celebrado por ministério. Fixado prazo para correção, nada foi feito. Conforme a Constituição,
-= o ato de sustação será adotado diretamente pelo Congresso Nacional, que solicitará ao Executivo as medidas cabíveis.
+= o ato de sustação cabe diretamente ao Congresso Nacional.
 - o TCU deverá sustar imediatamente o contrato.
 - o TCU deverá propor ação judicial de anulação.
 - o Senado Federal sustará o contrato por resolução.

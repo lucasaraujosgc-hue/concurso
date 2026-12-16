@@ -57,7 +57,7 @@ Menor de idade pode ser contribuinte? :: Sim. A capacidade tributária independe
 Domicílio da pessoa natural com residência incerta? :: O centro habitual de sua atividade.
 ??? ces 1
 Ana (proprietária) e Bruno (locatário) firmaram contrato segundo o qual o locatário pagaria o IPTU do imóvel. Bruno não pagou. Nos termos do Código Tributário Nacional, o Município deverá exigir o imposto
-= de Ana, pois as convenções particulares não podem ser opostas à Fazenda Pública para modificar o sujeito passivo.
+= de Ana, pois convenção particular não se opõe à Fazenda Pública.
 - de Bruno, pois o contrato transferiu a ele a condição de contribuinte.
 - de ambos, solidariamente, em razão do interesse comum na posse.
 - de Bruno e, subsidiariamente, de Ana.
@@ -188,7 +188,7 @@ Uma empresa apresentou declaração constituindo débito de tributo sujeito a la
 > Súmula 360 do STJ: com a declaração, o crédito já está constituído e conhecido pelo Fisco; não há o que denunciar. A LC 236/2026 ampliou o **alcance do benefício** (multa de mora), mas o pressuposto continua sendo a infração ainda não conhecida.
 ??? ces 3
 José adquiriu, em leilão judicial, imóvel com débitos de IPTU relativos a exercícios anteriores. O edital previa que o arrematante assumiria essas dívidas. De acordo com o CTN e com a jurisprudência do STJ, os débitos
-= sub-rogam-se no preço da arrematação, sendo inválida a previsão do edital que os atribui ao arrematante.
+= sub-rogam-se no preço da arrematação, apesar da previsão do edital.
 - são de responsabilidade de José, por expressa previsão no edital.
 - são de responsabilidade de José, por força da sub-rogação na pessoa do adquirente.
 - extinguem-se com a arrematação, qualquer que seja o valor obtido.
@@ -279,7 +279,7 @@ A fiscalização estadual, após ter autuado uma empresa adotando determinada cl
 > Art. 146. A revisão por erro de **fato** é possível; por mudança de **critério jurídico**, só para o futuro.
 ??? fgv 2
 A empresa Omega entregou declaração confessando débito de R$ 80.000,00 de tributo sujeito a lançamento por homologação, mas não efetuou o pagamento. Nessa situação, a Fazenda Pública
-= pode inscrever o débito em dívida ativa, pois a declaração já constituiu o crédito tributário.
+= pode inscrever o débito em dívida ativa, sem novo lançamento.
 - deve lavrar auto de infração para constituir o crédito antes da inscrição.
 - deve aguardar cinco anos para a homologação tácita da declaração.
 - deve notificar a empresa para apresentar impugnação em vinte dias úteis.
@@ -467,7 +467,7 @@ Sobre as modalidades de extinção do crédito tributário, assinale a afirmativ
 > CTN, art. 170 (admite créditos vencidos ou **vincendos**). Transação sempre exige lei (art. 171); dação só de imóveis (156, XI); arts. 157 e 158 desmentem as duas últimas.
 ??? ces 2
 Conforme o Código Tributário Nacional, na redação dada pela LC nº 236/2026, a mediação tributária
-= será conduzida por terceiro sem poder decisório, na forma de lei, e o cumprimento do acordo extingue o crédito tributário.
+= será conduzida por terceiro sem poder decisório, e o cumprimento do acordo extingue o crédito.
 - produz sentença vinculante, equiparada à decisão judicial transitada em julgado.
 - independe de lei, podendo ser instituída por ato da autoridade administrativa.
 - configura renúncia de receita, para os fins da Lei de Responsabilidade Fiscal.

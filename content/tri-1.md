@@ -76,7 +76,7 @@ O que diz a SV 29? :: A taxa pode usar um ou mais elementos da base de cálculo 
 O que é a Cide-Digital? :: Contribuição de 5% sobre a receita de serviços digitais de grandes plataformas (EC 143 e Lei 15.588/2026), a partir de 1º/4/2027.
 ??? fgv 2
 O Município Alfa instituiu taxa pela utilização do serviço de limpeza e conservação de praças e vias públicas e outra pela coleta e remoção domiciliar de lixo. À luz da Constituição Federal e da jurisprudência do Supremo Tribunal Federal, é correto afirmar que
-= apenas a taxa de coleta e remoção domiciliar de lixo é constitucional, por remunerar serviço específico e divisível.
+= apenas a taxa de coleta domiciliar de lixo é constitucional.
 - ambas são constitucionais, por remunerarem serviços públicos postos à disposição do contribuinte.
 - ambas são inconstitucionais, pois os serviços de limpeza urbana devem ser custeados por impostos.
 - apenas a taxa de limpeza de praças e vias é constitucional, por decorrer do poder de polícia.
@@ -84,7 +84,7 @@ O Município Alfa instituiu taxa pela utilização do serviço de limpeza e cons
 > Súmula Vinculante 19: é constitucional a taxa exclusivamente de coleta, remoção e destinação de lixo de imóveis. A limpeza de logradouros é serviço *uti universi*, indivisível, custeado por impostos.
 ??? ces 1
 De acordo com o Código Tributário Nacional, a natureza jurídica específica do tributo é determinada
-= pelo fato gerador da respectiva obrigação, sendo irrelevantes a denominação e a destinação legal do produto da arrecadação.
+= pelo fato gerador da obrigação, e não pela denominação.
 - pela denominação e demais características formais adotadas pela lei.
 - pela destinação legal do produto da sua arrecadação.
 - pela base de cálculo fixada em decreto regulamentar.
@@ -100,7 +100,7 @@ Um Estado concluiu a pavimentação de uma rodovia ao custo de R$ 10 milhões. U
 > CTN, art. 81: limite total = despesa realizada; limite individual = acréscimo de valor que da obra resultar para cada imóvel (460 − 400 = 60).
 ??? fgv 2
 A União pretende instituir empréstimo compulsório para custear investimento público de caráter urgente e de relevante interesse nacional. Para tanto, deverá
-= editar lei complementar, observando as anterioridades anual e nonagesimal, com aplicação dos recursos vinculada à despesa que fundamentou a instituição.
+= editar lei complementar, com as duas anterioridades e recursos vinculados à despesa.
 - editar lei ordinária, com cobrança imediata, em razão da urgência do investimento.
 - editar medida provisória, a ser convertida em lei até o fim do exercício.
 - editar lei complementar, com cobrança imediata, dispensada a observância da anterioridade.
@@ -108,7 +108,7 @@ A União pretende instituir empréstimo compulsório para custear investimento p
 > CF, art. 148, II e parágrafo único. Só a hipótese do inciso I (calamidade, guerra externa ou sua iminência) dispensa as anterioridades. Medida provisória não pode tratar de matéria reservada a lei complementar.
 ??? fgv 3
 Uma organização criminosa auferiu rendimentos com o tráfico de drogas. A Receita Federal lançou o Imposto de Renda sobre os valores. A respeito desse lançamento, assinale a afirmativa correta.
-= É válido, pois a definição legal do fato gerador é interpretada abstraindo-se da validade jurídica dos atos praticados.
+= É válido, pois o fato gerador é interpretado sem considerar a validade jurídica dos atos.
 - É inválido, pois o tributo não pode constituir sanção de ato ilícito.
 - É inválido, pois a tributação implicaria reconhecer a licitude da atividade.
 - É válido apenas se houver condenação penal transitada em julgado.
@@ -182,7 +182,7 @@ Bitributação × bis in idem? :: Bitributação: entes diferentes. Bis in idem:
 Tributos que exigem lei complementar para instituir? :: Empréstimo compulsório, IGF, residuais, IBS, CBS e IS.
 ??? ces 1
 A União celebrou convênio pelo qual o Município passou a fiscalizar e a cobrar o Imposto sobre a Propriedade Territorial Rural. Nessa situação, houve
-= delegação da capacidade tributária ativa, permanecendo com a União a competência para legislar sobre o imposto.
+= delegação da capacidade tributária ativa, e não da competência.
 - delegação da competência tributária, autorizada pela Constituição Federal.
 - transferência definitiva da titularidade do imposto ao Município.
 - renúncia da União à competência tributária, vedada pela Lei de Responsabilidade Fiscal.
@@ -190,7 +190,7 @@ A União celebrou convênio pelo qual o Município passou a fiscalizar e a cobra
 > CF, art. 153, § 4º, III, e CTN, art. 7º. A competência é indelegável. O Município fica com 100% da arrecadação do ITR se optar por fiscalizar e cobrar, desde que não haja redução do imposto.
 ??? fgv 2
 Pretendendo ampliar sua arrecadação, a União estuda criar um novo imposto não previsto na Constituição. Para ser válido, o imposto deverá
-= ser instituído por lei complementar, ser não cumulativo e não ter fato gerador ou base de cálculo próprios dos impostos discriminados na Constituição.
+= ser instituído por lei complementar, ser não cumulativo e ter fato gerador e base novos.
 - ser instituído por lei ordinária, ser não cumulativo e ter destinação vinculada à seguridade social.
 - ser instituído por lei complementar, podendo ser cumulativo, desde que o fato gerador seja inédito.
 - ser instituído por lei ordinária ou medida provisória, com vigência limitada a dois anos.
@@ -210,7 +210,7 @@ Está correto APENAS o que se afirma em
 > I: CTN, art. 8º — o não exercício não defere a competência a outro ente. III: a LC define fato gerador, base e contribuintes (art. 146, III, "a"); alíquota, não.
 ??? fgv 3
 Em razão de guerra externa, a União instituiu, por lei ordinária, imposto extraordinário com fato gerador idêntico ao do ICMS, com cobrança imediata. Essa exigência é
-= constitucional, pois o imposto extraordinário pode alcançar fatos não compreendidos na competência da União e não se sujeita às anterioridades anual e nonagesimal.
+= constitucional, pois o imposto extraordinário não se sujeita às anterioridades.
 - inconstitucional, por configurar bitributação vedada pela Constituição.
 - inconstitucional, pois impostos extraordinários exigem lei complementar.
 - constitucional, desde que observada a anterioridade nonagesimal.
@@ -322,7 +322,7 @@ Auto de infração lavrado por Município aplicou multa de ofício qualificada p
 > CTN, art. 113-A: 75% é a regra, 100% nos casos dolosos de sonegação, fraude ou conluio e 150% só na **reincidência**. Alinhado ao Tema 863 do STF.
 ??? fgv 1
 A vedação à instituição, pela União, de isenções de tributos da competência dos Estados, do Distrito Federal e dos Municípios
-= não impede que a República Federativa do Brasil conceda isenção desses tributos por meio de tratado internacional.
+= não impede que o Brasil conceda isenção por tratado internacional.
 - impede que tratado internacional disponha sobre isenção de ICMS.
 - admite exceção para as microempresas, por meio de lei ordinária federal.
 - não se aplica ao ISS, cujas isenções são fixadas em lei complementar ordinária.
@@ -398,7 +398,7 @@ A imunidade dispensa obrigações acessórias? :: Não.
 O art. 195, § 7º, fala em "isentas". O que é, na verdade? :: Imunidade, com requisitos em lei complementar (LC 187/2021).
 ??? fgv 2
 Uma autarquia federal é proprietária de um imóvel em área portuária, que arrendou a uma empresa privada para exploração de terminal de cargas com fins lucrativos. O Município lançou o IPTU contra a empresa arrendatária. Segundo a jurisprudência do Supremo Tribunal Federal, a cobrança é
-= válida, pois a imunidade recíproca não se estende à empresa privada arrendatária de imóvel público que explora atividade econômica com fins lucrativos.
+= válida, pois a imunidade recíproca não alcança a arrendatária que explora atividade lucrativa.
 - inválida, pois a propriedade continua sendo da autarquia, alcançada pela imunidade recíproca.
 - inválida, pois a arrendatária não é proprietária do imóvel.
 - válida, pois as autarquias não são alcançadas pela imunidade recíproca.
@@ -406,7 +406,7 @@ Uma autarquia federal é proprietária de um imóvel em área portuária, que ar
 > STF, Tema 385 (RE 594.015). Permitir a imunidade daria vantagem concorrencial à empresa privada.
 ??? ces 1
 Em relação à imunidade dos livros, jornais e periódicos, a jurisprudência do Supremo Tribunal Federal entende que ela
-= alcança o livro eletrônico, inclusive os suportes exclusivamente utilizados para fixá-lo.
+= alcança o livro eletrônico e seus suportes exclusivos.
 - restringe-se aos livros impressos em papel.
 - alcança a renda obtida pelas livrarias com a venda dos livros.
 - depende do caráter cultural ou educativo da publicação.
@@ -414,7 +414,7 @@ Em relação à imunidade dos livros, jornais e periódicos, a jurisprudência d
 > SV 57. É imunidade objetiva: protege o bem, não a empresa nem a sua renda, e não permite juízo de valor sobre o conteúdo.
 ??? ces 2
 Uma instituição de assistência social sem fins lucrativos é proprietária de um imóvel alugado a uma farmácia. Os aluguéis são integralmente aplicados em suas atividades assistenciais. Quanto ao IPTU desse imóvel,
-= não é devido, pois a imunidade permanece quando os aluguéis são aplicados nas atividades para as quais a entidade foi constituída.
+= não é devido, pois os aluguéis são aplicados nas atividades essenciais.
 - é devido, pois o imóvel não é utilizado diretamente pela entidade.
 - é devido pela farmácia, na condição de contribuinte.
 - não é devido, desde que haja lei municipal concedendo isenção.
@@ -510,7 +510,7 @@ Diante de lacuna na legislação tributária, a autoridade competente, na ausên
 > Art. 108. "Costumes" é da LINDB, e não do CTN. As práticas reiteradas são norma complementar (art. 100, III), e não método de integração.
 ??? ces 2
 Contribuinte deixou de recolher parte de um tributo porque seguiu orientação constante de instrução normativa da administração tributária, posteriormente considerada ilegal. Nessa situação, conforme o CTN, o contribuinte
-= deverá pagar o tributo, sem penalidades, juros de mora ou atualização monetária da base de cálculo.
+= deverá pagar o tributo, sem penalidades nem juros de mora.
 - não deverá pagar o tributo, em razão da proteção da confiança.
 - deverá pagar o tributo com juros de mora, mas sem multa.
 - deverá pagar apenas a multa, reduzida à metade.
@@ -518,7 +518,7 @@ Contribuinte deixou de recolher parte de um tributo porque seguiu orientação c
 > Art. 100, parágrafo único.
 ??? fgv 3
 Lei federal de 2026 ampliou os poderes de investigação do Fisco, permitindo acesso a novas bases de dados. A Receita Federal utilizou essa prerrogativa para apurar fatos geradores ocorridos em 2024, ainda não atingidos pela decadência. O procedimento é
-= válido, pois a lei posterior que amplia poderes de investigação aplica-se ao lançamento, ainda que relativo a fatos geradores anteriores.
+= válido, pois a lei que amplia poderes de investigação alcança fatos anteriores.
 - inválido, por violação ao princípio da irretroatividade tributária.
 - inválido, pois o lançamento se rege exclusivamente pela lei vigente na data do fato gerador.
 - válido somente se houver autorização judicial.
@@ -591,7 +591,7 @@ Uma empresa deixou de entregar, no prazo, declaração exigida pela legislação
 > Art. 113, §§ 1º e 3º. A obrigação de **declarar** é acessória; descumprida, converte-se em principal relativamente à penalidade pecuniária.
 ??? fgv 2
 Em 10 de março, Carla celebrou contrato de doação de um imóvel a Davi, sob a condição de que ele concluísse o curso de medicina. Davi concluiu o curso em 15 de dezembro do ano seguinte. Quanto ao fato gerador do ITCMD, considera-se ocorrido
-= em 15 de dezembro do ano seguinte, com o implemento da condição suspensiva.
+= em 15 de dezembro do ano seguinte, quando a condição se implementou.
 - em 10 de março, data da celebração do contrato.
 - em 1º de janeiro do ano da celebração.
 - na data do registro do contrato preliminar.
@@ -599,7 +599,7 @@ Em 10 de março, Carla celebrou contrato de doação de um imóvel a Davi, sob a
 > CTN, art. 117, I: condição **suspensiva**, desde o momento de seu implemento. Se fosse resolutória, seria na celebração.
 ??? fgv 3
 Sobre a norma prevista no parágrafo único do art. 116 do CTN, segundo a qual a autoridade administrativa pode desconsiderar atos ou negócios jurídicos, o Supremo Tribunal Federal entendeu que ela
-= é constitucional e se destina a coibir atos praticados com a finalidade de dissimular a ocorrência do fato gerador, sem proibir o planejamento tributário lícito.
+= é constitucional e coíbe a dissimulação, sem proibir o planejamento tributário lícito.
 - é inconstitucional, por violar a legalidade estrita e a separação dos Poderes.
 - é constitucional e autoriza a tributação por analogia de condutas com resultado econômico equivalente.
 - é constitucional e autoaplicável, dispensando a edição de lei ordinária.

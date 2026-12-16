@@ -94,7 +94,7 @@ A respeito do creditamento no IBS e na CBS, assinale a opção que indica corret
 > Arts. 49 e 52. É o que diferencia alíquota zero de isenção e imunidade: nestas, o crédito anterior é anulado (art. 51).
 ??? ces 2
 Uma indústria do regime regular compra insumos de uma microempresa optante pelo Simples Nacional, que recolhe IBS e CBS dentro do regime único. Nessa situação, a indústria
-= poderá se creditar do IBS e da CBS em montante equivalente ao devido pela microempresa no regime único.
+= poderá se creditar em montante equivalente ao devido no regime único.
 - não poderá se creditar, pois o Simples Nacional impede a transferência de créditos.
 - poderá se creditar pela alíquota-padrão, como em qualquer aquisição.
 - poderá se creditar apenas da CBS, pois o IBS não integra o Simples Nacional.
@@ -254,7 +254,7 @@ Uma família inscrita no CadÚnico, com renda mensal per capita inferior a meio 
 > Energia: 100% da CBS (20,00) + 20% do IBS (6,00) = **R$ 26,00**. Se fosse um produto comum, seriam 20% de cada: 4 + 6 = 10.
 ??? fgv 2
 A respeito dos instrumentos de mitigação da regressividade na tributação do consumo adotados pela reforma tributária, assinale a afirmativa correta.
-= A alíquota zero da Cesta Básica Nacional beneficia indistintamente todos os consumidores, enquanto a devolução personalizada é focalizada em famílias de baixa renda.
+= A alíquota zero da cesta beneficia todos, enquanto a devolução é focalizada na baixa renda.
 - A Cesta Básica Nacional tem alíquota zero apenas para consumidores inscritos no CadÚnico.
 - A devolução personalizada alcança qualquer pessoa física que informe o CPF no documento fiscal.
 - A devolução personalizada substitui a Cesta Básica Nacional a partir de 2029.
@@ -445,7 +445,7 @@ Em relação ao regime específico de bares e restaurantes, a LC nº 214/2025 pr
 > Arts. 273 a 276. Bebida alcoólica fica fora da redução. A gorjeta repassada integralmente, até 15%, não integra a base.
 ??? ces 2
 Na tributação dos combustíveis pelo IBS e pela CBS, conforme a LC nº 214/2025,
-= há incidência única, com alíquotas específicas por unidade de medida e uniformes em todo o território nacional.
+= há incidência única, com alíquotas específicas e uniformes no País.
 - há incidência em todas as etapas, com alíquotas ad valorem fixadas por cada Estado.
 - há incidência única, com alíquotas ad valorem diferenciadas por Estado de destino.
 - não há incidência, por força da sujeição ao Imposto Seletivo.
@@ -453,7 +453,7 @@ Na tributação dos combustíveis pelo IBS e pela CBS, conforme a LC nº 214/202
 > CF, art. 156-A, § 6º, I, e LC 214, art. 172: monofásico, específico e uniforme. O ICMS é extinto em 2033 também para combustíveis.
 ??? fgv 3
 Um investidor alugou, por contrato de 60 dias, apartamento mobiliado a um turista, sendo contribuinte do regime regular. Para fins de IBS e CBS, a operação
-= segue as regras aplicáveis aos serviços de hotelaria, com redução de 40% das alíquotas.
+= segue as regras de hotelaria, com redução de 40% das alíquotas.
 - segue as regras de locação de imóveis, com redução de 70% das alíquotas.
 - segue as regras de venda de imóveis, com redução de 50% das alíquotas.
 - está fora do campo de incidência, por ser locação residencial.
@@ -537,7 +537,7 @@ Uma indústria do regime regular adquiriu, no mercado interno, equipamento desti
 > Art. 108. A apropriação em 48 meses é regra do ICMS (LC 87/1996, art. 20, § 5º). O crédito imediato é a principal medida de desoneração de investimentos.
 ??? fgv 2
 Pessoa física residente em Salvador adquiriu, para uso próprio, vestuário no valor de US$ 40,00 em sítio eletrônico estrangeiro. Quanto ao IBS e à CBS, é correto afirmar que
-= há incidência, pois a importação por pessoa física é tributada qualquer que seja a finalidade, podendo a plataforma ser responsável pelo recolhimento.
+= há incidência, pois a importação por pessoa física também é tributada.
 - não há incidência, pois a pessoa física não é contribuinte habitual.
 - há isenção, por se tratar de remessa de valor inferior a US$ 50,00.
 - há imunidade, por se tratar de operação de consumo final.
