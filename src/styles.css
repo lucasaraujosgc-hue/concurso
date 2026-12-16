@@ -1240,6 +1240,37 @@ details.disc > summary::-webkit-details-marker {
   padding: 60px 20px;
   color: var(--tinta2);
 }
+/* celular: a barra da aula cabe inteira e as tabelas largas rolam de lado */
+@media (max-width: 560px) {
+  .aula-top {
+    gap: 0;
+    padding: 3px 4px;
+    justify-content: space-between;
+  }
+  .aula-top .nome {
+    display: none;
+  }
+  .aula-top .ico {
+    width: clamp(34px, 10.4vw, 46px);
+  }
+  .txt table,
+  .enun table,
+  .expl table,
+  .ficha table {
+    display: block;
+    overflow-x: auto;
+    font-size: 0.86em;
+  }
+  /* a primeira coluna acompanha a rolagem */
+  .txt tr > :first-child {
+    position: sticky;
+    left: 0;
+    background: var(--folha);
+  }
+  .txt tbody tr:nth-child(odd) > :first-child {
+    background: var(--zebra);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
