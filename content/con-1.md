@@ -334,7 +334,7 @@ f: CF, arts. 37 a 41; SV 13, 37, 42, 43 e 44; EC 103/2019, 138/2025 e 143/2026
 ## Acesso a cargos (art. 37, I a IV)
 - Brasileiros e **estrangeiros, na forma da lei**.
 - **Concurso** de provas ou de provas **e títulos** (nunca só títulos). Validade: **até 2 anos**, prorrogável **uma vez**, por igual período.
-- Aprovado **dentro das vagas**: direito **subjetivo** à nomeação (STF, Tema 161). Fora delas: expectativa, salvo **preterição** (Tema 784).
+- Aprovado **dentro das vagas**: direito **subjetivo** à nomeação (STF, Tema 161), que só cede, com motivação e dentro da validade, se os cargos forem **extintos** ou o limite de gasto com pessoal for **superado** (Tema 1.164). Fora das vagas: expectativa, salvo **preterição** (Tema 784).
 - **SV 43:** inconstitucional o provimento derivado em cargo de **outra carreira** sem concurso (ascensão). **SV 44:** psicotécnico só com previsão em **lei**.
 - **Exames e idade:** limite de idade só se justificado pela natureza do cargo.
 

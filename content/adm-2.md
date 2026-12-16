@@ -5,9 +5,9 @@ k: improbidade, dolo específico, enriquecimento ilícito, prejuízo ao erário,
 f: Lei 8.429/1992, com a Lei 14.230/2021; CF, art. 37, § 4º; STF, Temas 309, 897 e 1.199
 ---
 ## O que mudou com a Lei 14.230/2021
-A reforma reescreveu a lei. Material anterior a 2021 **não serve**.
+A reforma reescreveu a lei, e em **julho de 2026** o STF concluiu o julgamento dela (**ADIs 7.156 e 7.236**), derrubando vários pontos. Material anterior a isso **engana**.
 - Só há improbidade com **dolo específico**: vontade livre e consciente de alcançar o resultado ilícito. **Acabou a modalidade culposa**.
-- Divergência **interpretativa** da lei, baseada em jurisprudência, não configura improbidade.
+- Divergência **interpretativa** da lei, baseada em jurisprudência consolidada, não configura improbidade (regra mantida pelo STF).
 - Aplicam-se princípios do **direito administrativo sancionador**.
 
 §§ STF, **Tema 1.199:** exige-se dolo; a revogação da modalidade culposa é **irretroativa** para condenações transitadas em julgado, mas alcança processos **em curso**; o novo regime de **prescrição** é irretroativo.
@@ -15,7 +15,7 @@ A reforma reescreveu a lei. Material anterior a 2021 **não serve**.
 ## Sujeitos
 - **Passivo:** administração direta e indireta, e entidade privada que receba subvenção, benefício ou incentivo (ressarcimento limitado à repercussão).
 - **Ativo:** agente público em sentido amplo, inclusive **sem remuneração**, e políticos (**exceto o Presidente da República**). **Particular** que **induza ou concorra dolosamente**; não responde **sozinho** (precisa de agente público no polo passivo).
-- **Sócios** de PJ: só com participação e benefícios diretos. PJ punida pela Lei Anticorrupção não responde de novo pela improbidade.
+- **Sócios**, cotistas e diretores de PJ: respondem se participaram com **dolo**; o STF afastou a exigência de **benefício direto**. PJ punida pela Lei Anticorrupção não responde de novo pela improbidade.
 - **Sucessor:** só até o limite da **herança** ou do patrimônio transferido (reparação).
 
 ## Três espécies
@@ -32,17 +32,18 @@ A reforma reescreveu a lei. Material anterior a 2021 **não serve**.
 
 **Exemplos fiscais.** Receber vantagem para omitir ato de ofício: art. 9º. Agir ilicitamente na **arrecadação** de tributo ou conceder **benefício fiscal** sem as formalidades: art. 10. Conceder benefício de **ISS** abaixo de 2%: art. 10, XXII. Art. 11 (*rol*): revelar segredo; negar publicidade; frustrar **concurso ou licitação**; deixar de prestar contas para ocultar irregularidade; **nepotismo**; publicidade de promoção pessoal.
 
-**Regras das sanções:** perda da função atinge só o **vínculo** de mesma natureza do momento da infração (no art. 9º pode, excepcionalmente, estender-se); execução só após o **trânsito em julgado**; multa pode **dobrar**; atos de **menor ofensa:** só multa.
+**Regras das sanções:** a lei limitava a perda da função ao **vínculo** do momento da infração; para o STF, ela alcança **todas** as funções ocupadas, salvo decisão **fundamentada** que preserve alguma. Execução só após o **trânsito em julgado**; multa pode **dobrar**; atos de **menor ofensa:** só multa.
 
 ## Processo
 - **Legitimado:** o **Ministério Público**; e também a pessoa jurídica **interessada**, por decisão do STF (ADIs 7042 e 7043).
-- **Indisponibilidade de bens:** exige **perigo** demonstrado e probabilidade; **não** recai sobre **multa civil** nem bem de família (salvo produto do ilícito); prioriza veículos, imóveis, e só por último contas.
-- **Rito comum**; **não** há reexame necessário, presunção de veracidade por revelia nem inversão do ônus da prova.
-- **Acordo de não persecução civil (ANPC):** ressarcimento **integral** e reversão da vantagem; ouve o ente lesado e o Tribunal de Contas (90 dias); homologação judicial.
-- **Absolvição criminal** confirmada por colegiado impede a ação de improbidade pelos mesmos fatos — eficácia **suspensa em parte** pelo STF (ADI 7236); confira.
+- **Indisponibilidade de bens:** pelo STF, pode ser decretada com **indícios robustos**, mesmo **sem** prova de urgência, e abrange **ressarcimento, acréscimo ilícito e multa civil**. A lei limitava a medida ao ressarcimento; essa limitação caiu. Bem de família: protegido, salvo se produto do ilícito.
+- **Rito comum**; **não** há reexame necessário, presunção de veracidade por revelia nem inversão do ônus da prova. O juiz **não** fica preso ao enquadramento jurídico da petição inicial (STF).
+- **Acordo de não persecução civil (ANPC):** ressarcimento **integral** e reversão da vantagem; ouve o ente lesado; homologação judicial. O STF derrubou a exigência de ouvir o **Tribunal de Contas**.
+- **Absolvição criminal** **não** encerra automaticamente a ação de improbidade (STF, 2026). Só vincula, com trânsito em julgado, quando reconhecer **inexistência do fato**, **negativa de autoria** ou excludente de ilicitude.
+- Havendo vários réus, o **ressarcimento** pode ser exigido de forma **solidária** (STF).
 
 ## Prescrição
-**8 anos** do **fato** ou da cessação da permanência. Interrompe-se com o ajuizamento, e recomeça pela **metade** (**4 anos**). Ressarcimento por ato **doloso** de improbidade: **imprescritível** (Tema 897).
+**8 anos** do **fato** ou da cessação da permanência. Interrompe-se com o ajuizamento e **volta a correr por inteiro**: o STF declarou **inconstitucional** a regra do recomeço pela metade (4 anos). A Corte fixou ainda teto de **20 anos** para a tramitação. Ressarcimento por ato **doloso** de improbidade: **imprescritível** (Tema 897).
 
 ## Declaração de bens
 Na **posse** e **anualmente**: cópia da declaração do **IR**. Recusa ou falsidade: **demissão**.
@@ -53,7 +54,8 @@ Suspensão dos direitos políticos nos arts. 9º, 10 e 11? :: Até 14 anos; até
 Multa no prejuízo ao erário? :: Equivalente ao valor do dano.
 O rol do art. 11 é taxativo? :: Sim.
 Particular pode responder sozinho por improbidade? :: Não. Precisa haver agente público no polo passivo.
-A indisponibilidade de bens cobre a multa civil? :: Não.
+A absolvição criminal encerra a ação de improbidade? :: Não automaticamente. Só se reconhecer inexistência do fato, negativa de autoria ou excludente de ilicitude, com trânsito em julgado.
+Interrompida a prescrição, o prazo recomeça pela metade? :: Não. O STF derrubou a regra em julho de 2026 (ADI 7.236).
 Quem pode propor a ação? :: O Ministério Público e a pessoa jurídica lesada (STF).
 ??? fgv 2
 Um auditor-fiscal, por negligência, deixou de lançar tributo dentro do prazo decadencial, causando prejuízo ao erário. Não se comprovou intenção de favorecer o contribuinte. De acordo com a Lei nº 8.429/1992, com a redação da Lei nº 14.230/2021, a conduta
@@ -83,6 +85,15 @@ Está correto o que se afirma em
 - I e II, apenas.
 - I, II e III.
 > II: desde 2021, o art. 12, III, prevê só multa e proibição de contratar.
+
+??? fgv 3
+Proposta ação de improbidade administrativa dentro do prazo legal, discutiu-se a prescrição no curso do processo. Segundo o que decidiu o STF, em 2026, no julgamento das ADIs 7.156 e 7.236, após a interrupção da prescrição o prazo
+= volta a correr por inteiro, pois é inconstitucional a regra que o reduzia à metade.
+- volta a correr pela metade, isto é, por quatro anos.
+- não volta a correr, pois a pretensão se torna imprescritível.
+- volta a correr pelo prazo de cinco anos, como nas ações punitivas em geral.
+- volta a correr por dez anos, nos termos do Código Civil.
+> O Plenário manteve a interrupção e afastou a redução do art. 23, § 5º, para evitar prescrição em massa. Também propôs limite de 20 anos para a tramitação.
 
 === adm-licitacoes
 t: Licitações (Lei 14.133/2021)
@@ -147,7 +158,7 @@ Administração direta, **autárquica e fundacional** de **todos** os entes, e f
 **Alienação:** imóveis — interesse público, avaliação, **autorização legislativa** e **leilão**. Móveis — avaliação e leilão.
 
 ## Procedimentos auxiliares (art. 78)
-**Credenciamento**, **pré-qualificação**, **procedimento de manifestação de interesse (PMI)**, **sistema de registro de preços** (ata de **1 ano + 1**; não obriga a contratar; adesão "carona" até **50%** por órgão e o **dobro** no total) e **registro cadastral**.
+**Credenciamento** (inclusive o Sistema de Compras Expressas, **Sicx**, para bens e serviços comuns padronizados — Lei 15.266/2025), **pré-qualificação**, **procedimento de manifestação de interesse (PMI)**, **sistema de registro de preços** (ata de **1 ano + 1**; não obriga a contratar; adesão "carona" até **50%** por órgão e o **dobro** no total) e **registro cadastral**.
 
 **Crimes em licitações:** hoje no **Código Penal** (arts. 337-E a 337-P).
 +++
