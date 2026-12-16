@@ -65,7 +65,9 @@ Rendimentos **anuais** acima de **R$ 600 mil**: alíquota mínima sobe linearmen
 - **Desconto simplificado:** substitui todas as deduções, com limite.
 
 ## Isenções e não incidências mais cobradas
-**Pensão alimentícia** recebida (STF, ADI 5422); aposentadoria por **moléstia grave** (mesmo sem sintomas atuais — Súmula 627 do STJ); parcela de aposentado com **65 anos** ou mais; FGTS; indenização trabalhista legal; heranças e doações (pagam ITCMD); poupança, LCI e LCA.
+**Pensão alimentícia** recebida (STF, ADI 5422); aposentadoria por **moléstia grave** (mesmo sem sintomas atuais — Súmula 627 do STJ); parcela de aposentado com **65 anos** ou mais; FGTS; indenização trabalhista legal; heranças e doações (pagam ITCMD); poupança; e títulos como LCI, LCA, CRI, CRA e LIG **emitidos até 31/12/2026**.
+
+=> **Mudou em 2027:** rendimentos de pessoa física com **LCI, LCA, CRI, CRA e LIG** emitidas a partir de **1º/1/2027** pagam **5%** na fonte (Lei 15.588/2026). Vale também para o que fundos imobiliários e Fiagro ganham com esses títulos. Os papéis antigos continuam isentos, mesmo que revendidos depois.
 
 ## Ganho de capital
 | Ganho | Alíquota |

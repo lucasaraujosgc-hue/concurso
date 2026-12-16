@@ -1,8 +1,8 @@
 === ref-seletivo
 t: Imposto Seletivo: o "imposto do pecado"
 m: 40
-k: imposto seletivo, IS, externalidade negativa, cigarro, bebidas, veículos, bens minerais, prognósticos, MP 1.399, extrafiscalidade
-f: CF, art. 153, VIII e § 6º; LC 214/2025, arts. 409 a 438; MP 1.399/2026
+k: imposto seletivo, IS, externalidade negativa, cigarro, bebidas, veículos, bens minerais, prognósticos, Lei 15.588, MP 1.399, extrafiscalidade
+f: CF, art. 153, VIII e § 6º; LC 214/2025, arts. 409 a 438; Lei 15.588/2026, arts. 17 a 34
 ---
 ## Natureza
 Imposto **federal**, de função **extrafiscal**, sobre **produção, extração, comercialização ou importação** de bens e serviços **prejudiciais à saúde ou ao meio ambiente**, nos termos de **lei complementar** (que define os bens). As **alíquotas** são fixadas em **lei ordinária**.
@@ -36,20 +36,27 @@ Administração: **Receita Federal**. Apuração **mensal** e centralizada. Cont
 - **Fumígenos e bebidas alcoólicas:** combinação de *ad valorem* com **específica** (nas alcoólicas, considerando o **teor alcoólico**).
 - **Bebidas alcoólicas, fumo e açucaradas:** entre 2029 e 2033 a alíquota incorpora, aos poucos, o diferencial das alíquotas de ICMS.
 
-## Alíquotas para 2027 (MP 1.399/2026)
+## Alíquotas para 2027 (Lei 15.588/2026)
 | Produto | Alíquota final |
 |---|---|
 | Bebidas açucaradas | 2,6% |
 | Cerveja de malte | 4,2% |
-| Vinhos e demais fermentados | 8% |
+| Vinhos em geral | 8% |
 | Vermutes | 12% |
-| Destilados | 24% |
+| Vinhos licorosos (porto, madeira, xerez) | 16% |
+| Cachaça e rum | 20% |
+| Demais destilados | 24% |
 | Cigarros | 66,7% (sobre 15% do preço de varejo) + R$ 3,50 por vintena |
 | Demais fumígenos | 37,5% |
+| Embarcações de recreio a motor | 7,8% ou 12% |
+| Veículos | Base de 6,3% ou 3,9%, ajustada por eficiência, potência, segurança e reciclabilidade |
 | Concursos de prognósticos | 0,5% |
-| Bens minerais | **zero** em 2027 |
+| Bens minerais extraídos | **zero** até 31/12/2027 |
 
-=> A MP é de 4/11/2026, com efeitos a partir de **2/2/2027**. Como institui imposto, só produz efeitos em 2027 **se convertida em lei até 31/12/2026** (CF, art. 62, § 2º). É um caso pronto para questão de anterioridade: **confira se foi convertida** antes da sua prova.
+- **Alíquota zero** para veículos adquiridos por PcD e taxistas e para veículos, embarcações e aeronaves **sustentáveis**. **Pequenos produtores** de bebida alcoólica têm redução de 40%, 20% ou 10%.
+- Para **2028**, o Executivo deve enviar projeto de lei com as alíquotas definitivas até **31/5/2027**.
+
+=> **Anterioridade na prática.** A MP 1.399 saiu em 4/11/2026. Como institui imposto, só valeria em 2027 se virasse lei **até 31/12/2026** (CF, art. 62, § 2º). O Congresso levou o texto para a **Lei 15.588**, publicada em **16/12/2026**, com cobrança a partir de **2/2/2027**, data que completa 90 dias da MP. Anual e nonagesimal na mesma história. Como a lei nasceu de outro projeto, e não da conversão da MP, a contagem da noventena pode gerar discussão.
 
 ## IS × IPI
 No regime novo, o IPI (zerado, salvo ZFM) **não pode incidir cumulativamente** com o IS sobre o mesmo produto (ADCT, art. 126, III).
@@ -84,7 +91,7 @@ Uma mineradora extrai minério de ferro em Minas Gerais e exporta toda a produç
 - incide na exportação, com alíquota de 1% sobre o valor aduaneiro.
 - incide na extração, mas o valor pago é restituído quando comprovada a exportação.
 - incide apenas se o minério for destinado ao mercado interno.
-> CF, art. 153, § 6º, VII (cobrança na extração independentemente da destinação, até 1%), combinado com o limite mais baixo da LC 214, art. 422, § 2º (0,25%). Para 2027, a MP 1.399/2026 previu alíquota zero, o que não muda a regra.
+> CF, art. 153, § 6º, VII (cobrança na extração independentemente da destinação, até 1%), combinado com o limite mais baixo da LC 214, art. 422, § 2º (0,25%). Para 2027, a Lei 15.588/2026 fixou alíquota zero, o que não muda a regra.
 ??? ces 3
 Suponha que medida provisória publicada em novembro de 2026 tenha fixado alíquotas do Imposto Seletivo para cobrança a partir de fevereiro de 2027. Conforme a Constituição Federal, essa cobrança em 2027
 = só será possível se a medida provisória tiver sido convertida em lei até o último dia do exercício em que foi editada.

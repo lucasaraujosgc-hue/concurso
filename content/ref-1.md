@@ -2,7 +2,7 @@
 t: Panorama da reforma: o que muda, quando e por quê
 m: 35
 k: reforma tributária, EC 132, IVA dual, IBS, CBS, imposto seletivo, cronograma, LC 214, LC 227
-f: EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; Decreto 12.955/2026; Resolução CGIBS 6/2026; Resolução do Senado 61/2026; MP 1.399/2026
+f: EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; Decreto 12.955/2026; Resolução CGIBS 6/2026; Resolução do Senado 61/2026; Lei 15.588/2026
 ---
 ## A ideia em uma frase
 Cinco tributos sobre o consumo (**PIS, Cofins, IPI, ICMS e ISS**) dão lugar a um **IVA dual** — **CBS** (federal) e **IBS** (estadual e municipal) — mais um tributo regulatório, o **Imposto Seletivo (IS)**.
@@ -34,8 +34,9 @@ O Sistema Tributário Nacional deve observar **simplicidade, transparência, jus
 | 13/01/2026 | **LC 227** | CGIBS, contencioso do IBS, distribuição da receita, ITCMD, multas |
 | 30/04/2026 | **Decreto 12.955** e **Res. CGIBS 6** | Regulamentos da CBS e do IBS (alterados em dez/2026 pelo Decreto 13.194 e pela Res. CGIBS 23) |
 | 2026 | **LC 235** | Ajustes na exportação agropecuária e em combustíveis |
-| 04/11/2026 | **MP 1.399** | Alíquotas do IS para 2027 (depende de conversão em lei até 31/12/2026) |
+| 04/11/2026 | **MP 1.399** | Alíquotas do IS para 2027 |
 | 10/12/2026 | **Res. Senado 61** | Alíquota de referência da CBS para 2027: **10,5%** |
+| 16/12/2026 | **Lei 15.588** | Leva a MP 1.399 para a lei: o IS passa a ser cobrado em **2/2/2027**. Também cria a **Cide-Digital** e eleva a CSLL dos bancos |
 
 ## Cronograma da transição (decore)
 | Ano | CBS | IBS | Tributos antigos |

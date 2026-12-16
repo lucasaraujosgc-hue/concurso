@@ -291,6 +291,8 @@ Cada alíquota incide só sobre a **sua faixa**. Desconto máximo: cerca de R$ 9
 
 §§ Contribuição de 15% sobre serviços de **cooperativas de trabalho** foi declarada **inconstitucional** (STF, Tema 166).
 
+=> A Receita arrecada as contribuições de **terceiros** e retém uma retribuição pelo serviço. No caso do Sistema S (Sesi, Senai, Sesc, Senac, Sest, Senat, Senar e Sescoop), ela passa de **3,5%** para **7%** em 2027 (Lei 15.588/2026).
+
 ### Reoneração gradual da folha (Lei 14.973/2024)
 Empresas dos 17 setores antes sujeitas só à **CPRB** (sobre a receita) voltam gradualmente à folha:
 | | 2025 | **2026** | 2027 | 2028 |

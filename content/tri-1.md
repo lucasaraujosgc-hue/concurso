@@ -2,7 +2,7 @@
 t: Conceito de tributo e espécies tributárias
 m: 45
 k: conceito de tributo, art. 3º CTN, taxa, contribuição de melhoria, empréstimo compulsório, contribuições especiais, natureza jurídica, classificação dos tributos
-f: CTN, arts. 3º a 5º, 16, 77 a 82; CF, arts. 145, 148, 149, 149-A; EC 143/2026
+f: CTN, arts. 3º a 5º, 16, 77 a 82; CF, arts. 145, 148, 149, 149-A; EC 143/2026; Lei 15.588/2026
 ---
 ## O conceito que abre metade das provas (CTN, art. 3º)
 "Tributo é toda prestação pecuniária compulsória, em moeda ou cujo valor nela se possa exprimir, que não constitua sanção de ato ilícito, instituída em lei e cobrada mediante atividade administrativa plenamente vinculada."
@@ -56,7 +56,7 @@ Só a **União**, só por **lei complementar**, e com devolução. Receita **vin
 
 ## Contribuições especiais (CF, arts. 149, 149-A e 195)
 - **Sociais:** de seguridade (art. 195: Cofins, CSLL, previdenciária, **CBS**) e gerais (salário-educação);
-- **de intervenção no domínio econômico (Cide):** combustíveis, remessas. A **EC 143/2026** autorizou a União a instituir Cide sobre **serviços digitais** prestados por agentes econômicos de **grande porte** (art. 149, § 5º);
+- **de intervenção no domínio econômico (Cide):** combustíveis, remessas. A **EC 143/2026** autorizou Cide sobre **serviços digitais** de agentes econômicos de **grande porte** (art. 149, § 5º), e a **Lei 15.588/2026** criou a **Cide-Digital**: 5% da receita, cobrada a partir de **1º/4/2027**;
 - **corporativas:** conselhos profissionais (anuidade da OAB **não** é tributo, segundo o STJ);
 - **Cosip:** Municípios e DF; iluminação e, desde a EC 132, sistemas de monitoramento de logradouros;
 - **previdenciária do servidor:** União, Estados, DF e Municípios, de seus próprios servidores.
@@ -73,7 +73,7 @@ Limites da contribuição de melhoria? :: Total: custo da obra. Individual: valo
 Município pode cobrar taxa de incêndio? E o Estado? :: Município não (Tema 16). Estado sim, pelos bombeiros militares (Tema 1.282).
 Empréstimo compulsório exige que veículo normativo? :: Lei complementar federal.
 O que diz a SV 29? :: A taxa pode usar um ou mais elementos da base de cálculo de imposto, desde que não haja identidade integral.
-Qual Cide foi autorizada pela EC 143/2026? :: Sobre serviços digitais prestados por agentes econômicos de grande porte.
+O que é a Cide-Digital? :: Contribuição de 5% sobre a receita de serviços digitais de grandes plataformas (EC 143 e Lei 15.588/2026), a partir de 1º/4/2027.
 ??? fgv 2
 O Município Alfa instituiu taxa pela utilização do serviço de limpeza e conservação de praças e vias públicas e outra pela coleta e remoção domiciliar de lixo. À luz da Constituição Federal e da jurisprudência do Supremo Tribunal Federal, é correto afirmar que
 = apenas a taxa de coleta e remoção domiciliar de lixo é constitucional, por remunerar serviço específico e divisível.

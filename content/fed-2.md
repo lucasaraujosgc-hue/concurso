@@ -2,7 +2,7 @@
 t: CSLL: contribuição social sobre o lucro líquido
 m: 25
 k: CSLL, Lei 7.689, 9%, base negativa, instituições financeiras, anterioridade nonagesimal, adicional Pilar 2
-f: CF, art. 195, I, "c" e §§ 4º, 6º, 7º e 9º; Lei 7.689/1988; LC 225/2026
+f: CF, art. 195, I, "c" e §§ 4º, 6º, 7º e 9º; Lei 7.689/1988; LC 225/2026; Lei 15.588/2026
 ---
 ## Perfil
 Contribuição para a **seguridade social**, incidente sobre o **lucro** das pessoas jurídicas. Aplicam-se, no que couber, as mesmas normas de **apuração e pagamento** do IRPJ, mantidas a **base e a alíquota próprias**.
@@ -12,7 +12,11 @@ Contribuição para a **seguridade social**, incidente sobre o **lucro** das pes
 - Alíquotas e bases **diferenciadas** por atividade econômica, porte ou uso de mão de obra são permitidas (art. 195, § 9º).
 
 ## Alíquotas
-**9%** para as pessoas jurídicas em geral. Alíquotas **maiores** para o setor financeiro, até **20%** para bancos. A LC 224/2025 elevou, de forma escalonada, as de *fintechs* e outras instituições.
+**9%** para as pessoas jurídicas em geral. Alíquotas **maiores** para o setor financeiro:
+- **Bancos:** **20%** e, a partir de **1º/4/2027**, **25%** (Lei 15.588/2026, publicada em 16/12/2026).
+- ***Fintechs* e outras instituições:** elevação escalonada pela LC 224/2025.
+
+=> A Lei 15.588 ilustra a noventena: 90 dias da publicação terminariam em 16/3/2027. A lei preferiu o primeiro dia do **quarto mês** seguinte, 1º/4/2027. A anterioridade **anual** não seria exigida.
 
 ## Base de cálculo
 | Regime do IRPJ | Base da CSLL |
@@ -31,7 +35,7 @@ Nem toda adição do IRPJ vale para a CSLL: depende de previsão legal. Ex.: mul
 - **Adicional da CSLL** para assegurar tributação mínima de **15%** de grupos multinacionais (Lei 15.079/2024).
 - Acréscimo de presunção da LC 224 (10%) e da LC 239 (20%, para a CSLL a partir de 1º/3/2027).
 +++
-Alíquota geral da CSLL? :: 9%.
+Alíquota geral da CSLL e a dos bancos? :: 9%. Bancos: 20%, e 25% a partir de 1º/4/2027.
 Qual anterioridade se aplica à CSLL? :: Só a nonagesimal.
 Lucro de exportação é imune à CSLL? :: Não. A imunidade é da receita (STF, Tema 8).
 Base da CSLL no presumido, para comércio e serviços? :: 12% e 32%.
@@ -227,10 +231,10 @@ Segundo o Regulamento do IPI, caracteriza industrialização
 > É a **montagem** (RIPI, art. 4º, III). As demais são exclusões do art. 5º ou não configuram acondicionamento.
 
 === fed-outros
-t: IOF, ITR e Cide-Combustíveis
+t: IOF, ITR, Cide-Combustíveis e Cide-Digital
 m: 40
-k: IOF crédito câmbio seguro títulos, ITR, grau de utilização, VTN, pequena gleba, Cide combustíveis, risco sacado, Decreto 12.499
-f: CF, arts. 153, V e VI, §§ 1º, 4º e 5º, e 177, § 4º; CTN, arts. 29 a 31 e 63 a 67; Leis 9.393/1996 e 10.336/2001; Decreto 6.306/2007
+k: IOF crédito câmbio seguro títulos, ITR, grau de utilização, VTN, pequena gleba, Cide combustíveis, Cide-Digital, Lei 15.588, risco sacado, Decreto 12.499
+f: CF, arts. 153, V e VI, §§ 1º, 4º e 5º, e 177, § 4º; CTN, arts. 29 a 31 e 63 a 67; Leis 9.393/1996, 10.336/2001 e 15.588/2026; Decreto 6.306/2007
 ---
 ## IOF
 **Extrafiscal.** Alíquotas por **decreto**, sem anterioridade (nem anual nem nonagesimal). Incide sobre quatro tipos de operação:
@@ -269,14 +273,28 @@ f: CF, arts. 153, V e VI, §§ 1º, 4º e 5º, e 177, § 4º; CTN, arts. 29 a 31
 - **29%** pertencem aos Estados e ao DF; desses, **25%** aos Municípios.
 - Exportação: imune.
 
-=> A **Cide digital** da EC 143/2026 (art. 149, § 5º) é outra contribuição: autorizada, mas ainda dependente de **lei**.
+## Cide-Digital (CF, art. 149, § 5º; Lei 15.588/2026)
+Novidade de dezembro de 2026. Cobrança a partir de **1º/4/2027**.
+
+| Elemento | Regra |
+|---|---|
+| **Incide sobre** | **Receita** de três serviços digitais: exploração da **atenção** (publicidade), **intermediação** digital e exploração de **dados** |
+| **Contribuinte** | Agente de **grande porte**: receita global de **750 milhões de euros** ou mais **e** **R$ 100 milhões** ou mais com esses serviços a usuários no Brasil, no ano anterior. Somam-se as receitas do **grupo** |
+| **Base** | **Receita bruta mensal**, por competência, com exclusões legais |
+| **Alíquota** | **5%**. O Executivo pode reduzir e restabelecer. Redução de até **75%** para quem usa intensivamente mão de obra com vínculo no Brasil |
+| **Empresa no exterior** | O pagador no Brasil **retém**; a controlada brasileira do grupo é **solidária** |
+| **Destinação** | Proteção de crianças e adolescentes no ambiente digital, proteção de dados, combate a golpes, saúde e sustentabilidade do jornalismo |
+
+!! Os dois limites de receita são **cumulativos** ("e"). E a base é **receita**, não lucro: prejuízo não afasta a cobrança.
 +++
 Fato gerador do IOF-crédito? :: Entrega ou colocação do valor à disposição do interessado.
 Empréstimo entre empresas não financeiras paga IOF? :: Sim (STF, Tema 104).
 Base de cálculo do ITR? :: Valor da Terra Nua tributável.
 De que depende a alíquota do ITR? :: Área total do imóvel e grau de utilização (0,03% a 20%).
 Contribuintes da Cide-Combustíveis? :: Produtor, formulador e importador.
-Nova destinação da Cide incluída pela EC 132? :: Subsídio a tarifas de transporte público coletivo.
+Nova destinação da Cide-Combustíveis incluída pela EC 132? :: Subsídio a tarifas de transporte público coletivo.
+Quem paga a Cide-Digital? :: Plataformas com receita global de 750 milhões de euros e de R$ 100 milhões em serviços digitais no Brasil, cumulativamente.
+Alíquota, base e início da Cide-Digital? :: 5% da receita bruta mensal, a partir de 1º/4/2027.
 O que o STF excluiu no decreto do IOF de 2025? :: A incidência sobre o risco sacado.
 ??? fgv 2
 Uma indústria emprestou R$ 1 milhão a outra empresa do mesmo grupo, ambas não financeiras. Quanto ao IOF, essa operação
@@ -294,6 +312,14 @@ Em relação ao Imposto sobre a Propriedade Territorial Rural (ITR), é correto 
 - sua arrecadação pertence integralmente à União, salvo convênio com o Estado.
 - sua majoração por decreto dispensa a observância das anterioridades.
 > CF, art. 153, § 4º, I, e Lei 9.393/1996, art. 11. A base é a terra **nua**; 50% ou 100% ao **Município**.
+??? fgv 3
+Uma plataforma estrangeira de publicidade obteve, no último ano, receita global de 900 milhões de euros e receita de R$ 80 milhões com anúncios exibidos a usuários no Brasil, apurando prejuízo no País. Em relação à Cide-Digital instituída pela Lei nº 15.588/2026, a empresa
+= não é contribuinte, pois os limites de receita global e de receita no Brasil são cumulativos, e o segundo não foi atingido.
+- é contribuinte, pois superou o limite de receita global.
+- não é contribuinte, pois o prejuízo afasta a incidência.
+- é contribuinte, à alíquota de 5% sobre o lucro atribuível ao Brasil.
+- não é contribuinte, pois a contribuição alcança apenas empresas domiciliadas no País.
+> Exigem-se 750 milhões de euros **e** R$ 100 milhões em serviços digitais no Brasil. A base é a **receita bruta**, e o domicílio no exterior não impede a cobrança: o pagador no Brasil retém.
 ??? fgv 3
 Decreto presidencial instituiu a cobrança de IOF sobre operações que a lei não define como de crédito, câmbio, seguro ou títulos. À luz da Constituição Federal, o decreto é
 = inconstitucional, pois o Poder Executivo pode alterar as alíquotas do IOF, mas não criar novas hipóteses de incidência.
