@@ -333,7 +333,7 @@ Exercício de atividade econômica **independe de autorização**, salvo nos cas
 - **Empresas públicas e sociedades de economia mista** que exploram atividade econômica: regime das **privadas**, inclusive **tributário**. **Não** podem ter privilégios fiscais **não extensivos** ao setor privado (§ 2º).
 - A lei reprimirá o **abuso do poder econômico** que vise à dominação de mercados, à eliminação da concorrência e ao aumento **arbitrário** dos lucros.
 - Recursos minerais e potenciais hidráulicos: propriedade **distinta do solo**, da **União**; participação do proprietário do solo.
-- **LC para prevenir desequilíbrios da concorrência por tributo** (art. 146-A). Súmula 323 e SV: sanções políticas vedadas; mas o STF admitiu cassar registro especial de **fabricante de cigarros** devedor contumaz.
+- **LC para prevenir desequilíbrios da concorrência por tributo** (art. 146-A). Sanções políticas para cobrar tributo são vedadas (Súmulas 70, 323 e 547 do STF), mas o STF admitiu cassar registro especial de **fabricante de cigarros** devedor contumaz.
 
 ### Política urbana e agrária
 - **Plano diretor:** obrigatório para cidades com **mais de 20 mil** habitantes.
