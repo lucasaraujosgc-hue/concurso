@@ -880,6 +880,11 @@ tbody tr:nth-child(odd) {
   background: color-mix(in srgb, var(--azul) 82%, transparent);
   border-color: var(--azul-b);
 }
+blockquote {
+  margin: 0 0 16px;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--regua);
+}
 .formula {
   font: 600 1.14em/1.6 var(--slab);
   text-align: center;

@@ -74,9 +74,9 @@ const cells = (l: string) =>
   l
     .trim()
     .replace(/^\|/, '')
-    .replace(/\|$/, '')
-    .split('|')
-    .map((c) => c.trim());
+    .replace(/(?<!\\)\|$/, '')
+    .split(/(?<!\\)\|/)
+    .map((c) => c.replace(/\\\|/g, '|').trim());
 
 function table(rows: string[], err: (m: string) => void) {
   const hasHead = rows.length > 1 && isSep(rows[1]);
@@ -120,7 +120,7 @@ export function parseBody(lines: string[], err: (m: string) => void): Block[] {
     blocks.push({ id: n ? `${base}-${n}` : base, t, html });
   };
   const special = (l: string) =>
-    !l.trim() || /^#{2,3} /.test(l) || isRow(l) || /^\s*- /.test(l) || /^\d+\. /.test(l) || l.slice(0, 3) in CALLOUT || l.startsWith('```') || l.startsWith('$$ ');
+    !l.trim() || /^#{2,3} /.test(l) || isRow(l) || /^\s*- /.test(l) || /^\d+\. /.test(l) || l.slice(0, 3) in CALLOUT || l.startsWith('```') || l.startsWith('$$ ') || l.startsWith('> ');
   let i = 0;
   while (i < lines.length) {
     const l = lines[i];
@@ -136,6 +136,10 @@ export function parseBody(lines: string[], err: (m: string) => void): Block[] {
       const f: string[] = [];
       while (i < lines.length && lines[i].startsWith('$$ ')) f.push(inline(lines[i++].slice(3), err));
       push('formula', f.join('<br>'));
+    } else if (l.startsWith('> ')) {
+      const q: string[] = [];
+      while (i < lines.length && lines[i].startsWith('> ')) q.push(inline(lines[i++].slice(2), err));
+      push('quote', q.join('<br>'));
     } else if (l.startsWith('```')) {
       const code: string[] = [];
       i++;

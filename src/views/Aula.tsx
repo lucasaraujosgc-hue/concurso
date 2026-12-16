@@ -20,6 +20,8 @@ export function BlockView({ b, aula }: { b: Block; aula?: boolean }) {
       return <h3 {...a} id={'b-' + b.id} dangerouslySetInnerHTML={{ __html: b.html }} />;
     case 'p':
       return <p {...a} dangerouslySetInnerHTML={{ __html: b.html }} />;
+    case 'quote':
+      return <blockquote {...a} dangerouslySetInnerHTML={{ __html: b.html }} />;
     case 'formula':
       return <div {...a} className="formula" dangerouslySetInnerHTML={{ __html: b.html }} />;
     case 'code':

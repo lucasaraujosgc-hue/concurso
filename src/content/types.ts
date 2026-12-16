@@ -1,4 +1,4 @@
-export type BlockType = 'h2' | 'h3' | 'p' | 'ul' | 'ol' | 'table' | 'trap' | 'tip' | 'law' | 'formula' | 'code';
+export type BlockType = 'h2' | 'h3' | 'p' | 'ul' | 'ol' | 'table' | 'trap' | 'tip' | 'law' | 'formula' | 'code' | 'quote';
 
 export interface Block {
   /** estável: deriva do texto, para as anotações à caneta continuarem no lugar */
