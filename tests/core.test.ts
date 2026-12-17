@@ -26,6 +26,13 @@ test('blocos: id estável e listas aninhadas', () => {
   assert.match(a[2].html, /<li>x<ul><li>y<\/li><\/ul><\/li><li>z<\/li>/);
 });
 
+test('texto corrigido mantém o id do bloco quando pedido', () => {
+  const err = (m: string) => assert.fail(m);
+  const [a] = parseBody(['Texto com erro.'], err);
+  const [b, c] = parseBody([`[id: ${a.id}]`, 'Texto corrigido.', '', 'Outro parágrafo.'], err);
+  assert.equal(b.id, a.id);
+  assert.ok(b.html.includes('corrigido') && !c.html.includes('id:') && c.id !== a.id);
+});
 test('validador acusa questão com alternativa faltando', () => {
   const errs: string[] = [];
   parseLessons('=== a-b\nt: T\nm: 10\nk: k\nf: f\n---\ntexto\n+++\np :: r\n??? fgv 2\nE?\n= certa\n- x\n- y\n- z\n> porque', (m) => errs.push(m));

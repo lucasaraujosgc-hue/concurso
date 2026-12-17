@@ -70,7 +70,11 @@ export default function Ajustes() {
           </div>
           <p className="sm">
             {hm(f.perDay * 7)} por semana. Faltam {hm(f.rest)} para concluir a trilha, com questões e revisões.{' '}
-            {f.slack !== null && f.slack < 21 ? `Para terminar três semanas antes da prova, seriam ${hm(f.need)} por semana.` : 'Dá tempo de terminar e revisar.'}
+            {f.slack === null || f.daysLeft < 0
+              ? ''
+              : f.slack >= 21
+                ? 'Dá tempo de terminar e revisar.'
+                : `${f.reach < 0.98 ? `Neste ritmo, você chega à prova com cerca de ${Math.round(f.reach * 100)}% do edital principal estudado, começando pelo que mais pesa. ` : ''}Para terminar três semanas antes, seriam ${hm(f.need)} por semana.`}
           </p>
         </section>
 

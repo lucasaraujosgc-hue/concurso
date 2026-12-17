@@ -89,7 +89,7 @@ api.post('/pdf', requireAuth, express.raw({ type: 'application/pdf', limit: '40m
   if (!Buffer.isBuffer(req.body) || req.body.subarray(0, 1024).indexOf('%PDF') < 0) return res.status(400).json({ error: 'O arquivo não é um PDF.' });
   try {
     const [flow, raw] = await Promise.all([pdftotext([], req.body), pdftotext(['-raw'], req.body)]);
-    if (flow.trim().length < 200) return res.status(422).json({ error: 'Este PDF é uma imagem escaneada, sem texto. Use o PDF original da banca ou cole o texto.' });
+    if (raw.replace(/\s/g, '').length < 20) return res.status(422).json({ error: 'Este PDF é uma imagem escaneada, sem texto. Use o PDF original da banca ou cole o texto.' });
     res.json({ flow, raw });
   } catch (e) {
     const missing = e?.code === 'ENOENT';

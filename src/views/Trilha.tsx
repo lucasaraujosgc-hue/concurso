@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Bar, Cab, Carimbo, Selo, pct } from '../components/ui';
 import { br, hm } from '../lib/dates';
-import { forecast, model } from '../lib/engine';
+import { byWeight, forecast, model } from '../lib/engine';
 import { useVersion } from '../lib/store';
 
 export default function Trilha() {
@@ -19,7 +19,7 @@ export default function Trilha() {
     <main className="main">
       <Cab t="Trilha">
         {done} de {m.order.length} aulas carimbadas, {hm(f.rest)} de estudo pela frente, contando questões e revisões.{f.end ? ` Previsão de término: ${br(f.end)}.` : ''} A ordem mistura as disciplinas e dá prioridade ao que
-        vale mais nos concursos escolhidos. Você pode abrir qualquer selo, em qualquer ordem.
+        vale mais nos concursos escolhidos. {done > 0 && byWeight(m) ? 'Como o tempo até a prova não cobre tudo, o Painel passa na frente as aulas que mais pesam. ' : ''}Você pode abrir qualquer selo, em qualquer ordem.
       </Cab>
       <div style={{ marginBottom: 26 }}>
         <Bar v={m.order.length ? done / m.order.length : 0} label="Trilha concluída" />

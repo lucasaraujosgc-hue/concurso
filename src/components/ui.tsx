@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { subjectOf } from '../content';
-import type { LessonState } from '../lib/engine';
+import type { LessonState, Level, Mix } from '../lib/engine';
+import type { Kind } from '../lib/plan';
 import { brShort, iso } from '../lib/dates';
 
 const P: Record<string, ReactNode> = {
@@ -30,7 +31,15 @@ const P: Record<string, ReactNode> = {
   corta: <path d="M4 12h16M8 6h8M9 18h6" />,
   lixo: <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" />,
   ok: <path d="M5 12.500 10 17.500 19.500 7" />,
+  aula: <path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20" />,
+  alvo: <path d="M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 12h.01" />,
+  dado: <path d="M5 5h14v14H5zM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" />,
+  alerta: <path d="M12 4 21 20H3zM12 10v4.500M12 17.200h.01" />,
+  cal: <path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V7M15.500 3.500V7" />,
+  banco: <path d="M5 6c0-1.400 3.100-2.500 7-2.500s7 1.100 7 2.500-3.100 2.500-7 2.500S5 7.400 5 6zM5 6v12c0 1.400 3.100 2.500 7 2.500s7-1.100 7-2.500V6M5 12c0 1.400 3.100 2.500 7 2.500s7-1.100 7-2.500" />,
 };
+/** Ícone de cada tipo de atividade do plano. */
+export const KIND_ICON: Record<Kind, string> = { reforco: 'alvo', revisao: 'refaz', erros: 'erros', aula: 'aula', treino: 'questoes', simulado: 'simulado', etapa: 'ok', nivel: 'ok' };
 export function Icon({ n }: { n: keyof typeof P | string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -43,11 +52,119 @@ export const Html = ({ h, className, as: T = 'div' }: { h: string; className?: s
 
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
 
-export function Bar({ v, min, label }: { v: number; min?: number; label?: string }) {
+export function Bar({ v, min, label, tone }: { v: number; min?: number; label?: string; tone?: Level | 'neutro' }) {
   return (
     <div className="barra" role="img" aria-label={label ?? pct(v)}>
-      <i style={{ width: pct(Math.max(0, Math.min(1, v))) }} />
+      <i className={tone} style={{ width: pct(Math.max(0, Math.min(1, v))) }} />
       {min !== undefined && <u style={{ left: pct(min) }} />}
+    </div>
+  );
+}
+
+/** Cartão padrão: título, ligação opcional à direita e conteúdo. */
+export const Card = ({ t, link, children, className = '' }: { t?: ReactNode; link?: [string, string]; children: ReactNode; className?: string }) => (
+  <section className={'caixa stack ' + className}>
+    {t && (
+      <header className="caixa-t">
+        <h2>{t}</h2>
+        {link && <a href={'#' + link[1]}>{link[0]}</a>}
+      </header>
+    )}
+    {children}
+  </section>
+);
+
+/** Rótulo, valor e barra: a mesma linha em todas as telas. */
+export function Meter({ t, v, val, min, sub, href, tone }: { t: ReactNode; v: number; val?: ReactNode; min?: number; sub?: ReactNode; href?: string; tone?: Level | 'neutro' }) {
+  const body = (
+    <>
+      <span className="row sm">
+        <span className="grow">{t}</span>
+        {sub && <span className="dim num">{sub}</span>}
+        <b className="num">{val ?? pct(v)}</b>
+      </span>
+      <Bar v={v} min={min} tone={tone} label={`${pct(v)}`} />
+    </>
+  );
+  return href ? (
+    <a className="medidor" href={'#' + href}>
+      {body}
+    </a>
+  ) : (
+    <div className="medidor">{body}</div>
+  );
+}
+
+export const NIVEL: Record<Level, string> = { dominado: 'Dominado', consolidar: 'Em consolidação', reforcar: 'A reforçar', lendo: 'Em leitura', novo: 'Não estudado' };
+export const LevelTag = ({ l }: { l: Level }) => (
+  <span className="nivel">
+    <i className={l} />
+    {NIVEL[l]}
+  </span>
+);
+const SHOWN: Level[] = ['dominado', 'consolidar', 'reforcar'];
+/** Quanto do edital está dominado, em consolidação, a reforçar; o resto da barra é o que falta estudar. */
+export function MixBar({ mix }: { mix: Mix }) {
+  const label = [...SHOWN.map((k) => `${NIVEL[k]}: ${pct(mix[k])}`), `Não estudado: ${pct(mix.novo + mix.lendo)}`].join(', ');
+  return (
+    <div className="mix" role="img" aria-label={label} title={label}>
+      {SHOWN.map((k) => mix[k] > 0.002 && <i key={k} className={k} style={{ width: `${mix[k] * 100}%` }} />)}
+    </div>
+  );
+}
+export const MixKey = ({ mix }: { mix?: Mix }) => (
+  <p className="legenda">
+    {SHOWN.map((k) => (
+      <span className="nivel" key={k}>
+        <i className={k} />
+        {NIVEL[k]}
+        {mix && <b className="num">{pct(mix[k])}</b>}
+      </span>
+    ))}
+    <span className="nivel">
+      <i className="novo" />
+      Falta estudar
+      {mix && <b className="num">{pct(mix.novo + mix.lendo)}</b>}
+    </span>
+  </p>
+);
+
+/** Diferença em pontos percentuais entre dois períodos. */
+export const Delta = ({ d, children }: { d: number | null; children?: ReactNode }) => {
+  if (d === null) return null;
+  const p = Math.round(d * 100);
+  return (
+    <span className={'delta ' + (p > 0 ? 'sobe' : p < 0 ? 'cai' : '')}>
+      {p > 0 ? `+${p}` : p} {Math.abs(p) === 1 ? 'ponto' : 'pontos'} {children}
+    </span>
+  );
+};
+
+/** Abas das telas de questões: no celular, é por aqui que se chega a Simulados e ao Banco. */
+export const SubNav = ({ at }: { at: string }) => (
+  <nav className="sub" aria-label="Questões">
+    {[
+      ['/questoes', 'Treino'],
+      ['/simulados', 'Simulados'],
+      ['/banco', 'Banco'],
+      ['/importar', 'Importar'],
+    ].map(([h, t]) => (
+      <a key={h} href={'#' + h} aria-current={h === at ? 'page' : undefined}>
+        {t}
+      </a>
+    ))}
+  </nav>
+);
+
+/** Escolha entre poucas opções, sempre com a mesma aparência. */
+export function Chips<T extends string | number>({ v, set, items, label, small }: { v: T; set: (v: T) => void; items: [T, ReactNode][]; label: string; small?: boolean }) {
+  return (
+    <div className="chips" role="group" aria-label={label}>
+      {items.map(([k, t]) => (
+        <button key={k} className={'chip num' + (small ? ' sm' : '')} aria-pressed={v === k} onClick={() => set(k)}>
+          {t}
+        </button>
+      ))}
     </div>
   );
 }
@@ -71,10 +188,24 @@ export function Carimbo({ a, b, ref2, novo }: { a: string; b: string; ref2?: boo
   );
 }
 
+/** Selo de uma atividade que não é aula: tipo, ícone e minutos. */
+export const Cupom = ({ kind, t, min, s }: { kind: Kind; t: string; min: number; s?: string }) => (
+  <span className={`selo cupom ${s ? subjectOf(s).ink : 'verde'}`} aria-hidden="true">
+    <span className="disc">{t}</span>
+    <span className="fig">
+      <Icon n={KIND_ICON[kind]} />
+    </span>
+    <span className="val num">
+      {min}
+      <small> min</small>
+    </span>
+  </span>
+);
+
 export function Selo({ x, atual, novo }: { x: LessonState; atual?: boolean; novo?: boolean }) {
   const s = subjectOf(x.l.s);
   const st = x.d.st;
-  const label = st === 'feita' ? 'concluída' : st === 'reforco' ? 'precisa de reforço' : st === 'lendo' ? 'em andamento' : atual ? 'próxima aula' : 'ainda não feita';
+  const label = (st === 'feita' ? 'concluída' : st === 'reforco' ? 'precisa de reforço' : st === 'lendo' ? 'em andamento' : atual ? 'próxima aula' : 'ainda não feita') + (x.studied ? `, ${NIVEL[x.lvl].toLowerCase()}` : '');
   return (
     <a className={`selo ${s.ink}${atual ? ' atual' : ''}${st === 'feita' ? ' feito' : ''}`} href={`#/aula/${x.l.id}`} aria-label={`${x.l.t}, ${s.t}, ${x.l.m} minutos, ${label}`}>
       <span className="disc">{s.short}</span>
@@ -85,6 +216,7 @@ export function Selo({ x, atual, novo }: { x: LessonState; atual?: boolean; novo
       </span>
       {st === 'feita' && <Carimbo a={x.d.jump ? 'Já sei' : pct(x.m ?? x.d.score ?? 1)} b={x.d.t1 ? brShort(iso(new Date(x.d.t1))) : ''} novo={novo} />}
       {st === 'reforco' && <Carimbo a="Refazer" b={pct(x.d.score ?? 0)} ref2 />}
+      {x.studied && <i className={'pino ' + x.lvl} title={NIVEL[x.lvl]} />}
     </a>
   );
 }

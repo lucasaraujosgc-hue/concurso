@@ -55,6 +55,24 @@ export function headOf(line: string): string | null {
   return HEADS.find(([r]) => r.test(n))?.[1] ?? (OTHER.test(n.trim()) ? '' : null);
 }
 
+const BOARDS: [RegExp, string][] = [
+  [/cesgranrio/, 'ces'],
+  [/carlos chagas|concursosfcc|\bfcc\b/, 'fcc'],
+  [/cebraspe|cespe/, 'cebraspe'],
+  [/vunesp/, 'vunesp'],
+  [/getulio vargas|\bfgv\b/, 'fgv'],
+];
+/** Banca, ano e tipo de concurso, pelo nome do arquivo e pela capa da prova. */
+export function guessInfo(text: string): { b?: string; year?: number; fiscal: boolean } {
+  const t = norm(text);
+  const cover = t.slice(0, 6000);
+  const b = BOARDS.find(([r]) => r.test(cover))?.[1] ?? BOARDS.find(([r]) => r.test(t))?.[1];
+  const years = new Map<string, number>();
+  for (const [y] of cover.matchAll(/\b20[0-3]\d\b/g)) years.set(y, (years.get(y) ?? 0) + 1);
+  const year = Number([...years].sort((a, z) => z[1] - a[1] || Number(z[0]) - Number(a[0]))[0]?.[0]) || undefined;
+  return { b, year, fiscal: /auditor[ -]?(fiscal|do tesouro)|fiscal de (tributos|rendas)|agente fiscal|analista tributario|\bsefaz\b|receita (federal|estadual|municipal)|secretaria (da|de|municipal da|de estado da) fazenda/.test(cover) };
+}
+
 /** Estilos de alternativa, do mais comum nas bancas ao menos comum. */
 const STYLES: RegExp[] = [/^\(\s*([A-E])\s*\)\s*(.*)$/, /^([A-E])\s?\)\s*(.*)$/, /^\(?\s*([a-e])\s?\)\s*(.*)$/, /^([A-E])\s?[.\-–]\s+(.*)$/, /^([A-E])\s+(\S.*)$/];
 const CONTEXT = /^(textos?\b|leia|atencao|instruc|considere o (texto|seguinte texto)|as questoes|para responder|responda as questoes|o texto|read the|text\b)/;

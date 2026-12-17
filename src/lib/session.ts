@@ -1,8 +1,9 @@
 // Sessões de questões: treino (correção na hora) e prova (correção no fim).
 import { editalById, lessonById, subjectOf } from '../content';
 import type { Question } from '../content/types';
-import { answer, buildExam, dueErrors, finishLesson, finishReview, lessonQuestions, model, openErrors, pick, PASS } from './engine';
-import { put } from './store';
+import { answer, buildExam, dueErrors, finishLesson, finishReview, lessonQuestions, model, openErrors, pick, qDoc, subjOf, PASS } from './engine';
+import { grade, type Conf } from './learn';
+import { get, put } from './store';
 
 export type Kind = 'aula' | 'revisao' | 'treino' | 'erros' | 'livre' | 'etapa' | 'nivel' | 'prova';
 export interface Section {
@@ -22,10 +23,16 @@ export interface Session {
   ord: number[][];
   ans: (number | null)[];
   ok: boolean[];
+  /** confiança declarada em cada resposta */
+  conf: (Conf | null)[];
+  /** 1 = a questão já tinha sido respondida antes desta sessão */
+  rep: (0 | 1)[];
   cut: number[][];
   sec: number[];
   i: number;
   start: number;
+  /** última resposta ou mudança de questão */
+  at?: number;
   /** segundos; só em provas */
   limit?: number;
   used: number;
@@ -33,6 +40,8 @@ export interface Session {
   e?: string;
   u?: number;
   cards?: number;
+  /** simulado só com assuntos já estudados: não mede a prova inteira */
+  so?: 1;
   end?: number;
 }
 export interface SimDoc {
@@ -47,6 +56,11 @@ export interface SimDoc {
   ids: string[];
   ans: (number | null)[];
   secs: (Section & { ok: number })[];
+  /** a partir da versão 2 */
+  conf?: (Conf | null)[];
+  sec?: number[];
+  rep?: (0 | 1)[];
+  so?: 1;
   at?: number;
 }
 
@@ -58,6 +72,9 @@ export function loadSession(): Session | null {
     const s = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Session | null;
     if (!s || s.end) return null;
     const { qById } = model();
+    // sessão aberta antes da versão 2
+    s.conf ??= s.ids.map(() => null);
+    s.rep ??= s.ids.map(() => 0);
     return s.ids.every((id) => qById.has(id)) ? s : null;
   } catch {
     return null;
@@ -97,6 +114,8 @@ export function create(kind: Kind, arg: string, t: string, ids: string[], extra:
     ord: list.map((id) => shuffle(qById.get(id)!)),
     ans: list.map(() => null),
     ok: list.map(() => false),
+    conf: list.map(() => null),
+    rep: list.map((id) => (qDoc(id).h?.length ? 1 : 0)),
     cut: list.map(() => []),
     sec: list.map(() => 0),
     i: 0,
@@ -117,8 +136,8 @@ export function build(kind: Kind, arg: string, p: URLSearchParams): Session | st
   }
   if (kind === 'erros') {
     const due = dueErrors(m);
-    const ids = due.length ? due : openErrors(m).map(([k]) => k.slice(2));
-    return ids.length ? create(kind, arg, 'Caderno de erros', ids.slice(0, 20)) : 'Nenhuma questão no caderno de erros.';
+    const ids = due.length ? due : openErrors(m);
+    return ids.length ? create(kind, arg, 'Caderno de erros', ids.slice(0, Number(p.get('n')) || 20)) : 'Nenhuma questão no caderno de erros.';
   }
   if (kind === 'etapa') {
     const u = m.units[Number(arg) - 1];
@@ -154,19 +173,35 @@ export function build(kind: Kind, arg: string, p: URLSearchParams): Session | st
     const { ids, secs } = buildExam(e, n / total, p.has('so'), m);
     if (ids.length < 5) return 'Ainda há poucas questões para este recorte. Estude mais algumas aulas ou desligue o filtro.';
     const time = e.parts.reduce((a, x) => a + x.time, 0) || total * 3;
-    return create(kind, arg, `Simulado ${e.curto}`, ids, { e: e.id, secs, limit: Math.round((time * 60 * ids.length) / total) });
+    return create(kind, arg, `Simulado ${e.curto}`, ids, { e: e.id, secs, limit: Math.round((time * 60 * ids.length) / total), ...(p.has('so') ? { so: 1 as const } : {}) });
   }
   if (kind === 'livre') {
     const ids = (sessionStorage.getItem('tf.livre') ?? '').split(',').filter(Boolean);
     return ids.length ? create(kind, arg, 'Treino', ids) : 'Escolha as questões na tela Questões.';
   }
   const n = Number(p.get('n')) || 15;
+  // treino dirigido: uma aula (l), uma disciplina (s) ou os erros de um simulado (sim)
+  const l = p.get('l');
+  const s = p.get('s');
+  const sim = p.get('sim');
+  if (sim) {
+    const d = get<SimDoc>(`sim:${sim}`);
+    const ids = d?.ids.filter((id, i) => d.ans[i] !== 0 && m.qById.has(id)) ?? [];
+    return ids.length ? create('treino', arg, 'Erros do simulado', ids) : 'Este simulado não tem erros para refazer.';
+  }
+  if (l || s) {
+    const ids = pick(n, { filter: (q) => (l ? q.l === l : subjOf(q) === s) }, m);
+    return ids.length ? create('treino', arg, l ? (lessonById.get(l)?.t ?? 'Treino') : `Treino de ${subjectOf(s!).t}`, ids) : 'Ainda não há questões para este assunto.';
+  }
   let ids = pick(n, { studied: true }, m);
   if (ids.length < Math.min(8, n)) ids = [...ids, ...pick(n - ids.length, { avoid: new Set(ids) }, m)];
   return ids.length ? create('treino', arg, 'Treino inteligente', ids) : 'Nenhuma questão disponível.';
 }
 
 export const correct = (s: Session) => s.ans.filter((a) => a === 0).length;
+/** Aproveitamento descontada a sorte: é ele que carimba a aula e espaça a revisão. */
+export const solid = (s: Session) => grade(s.ans.map((a, i) => ({ ok: a === 0, c: s.conf[i] })));
+export const withCards = (s: Session, g: number) => (s.cards === undefined ? g : 0.4 * s.cards + 0.6 * g);
 
 /** Encerra: grava respostas (provas), agenda revisões e guarda o resultado. */
 export function finish(s: Session): string | null {
@@ -175,12 +210,13 @@ export function finish(s: Session): string | null {
   const right = correct(s);
   const score = s.ids.length ? right / s.ids.length : 0;
   if (!isExam(s.kind)) {
-    if (s.kind === 'aula') finishLesson(s.arg, score);
-    if (s.kind === 'revisao') finishReview(s.arg, s.cards === undefined ? score : 0.4 * s.cards + 0.6 * score, s.cards ?? null);
+    const g = solid(s);
+    if (s.kind === 'aula') finishLesson(s.arg, score, g);
+    if (s.kind === 'revisao') finishReview(s.arg, withCards(s, g), s.cards ?? null);
     return null;
   }
   s.ids.forEach((id, i) => {
-    if (s.ans[i] !== null) answer(id, s.ans[i] === 0, s.ans[i]!, s.sec[i]);
+    if (s.ans[i] !== null) answer(id, s.ans[i] === 0, s.ans[i]!, s.sec[i], s.conf[i]);
   });
   let k = 0;
   const secs = (s.secs ?? []).map((x) => {
@@ -188,7 +224,7 @@ export function finish(s: Session): string | null {
     k += x.n;
     return { ...x, ok };
   });
-  const doc: SimDoc = { kind: s.kind as SimDoc['kind'], t: s.t, e: s.e, u: s.u, start: s.start, end: s.end, used: s.used, score, ids: s.ids, ans: s.ans, secs };
+  const doc: SimDoc = { kind: s.kind as SimDoc['kind'], t: s.t, e: s.e, u: s.u, start: s.start, end: s.end, used: s.used, score, ids: s.ids, ans: s.ans, secs, conf: s.conf, sec: s.sec.map(Math.round), rep: s.rep, ...(s.so ? { so: 1 } : {}) };
   put(`sim:${s.id}`, doc);
   return s.id;
 }

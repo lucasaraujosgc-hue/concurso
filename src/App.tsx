@@ -1,10 +1,10 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
-import { Icon } from './components/ui';
+import { Icon, useMedia } from './components/ui';
 import { startSync } from './lib/api';
-import { settings } from './lib/engine';
+import { dueErrors, dueReviews, model, reported, settings } from './lib/engine';
 import { useRoute } from './lib/router';
 import { useVersion } from './lib/store';
-import Hoje from './views/Hoje';
+import Painel from './views/Painel';
 import Trilha from './views/Trilha';
 import Aula from './views/Aula';
 import Sessao from './views/Sessao';
@@ -17,49 +17,110 @@ const Edital = lazy(() => import('./views/Edital'));
 const Desempenho = lazy(() => import('./views/Desempenho'));
 const Anotacoes = lazy(() => import('./views/Anotacoes'));
 const Importar = lazy(() => import('./views/Importar'));
+const Banco = lazy(() => import('./views/Banco'));
 const Ajustes = lazy(() => import('./views/Ajustes'));
 const Busca = lazy(() => import('./views/Busca'));
 
-const NAV: [string, string, string, string[], string?][] = [
-  ['/', 'Hoje', 'hoje', ['']],
-  ['/trilha', 'Trilha', 'trilha', ['trilha']],
-  ['/questoes', 'Questões', 'questoes', ['questoes', 'importar']],
-  ['/simulados', 'Simulados', 'simulado', ['simulados', 'resultado']],
-  ['/revisao', 'Revisão', 'refaz', ['revisao', 'revisar'], 'so-largo'],
-  ['/edital', 'Edital', 'edital', ['edital'], 'so-largo'],
-  ['/desempenho', 'Desempenho', 'desempenho', ['desempenho'], 'so-largo'],
-  ['/anotacoes', 'Anotações', 'notas', ['anotacoes'], 'so-largo'],
-  ['/ajustes', 'Ajustes', 'ajustes', ['ajustes'], 'so-largo'],
-  ['/mais', 'Mais', 'mais', ['mais', 'revisao', 'revisar', 'edital', 'desempenho', 'anotacoes', 'ajustes', 'busca'], 'so-estreito'],
+interface Item {
+  h: string;
+  t: string;
+  i: string;
+  /** rotas que acendem este item */
+  m: string[];
+  /** no celular, vai para a tela Mais */
+  wide?: boolean;
+  /** no celular, o item também acende nestas */
+  small?: string[];
+}
+const NAV: Item[] = [
+  { h: '/', t: 'Painel', i: 'hoje', m: [''] },
+  { h: '/trilha', t: 'Trilha', i: 'trilha', m: ['trilha'] },
+  { h: '/revisao', t: 'Revisão', i: 'refaz', m: ['revisao', 'revisar'] },
+  { h: '/questoes', t: 'Questões', i: 'questoes', m: ['questoes', 'importar', 'banco'], small: ['simulados', 'resultado'] },
+  { h: '/simulados', t: 'Simulados', i: 'simulado', m: ['simulados', 'resultado'], wide: true },
+  { h: '/edital', t: 'Edital', i: 'edital', m: ['edital'], wide: true },
+  { h: '/desempenho', t: 'Desempenho', i: 'desempenho', m: ['desempenho'], wide: true },
+  { h: '/anotacoes', t: 'Anotações', i: 'notas', m: ['anotacoes'], wide: true },
+  { h: '/ajustes', t: 'Ajustes', i: 'ajustes', m: ['ajustes'], wide: true },
 ];
+const inBar = NAV.filter((x) => !x.wide).flatMap((x) => [...x.m, ...(x.small ?? [])]);
+const inMore = ['mais', 'busca', ...NAV.filter((x) => x.wide).flatMap((x) => x.m)].filter((r) => !inBar.includes(r));
+
+function Nav({ sec }: { sec: string }) {
+  const due = dueReviews(model()).length;
+  const narrow = useMedia('(max-width: 859px)');
+  return (
+    <nav className="rail" aria-label="Principal">
+      {NAV.map((x) => (
+        <a key={x.h} href={'#' + x.h} className={x.wide ? 'so-largo' : undefined} aria-current={x.m.includes(sec) || (narrow && x.small?.includes(sec)) ? 'page' : undefined}>
+          <span className="nav-i">
+            <Icon n={x.i} />
+            {x.h === '/revisao' && due > 0 && (
+              <b className="conta num" aria-label={`${due} para revisar`}>
+                {due > 99 ? '99+' : due}
+              </b>
+            )}
+          </span>
+          {x.t}
+        </a>
+      ))}
+      <a href="#/mais" className="so-estreito" aria-current={inMore.includes(sec) ? 'page' : undefined}>
+        <span className="nav-i">
+          <Icon n="mais" />
+        </span>
+        Mais
+      </a>
+    </nav>
+  );
+}
 
 function Mais() {
-  const items: [string, string, string, string][] = [
-    ['/revisao', 'refaz', 'Revisão', 'Aulas que voltam hoje e as já agendadas'],
-    ['/sessao/erros', 'erros', 'Caderno de erros', 'Refazer as questões que você errou'],
-    ['/edital', 'edital', 'Edital verticalizado', 'Itens de cada concurso e o que falta'],
-    ['/desempenho', 'desempenho', 'Desempenho', 'Acertos, horas e nota projetada'],
-    ['/anotacoes', 'notas', 'Anotações', 'Notas digitadas e escritas à mão'],
-    ['/busca', 'busca', 'Buscar no material', 'Procurar um termo em todas as aulas'],
-    ['/importar', 'importar', 'Importar prova', 'Trazer provas das bancas em PDF'],
-    ['/ajustes', 'ajustes', 'Ajustes', 'Concursos, data, horas, tema, senha e cópia de segurança'],
+  const m = model();
+  const er = dueErrors(m).length;
+  const bad = reported(m).length;
+  const groups: [string, [string, string, string, string][]][] = [
+    [
+      'Praticar',
+      [
+        ['/simulados', 'simulado', 'Simulados', 'No formato e no tempo da prova'],
+        ['/sessao/erros', 'erros', 'Caderno de erros', er ? `${er} ${er === 1 ? 'questão' : 'questões'} para hoje` : 'Nada vencido hoje'],
+        ['/banco', 'banco', 'Banco de questões', bad ? `${bad} com problema para rever` : 'Origem, banca, ano e conferência'],
+        ['/importar', 'importar', 'Importar prova', 'PDF da prova e do gabarito'],
+      ],
+    ],
+    [
+      'Acompanhar',
+      [
+        ['/edital', 'edital', 'Edital', 'O que falta estudar e dominar'],
+        ['/desempenho', 'desempenho', 'Desempenho', 'Relatórios e preparação'],
+      ],
+    ],
+    [
+      'Material e conta',
+      [
+        ['/anotacoes', 'notas', 'Anotações', 'Digitadas e à mão'],
+        ['/busca', 'busca', 'Buscar', 'Um termo em todas as aulas'],
+        ['/ajustes', 'ajustes', 'Ajustes', 'Data, horas, tema, senha e cópia'],
+      ],
+    ],
   ];
   return (
     <main className="main">
       <h1 style={{ marginBottom: 16 }}>Mais</h1>
-      <div className="form">
-        {items.map(([h, i, t, d]) => (
-          <a className="ln" key={h} href={'#' + h}>
-            <span style={{ width: 26, height: 26 }}>
-              <Icon n={i} />
-            </span>
-            <span className="grow">
-              <b>{t}</b>
-              <span className="dim sm">{d}</span>
-            </span>
-          </a>
-        ))}
-      </div>
+      {groups.map(([g, items]) => (
+        <section key={g} className="bloco" style={{ marginBottom: 20 }}>
+          <h2>{g}</h2>
+          <div className="mais-g">
+            {items.map(([h, i, t, d]) => (
+              <a key={h} href={'#' + h}>
+                <Icon n={i} />
+                <b>{t}</b>
+                <span className="dim sm">{d}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
     </main>
   );
 }
@@ -95,7 +156,7 @@ export default function App() {
   let full = false;
   switch (sec) {
     case '':
-      page = <Hoje />;
+      page = <Painel />;
       break;
     case 'trilha':
       page = <Trilha />;
@@ -127,13 +188,16 @@ export default function App() {
       page = <Edital key={id} id={parts[1]} />;
       break;
     case 'desempenho':
-      page = <Desempenho />;
+      page = <Desempenho key={params.get('ver') ?? ''} ver={params.get('ver') ?? ''} />;
       break;
     case 'anotacoes':
       page = <Anotacoes />;
       break;
     case 'importar':
       page = <Importar />;
+      break;
+    case 'banco':
+      page = <Banco key={id} id={id} />;
       break;
     case 'ajustes':
       page = <Ajustes />;
@@ -147,22 +211,13 @@ export default function App() {
     default:
       page = (
         <div className="vazio">
-          Página não encontrada. <a href="#/">Ir para Hoje</a>
+          Página não encontrada. <a href="#/">Ir para o Painel</a>
         </div>
       );
   }
   return (
     <div className={'app' + (full ? '' : ' com-rail')}>
-      {!full && (
-        <nav className="rail" aria-label="Principal">
-          {NAV.map(([h, t, i, m, c]) => (
-            <a key={h} href={'#' + h} className={c} aria-current={m.includes(sec) ? 'page' : undefined}>
-              <Icon n={i} />
-              {t}
-            </a>
-          ))}
-        </nav>
-      )}
+      {!full && <Nav sec={sec} />}
       <Suspense fallback={<div className="vazio">Abrindo…</div>}>{page}</Suspense>
       {msg && (
         <div className="toast" role="status">

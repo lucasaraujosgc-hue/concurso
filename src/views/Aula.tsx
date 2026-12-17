@@ -50,7 +50,7 @@ export default function Aula({ id, bloco }: { id: string; bloco: string | null }
   const rolo = useRef<HTMLDivElement>(null);
   const side = useRef<HTMLDivElement>(null);
   const m = model();
-  useClock(l?.id);
+  useClock('a', () => ({ lesson: l?.id, s: l?.s }));
 
   useEffect(() => {
     if (!l) return;
@@ -149,8 +149,8 @@ export default function Aula({ id, bloco }: { id: string; bloco: string | null }
               <h2>{d.st === 'reforco' ? 'Reforço' : 'Fechar a aula'}</h2>
               <p className="dim">
                 {d.st === 'reforco'
-                  ? 'Releia os trechos que você errou e tente de novo. Com 70% de acertos, a aula é carimbada.'
-                  : `Responda ${qn} questões. Com 70% de acertos a aula é carimbada e entra na revisão; abaixo disso, ela volta amanhã como reforço.`}
+                  ? 'Releia os trechos que você errou e tente de novo. Com 70% de acertos, sem contar a sorte, a aula é carimbada.'
+                  : `Responda ${qn} questões e diga se foi chute, dúvida ou certeza. Com 70% de acertos, sem contar a sorte, a aula é carimbada e entra na revisão; abaixo disso, ela volta amanhã como reforço.`}
               </p>
               <div className="row wrap">
                 <a className="btn p" href={`#/sessao/aula/${id}`}>

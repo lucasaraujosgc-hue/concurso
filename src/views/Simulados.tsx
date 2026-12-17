@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { bancaName } from '../content';
-import { Bar, Cab, pct } from '../components/ui';
-import { br, hm, iso } from '../lib/dates';
-import { examList, model } from '../lib/engine';
+import { Chart } from '../components/charts';
+import { Bar, Cab, Card, Chips, SubNav, pct } from '../components/ui';
+import { br, brShort, hm, iso } from '../lib/dates';
+import { examList, model, pick } from '../lib/engine';
 import { go } from '../lib/router';
 import type { SimDoc } from '../lib/session';
 import { list, useVersion } from '../lib/store';
@@ -19,48 +20,70 @@ export default function Simulados() {
   const size = Math.min(n || total, total);
   const time = e ? (e.parts.reduce((a, p) => a + p.time, 0) || total * 3) * (size / (total || 1)) : 0;
   const past = list<SimDoc>('sim:').sort((a, b) => b[1].end - a[1].end);
+  const line = past.filter(([, d]) => d.kind === 'prova' && d.e === e?.id).reverse().slice(-12);
+  const fresh = pick(400, { unseen: true, lessons: e ? [...new Set(e.subjects.flatMap((s) => s.topics.flatMap((t) => t.l)))] : undefined }, m).length;
   return (
     <main className="main">
+      <SubNav at="/simulados" />
       <Cab t="Simulados">Prova cronometrada, sem correção no meio, na proporção de questões e nos mínimos do edital. A nota sai no fim, por disciplina.</Cab>
-      <div className="dois">
+      <div className="dois solto">
         <section className="caixa stack">
           <h2>Novo simulado</h2>
-          <div className="chips" role="group" aria-label="Concurso">
-            {exams.map((x) => (
-              <button key={x.id} className="chip" aria-pressed={x.id === e.id} onClick={() => setId(x.id)}>
-                {x.curto}
-              </button>
-            ))}
-          </div>
+          <Chips label="Concurso" v={e?.id ?? ''} set={setId} items={exams.map((x) => [x.id, x.curto])} />
           {e && (
             <>
               <p className="sm dim">
                 Modelo: {e.base} Banca: {bancaName(e.banca)}.
               </p>
-              <div className="chips" role="group" aria-label="Tamanho">
-                {[30, 60, 0].map((x) => (
-                  <button key={x} className="chip num" aria-pressed={n === x} onClick={() => setN(x)}>
-                    {x ? `${x} questões` : `Completo (${total})`}
-                  </button>
-                ))}
-              </div>
+              <Chips
+                label="Tamanho"
+                v={n}
+                set={setN}
+                items={[
+                  [30, '30 questões'],
+                  [60, '60 questões'],
+                  [0, `Completo (${total})`],
+                ]}
+              />
               <label className="check">
                 <input type="checkbox" checked={so} onChange={(ev) => setSo(ev.target.checked)} />
-                Só assuntos que já estudei
+                <span>
+                  Só assuntos que já estudei
+                  <span className="dim sm" style={{ display: 'block' }}>
+                    Bom para treinar tempo. Não entra no indicador de preparação.
+                  </span>
+                </span>
               </label>
               <button className="btn p" onClick={() => go(`/sessao/prova/${e.id}?n=${size}${so ? '&so=1' : ''}&novo=${Date.now().toString(36)}`)}>
                 Começar: {size} questões em {hm(time)}
               </button>
+              <p className="sm dim">{fresh >= size ? `Há ${fresh} questões inéditas para este edital, e elas vêm primeiro.` : `Restam ${fresh} questões inéditas para este edital: parte da prova vai repetir. Importe provas para medir melhor.`}</p>
             </>
           )}
         </section>
-        <section className="caixa stack">
-          <h2>Teste de nivelamento</h2>
-          <p className="dim">Três questões por disciplina, para medir o ponto de partida. O resultado calibra o treino e mostra quais aulas você pode marcar como já sabidas.</p>
-          <a className="btn" href="#/sessao/nivel">
-            Fazer o nivelamento
-          </a>
-        </section>
+        <div className="col">
+          {line.length >= 2 && (
+            <Card t={`Evolução: ${e!.curto}`}>
+              <Chart
+                kind="line"
+                max={1}
+                h={170}
+                table={false}
+                label="Nota em cada simulado"
+                fmt={pct}
+                hint="Toque em um simulado para ver a nota."
+                series={[{ t: 'Nota', v: line.map(([, d]) => d.score) }]}
+                data={line.map(([k, d]) => ({ k, x: brShort(iso(new Date(d.end))), tip: `${br(iso(new Date(d.end)))}: ${pct(d.score)} em ${d.ids.length} questões${d.so ? ', só assuntos estudados' : ''}` }))}
+              />
+            </Card>
+          )}
+          <Card t="Teste de nivelamento">
+            <p className="dim">Três questões por disciplina, para medir o ponto de partida. O resultado calibra o treino e mostra quais aulas você pode marcar como já sabidas.</p>
+            <a className="btn" href="#/sessao/nivel">
+              Fazer o nivelamento
+            </a>
+          </Card>
+        </div>
       </div>
       <h2 style={{ margin: '28px 0 12px' }}>Resultados</h2>
       {past.length ? (
@@ -73,7 +96,7 @@ export default function Simulados() {
                   {br(iso(new Date(d.end)))}, {d.ids.length} questões em {hm(d.used / 60)}
                 </span>
               </span>
-              <span style={{ width: 120 }}>
+              <span className="so-tab" style={{ width: 120 }}>
                 <Bar v={d.score} />
               </span>
               <b className="num" style={{ width: 52, textAlign: 'right' }}>

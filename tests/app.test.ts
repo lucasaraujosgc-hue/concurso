@@ -1,0 +1,281 @@
+// O app inteiro sem a tela: material e editais de verdade, banco do aparelho em memória e relógio controlado.
+import test, { after, before, mock } from 'node:test';
+import assert from 'node:assert/strict';
+import { boot, rows } from './app';
+import type { Session } from '../src/lib/session';
+import type { Conf } from '../src/lib/learn';
+
+let A: Awaited<ReturnType<typeof boot>>;
+const DAY = 864e5;
+const START = new Date(2027, 0, 4, 19).getTime(); // segunda-feira
+let now = START;
+const go = (days: number) => {
+  mock.timers.setTime((now += days * DAY));
+  A.store.checkDay();
+};
+before(async () => {
+  A = await boot();
+  mock.timers.enable({ apis: ['Date'], now });
+});
+after(async () => {
+  mock.timers.reset();
+  await A.close();
+});
+/** começa do zero, na segunda-feira, com a agenda padrão */
+async function fresh(p: object = {}) {
+  await A.store.wipe();
+  localStorage.clear();
+  mock.timers.setTime((now = START));
+  A.store.checkDay();
+  A.engine.saveSettings({ ready: true, date: '2027-05-30', ...p });
+}
+const P = (o: Record<string, unknown> = {}) => new URLSearchParams(Object.entries(o).map(([k, v]) => [k, String(v)]));
+const made = (s: Session | string): Session => {
+  assert.equal(typeof s, 'object', String(s));
+  return s as Session;
+};
+/** responde a sessão inteira: `f` diz se acertou e com que confiança */
+function play(x: Session | string, f: (i: number, id: string) => [boolean, Conf | null]) {
+  const s = made(x);
+  s.ids.forEach((id, i) => {
+    const [ok, c] = f(i, id);
+    s.ans[i] = ok ? 0 : 1;
+    s.conf[i] = c;
+    s.sec[i] = 60;
+    if (!A.session.isExam(s.kind)) A.engine.answer(id, ok, s.ans[i]!, 60, c);
+  });
+  return { s, sim: A.session.finish(s) };
+}
+const all = (ok: boolean, c: Conf | null) => (): [boolean, Conf | null] => [ok, c];
+const lesson = (id: string, f: Parameters<typeof play>[1] = all(true, 2)) => play(A.session.build('aula', id, P()), f);
+const state = (id: string) => A.engine.model().by.get(id)!;
+/** a primeira aula da trilha com questões bastantes para provar domínio */
+const pickLesson = () => A.engine.model().order.find((x) => x.w1 > 0 && x.avail >= 6)!.l.id;
+
+test('primeiro dia: plano começa pela trilha, sem alarme e sem número inventado', async () => {
+  await fresh();
+  const g = A.engine.guide();
+  assert.equal(g.items[0].kind, 'aula');
+  assert.ok(g.items.some((i) => i.kind === 'nivel'));
+  assert.deepEqual(A.coach.alerts(), []);
+  assert.equal(A.coach.resume(null), null);
+  const r = A.engine.ready(A.engine.model().exams[0]);
+  assert.equal(r.trust, 'baixa');
+  assert.ok(Math.abs(r.v - 0.2) < 0.001, 'sem estudo, só o acaso');
+  const c = A.engine.examState(A.engine.model().exams[0]).all;
+  assert.deepEqual([c.cover, c.dom, c.m], [0, 0, null]);
+});
+
+test('aula: estudar não é dominar; domínio exige outro dia', async () => {
+  await fresh();
+  const id = pickLesson();
+  const e = A.engine.model().exams[0];
+  lesson(id);
+  assert.equal(state(id).lvl, 'consolidar');
+  assert.ok(A.engine.examState(e).all.cover > 0 && A.engine.examState(e).all.dom === 0);
+  go(1);
+  assert.equal(A.engine.dueReviews()[0].l.id, id);
+  play(A.session.build('revisao', id, P({ c: 1 })), all(true, 2));
+  const x = state(id);
+  assert.equal(x.lvl, 'dominado');
+  assert.ok(x.d.iv! >= 4 && x.due! > A.dates.addDays(A.dates.today(), 3));
+  assert.ok(A.engine.examState(e).all.dom > 0);
+  go(120);
+  assert.ok(state(id).m! < x.m! && state(id).lvl !== 'dominado', 'sem rever, o domínio cai');
+});
+
+test('aula fechada no chute não carimba: vai para reforço e as questões voltam', async () => {
+  await fresh();
+  const id = pickLesson();
+  const { s } = lesson(id, all(true, 0));
+  assert.equal(state(id).lvl, 'reforcar');
+  assert.equal(A.engine.openErrors().length, s.ids.length);
+  assert.equal(A.engine.dueErrors().length, 0);
+  go(3);
+  assert.equal(A.engine.dueErrors().length, s.ids.length);
+  const g = A.engine.guide();
+  assert.equal(g.items[0].kind, 'reforco');
+  assert.ok(A.coach.recommend().some((r) => r.href.includes(id)));
+});
+
+test('caderno de erros: assunto não estudado espera a aula; duas certezas tiram a questão', async () => {
+  await fresh();
+  const id = pickLesson();
+  const q = A.engine.model().byLesson.get(id)![0].id;
+  A.engine.answer(q, false, 1, 40, 2);
+  go(1);
+  assert.deepEqual([A.engine.dueErrors(), A.engine.waitingErrors()], [[], [q]]);
+  lesson(id, (_, k) => [k !== q, 2]);
+  go(1);
+  assert.deepEqual(A.engine.dueErrors(), [q]);
+  A.engine.answer(q, true, 0, 40, 2);
+  go(1);
+  A.engine.answer(q, true, 0, 40, 2);
+  assert.equal(A.engine.openErrors().length, 1, 'acertar antes da data não adianta a saída');
+  go(3);
+  A.engine.answer(q, true, 0, 40, 2);
+  assert.equal(A.engine.openErrors().length, 0);
+});
+
+test('questão com problema sai do treino e das contas, e pode voltar', async () => {
+  await fresh();
+  const id = pickLesson();
+  const q = A.engine.model().byLesson.get(id)![0].id;
+  A.engine.answer(q, false, 1, 40, 1);
+  const n = A.engine.model().questions.length;
+  A.engine.report(q, 'gabarito');
+  assert.equal(A.engine.model().questions.length, n - 1);
+  assert.deepEqual([A.engine.hits().length, A.engine.reported().length, A.engine.waitingErrors().length], [0, 1, 0]);
+  assert.ok(!made(A.session.build('treino', 'x', P({ n: 50, l: id }))).ids.includes(q));
+  A.engine.report(q, '');
+  assert.deepEqual([A.engine.model().questions.length, A.engine.hits().length], [n, 1]);
+});
+
+test('simulado: guarda confiança e inéditas, refaz os erros e só conta na preparação se medir a prova inteira', async () => {
+  await fresh();
+  const e = A.engine.model().exams[0];
+  const before = A.engine.ready(e).v;
+  const { s, sim } = play(A.session.build('prova', e.id, P({ n: 40 })), (i) => [i % 2 === 0, i % 4 === 0 ? 0 : 2]);
+  const doc = A.store.get(`sim:${sim}`);
+  assert.equal(doc.conf.length, s.ids.length);
+  assert.ok(doc.rep.every((x: number) => x === 0));
+  assert.ok(A.engine.ready(e).v > before && A.engine.ready(e).bySims !== null);
+  const again = made(A.session.build('treino', 'x', P({ sim })));
+  assert.deepEqual(new Set(again.ids), new Set(s.ids.filter((_, i) => i % 2)));
+  assert.ok(again.rep.every((x) => x === 1));
+  A.store.put(`sim:${sim}`, { ...doc, so: 1 });
+  assert.equal(A.engine.ready(e).bySims, null);
+});
+
+test('marcar no edital conta como estudado, não como dominado', async () => {
+  await fresh();
+  const e = A.engine.model().exams[0];
+  const d = e.subjects[0];
+  A.store.put(A.engine.topicKey(e.id, d.t, d.topics[0].t), { ok: 1 });
+  const c = A.engine.examState(e).all;
+  assert.ok(c.cover > 0 && c.dom === 0);
+});
+
+test('seguindo o plano por dois meses, nada se acumula e o edital anda', async () => {
+  await fresh();
+  const E = A.engine;
+  const real = Math.random;
+  let seed = 11;
+  Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const who = (i: number): [boolean, Conf] => (Math.random() < 0.72 ? [true, i % 3 ? 2 : 1] : [Math.random() < 0.2, 0]);
+  let late = 0;
+  let errors = 0;
+  for (let d = 0; d < 60; d++) {
+    const goal = E.settings().week[new Date(now).getDay()];
+    if (goal) {
+      const g = E.guide();
+      const min = g.items.filter((i) => i.kind !== 'nivel').reduce((a, i) => a + i.min, 0);
+      assert.ok(min <= goal * 1.15, `dia ${d}: plano de ${min} min para meta de ${goal}`);
+      for (const i of g.items) {
+        if (i.kind === 'nivel') continue;
+        E.count({ sec: i.min * 60, [{ aula: 'a', reforco: 'a', revisao: 'r', erros: 't', treino: 't', simulado: 'p', etapa: 'p' }[i.kind]]: i.min * 60 });
+        if (i.part) A.store.patch(`les:${i.id}`, { st: 'lendo', pos: Math.min(0.95, (E.lesDoc(i.id).pos ?? 0) + 0.5) });
+        else if (i.kind === 'aula' || i.kind === 'reforco') lesson(i.id, who);
+        else if (i.kind === 'revisao') play(A.session.build('revisao', i.id, P({ c: 0.85 })), who);
+        else if (i.kind === 'etapa') play(A.session.build('etapa', i.id, P()), who);
+        else if (i.kind === 'simulado') play(A.session.build('prova', E.settings().exams[0], P({ n: 30 })), who);
+        else play(A.session.build(i.kind, 'x', P({ n: i.n })), who);
+      }
+    }
+    go(1);
+    late = Math.max(late, E.dueReviews().filter((x) => x.late).length);
+    errors = Math.max(errors, E.dueErrors().length);
+  }
+  Math.random = real;
+  const c = E.examState(E.model().exams[0]).all;
+  assert.ok(late <= 12, `até ${late} revisões atrasadas`);
+  assert.ok(errors <= 60, `até ${errors} erros vencidos`);
+  // quem acerta 72% estudou um terço do edital, mas quase nada está dominado
+  assert.ok(c.cover > 0.3 && c.dom < 0.1, `estudado ${c.cover}, dominado ${c.dom}`);
+  assert.ok(E.sims().length >= 4);
+  assert.equal(E.routine().kept, E.routine().planned);
+  assert.ok(E.streak() >= 50, 'domingo de folga não quebra a sequência');
+
+  // doze dias parado: o sistema avisa, traz o mais urgente e reparte o resto
+  go(12);
+  const due = E.dueReviews().length;
+  assert.ok(due > 8);
+  const al = A.coach.alerts();
+  assert.ok(al.some((a) => a.id === 'revisoes') && al.some((a) => a.id === 'parado'));
+  assert.ok(al.length <= 3);
+  const g = E.guide();
+  assert.ok(g.mix.r > 0.5 && g.later.reviews > 0 && ['reforco', 'revisao'].includes(g.items[0].kind));
+  const out = E.spreadBacklog();
+  assert.ok(out.moved > 0);
+  const load = new Map<string, number>();
+  for (const x of E.model().order) if (x.done && x.due) load.set(x.due, (load.get(x.due) ?? 0) + 1);
+  for (const [day, n] of load) if (E.settings().week[A.dates.parse(day).getDay()] === 120 && day > A.dates.today()) assert.ok(n <= 8, `${n} revisões em ${day}`);
+  assert.ok(E.dueReviews().length <= 6);
+});
+
+test('data da prova vencida: avisa e não encurta as revisões', async () => {
+  await fresh({ date: '2027-01-03' });
+  const id = pickLesson();
+  lesson(id);
+  go(1);
+  play(A.session.build('revisao', id, P({ c: 1 })), all(true, 2));
+  assert.ok(A.dates.diffDays(A.dates.today(), state(id).due!) >= 3);
+  assert.ok(A.coach.alerts().some((a) => a.id === 'data'));
+  assert.equal(A.engine.guide().phase, 'base');
+});
+
+test('abrir com dados da versão anterior: converte, regrava e não perde registro', async () => {
+  await fresh();
+  const id = pickLesson();
+  const q = A.engine.model().byLesson.get(id)![0].id;
+  const t = now - 5 * DAY;
+  await A.store.wipe();
+  const old: [string, any][] = [
+    ['settings', { exams: ['rfb', 'sefaz-ba'], date: '2027-06-20', week: [60, 60, 60, 60, 60, 60, 60], theme: 'sepia', size: 540, penWrites: false, ready: true, at: 1 }],
+    [`les:${id}`, { st: 'feita', step: 2, score: 0.83, t0: t, t1: t, due: '2027-01-05', rv: [[t, 0.9]], sec: 3000, at: t }],
+    [`q:${q}`, { h: [[t, 0, 2, 50], [t + DAY, 1, 0, 30]], due: '2027-01-04', sk: 1, why: 'conta', flag: 1, at: t }],
+    ['day:2027-01-02:velho', { sec: 3600, q: 12, ok: 9, les: 1, at: t }],
+    ['sim:abc', { kind: 'prova', t: 'Simulado', e: 'rfb', start: t, end: t, used: 900, score: 0.6, ids: [q], ans: [0], secs: [], at: t }],
+    ['ink:' + id, { w: 800, s: [] }],
+    ['note:' + id, { t: 'minha nota', at: t }],
+    ['bank:x1', { t: 'Prova antiga', b: 'cesgranrio', year: 2018, qs: [{ n: 1, q: 'Enunciado antigo de prova importada', a: ['a', 'b', 'c', 'd', 'e'], c: 2, l: id }], at: t }],
+  ];
+  for (const [k, v] of old) rows.set(k, { k, v });
+  await A.store.loadStore();
+  const x = state(id);
+  assert.deepEqual([x.d.iv, x.d.due, x.d.score, x.d.sec, x.studied], [7, '2027-01-05', 0.83, 3000, true]);
+  assert.deepEqual([A.engine.qDoc(q).f, A.engine.qDoc(q).n, A.engine.qDoc(q).flag], [[t, 0], 2, 1]);
+  assert.equal(A.engine.settings().theme, 'sepia');
+  assert.equal(A.engine.sims().length, 1);
+  assert.equal(A.engine.timeBySubject().total, 3000, 'tempo antigo por aula continua valendo');
+  const b = A.bank.bankQuestions()[0];
+  assert.deepEqual([b.o, b.v, b.a[0]], ['importada', 'pendente', 'c']);
+  assert.equal(rows.size, old.length);
+  assert.equal(rows.get(`les:${id}`)!.v.iv, 7, 'o formato novo foi gravado no aparelho');
+  for (const [k, v] of old) for (const f of Object.keys(v)) assert.deepEqual(rows.get(k)!.v[f], v[f], `${k}.${f}`);
+});
+
+test('cópia antiga e servidor antigo também são convertidos; exportar e restaurar devolve tudo', async () => {
+  await fresh();
+  const id = pickLesson();
+  await A.store.importAll({ app: 'trilha-fiscal', v: 1, docs: [{ k: `les:${id}`, v: { st: 'feita', step: 4, t1: now, due: '2027-02-01', at: 5 } }] });
+  assert.equal(state(id).d.iv, 30);
+  await A.store.applySync([], [{ k: 'q:nova', v: { h: [[now, 1, 0, 9]], at: 9 } }]);
+  assert.deepEqual(A.store.get('q:nova').f, [now, 1]);
+  const copy = JSON.parse(JSON.stringify(await A.store.exportAll()));
+  assert.equal(copy.v, 2);
+  await A.store.wipe();
+  assert.equal(await A.store.importAll(copy), copy.docs.length);
+  assert.equal(state(id).d.iv, 30);
+});
+
+test('revisão interrompida volta de onde parou e não mexe no contador da sincronização', async () => {
+  await fresh();
+  A.store.setRev(378);
+  const id = pickLesson();
+  A.coach.saveReview({ id, i: 2, pts: 1.5, at: now });
+  assert.equal(A.store.getRev(), 378);
+  assert.match(A.coach.resume(null)!.sub, /flashcard 3/);
+  A.coach.saveReview(null);
+  assert.deepEqual([A.store.getRev(), A.coach.resume(null)], [378, null]);
+});

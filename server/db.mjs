@@ -1,6 +1,6 @@
 // Banco SQLite embutido no Node (node:sqlite): nada para instalar.
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { mergeDoc } from '../shared/merge.mjs';
 
@@ -20,6 +20,22 @@ const getKv = db.prepare('SELECT v FROM kv WHERE k = ?');
 const setKv = db.prepare('INSERT INTO kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v');
 export const kvGet = (k) => getKv.get(k)?.v ?? null;
 export const kvSet = (k, v) => setKv.run(k, String(v));
+
+// Antes da primeira gravação de uma versão com formato novo, guarda uma cópia do banco como estava.
+const SCHEMA = 2;
+if (Number(kvGet('schema') ?? 1) < SCHEMA) {
+  try {
+    if (db.prepare('SELECT COUNT(*) AS n FROM docs').get().n > 0) {
+      const copy = join(DATA_DIR, `trilha-antes-do-formato-${SCHEMA}.db`);
+      if (!existsSync(copy)) db.prepare('VACUUM INTO ?').run(copy);
+      console.log(`Cópia de segurança do banco em ${copy}`);
+    }
+    kvSet('schema', SCHEMA);
+  } catch (e) {
+    // o formato novo só acrescenta campos: sem espaço para a cópia, o servidor segue e tenta de novo na próxima vez
+    console.error('Não foi possível guardar a cópia do banco:', e.message);
+  }
+}
 
 const getDoc = db.prepare('SELECT v FROM docs WHERE k = ?');
 const putDoc = db.prepare('INSERT INTO docs (k, v, rev) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, rev = excluded.rev');

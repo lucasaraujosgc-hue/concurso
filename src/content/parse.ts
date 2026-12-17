@@ -110,21 +110,30 @@ export function rich(lines: string[], err: (m: string) => void = () => {}): stri
 
 const CALLOUT: Record<string, BlockType> = { '!! ': 'trap', '=> ': 'tip', '§§ ': 'law' };
 
+/** Texto corrigido depois de publicado: mantém o id antigo do bloco, e a tinta que já estava nele não sai do lugar. */
+const KEEP = /^\[id: ([\w-]+)\]\s*$/;
+
 export function parseBody(lines: string[], err: (m: string) => void): Block[] {
   const blocks: Block[] = [];
   const seen = new Map<string, number>();
+  let keep = '';
   const push = (t: BlockType, html: string) => {
-    const base = hash(t + html);
+    const base = keep || hash(t + html);
+    keep = '';
     const n = seen.get(base) ?? 0;
     seen.set(base, n + 1);
-    blocks.push({ id: n ? `${base}-${n}` : base, t, html });
+    // fórmulas compridas podem quebrar dentro da tabela; entra depois do id, para as anotações não saírem do lugar
+    blocks.push({ id: n ? `${base}-${n}` : base, t, html: t === 'table' ? html.replace(/·|\)\//g, '$&<wbr>') : html });
   };
   const special = (l: string) =>
-    !l.trim() || /^#{2,3} /.test(l) || isRow(l) || /^\s*- /.test(l) || /^\d+\. /.test(l) || l.slice(0, 3) in CALLOUT || l.startsWith('```') || l.startsWith('$$ ') || l.startsWith('> ');
+    !l.trim() || KEEP.test(l) || /^#{2,3} /.test(l) || isRow(l) || /^\s*- /.test(l) || /^\d+\. /.test(l) || l.slice(0, 3) in CALLOUT || l.startsWith('```') || l.startsWith('$$ ') || l.startsWith('> ');
   let i = 0;
   while (i < lines.length) {
     const l = lines[i];
     if (!l.trim()) {
+      i++;
+    } else if (KEEP.test(l)) {
+      keep = KEEP.exec(l)![1];
       i++;
     } else if (/^### /.test(l)) {
       push('h3', inline(l.slice(4), err));

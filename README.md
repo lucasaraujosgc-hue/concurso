@@ -2,13 +2,29 @@
 
 Sistema de estudo para concursos de **auditor fiscal**: SEFAZ-BA (Cesgranrio), Receita Federal (FGV) e municipal. Funciona no navegador e instalado no tablet (PWA), com ou sem internet, e guarda tudo na sua VPS.
 
-- **Guia de hoje**: revisões vencidas, reforços, caderno de erros e a próxima aula, dentro dos minutos que você tem no dia.
-- **Trilha**: as aulas em ordem, misturando disciplinas e priorizando o que vale mais nos concursos escolhidos. A aula é carimbada com 70% de acertos nas questões; abaixo disso, volta no dia seguinte como reforço.
+- **Painel**: a próxima atividade, o plano do dia dentro dos seus minutos, metas, pendências, quanto do edital você estudou e quanto domina, onde está o maior ganho e como seu desempenho evolui. Retoma a última aula, revisão ou sessão de onde parou.
+- **Trilha**: as aulas em ordem, misturando disciplinas e priorizando o que vale mais nos concursos escolhidos. A aula é carimbada com 70% de acertos, descontada a sorte; abaixo disso, volta no dia seguinte como reforço.
 - **Aulas** com o material completo dentro do sistema. A S Pen escreve direto sobre o texto (o dedo continua rolando a página), com caneta, marca-texto e borracha, caderno pautado ao lado e notas digitadas.
-- **Revisão espaçada**: 1, 3, 7, 15, 30 e 60 dias, mais rápida onde você acerta e mais lenta onde erra.
-- **Questões**: treino inteligente, caderno de erros (cada erro volta até três acertos seguidos), filtros e importação de provas em PDF.
-- **Simulados** cronometrados na proporção e com os mínimos de cada edital, avaliação ao fim de cada etapa e teste de nivelamento.
-- **Edital verticalizado** e **Desempenho**, com nota projetada por concurso.
+- **Revisão espaçada** com intervalo próprio para cada aula: cresce quando você lembra, encolhe quando hesita e recomeça quando esquece. A agenda tem limite por dia, para nada acumular.
+- **Questões** com confiança declarada (chute, dúvida ou certeza), treino inteligente, caderno de erros, filtros por origem, banca e situação, e importação de provas em PDF.
+- **Simulados** cronometrados na proporção e com os mínimos de cada edital, com leitura do resultado e próximos passos, avaliação ao fim de cada etapa e teste de nivelamento.
+- **Edital** com duas contas separadas, estudado e dominado, e a lista dos assuntos por pontos a ganhar.
+- **Desempenho**: indicador de preparação com faixa e limites declarados, relatórios por disciplina, assunto, banca e origem (inéditas separadas das repetidas), padrões de erro e relação entre confiança e acerto.
+- **Banco de questões**: de onde vem cada uma, banca, ano e situação (gabarito oficial, conferida, a conferir, autoral), com conferência das importadas e retirada das que têm problema.
+
+## Como o sistema decide
+
+| Conta | Regra |
+|---|---|
+| **Estudado** | Aula lida e fechada com questões, ou item marcado por você no edital |
+| **Dominado** | Domínio de 80% ou mais, em quatro questões diferentes e em dois dias diferentes |
+| **Domínio** | Média das questões diferentes, pesando dificuldade, confiança e data. Repetir a mesma questão logo em seguida quase não conta; acerto no chute vale um quarto; assunto com revisão vencida perde domínio aos poucos |
+| **Revisão** | 1 dia, depois de 3 a 6, e daí em diante o intervalo se multiplica conforme a sua facilidade naquele assunto |
+| **Caderno de erros** | A questão volta em 1, 4 e 10 dias e sai com dois acertos marcados como certeza, ou três no total. Erro de assunto ainda não estudado espera a aula |
+| **Plano do dia** | Reparte os minutos entre teoria, revisão, questões e simulado conforme o prazo até a prova, o peso dos assuntos, o que está vencido e o que a última semana teve de menos. Se não dá para ver tudo, as aulas que mais pesam passam na frente da ordem da trilha |
+| **Preparação** | Domínio de cada assunto pelo peso na prova, somado aos simulados dos últimos 60 dias, com margem que diminui quando há mais evidência. Não considera concorrência, nota de corte, discursiva nem títulos |
+
+Essas contas estão em `src/lib/learn.ts`, `plan.ts` e `report.ts`, sem dependência da tela, e são cobertas por `npm test`.
 
 ## Publicar no Easypanel
 
@@ -29,11 +45,13 @@ npm run build
 APP_PASSWORD=minhasenha npm start   # http://localhost:8080
 ```
 
-Para mexer no código: `npm run dev:server` em um terminal e `npm run dev` em outro. O projeto precisa do Node 22.15 ou mais novo.
+Para mexer no código: `npm run dev:server` em um terminal e `npm run dev` em outro. Antes de enviar, `npm test` e `npm run typecheck`. O projeto precisa do Node 22.15 ou mais novo.
 
 ## Importar provas
 
-Em **Questões → Importar prova**, escolha o PDF da prova e o do gabarito (baixados do site da banca). O sistema separa as questões e os textos de apoio, casa com o gabarito, liga cada uma à aula correspondente e mostra tudo para você conferir antes de salvar. Se o gabarito trouxer vários cargos ou tipos de prova, ele pergunta qual é o seu.
+Em **Questões → Importar**, escolha o PDF da prova e o do gabarito (baixados do site da banca). O sistema reconhece a banca e o ano, separa as questões e os textos de apoio, casa com o gabarito, liga cada uma à aula correspondente e mostra tudo para você conferir antes de salvar. Se o gabarito trouxer vários cargos ou tipos de prova, ele pergunta qual é o seu. Questão que já existe no banco vem desmarcada, e a que tem sinal de erro de leitura vem com alerta.
+
+O que você não conferir na hora entra como **a conferir**. Em **Questões → Banco**, dá para comparar uma a uma com o PDF, corrigir o texto, o gabarito ou a aula, e tirar do banco as que não prestam.
 
 Dois limites: figuras e fórmulas em imagem não vêm junto (a questão aparece marcada na conferência), e PDF escaneado precisa passar antes por um OCR.
 
@@ -93,11 +111,15 @@ Para só acrescentar questões a aulas que já existem, use `content/questoes/*.
 
 Como as alternativas são embaralhadas na tela, a explicação não deve citar letra nem posição ("a segunda alternativa").
 
+Para corrigir o texto de uma aula que você já anotou à caneta, ponha `[id: código]` na linha de cima do bloco, com o id que ele tinha (atributo `data-b` na página). A tinta continua presa a ele.
+
 `npm run validate` confere o formato, as referências e os editais. O build para se houver erro.
 
 ## Dados e cópia de segurança
 
 Tudo é salvo primeiro no aparelho e sincronizado com o servidor (SQLite em `/data/trilha.db`). Em **Ajustes** há botão para baixar e restaurar uma cópia completa.
+
+**Mudança de formato.** A versão 2 acrescenta campos aos registros de aulas e de questões (intervalo próprio de revisão, primeira resposta, total de respostas) e não apaga nenhum. A conversão é automática: acontece ao abrir o app, ao sincronizar e ao restaurar uma cópia antiga. Antes da primeira gravação no formato novo, o servidor guarda uma cópia do banco em `/data/trilha-antes-do-formato-2.db`.
 
 ## Créditos
 

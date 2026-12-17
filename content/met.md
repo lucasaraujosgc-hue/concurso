@@ -14,16 +14,30 @@ Pesquisas sobre aprendizagem apontam duas técnicas muito acima das demais:
 Também ajuda **intercalar** disciplinas: é por isso que a trilha mistura Tributário, Contabilidade e Português em vez de esgotar uma por vez.
 
 ## O ciclo de uma aula
+[id: haqtu9]
 1. **Antes (2 min):** leia os títulos no **índice** e tente dizer o que já sabe.
 2. **Leitura (30 a 50 min):** S Pen na mão. Marque **pouco**: só o que cairia numa questão. Na margem, escreva **perguntas**, e não cópias.
 3. **Seu resumo (5 min):** no espaço pautado do fim da aula, escreva **de memória**. O que não saiu é o que precisa reler.
-4. **Questões (10 min):** com **70%** de acertos, a aula é carimbada. Abaixo disso, volta amanhã como **reforço**.
-5. **Revisões:** em 1, 3, 7, 15, 30 e 60 dias. Cada uma leva uns 10 minutos.
+4. **Questões (10 min):** em cada resposta, diga se foi **chute**, **dúvida** ou **certeza**. Com **70%** de aproveitamento firme, a aula é carimbada. Abaixo disso, volta amanhã como **reforço**.
+5. **Revisões:** a primeira vem no dia seguinte. Depois, cada aula tem o seu intervalo: ele cresce quando você lembra, encolhe quando hesita e volta a 1 dia quando esquece. Cada revisão leva uns 10 minutos.
 
 => Errou? Marque **por que** errou. Não sabia → releia. Confundiu → faça um quadro comparativo na margem. Leu errado ou errou a conta → treine mais questões, não mais teoria.
 
+## Estudado não é dominado
+O sistema separa duas contas. **Estudado** é o que você leu e fechou com questões. **Dominado** é o que você já provou: 80% ou mais, em quatro questões **diferentes** e em **dois dias** diferentes. Repetir a mesma questão quase não conta, e assunto sem revisão perde domínio com o tempo.
+
+A confiança que você marca entra na conta:
+| Você marcou | Se acertou | Se errou |
+|---|---|---|
+| **Certeza** | Vale inteiro | Conceito trocado: corrija primeiro |
+| **Dúvida** | Vale quase tudo | Falta firmeza: releia o ponto |
+| **Chute** | Quase não vale, e a questão volta | Assunto a estudar |
+
+=> Marque chute sempre que for chute. É o que impede a sorte de esconder um assunto que você não sabe.
+
 ## A ordem do dia
-A tela **Hoje** já monta a sequência, nesta prioridade: **reforços**, **revisões** vencidas, **caderno de erros**, **aula nova**, **treino**. Se o tempo for curto, faça a lista **de cima para baixo** e pare quando acabar. Revisão atrasada vale mais que aula nova.
+[id: nub2yf]
+O **Painel** monta a lista de cada dia conforme o tempo que você tem, o peso de cada assunto, as revisões vencidas e o que você ainda erra. Faça **de cima para baixo** e pare quando o tempo acabar. Com muita revisão esperando, ela vem antes de aula nova. Se o tempo até a prova não cobre a trilha inteira, as aulas que mais pesam passam na frente.
 
 ## A semana
 - **Segunda a sexta:** ciclo normal.
@@ -49,6 +63,7 @@ O que fazer no espaço "Seu resumo"? :: Escrever de memória, sem olhar a aula.
 Percentual de acertos para carimbar a aula? :: 70%.
 Com pouco tempo no dia, o que vem primeiro? :: Reforços e revisões vencidas, antes de aula nova.
 Errou por ler errado: reler a teoria resolve? :: Não. É caso de treinar mais questões.
+O que falta para um assunto estudado virar dominado? :: 80% ou mais, em quatro questões diferentes e em dois dias diferentes.
 ??? fgv 1
 Um candidato releu três vezes o mesmo capítulo e se sente seguro. Segundo as pesquisas sobre aprendizagem citadas nesta aula, a melhor próxima ação é
 = fechar o material e tentar explicar o conteúdo.

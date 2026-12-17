@@ -3,7 +3,9 @@
 // sim:ID, bank:ID (provas importadas), top:EDITAL:TÓPICO.
 import { useSyncExternalStore } from 'react';
 import { mergeDoc } from '../../shared/merge.mjs';
+import { today } from './dates';
 import { clearAll, inkKeys, loadLight, readMany, readRow, writeRows, type Row } from './idb';
+import { SCHEMA, upgrade } from './migrate';
 
 const mem = new Map<string, any>();
 const inks = new Set<string>();
@@ -33,16 +35,28 @@ const subscribe = (f: () => void) => {
 export const useVersion = () => useSyncExternalStore(subscribe, () => version);
 export const getVersion = () => version;
 
+let day = today();
+/** Virou o dia com o app aberto: recalcula revisões vencidas, metas e domínio. */
+export function checkDay() {
+  if (day === today()) return;
+  day = today();
+  emit();
+}
+
 export async function loadStore() {
   try {
+    const fixed: Row[] = [];
     for (const r of await loadLight()) {
-      mem.set(r.k, r.v);
+      const v = upgrade(r.k, r.v);
+      if (v !== r.v) fixed.push({ ...r, v });
+      mem.set(r.k, v);
       if (r.dirty) dirty.add(r.k);
     }
     for (const r of await inkKeys()) {
       inks.add(r.k);
       if (r.dirty) dirty.add(r.k);
     }
+    if (fixed.length) await writeRows(fixed);
   } catch (e) {
     console.error('Armazenamento local indisponível', e);
   }
@@ -99,7 +113,7 @@ export async function readInk(k: string) {
 
 // ---------- sincronização ----------
 const REV = 'tf.rev';
-export const getRev = () => Number(localStorage.getItem(REV) ?? 0);
+export const getRev = () => Number(localStorage.getItem(REV)) || 0;
 export const setRev = (n: number) => localStorage.setItem(REV, String(n));
 export const dirtyCount = () => dirty.size;
 
@@ -130,7 +144,7 @@ export async function applySync(sent: Row[], remote: { k: string; v: any }[]) {
   let changed = false;
   for (const { k, v } of remote) {
     const c = cur.get(k);
-    const merged = mergeDoc(k, c?.v, v);
+    const merged = upgrade(k, mergeDoc(k, c?.v, v));
     const row: Row = { k, v: merged };
     if (dirty.has(k)) row.dirty = 1;
     if (k.startsWith('ink:')) {
@@ -147,12 +161,12 @@ export async function applySync(sent: Row[], remote: { k: string; v: any }[]) {
 // ---------- cópia de segurança ----------
 export async function exportAll() {
   const rows = [...(await loadLight()), ...(await readMany([...inks]))];
-  return { app: 'trilha-fiscal', v: 1, em: new Date().toISOString(), docs: rows.map((r) => ({ k: r.k, v: r.v })) };
+  return { app: 'trilha-fiscal', v: SCHEMA, em: new Date().toISOString(), docs: rows.map((r) => ({ k: r.k, v: r.v })) };
 }
 export async function importAll(data: any) {
   if (data?.app !== 'trilha-fiscal' || !Array.isArray(data.docs)) throw new Error('Este arquivo não é uma cópia da Trilha Fiscal.');
   const cur = new Map((await readMany(data.docs.map((d: Row) => d.k))).map((r) => [r.k, r.v]));
-  const rows: Row[] = data.docs.filter((d: any) => typeof d?.k === 'string' && d.v).map((d: Row) => ({ k: d.k, v: mergeDoc(d.k, cur.get(d.k), d.v), dirty: 1 as const }));
+  const rows: Row[] = data.docs.filter((d: any) => typeof d?.k === 'string' && d.v).map((d: Row) => ({ k: d.k, v: upgrade(d.k, mergeDoc(d.k, cur.get(d.k), d.v)), dirty: 1 as const }));
   await writeRows(rows);
   for (const r of rows) {
     if (r.k.startsWith('ink:')) inks.add(r.k);

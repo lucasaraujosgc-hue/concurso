@@ -13,6 +13,11 @@ export interface Card {
   a: string;
 }
 
+/** De onde veio a questão. */
+export type Origin = 'fiscal' | 'concurso' | 'oab' | 'autoral' | 'importada';
+/** Situação da questão: gabarito oficial, conferida por você, importada ainda sem conferência, ou autoral. */
+export type Check = 'oficial' | 'conferida' | 'pendente' | 'autoral';
+
 export interface Question {
   id: string;
   /** banca: fgv, ces (Cesgranrio), fcc… */
@@ -34,6 +39,9 @@ export interface Question {
   fix?: number;
   /** disciplina, quando não foi possível ligar a uma aula */
   s?: string;
+  /** origem e validação: preenchidas ao carregar (content/index.ts e lib/bank.ts) */
+  o?: Origin;
+  v?: Check;
 }
 
 export interface Lesson {

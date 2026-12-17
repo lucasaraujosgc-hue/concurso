@@ -1,7 +1,7 @@
 // Regras de mesclagem usadas pelo app e pelo servidor.
 // Cada registro é um JSON com `at` (hora da última mudança). Vale o mais novo, exceto:
 //  ink:*  une os traços das duas versões e respeita os apagados
-//  q:*    une o histórico de respostas
+//  q:*    une o histórico de respostas e guarda a primeira de todas
 
 /** @param {string} key @param {any} a @param {any} b */
 export function mergeDoc(key, a, b) {
@@ -17,7 +17,14 @@ export function mergeDoc(key, a, b) {
   if (key.startsWith('q:')) {
     const h = new Map();
     for (const e of [...(older.h ?? []), ...(newer.h ?? [])]) h.set(e[0], e);
-    return { ...newer, h: [...h.values()].sort((x, y) => x[0] - y[0]).slice(-12) };
+    const all = [...h.values()].sort((x, y) => x[0] - y[0]);
+    const out = { ...newer, h: all.slice(-12) };
+    if (all.length) {
+      const first = [a.f, b.f, all[0][4] === undefined ? all[0].slice(0, 2) : [all[0][0], all[0][1], all[0][4]]].filter(Boolean);
+      out.f = first.reduce((x, y) => (y[0] < x[0] ? y : x));
+      out.n = Math.max(a.n ?? 0, b.n ?? 0, all.length);
+    }
+    return out;
   }
   return newer;
 }

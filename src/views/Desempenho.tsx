@@ -1,238 +1,287 @@
-import { useState } from 'react';
-import { subjectOf } from '../content';
-import { Bar, Cab, pct } from '../components/ui';
-import { addDays, brShort, br, hm, today } from '../lib/dates';
-import { days, examList, model, projection, qDoc, weekKey, type Day, type QDoc } from '../lib/engine';
-import { list, useVersion } from '../lib/store';
+import { useEffect, useMemo, useState } from 'react';
+import { ORIGENS, bancaName, lessonById, subjectOf } from '../content';
+import type { Origin } from '../content/types';
+import { Chart } from '../components/charts';
+import { Cab, Card, Chips, Meter, pct } from '../components/ui';
+import { trainLesson, trainSubject } from '../lib/coach';
+import { addDays, br, brShort, hm } from '../lib/dates';
+import { days, examList, examState, hits, model, ready, sumDays, weekKey, type Model } from '../lib/engine';
+import { DAY } from '../lib/learn';
+import { patterns, report, rate, type Hit, type Row } from '../lib/report';
+import { useVersion } from '../lib/store';
+import { subjectRank, TimeCard } from './Painel';
+import { ConfTable } from './Sessao';
 
-const WHY: Record<string, string> = { conteudo: 'Não sabia o conteúdo', confusao: 'Confundi conceitos', leitura: 'Li errado', conta: 'Errei a conta', chute: 'Chutei' };
-
-/** Barras ou linha de uma série só, com leitura por toque e tabela. */
-function Chart({ data, kind, fmt, label, max, ref: goal }: { data: { k: string; v: number | null; tip: string }[]; kind: 'bar' | 'line'; fmt: (v: number) => string; label: string; max: number; ref?: number }) {
-  const [on, setOn] = useState<number | null>(null);
-  const W = 400;
-  const H = 180;
-  const L = 42;
-  const B = 24;
-  const T = 14;
-  const iw = (W - L) / data.length;
-  const y = (v: number) => T + (H - T - B) * (1 - v / max);
-  const x = (i: number) => L + iw * (i + 0.5);
-  const pts = data.map((d, i) => (d.v === null ? null : ([x(i), y(d.v)] as const)));
-  const ticks = [0, max / 2, max];
-  const sel = on === null ? null : data[on];
+export default function Desempenho({ ver }: { ver: string }) {
+  useVersion();
+  const m = model();
+  const log = hits(m);
+  const ds = days();
+  useEffect(() => {
+    if (ver) document.getElementById('ver-' + ver)?.scrollIntoView({ block: 'start' });
+  }, [ver]);
+  const tot = [...ds.values()].reduce((a, d) => ({ sec: a.sec + d.sec, q: a.q + d.q, ok: a.ok + d.ok }), { sec: 0, q: 0, ok: 0 });
+  const now = Date.now();
+  const recent = log.filter((h) => now - h.t < 60 * DAY);
   return (
-    <div>
-      <svg className="grafico" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} onPointerLeave={() => setOn(null)}>
-        {ticks.map((t) => (
-          <g key={t}>
-            <line x1={L} x2={W} y1={y(t)} y2={y(t)} stroke="var(--regua)" strokeWidth={1} />
-            <text x={L - 8} y={y(t) + 4} textAnchor="end">
-              {fmt(t)}
-            </text>
-          </g>
-        ))}
-        {goal !== undefined && <line x1={L} x2={W} y1={y(goal)} y2={y(goal)} stroke="var(--carimbo)" strokeWidth={1.5} strokeDasharray="5 4" />}
-        {kind === 'bar' &&
-          data.map((d, i) => {
-            const h = H - B - y(d.v ?? 0);
-            const w = Math.min(22, iw - 4);
-            return h > 0 ? <path key={d.k} d={`M${x(i) - w / 2} ${H - B}v${-Math.max(0, h - 4)}q0 -4 4 -4h${w - 8}q4 0 4 4v${Math.max(0, h - 4)}z`} fill="var(--fiscal)" opacity={on === null || on === i ? 1 : 0.45} /> : null;
-          })}
-        {kind === 'line' && (
-          <>
-            <path
-              d={pts
-                .map((p, i) => (p ? `${i && pts.slice(0, i).some(Boolean) ? 'L' : 'M'}${p[0]} ${p[1]}` : ''))
-                .join('')}
-              fill="none"
-              stroke="var(--fiscal)"
-              strokeWidth={2}
-              strokeLinejoin="round"
-            />
-            {pts.map((p, i) => p && <circle key={i} cx={p[0]} cy={p[1]} r={on === i ? 6 : 4} fill="var(--fiscal)" stroke="var(--folha)" strokeWidth={2} />)}
-          </>
-        )}
-        {data.map((d, i) => (
-          <g key={d.k}>
-            {i % 3 === (data.length - 1) % 3 && (
-              <text x={x(i)} y={H - 6} textAnchor="middle">
-                {brShort(d.k)}
-              </text>
+    <main className="main">
+      <Cab t="Desempenho">{tot.q ? `${hm(tot.sec / 60)} de estudo, ${tot.q} respostas e ${pct(tot.ok / tot.q)} de acertos desde o começo.` : 'Responda às primeiras questões para ver seus números aqui.'}</Cab>
+      <Readiness m={m} />
+      <Weeks log={log} />
+      <Reports m={m} log={log} />
+      <div className="dois solto espaco" id="ver-erros" style={{ scrollMarginTop: 12 }}>
+        <Errors log={log} />
+        <div className="stack">
+          <Card t="Confiança e resultado">
+            {recent.some((h) => h.c !== undefined) ? (
+              <>
+                <p className="sm dim">Últimos 60 dias.</p>
+                <ConfTable hits={recent} />
+              </>
+            ) : (
+              <p className="dim">Ao responder, escolha Chute, Dúvida ou Certeza. Aqui aparece o que é conhecimento, o que é sorte e o que é engano.</p>
             )}
-            <rect x={L + iw * i} y={0} width={iw} height={H} fill="transparent" onPointerEnter={() => setOn(i)} onPointerDown={() => setOn(i)} />
-          </g>
-        ))}
-      </svg>
-      <p className="sm dim" style={{ minHeight: 22 }} aria-live="polite">
-        {sel ? `Semana de ${br(sel.k)}: ${sel.tip}` : 'Toque em uma semana para ver os números.'}
-      </p>
-      <details className="sm">
-        <summary>Ver em tabela</summary>
-        <table className="lista-d">
-          <tbody>
-            {data.map((d) => (
-              <tr key={d.k} style={{ background: 'none' }}>
-                <td>{br(d.k)}</td>
-                <td className="n">{d.tip}</td>
-              </tr>
+          </Card>
+          <TimeCard top={8} />
+        </div>
+      </div>
+    </main>
+  );
+}
+
+/** Indicador de preparação: uma faixa, e não um número só, com os limites à vista. */
+function Readiness({ m }: { m: Model }) {
+  const list = examList(m);
+  const [ex, setEx] = useState(m.exams[0]?.id ?? '');
+  const e = list.find((x) => x.id === ex);
+  if (!e) return null;
+  const r = ready(e, m);
+  const st = examState(e, m);
+  return (
+    <section className="caixa stack">
+      <header className="caixa-t" style={{ flexWrap: 'wrap' }}>
+        <h2>Preparação para o concurso</h2>
+        <Chips small label="Concurso" v={ex} set={setEx} items={list.map((x) => [x.id, x.curto])} />
+      </header>
+      <div className="dois">
+        <div className="stack">
+          <p className="row">
+            <span className="grande num">{pct(r.v)}</span>
+            <span className="dim sm">
+              dos pontos, se a prova fosse hoje.
+              <br />
+              Faixa provável: {pct(r.lo)} a {pct(r.hi)}. Confiança {r.trust}.
+            </span>
+          </p>
+          <div className="faixa" role="img" aria-label={`Estimativa de ${pct(r.v)}, entre ${pct(r.lo)} e ${pct(r.hi)}`}>
+            <i style={{ left: pct(r.lo), width: pct(r.hi - r.lo) }} />
+            <b style={{ left: pct(r.v) }} />
+          </div>
+          {r.parts
+            .filter((p) => st.subjects.some((s) => s.d.part === p.id))
+            .map((p) => (
+              <Meter key={p.id} t={p.t} v={p.v} min={p.min / 100 || undefined} sub={p.min ? `mínimo ${p.min}%` : undefined} tone={p.min && p.v * 100 < p.min ? 'reforcar' : undefined} />
             ))}
-          </tbody>
-        </table>
-      </details>
+        </div>
+        <div className="stack">
+          <div className="pend quatro">
+            {(
+              [
+                [pct(st.all.cover), 'do edital estudado'],
+                [pct(st.all.dom), 'do edital dominado'],
+                [pct(r.seen), 'da prova testada com 3 questões ou mais'],
+                [r.bySims === null ? '–' : pct(r.bySims), 'nos simulados de 60 dias'],
+              ] as const
+            ).map(([v, t]) => (
+              <div key={t}>
+                <b className="num">{v}</b>
+                <span className="sm">{t}</span>
+              </div>
+            ))}
+          </div>
+          <p className="sm">
+            <b>É uma estimativa, não uma previsão de aprovação.</b> Não considera a concorrência, a nota de corte, a discursiva nem títulos.
+          </p>
+          <details className="sm">
+            <summary>Como é calculada e o que pode estar errado</summary>
+            <ul className="lidos">
+              <li>Parte do domínio de cada assunto, pelo peso no edital, e soma a chance de acertar na sorte (20%) o que você não sabe. Assunto não testado entra só como chute.</li>
+              <li>Simulados dos últimos 60 dias ajustam a conta, até 60% dela. Os feitos só com assuntos já estudados ficam de fora.</li>
+              <li>A maioria das questões daqui é autoral ou da OAB: a prova real pode ser mais difícil ou cobrar de outro jeito. Importar provas da banca melhora a medida.</li>
+              <li>A faixa estreita conforme você responde questões diferentes de mais assuntos. Abaixo de 35% da prova testada, a confiança é baixa.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Weeks({ log }: { log: Hit[] }) {
+  const weeks = Array.from({ length: 12 }, (_, i) => addDays(weekKey(Date.now()), -7 * (11 - i)));
+  const by = new Map(report(log, (h) => weekKey(h.t)).map((r) => [r.k, r]));
+  const rows = weeks.map((w) => ({ w, r: by.get(w), d: sumDays(w, addDays(w, 6)) }));
+  const max = Math.max(2, Math.ceil(Math.max(...rows.map((x) => x.d.sec / 3600)) / 2) * 2);
+  const rt = (ok = 0, n = 0) => (n >= 3 ? ok / n : null);
+  return (
+    <div className="dois espaco">
+      <Card t="Acertos por semana">
+        <Chart
+          kind="line"
+          max={1}
+          goal={{ v: 0.8, t: 'meta 80%' }}
+          label="Percentual de acertos por semana, em questões inéditas e repetidas"
+          fmt={pct}
+          hint="Toque em uma semana para ver os números."
+          series={[
+            { t: 'Inéditas', v: rows.map(({ r }) => rt(r?.fok, r?.fn)) },
+            { t: 'Repetidas', v: rows.map(({ r }) => rt(r?.rok, r?.rn)), soft: true },
+          ]}
+          data={rows.map(({ w, r }) => ({
+            k: w,
+            x: brShort(w),
+            tip: `Semana de ${br(w)}: ${r ? [r.fn && `${pct(r.fok / r.fn)} em ${r.fn} inéditas`, r.rn && `${pct(r.rok / r.rn)} em ${r.rn} repetidas`].filter(Boolean).join(', ') : 'sem questões'}`,
+          }))}
+        />
+      </Card>
+      <Card t="Horas por semana">
+        <Chart
+          kind="bar"
+          max={max}
+          label="Horas de estudo por semana"
+          fmt={(v) => `${v} h`}
+          hint="Toque em uma semana para ver os números."
+          series={[{ t: 'Horas', v: rows.map(({ d }) => d.sec / 3600) }]}
+          data={rows.map(({ w, d }) => ({ k: w, x: brShort(w), tip: `Semana de ${br(w)}: ${hm(d.sec / 60)}` }))}
+        />
+      </Card>
     </div>
   );
 }
 
-export default function Desempenho() {
-  useVersion();
-  const m = model();
-  const [ex, setEx] = useState(m.exams[0]?.id);
-  const ds = days();
-  const weeks: string[] = [];
-  for (let i = 11; i >= 0; i--) weeks.push(addDays(weekKey(Date.now()), -7 * i));
-  const agg = weeks.map((w) => {
-    const t: Day = { sec: 0, q: 0, ok: 0, les: 0, rev: 0, card: 0 };
-    for (let i = 0; i < 7; i++) {
-      const d = ds.get(addDays(w, i));
-      if (d) for (const k of Object.keys(t) as (keyof Day)[]) t[k] += d[k];
-    }
-    return { w, t };
-  });
-  const tot = [...ds.values()].reduce((a, d) => ({ sec: a.sec + d.sec, q: a.q + d.q, ok: a.ok + d.ok }), { sec: 0, q: 0, ok: 0 });
-  const hMax = Math.max(2, Math.ceil(Math.max(...agg.map((a) => a.t.sec / 3600)) / 2) * 2);
-  const e = examList(m).find((x) => x.id === ex);
-  const p = e && projection(e, m);
-  const why = new Map<string, number>();
-  for (const [, d] of list<QDoc>('q:')) if (d.why) why.set(d.why, (why.get(d.why) ?? 0) + 1);
-  const whyMax = Math.max(1, ...why.values());
-  const subj = new Map<string, { ok: number; n: number }>();
-  for (const q of m.questions) {
-    const h = qDoc(q.id).h;
-    const s = m.by.get(q.l ?? '')?.l.s ?? q.s;
-    if (!h || !s) continue;
-    const r = subj.get(s) ?? { ok: 0, n: 0 };
-    r.n += h.length;
-    r.ok += h.filter((a) => a[1]).length;
-    subj.set(s, r);
-  }
-  const rows = [...subj].sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n);
-
+type By = 's' | 'l' | 'b' | 'o';
+function Reports({ m, log }: { m: Model; log: Hit[] }) {
+  const [by, setBy] = useState<By>('s');
+  const [span, setSpan] = useState(0);
+  const [all, setAll] = useState(false);
+  const rows = useMemo(() => {
+    const now = Date.now();
+    const key = { s: (h: Hit) => h.s, l: (h: Hit) => h.l, b: (h: Hit) => h.b, o: (h: Hit) => h.o }[by];
+    // com menos de três inéditas a taxa diz pouco: vai para o fim
+    return report(span ? log.filter((h) => now - h.t < span * DAY) : log, key).sort((a, b) => Number(a.fn < 3) - Number(b.fn < 3) || score(a) - score(b));
+  }, [log, by, span]);
+  const dom = new Map(subjectRank(m).map((x) => [x.s, x.v]));
+  const name = (k: string) => (by === 's' ? subjectOf(k).t : by === 'l' ? (lessonById.get(k)?.t ?? k) : by === 'b' ? bancaName(k) : ORIGENS[k as Origin]);
+  const href = (k: string) => (by === 's' ? trainSubject(k) : by === 'l' ? trainLesson(k) : null);
+  const level = (k: string) => (by === 's' ? dom.get(k) : by === 'l' ? m.by.get(k)?.m : undefined);
+  const shown = all ? rows : rows.slice(0, 12);
+  const deep = by === 's' || by === 'l';
   return (
-    <main className="main">
-      <Cab t="Desempenho">
-        {tot.q ? `${hm(tot.sec / 60)} de estudo, ${tot.q} respostas e ${pct(tot.ok / tot.q)} de acertos desde o começo.` : 'Responda as primeiras questões para ver seus números aqui.'}
-      </Cab>
-      <div className="dois">
-        <section className="caixa stack">
-          <h2>Acertos por semana</h2>
-          <Chart kind="line" max={1} ref={0.7} label="Percentual de acertos por semana" fmt={pct} data={agg.map(({ w, t }) => ({ k: w, v: t.q ? t.ok / t.q : null, tip: t.q ? `${pct(t.ok / t.q)} de ${t.q} questões` : 'sem questões' }))} />
-        </section>
-        <section className="caixa stack">
-          <h2>Horas por semana</h2>
-          <Chart kind="bar" max={hMax} label="Horas de estudo por semana" fmt={(v) => `${v} h`} data={agg.map(({ w, t }) => ({ k: w, v: t.sec / 3600, tip: hm(t.sec / 60) }))} />
-        </section>
-      </div>
-
-      {e && p && (
-        <section className="caixa stack" style={{ marginTop: 18 }}>
-          <div className="row wrap">
-            <h2 className="grow">Nota projetada se a prova fosse hoje</h2>
-            <div className="chips">
-              {examList(m).map((x) => (
-                <button key={x.id} className="chip sm" aria-pressed={x.id === ex} onClick={() => setEx(x.id)}>
-                  {x.curto}
-                </button>
-              ))}
-            </div>
+    <section className="caixa stack espaco" id="ver-disciplinas" style={{ scrollMarginTop: 12 }}>
+      <header className="caixa-t">
+        <h2>Relatório de questões</h2>
+        <select className="mini" aria-label="Período" value={span} onChange={(e) => setSpan(Number(e.target.value))}>
+          <option value={0}>Desde o começo</option>
+          <option value={30}>30 dias</option>
+          <option value={90}>90 dias</option>
+        </select>
+      </header>
+      <Chips
+        label="Agrupar por"
+        v={by}
+        set={(v) => (setBy(v), setAll(false))}
+        items={[
+          ['s', 'Disciplina'],
+          ['l', 'Assunto'],
+          ['b', 'Banca'],
+          ['o', 'Origem'],
+        ]}
+      />
+      {rows.length ? (
+        <>
+          <div className="rola">
+            <table className="lista-d sm">
+              <thead>
+                <tr>
+                  <th>{{ s: 'Disciplina', l: 'Assunto', b: 'Banca', o: 'Origem' }[by]}</th>
+                  <th className="n">Questões</th>
+                  <th className="n">Inéditas</th>
+                  <th className="n">Repetidas</th>
+                  <th className="n">No chute</th>
+                  <th className="n">Erros com certeza</th>
+                  {deep && <th className="n">Domínio</th>}
+                  {deep && <th />}
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((r) => {
+                  const d = level(r.k);
+                  return (
+                    <tr key={r.k}>
+                      <td>{name(r.k)}</td>
+                      <td className="n">{r.q}</td>
+                      <td className="n">
+                        <b>{r.fn ? pct(r.fok / r.fn) : '–'}</b>
+                      </td>
+                      <td className="n">{r.rn ? pct(r.rok / r.rn) : '–'}</td>
+                      <td className="n">{r.luck || '–'}</td>
+                      <td className="n">{r.sure || '–'}</td>
+                      {deep && <td className="n">{d === undefined || d === null ? '–' : pct(d)}</td>}
+                      {deep && (
+                        <td className="n">
+                          <a href={'#' + href(r.k)}>Treinar</a>
+                        </td>
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
-          <p className="sm dim">Usa o seu domínio nas aulas com questões respondidas e considera 20% (chute) no que você ainda não viu. A linha vermelha é o mínimo do edital.</p>
-          {p.parts
-            .filter((x) => x.max)
-            .map((x) => (
-              <div key={x.id}>
-                <div className="row sm">
-                  <span className="grow">{x.t}</span>
-                  <b className="num">
-                    {Math.round(x.pts)} de {x.max} pontos ({pct(x.pts / x.max)})
-                  </b>
-                </div>
-                <Bar v={x.pts / x.max} min={x.min / 100} />
-              </div>
-            ))}
-          <table className="lista-d sm">
-            <thead>
-              <tr>
-                <th>Disciplina</th>
-                <th className="n">Pontos</th>
-                <th className="n">Aulas</th>
-                <th style={{ width: '30%' }}>Domínio</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...p.subjects]
-                .filter((s) => s.max)
-                .sort((a, b) => b.max - b.pts - (a.max - a.pts))
-                .map((s) => (
-                  <tr key={s.d.t} style={{ background: 'none' }}>
-                    <td>{s.d.t}</td>
-                    <td className="n">
-                      {Math.round(s.pts)} de {s.max}
-                    </td>
-                    <td className="n">
-                      {s.done} de {s.total}
-                    </td>
-                    <td>
-                      <Bar v={s.val} />
-                    </td>
-                  </tr>
-                ))}
-            </tbody>
-          </table>
-          <p className="sm dim">A lista começa pela disciplina em que você tem mais pontos a ganhar.</p>
-        </section>
+          {rows.length > shown.length && (
+            <button className="btn mini" onClick={() => setAll(true)}>
+              Ver todos os {rows.length}
+            </button>
+          )}
+          <p className="sm dim">Da menor para a maior taxa em inéditas; quem tem menos de três vai para o fim. Se a taxa das repetidas é bem maior que a das inéditas, você decorou a questão, não o assunto.</p>
+        </>
+      ) : (
+        <p className="dim">Sem respostas neste período.</p>
       )}
+    </section>
+  );
+}
+const score = (r: Row) => rate(r.fok, r.fn) ?? rate(r.rok, r.rn) ?? 1;
 
-      <div className="dois" style={{ marginTop: 18 }}>
-        <section className="caixa stack">
-          <h2>Acertos por disciplina</h2>
-          {rows.length ? (
-            rows.map(([s, r]) => (
-              <div key={s}>
-                <div className="row sm">
-                  <span className="grow">{subjectOf(s).t}</span>
-                  <span className="num dim">{r.n} respostas</span>
-                  <b className="num">{pct(r.ok / r.n)}</b>
-                </div>
-                <Bar v={r.ok / r.n} min={0.7} />
-              </div>
-            ))
-          ) : (
-            <p className="dim">Sem respostas ainda.</p>
-          )}
-        </section>
-        <section className="caixa stack">
-          <h2>Por que você erra</h2>
-          {why.size ? (
-            [...why]
-              .sort((a, b) => b[1] - a[1])
-              .map(([k, n]) => (
-                <div key={k}>
-                  <div className="row sm">
-                    <span className="grow">{WHY[k] ?? k}</span>
-                    <b className="num">{n}</b>
-                  </div>
-                  <Bar v={n / whyMax} label={`${n}`} />
-                </div>
-              ))
-          ) : (
-            <p className="dim">Ao errar uma questão no treino, escolha o motivo. Falta de conteúdo pede releitura; erro de leitura ou de conta pede mais treino.</p>
-          )}
-        </section>
-      </div>
-      <p className="sm dim" style={{ marginTop: 14 }}>
-        Dados até {br(today())}.
-      </p>
-    </main>
+function Errors({ log }: { log: Hit[] }) {
+  const { errors, list } = useMemo(() => patterns(log, Date.now()), [log]);
+  return (
+    <Card t="Padrões de erro">
+      {list.length ? (
+        <>
+          <p className="sm dim">{errors} erros nos últimos 60 dias. Um erro pode entrar em mais de um padrão.</p>
+          {list.slice(0, 5).map((p) => (
+            <div key={p.id} className="padrao">
+              <Meter t={<b>{p.t}</b>} v={p.share} sub={`${p.n} erros`} tone="reforcar" />
+              <p className="sm">{p.act}</p>
+              {p.lessons.length > 0 && (
+                <p className="sm dim">
+                  Mais em:{' '}
+                  {p.lessons.slice(0, 2).map((l, i) => (
+                    <span key={l}>
+                      {i > 0 && '; '}
+                      <a href={`#/aula/${l}`}>{lessonById.get(l)?.t}</a>
+                    </span>
+                  ))}
+                  .
+                </p>
+              )}
+            </div>
+          ))}
+        </>
+      ) : (
+        <p className="dim">{errors ? 'Ainda não há repetição suficiente para apontar um padrão.' : 'Nenhum erro registrado.'} Ao errar, escolha o motivo e a confiança: com isso o sistema separa falta de conteúdo, confusão, leitura e conta.</p>
+      )}
+    </Card>
   );
 }
