@@ -1,7 +1,7 @@
 === fed-irpf
 ??? fgv 2
 A respeito do benefício criado pela Lei nº 15.270/2025 para quem recebe até R$ 5.000,00 por mês, é correto afirmar que a lei
-= manteve a tabela progressiva e concedeu redução do imposto, que chega a zerá-lo nessa faixa.
+= manteve a tabela progressiva e criou redutor que zera o imposto nessa faixa.
 - elevou para R$ 5.000,00 a primeira faixa da tabela, para todos os contribuintes.
 - isentou os primeiros R$ 5.000,00 de qualquer rendimento mensal.
 - criou alíquota única de 7,5% até R$ 5.000,00.
@@ -82,10 +82,10 @@ A opção pelo lucro presumido é manifestada com o pagamento da primeira ou ún
 - pode ser mudada até a entrega da escrituração fiscal.
 - vale por cinco anos.
 - depende de homologação expressa da Receita Federal.
-> Escolheu em abril, fica até dezembro. Por isso se faz o planejamento **antes** do primeiro pagamento. Pagar com o código errado costuma dar briga: a Receita admite prova de **erro de fato**.
+> Escolheu em abril, fica até dezembro (Lei 9.430/1996, art. 26). Por isso o planejamento é feito **antes** do primeiro pagamento. A escolha vale também para a **CSLL**, que acompanha o regime do IRPJ.
 ??? fgv 2
 Durante fiscalização, apurou-se que uma empresa, optante pelo lucro presumido, omitiu receitas de venda. O IRPJ sobre a receita omitida será calculado
-= segundo o regime de tributação da empresa no período, aplicando o percentual de presunção.
+= segundo o regime da empresa, com o percentual de presunção.
 - sobre o valor total da receita omitida, sem percentual.
 - sempre pelo lucro arbitrado.
 - sempre pelo lucro real, com dedução dos custos comprovados.
@@ -187,7 +187,7 @@ No regime não cumulativo do PIS e da Cofins, NÃO gera direito a crédito
 > Mão de obra paga a **pessoa física** não gera crédito, porque o trabalhador não recolhe a contribuição: sem débito antes, não há crédito depois. É a principal crítica do setor de **serviços** a esse modelo, e vale também no IBS e na CBS.
 ??? fgv 3
 Em 31 de dezembro de 2026, uma empresa tem créditos acumulados de PIS e Cofins regularmente escriturados. Com a extinção dessas contribuições em 2027, os créditos
-= continuam válidos e podem compensar a CBS ou ser ressarcidos, conforme as regras de transição.
+= continuam válidos e podem compensar a CBS.
 - são extintos com as contribuições.
 - só podem ser usados para compensar o IBS.
 - convertem-se em prejuízo fiscal do IRPJ.
@@ -205,7 +205,7 @@ Uma fábrica vendeu televisores, que foram roubados no caminho, depois da saída
 > **Súmula 671.** A saída é o **momento** do fato gerador, mas o que se tributa é a **operação** com o produto, que exige proveito econômico. Sem entrega, não há negócio concluído.
 ??? fgv 2
 Segundo o Regulamento do IPI, NÃO se considera industrialização
-= o preparo de refeições em restaurante, para venda direta ao consumidor.
+= o preparo de refeições em restaurante, para o consumidor.
 - o recondicionamento de pneus usados, para revenda.
 - a montagem de bicicletas a partir de peças.
 - a transformação de madeira em móveis.
@@ -213,12 +213,12 @@ Segundo o Regulamento do IPI, NÃO se considera industrialização
 > São industrialização: **transformação, beneficiamento, montagem, acondicionamento e renovação**. O regulamento exclui o alimento preparado e vendido ao consumidor, a farmácia de manipulação sob receita e o trabalho artesanal, entre outros.
 ??? fgv 2
 Com a reforma tributária, a partir de 2027 as alíquotas do IPI
-= ficam reduzidas a zero, exceto para produtos com industrialização incentivada na Zona Franca de Manaus.
-- são extintas para todos os produtos, sem exceção.
+= ficam zeradas, salvo exceção ligada à Zona Franca.
+- ficam zeradas para todos os produtos, sem exceção.
 - dobram, para compensar a extinção do PIS e da Cofins.
 - permanecem iguais até 2032.
 - passam a incidir só sobre produtos prejudiciais à saúde.
-> Manter IPI sobre o similar feito **fora** da Zona Franca preserva a vantagem de produzir **nela**. Para produtos nocivos, o tributo é outro, o **Imposto Seletivo**, que **não** se acumula com o IPI.
+> A exceção são os produtos com industrialização **incentivada na Zona Franca de Manaus**: manter IPI sobre o similar feito **fora** dela preserva a vantagem de produzir lá. Para produtos nocivos, o tributo é outro, o **Imposto Seletivo**, que **não** se acumula com o IPI.
 ??? fgv 2
 Segundo a Constituição, o IPI
 = será seletivo, em função da essencialidade do produto, e não cumulativo.
@@ -226,20 +226,20 @@ Segundo a Constituição, o IPI
 - será progressivo, em função da capacidade econômica do comprador.
 - incidirá sobre produtos destinados ao exterior.
 - sujeita-se à anterioridade anual, mas não à de noventa dias.
-> "**Será** seletivo": dever. Essencial paga menos; supérfluo, mais. Exportação é **imune**. É o contrário da última alternativa: segue a **noventena** e escapa da **anual**.
+> "**Será** seletivo": dever. Essencial paga menos; supérfluo, mais. Exportação é **imune**. Quanto à anterioridade, o aumento escapa da **anual**, mas espera os **90 dias**.
 
 === fed-outros
 ??? fgv 2
 O ouro, quando definido em lei como ativo financeiro,
-= sujeita-se exclusivamente ao IOF, devido na operação de origem, com alíquota mínima de 1%.
+= sujeita-se só ao IOF, devido na operação de origem.
 - sujeita-se ao ICMS e ao IOF, em cada venda.
 - é imune a qualquer tributo.
 - sujeita-se ao IPI, por ser produto industrializado.
 - sujeita-se ao ICMS, com repasse de 25% aos Municípios.
-> CF, art. 153, § 5º. A União cobra, mas não fica com nada: **30%** para o Estado e **70%** para o Município de origem. O ouro **joia** é mercadoria comum.
+> CF, art. 153, § 5º: alíquota mínima de **1%**. A União cobra, mas não fica com nada: **30%** para o Estado e **70%** para o Município de origem. O ouro **joia** é mercadoria comum.
 ??? fgv 2
 Uma família explora diretamente seu único imóvel, uma propriedade rural de 40 hectares situada no Polígono das Secas. Quanto ao ITR, o imóvel é
-= imune, por ser pequena gleba rural de proprietário sem outro imóvel.
+= imune, por ser pequena gleba e o único imóvel.
 - tributado, pois o limite da imunidade é de 30 hectares.
 - isento, por depender de lei estadual.
 - tributado pela metade.
@@ -247,12 +247,12 @@ Uma família explora diretamente seu único imóvel, uma propriedade rural de 40
 > Limites: **100 ha** (Amazônia Ocidental e Pantanal), **50 ha** (Polígono das Secas e Amazônia Oriental), **30 ha** (demais). Três condições: pequena gleba, **exploração** pelo proprietário e **nenhum outro imóvel**, rural ou urbano.
 ??? fgv 2
 A respeito da Cide-Combustíveis, a Constituição autoriza que sua alíquota seja
-= reduzida e restabelecida por ato do Poder Executivo, sem observar a anterioridade anual.
+= reduzida e restabelecida por ato do Executivo.
 - alterada por decreto, sem qualquer limite.
 - fixada por resolução do Senado Federal.
 - igual para todos os produtos e usos.
 - aumentada somente por lei complementar.
-> Art. 177, § 4º. O decreto **reduz** e **devolve** até o limite da lei. Pode haver alíquota **diferente** por produto ou uso. Do arrecadado, **29%** vão aos Estados, para transporte.
+> Art. 177, § 4º. O decreto **reduz** e **devolve** até o limite da lei, sem esperar a anterioridade **anual**. Pode haver alíquota **diferente** por produto ou uso. Do arrecadado, **29%** vão aos Estados, para transporte.
 ??? fgv 3
 Em maio de 2027, uma plataforma de grupo com receita global de 900 milhões de euros e receita de R$ 180 milhões com serviços digitais a usuários no Brasil, no ano anterior, teve receita bruta mensal desses serviços de R$ 20 milhões, com prejuízo no País. Sem reduções nem exclusões, a Cide-Digital do mês é de
 = R$ 1.000.000,00.
@@ -265,7 +265,7 @@ Em maio de 2027, uma plataforma de grupo com receita global de 900 milhões de e
 === fed-simples
 ??? fgv 2
 Uma empresa de pequeno porte optante pelo Simples Nacional, em atividade há anos, encerrou o ano com receita bruta de R$ 5,2 milhões no mercado interno. A exclusão do regime produzirá efeitos
-= a partir de 1º de janeiro do ano seguinte, pois o excesso não passou de 20%.
+= a partir de 1º de janeiro do ano seguinte.
 - a partir do mês seguinte ao do excesso.
 - retroativamente, desde 1º de janeiro do próprio ano.
 - somente depois de notificação da Receita Federal.

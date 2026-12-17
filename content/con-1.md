@@ -78,8 +78,8 @@ Quando não se pode emendar a Constituição? :: Na vigência de intervenção f
 Nos termos da Constituição Federal, NÃO será objeto de deliberação a proposta de emenda tendente a abolir
 = o voto direto, secreto, universal e periódico.
 - o voto obrigatório.
-- a forma republicana de governo.
-- o sistema presidencialista.
+- a forma republicana e o sistema presidencialista.
+- o sistema presidencialista de governo, com eleição a cada quatro anos.
 - o número de Estados da Federação.
 > Art. 60, § 4º, II. O voto **obrigatório**, a república e o presidencialismo não constam da lista expressa.
 ??? fgv 2

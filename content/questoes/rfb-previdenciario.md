@@ -17,7 +17,7 @@ A escolha, pelo legislador, dos riscos sociais que serão cobertos e a preferên
 > **Seletividade:** escolher **os riscos**. **Distributividade:** escolher **as pessoas**. Funcionam como freio à universalidade, porque o dinheiro é limitado.
 ??? fgv 2
 A Lei Eloy Chaves (Decreto nº 4.682/1923) é apontada como marco inicial da Previdência Social brasileira porque
-= determinou a criação de caixas de aposentadoria e pensões para os empregados de empresas ferroviárias.
+= criou caixas de aposentadoria para os empregados das ferrovias.
 - criou o Instituto Nacional do Seguro Social (INSS).
 - unificou os institutos de aposentadoria por categoria profissional.
 - instituiu a seguridade social com saúde, previdência e assistência.
@@ -25,7 +25,7 @@ A Lei Eloy Chaves (Decreto nº 4.682/1923) é apontada como marco inicial da Pre
 > 1923: **caixas**, por **empresa**. Anos 1930: **institutos**, por **categoria**. 1960: LOPS, unifica a **legislação**. 1966: INPS, unifica a **gestão**. 1988: a Constituição cria a **seguridade**. 1990: INSS.
 ??? fgv 2
 Quanto ao princípio da irredutibilidade do valor dos benefícios, é correto afirmar que, na previdência social, a Constituição assegura também
-= o reajustamento, para preservar, em caráter permanente, o valor real, conforme critérios definidos em lei.
+= o reajuste que preserve o valor real, segundo critérios da lei.
 - a vinculação ao número de salários mínimos da data da concessão.
 - o mesmo percentual de reajuste do salário dos servidores ativos.
 - a revisão automática sempre que a lei nova for mais favorável.
@@ -41,7 +41,7 @@ Um segurado morreu em 2018, e a pensão só foi requerida em 2026. A lei em vigo
 > ***Tempus regit actum***: vale a lei do momento em que se completam os requisitos; na pensão, a do **óbito** (Súmula 340 do STJ). O pedido tardio afeta o início do **pagamento**, e não a lei aplicável.
 ??? fgv 2
 A respeito dos regimes de previdência, assinale a afirmativa correta.
-= O regime de previdência complementar é facultativo, autônomo em relação ao regime geral e baseado na constituição de reservas.
+= O regime complementar é facultativo e baseado na formação de reservas.
 - O regime próprio abrange os empregados das empresas públicas.
 - O regime geral é facultativo para o trabalhador da iniciativa privada.
 - O regime geral é financiado por capitalização em contas individuais.
@@ -67,12 +67,12 @@ Um trabalhador movimenta cargas no porto para diversas empresas, sem vínculo co
 > Marca do **avulso**: vários tomadores, sem vínculo, com **intermediação obrigatória** do OGMO ou do sindicato. Sem a intermediação, quem presta serviço eventual a várias empresas é contribuinte **individual**.
 ??? fgv 2
 Um estudante de 17 anos, que não exerce atividade remunerada, quer contar tempo de contribuição. Ele pode filiar-se ao Regime Geral como
-= facultativo, e a filiação decorre da inscrição com o primeiro pagamento sem atraso.
+= facultativo, com filiação a partir do primeiro pagamento em dia.
 - facultativo, e a filiação retroage à data em que completou 16 anos.
 - contribuinte individual, com contribuição de 5%.
 - segurado especial, por não ter renda.
 - segurado obrigatório, pelo simples fato de estudar.
-> Facultativo: maior de **16 anos** sem atividade remunerada. A filiação exige **inscrição e primeiro recolhimento em dia**, e não se pagam competências anteriores à inscrição. No obrigatório, a filiação é automática, pelo trabalho.
+> Facultativo: maior de **16 anos** sem atividade remunerada. A filiação exige **inscrição e primeiro recolhimento sem atraso**, e não se pagam competências anteriores à inscrição. No obrigatório, a filiação é automática, pelo trabalho.
 ??? fgv 3
 Um agricultor trabalha em regime de economia familiar, em área de três módulos fiscais. No ano, hospedou turistas em sua propriedade por 90 dias, contratou diaristas por um total de 100 pessoas/dia e foi eleito vereador do município. Sua condição de segurado especial
 = permanece, pois nenhum desses fatos a descaracteriza.
@@ -91,7 +91,7 @@ Uma faxineira trabalha em uma residência às terças e às quintas-feiras, toda
 > Doméstico: serviço contínuo à pessoa ou família por **mais de 2 dias** por semana (LC 150/2015). **Até dois** dias, é diarista: contribuinte individual, que recolhe por conta própria.
 ??? fgv 2
 Para fins previdenciários, equipara-se à empresa
-= a associação sem fins lucrativos, em relação ao segurado que lhe presta serviço.
+= a associação sem fins lucrativos que tem empregados.
 - a família que contrata uma babá.
 - o segurado facultativo, em relação à sua própria contribuição.
 - o empregador doméstico que contrata motorista particular.
@@ -133,7 +133,7 @@ Um segurado morreu e deixou uma companheira, com união estável comprovada, um 
 > O filho perdeu a condição aos **21 anos**: faculdade **não** prorroga. A companheira é da **1ª classe**, com dependência presumida, e exclui os pais (**2ª**), ainda que provem dependência.
 ??? fgv 2
 O auxílio-reclusão é devido
-= aos dependentes do segurado de baixa renda recolhido à prisão em regime fechado.
+= aos dependentes do segurado de baixa renda preso em regime fechado.
 - ao próprio segurado preso, para custear sua defesa.
 - aos dependentes de qualquer segurado preso, em qualquer regime.
 - aos dependentes do segurado em prisão domiciliar, sem limite de renda.
@@ -151,7 +151,7 @@ Uma segurada perdeu a qualidade e, meses depois, voltou a contribuir. Para que a
 === prev-custeio
 ??? fgv 2
 Sobre a contribuição do empregado em 2026, é correto afirmar que
-= as alíquotas são progressivas e cada uma incide apenas sobre a faixa correspondente, até o teto.
+= as alíquotas são progressivas, e cada uma incide só sobre a sua faixa.
 - há uma alíquota única, aplicada sobre toda a remuneração, sem teto.
 - a alíquota da faixa mais alta incide sobre todo o salário de contribuição.
 - o desconto é de 20% sobre o salário de contribuição.
@@ -167,7 +167,7 @@ Uma empresa com grau de risco médio, cuja alíquota do RAT é de 2%, recebeu Fa
 > O FAP **multiplica**: 2% × 0,5 = **1%**. Varia de **0,5 a 2,0**: pode cortar o RAT pela metade ou dobrá-lo. Premia quem previne e pune quem acidenta.
 ??? fgv 3
 Uma clínica pagou R$ 10.000,00 a um médico autônomo, contribuinte individual, por serviços prestados em certo mês de 2026. Em relação a esse pagamento, a clínica deve
-= recolher 20% de contribuição patronal sobre o total pago e reter a contribuição do médico, de 11%, limitada ao teto.
+= recolher 20% sobre o total e reter do médico 11%, até o teto.
 - recolher 20% de contribuição patronal, limitada ao teto, e nada reter.
 - apenas reter 11% sobre o total, sem contribuição própria.
 - recolher 20% mais o RAT sobre o total pago.
@@ -183,7 +183,7 @@ O microempreendedor individual (MEI) contribui para a Previdência, em regra, co
 > **5%** do mínimo: MEI e facultativo de **baixa renda** do trabalho doméstico em casa. **11%** do mínimo: plano simplificado. Os dois excluem a aposentadoria por tempo e a contagem recíproca, salvo **complementação**.
 ??? fgv 2
 De acordo com a Constituição, os recursos da contribuição da empresa sobre a folha e da contribuição do trabalhador
-= só podem ser usados no pagamento de benefícios do Regime Geral de Previdência Social.
+= só podem pagar benefícios do Regime Geral de Previdência.
 - podem financiar qualquer ação de saúde e de assistência social.
 - devem ser repartidos com Estados e Municípios.
 - podem cobrir despesas de pessoal do INSS.
@@ -191,7 +191,7 @@ De acordo com a Constituição, os recursos da contribuição da empresa sobre a
 > Vinculação do art. **167, XI**: contribuições do art. 195, I, "a", e II só pagam **benefícios do RGPS**. Cofins, CSLL e as demais podem financiar também saúde e assistência.
 ??? fgv 2
 Em 2026, uma empresa de tecnologia da informação, de um dos 17 setores em transição, optou pela contribuição sobre a receita bruta (CPRB). Nesse ano, a transição prevista na Lei nº 14.973/2024 impõe
-= CPRB reduzida a 60% da alíquota e contribuição de 10% sobre a folha.
+= CPRB reduzida a 60% e contribuição de 10% sobre a folha.
 - CPRB integral e nenhuma contribuição sobre a folha.
 - extinção da CPRB e contribuição de 20% sobre a folha.
 - CPRB reduzida a 80% e contribuição de 5% sobre a folha.
@@ -217,7 +217,7 @@ Uma empresa fornece alimentação aos empregados e estuda três formas: refeiç�
 > Lei 8.212/1991 e CLT (art. 457, § 2º): alimentação *in natura*, tíquete ou cartão **não** integra; **em dinheiro**, integra. Compare com o vale-transporte, que não integra nem em dinheiro, segundo o STF.
 ??? fgv 2
 Quanto ao décimo terceiro salário, é correto afirmar que
-= integra o salário de contribuição, mas não é considerado no cálculo do benefício.
+= integra o salário de contribuição, mas não o cálculo do benefício.
 - não integra o salário de contribuição, por ser gratificação.
 - integra o salário de contribuição e entra no cálculo do benefício.
 - só integra o salário de contribuição se pago em parcela única.
@@ -259,7 +259,7 @@ Uma empresa descontou a contribuição dos empregados e deve recolhê-la com a s
 > **20:** empresa e empregador doméstico; se não houver expediente, **antecipa**. **15:** contribuinte individual por conta própria e facultativo, e aí **prorroga**.
 ??? fgv 3
 A empresa Beta não descontou a contribuição de um empregado porque ele pediu para receber o valor integral. Fiscalizada, alegou que nada reteve e, portanto, nada deve. A alegação
-= não procede, pois o desconto se presume feito, e a empresa responde pelo valor que deixou de reter.
+= não procede, pois a lei presume que o desconto foi feito.
 - procede, pois a responsabilidade passa a ser exclusiva do empregado.
 - procede, se houver declaração escrita do empregado.
 - não procede, mas a empresa só responde por metade do valor.
@@ -275,15 +275,15 @@ Empresas que integram grupo econômico de qualquer natureza respondem entre si p
 > Art. 30, IX, da Lei 8.212/1991. É regra **especial** da contribuição previdenciária: na regra geral do CTN, pertencer ao mesmo grupo não basta, é preciso interesse comum no fato gerador.
 ??? fgv 2
 Em uma construção, o dono da obra contratou construtora que não recolheu as contribuições dos trabalhadores. A responsabilidade do dono da obra é
-= solidária com a construtora, sem benefício de ordem, podendo ser elidida pela comprovação do recolhimento ou pela retenção.
+= solidária com a construtora, sem benefício de ordem.
 - subsidiária, exigível só depois de executada a construtora.
 - inexistente, pois ele não é o empregador.
 - limitada à contribuição para terceiros.
 - exclusiva, ficando a construtora liberada.
-> Art. 30, VI: proprietário, incorporador, dono da obra ou condômino respondem **solidariamente**. Afasta-se com a **prova** do recolhimento ou a retenção de 11% na nota da prestadora.
+> Art. 30, VI: proprietário, incorporador, dono da obra ou condômino respondem **solidariamente**: o Fisco cobra de qualquer um, na ordem que quiser. Afasta-se com a **prova** do recolhimento ou a retenção de 11% na nota da prestadora.
 ??? fgv 3
 Um contador omitiu da folha de pagamento e das declarações três segurados que prestavam serviço à empresa, o que reduziu a contribuição devida. Antes da ação fiscal, o sócio confessou espontaneamente e prestou as informações, mas não pagou. Pela letra da lei,
-= extingue-se a punibilidade, pois o crime é o de sonegação de contribuição previdenciária, que não exige o pagamento.
+= extingue-se a punibilidade, pois o crime é o de sonegação previdenciária.
 - extingue-se a punibilidade, pois o crime é o de apropriação indébita previdenciária.
 - não se extingue a punibilidade, pois o pagamento é indispensável em ambos os crimes.
 - não há crime, por se tratar de mero erro contábil.
@@ -291,7 +291,7 @@ Um contador omitiu da folha de pagamento e das declarações três segurados que
 > **Omitir segurado** da folha: **337-A** do Código Penal. Basta declarar e **confessar**, antes da ação fiscal. No **168-A** (descontar e não repassar), é preciso também **pagar**.
 ??? fgv 2
 Uma entidade beneficente de assistência social, certificada nos termos da LC nº 187/2021, é imune
-= às contribuições a cargo do empregador, mas deve descontar e recolher as contribuições de seus empregados.
+= às contribuições do empregador, mas recolhe as dos empregados.
 - a todas as contribuições, inclusive às descontadas dos empregados.
 - apenas aos impostos, e não às contribuições.
 - à contribuição patronal, desde que distribua lucros aos associados.

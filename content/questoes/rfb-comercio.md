@@ -1,7 +1,7 @@
 === cin-teorias
 ??? fgv 2
 Um país é mais produtivo que seu parceiro na fabricação de todos os bens. De acordo com a teoria das vantagens comparativas, o comércio entre eles
-= pode beneficiar os dois, se os custos de oportunidade forem diferentes.
+= beneficia os dois, se diferirem os custos de oportunidade.
 - só beneficia o país mais produtivo.
 - só beneficia o país menos produtivo.
 - não ocorre, por falta de vantagem absoluta do parceiro.
@@ -41,7 +41,7 @@ Em certo ano, um país teve déficit em transações correntes de US$ 40 bilhõe
 > Conta financeira = −40 + 2 − 1 = **−39**. No BPM6, sinal **negativo** significa que os passivos externos cresceram mais que os ativos: o país **captou** para cobrir o déficit.
 ??? fgv 2
 Um bloco de países desenvolvidos não cobra tarifa sobre o cacau em grão, mas cobra 8% sobre a manteiga de cacau e 15% sobre o chocolate. Essa prática é conhecida como
-= escalada tarifária, e desestimula a industrialização nos países exportadores.
+= escalada tarifária, e desestimula industrializar no país de origem.
 - pico tarifário, e beneficia os países exportadores de manufaturados.
 - tarifa consolidada, e limita o valor máximo cobrado.
 - cota tarifária, e restringe o volume importado.
@@ -51,15 +51,15 @@ Um bloco de países desenvolvidos não cobra tarifa sobre o cacau em grão, mas 
 === cin-omc
 ??? fgv 2
 Um membro da OMC reduziu de 20% para 10% a tarifa sobre o trigo vindo de outro membro, fora de qualquer acordo regional. Pela cláusula da nação mais favorecida, a redução
-= estende-se, imediata e incondicionalmente, ao trigo similar de todos os membros.
-- vale só para o país beneficiado, que negociou a vantagem.
+= estende-se, de imediato e sem condições, a todos os membros.
+- vale só para o país beneficiado, que negociou e obteve a vantagem.
 - estende-se aos demais, desde que ofereçam vantagem equivalente.
 - é nula, porque tarifas não podem ser reduzidas unilateralmente.
 - obriga o país a tratar o trigo importado como o nacional.
 > GATT, art. I: sem condição e sem contrapartida. Ficam fora os acordos regionais (art. XXIV) e as preferências a países em desenvolvimento (Cláusula de Habilitação). Igualar o importado ao **nacional** é outro princípio.
 ??? fgv 2
 Para autorizar a instalação de uma montadora estrangeira, um país exigiu que 60% das peças fossem compradas de fornecedores locais. No âmbito da OMC, a exigência contraria o
-= Acordo sobre Medidas de Investimento Relacionadas ao Comércio (TRIMs).
+= Acordo sobre Medidas de Investimento (TRIMs).
 - Acordo Geral sobre o Comércio de Serviços (GATS).
 - Acordo sobre Propriedade Intelectual (TRIPS).
 - Acordo sobre Barreiras Técnicas (TBT).
@@ -67,15 +67,15 @@ Para autorizar a instalação de uma montadora estrangeira, um país exigiu que 
 > **Conteúdo local** como condição de investimento trata o insumo importado pior que o nacional. O TRIMs alcança só **bens** e veda também exigir equilíbrio entre importações e exportações.
 ??? fgv 3
 Um membro consolidou na OMC tarifa máxima de 35% para pneus e aplica 14%. Alegando necessidade de arrecadação, aumentou a alíquota para 30%, para todas as origens. A medida
-= é compatível com o GATT, pois respeita o teto consolidado e a não discriminação.
+= é compatível com o GATT, pois respeita a tarifa consolidada.
 - viola o GATT, pois tarifas aplicadas não podem subir.
 - viola o GATT, pois só se admite aumento para defesa comercial.
 - é compatível com o GATT apenas se durar até um ano.
 - viola o princípio do tratamento nacional.
-> O compromisso é não passar da tarifa **consolidada** (art. II). A folga entre 14% e 35% é a "água na tarifa". Acima de 35%, precisaria renegociar ou usar uma exceção, como antidumping ou salvaguarda.
+> O compromisso é não passar da tarifa **consolidada** (art. II) nem **discriminar** entre origens (art. I). A folga entre 14% e 35% é a "água na tarifa". Acima de 35%, precisaria renegociar ou usar uma exceção, como antidumping ou salvaguarda.
 ??? fgv 2
 Um país proibiu a importação de carne suína de certa origem, alegando risco à saúde, sem apresentar avaliação científica. Pelo Acordo sobre Medidas Sanitárias e Fitossanitárias (SPS), a medida
-= precisa basear-se em princípios científicos e em avaliação de risco.
+= precisa ter base científica, com avaliação de risco.
 - é livre, pois a saúde prevalece sobre qualquer compromisso.
 - é proibida, pois nenhuma restrição sanitária é admitida.
 - depende de autorização prévia da OMC.
@@ -83,15 +83,15 @@ Um país proibiu a importação de carne suína de certa origem, alegando risco 
 > Cada membro escolhe seu **nível de proteção**, mas tem de provar o risco. Quando a ciência é insuficiente, cabe medida **provisória**, com busca de informação e revisão em prazo razoável.
 ??? fgv 2
 Sobre o Sistema Geral de Preferências (SGP), assinale a afirmativa correta.
-= É concedido por países desenvolvidos a países em desenvolvimento, sem exigência de reciprocidade.
-- É um acordo recíproco entre países em desenvolvimento.
+= É concedido por países desenvolvidos, sem exigir reciprocidade.
+- É um acordo recíproco, firmado entre países em desenvolvimento.
 - É obrigatório para todos os membros da OMC.
 - Assegura tarifa zero a qualquer produto exportado pelo beneficiário.
 - É permanente e não pode ser retirado por quem o concede.
 > Concessão **unilateral**, para listas de produtos, com regras de origem, que pode ser encerrada (graduação). O recíproco, entre países em desenvolvimento, é o **SGPC**.
 ??? fgv 3
 O Brasil venceu um painel na OMC, e o país perdedor recorreu ao Órgão de Apelação, que está sem membros suficientes para funcionar. Para essa hipótese, a Lei nº 14.353/2022
-= autoriza o Brasil a suspender concessões ou outras obrigações, observados os requisitos da lei.
+= autoriza o Brasil a suspender concessões ao país perdedor.
 - obriga o Brasil a aguardar a recomposição do Órgão de Apelação.
 - transfere o julgamento do recurso ao Supremo Tribunal Federal.
 - autoriza a retirada imediata do Brasil da OMC.
@@ -101,15 +101,15 @@ O Brasil venceu um painel na OMC, e o país perdedor recorreu ao Órgão de Apel
 === cin-mercosul
 ??? fgv 2
 Em uma área de livre comércio, as regras de origem são indispensáveis porque
-= cada membro mantém sua própria tarifa para terceiros, e o produto de fora poderia entrar pelo país de menor tarifa.
+= cada membro mantém sua própria tarifa para os produtos de terceiros.
 - os membros adotam tarifa externa comum, que precisa ser fiscalizada.
 - há livre circulação de trabalhadores entre os membros.
 - os membros cobram imposto de importação entre si.
 - os membros usam a mesma moeda.
-> Sem elas haveria **triangulação**. Na **união aduaneira**, com tarifa externa igual, a regra de origem perde boa parte da função; no Mercosul continua necessária porque a união é **imperfeita**.
+> Sem elas haveria **triangulação**: o produto de fora entraria pelo país de **menor** tarifa e circularia livre. Na **união aduaneira**, com tarifa externa igual, a regra perde boa parte da função; no Mercosul continua necessária porque a união é **imperfeita**.
 ??? fgv 3
 Um fabricante brasileiro vende ao Uruguai produto de valor FOB de US$ 1.000,00. Usa insumos chineses de US$ 400,00 e insumos originários da Argentina de US$ 250,00. O requisito de origem do produto é de, no máximo, 45% de materiais não originários. O produto
-= é originário do Mercosul, pois os insumos argentinos não contam como de fora.
+= é originário, pois os insumos argentinos contam como regionais.
 - não é originário, pois os insumos importados somam 65% do valor.
 - não é originário, pois contém qualquer insumo chinês.
 - é originário, pois foi exportado por empresa brasileira.
@@ -117,15 +117,15 @@ Um fabricante brasileiro vende ao Uruguai produto de valor FOB de US$ 1.000,00. 
 > **Acumulação:** insumo originário de um sócio vale como nacional no outro. De fora, só os chineses: 400 ÷ 1.000 = **40%**, abaixo do limite de 45%.
 ??? fgv 3
 O país A produz certo bem por 120 e cobra tarifa de 50% de qualquer origem. No país B, o bem custa 90, e no país C, 85. Se A e B formarem uma área de livre comércio, haverá
-= criação de comércio, pois A troca a produção interna cara pela importação de B.
-- desvio de comércio, pois A deixa de importar de C.
+= criação de comércio, pois A deixa de produzir a custo maior.
+- desvio de comércio, pois A deixa de importar de C, mais barato.
 - desvio de comércio, pois C é o produtor mais eficiente.
 - nenhuma mudança, pois A continuará produzindo o bem.
 - criação de comércio, pois A passará a importar de C.
 > Antes: B chegava por 135 e C por 127,50; A **produzia em casa** por 120. Depois: B chega por **90**. Como A **não importava** de C, não há desvio: substitui-se produção ineficiente por outra mais barata.
 ??? fgv 2
 As normas emanadas dos órgãos decisórios do Mercosul
-= são obrigatórias e, quando necessário, devem ser incorporadas ao ordenamento de cada Estado Parte.
+= são obrigatórias, mas podem depender de incorporação em cada país.
 - têm efeito direto e prevalecem sobre as Constituições nacionais.
 - são meras recomendações, sem força obrigatória.
 - vigoram em cada país na data da publicação no boletim do Mercosul.
@@ -133,7 +133,7 @@ As normas emanadas dos órgãos decisórios do Mercosul
 > Os órgãos são **intergovernamentais**, e não supranacionais. Decide-se por **consenso**, com a presença de todos. A vigência é **simultânea**: 30 dias depois de a Secretaria comunicar que todos incorporaram.
 ??? fgv 2
 O Uruguai pretende questionar medida brasileira que contraria normas do Mercosul e também acordos da OMC. Pelo Protocolo de Olivos, o reclamante
-= pode escolher um dos foros, e a escolha exclui o outro para o mesmo objeto.
+= pode escolher um dos foros, e a escolha exclui o outro.
 - deve levar a questão primeiro ao Mercosul e depois à OMC.
 - deve acionar os dois foros ao mesmo tempo.
 - só pode recorrer à OMC, que é multilateral.
@@ -167,15 +167,15 @@ O câmbio está em R$ 5,00 por dólar. No próximo ano, espera-se inflação de 
 > 5,00 × 1,08 ÷ 1,03 = **5,24**. A moeda do país com **mais** inflação se desvaloriza pela **diferença**, perto de 5%. Assim o câmbio **real** fica constante.
 ??? fgv 2
 Na cobrança documentária à vista, o exportador embarca a mercadoria e entrega os documentos a um banco. Nessa modalidade, o banco
-= só libera os documentos ao importador contra o pagamento, mas não garante que ele ocorra.
-- garante o pagamento, ainda que o importador desista.
+= só libera os documentos contra o pagamento, sem garanti-lo.
+- garante o pagamento, ainda que o importador desista da compra.
 - examina a qualidade da mercadoria antes de pagar.
 - antecipa o valor ao exportador, sem direito de regresso.
 - entrega os documentos ao importador antes do pagamento.
 > O banco é **mandatário** (URC 522). Se o importador desistir, a carga fica no destino por conta do **exportador**. Garantia bancária só existe na **carta de crédito**.
 ??? fgv 2
 Um brasileiro embarca para o exterior levando US$ 15.000,00 em espécie, comprados em banco. Segundo a Lei nº 14.286/2021, ele
-= pode levar o valor, desde que o declare às autoridades antes da saída.
+= pode levar o valor, desde que o declare antes da saída.
 - não pode sair com mais de US$ 10.000,00, em nenhuma hipótese.
 - pode levar o valor sem declarar, por ter comprado em banco.
 - só precisa declarar os US$ 5.000,00 excedentes na volta.
@@ -225,7 +225,7 @@ Um importador comprou máquinas na condição FCA por R$ 80.000,00, já converti
 > Soma-se o que leva a mercadoria **até o porto de entrada**: 80.000 + 7.000 + 500. A descarga e o manuseio **no Brasil**, destacados, ficam **fora** desde o Decreto 11.090/2022.
 ??? fgv 2
 Uma empresa brasileira vendeu calçados a uma rede de lojas argentina, e o contrato nada diz sobre a lei aplicável. Brasil e Argentina são partes da Convenção de Viena de 1980 (CISG). A Convenção
-= aplica-se, pois as partes têm estabelecimento em Estados contratantes diferentes e não a afastaram.
+= aplica-se, pois as partes têm sede em Estados contratantes distintos.
 - não se aplica, pois exige menção expressa no contrato.
 - só se aplica se as partes tiverem a mesma nacionalidade.
 - aplica-se e define também o momento da transferência da propriedade.
@@ -241,15 +241,15 @@ Um produto pode ser enquadrado em duas posições da nomenclatura, igualmente es
 > Regra **3c**, último recurso da sequência: 3a (mais **específica**), 3b (característica **essencial**), 3c (**última** na ordem). Alíquota **nunca** é critério de classificação.
 ??? fgv 2
 Na classificação de mercadorias pelo Sistema Harmonizado, os títulos das seções e dos capítulos
-= têm valor apenas indicativo, e a classificação é determinada pelos textos das posições e pelas Notas.
-- prevalecem sobre os textos das posições.
+= são apenas indicativos e não determinam a classificação.
+- prevalecem sobre os textos das posições, em caso de dúvida.
 - prevalecem sobre as Notas de seção e de capítulo.
 - são usados somente quando a mercadoria é inédita.
 - determinam a alíquota do imposto de importação.
-> Regra **1**, a mais importante. Por isso uma mercadoria pode ficar em capítulo cujo título parece não combinar com ela: manda a **Nota** que a inclui ou exclui.
+> Regra **1**, a mais importante: decidem os **textos das posições** e as **Notas** de seção e capítulo. Por isso uma mercadoria pode ficar em capítulo cujo título parece não combinar com ela.
 ??? fgv 2
 No transporte marítimo, o conhecimento de embarque (*bill of lading*) exerce três funções:
-= recibo da carga, prova do contrato de transporte e título representativo da mercadoria.
+= recibo da carga, prova do contrato de transporte e título da mercadoria.
 - apólice de seguro, fatura comercial e certificado de origem.
 - contrato de compra e venda, recibo de pagamento e licença de importação.
 - declaração aduaneira, romaneio e guia de recolhimento do frete.

@@ -9,7 +9,7 @@ Para aumentar a produção de um setor de digitação, um gerente cronometrou ca
 > Estudo de **tempos e movimentos**, *one best way* e incentivo salarial são de **Taylor**, que olha a **tarefa**. Fayol olha a **estrutura** da empresa inteira, de cima para baixo.
 ??? fgv 2
 A experiência de Hawthorne concluiu que a produtividade dos operários era influenciada, sobretudo,
-= pelas normas e relações do grupo informal a que pertenciam.
+= pelas normas do grupo informal a que pertenciam.
 - pelo nível de iluminação do ambiente de trabalho.
 - pela remuneração individual por peça produzida.
 - pela clareza das normas escritas da empresa.
@@ -135,7 +135,7 @@ Um governo decidiu não reformular de uma vez a política de atendimento: prefer
 > **Incrementalismo:** "a arte de avançar por ajustes", com negociação e mudança marginal. O racional compara **todas** as alternativas; na lata de lixo, soluções prontas procuram problemas.
 ??? fgv 2
 Deferir férias conforme regra já escrita é exemplo de decisão
-= programada, típica de problemas estruturados e repetitivos.
+= programada, típica de problemas repetitivos.
 - não programada, típica de problemas inéditos.
 - estratégica, por envolver pessoas.
 - intuitiva, por dispensar cálculo.
@@ -217,7 +217,7 @@ Uma equipe recém-formada passou da cordialidade inicial para disputas sobre pap
 > Ordem: formação, **conflito**, normatização, desempenho e encerramento. O conflito é esperado: cabe ao líder mediar e esclarecer papéis, e não suprimir a divergência.
 ??? fgv 2
 Colegas procuram um auditor, que não ocupa chefia, para decidir casos difíceis de valoração aduaneira, porque reconhecem seu domínio técnico. Na classificação de French e Raven, ele exerce poder
-= de especialista (perícia).
+= de perícia.
 - legítimo.
 - de recompensa.
 - coercitivo.
@@ -243,7 +243,7 @@ Para descobrir por que os processos atrasam, uma equipe organizou as possíveis 
 > **Espinha de peixe** ou causa e efeito: levanta e agrupa **causas**. O Pareto ordena por frequência; a carta de controle mostra se o processo está estável; a dispersão, se duas variáveis andam juntas.
 ??? fgv 2
 Uma equipe de análise usa um quadro com as colunas "a fazer", "em análise" e "concluído" e fixou em quatro o máximo de processos simultâneos na coluna do meio. Essa limitação é característica do
-= Kanban, e serve para reduzir o trabalho em andamento e expor gargalos.
+= Kanban, e serve para expor gargalos no fluxo.
 - Scrum, e serve para definir a duração da *Sprint*.
 - PERT, e serve para calcular a folga das atividades.
 - Seis Sigma, e serve para medir a variabilidade.
@@ -251,7 +251,7 @@ Uma equipe de análise usa um quadro com as colunas "a fazer", "em análise" e "
 > O **limite de trabalho em andamento** (WIP) é marca do **Kanban**: o fluxo é contínuo e "puxado". O Scrum trabalha em ciclos fixos, com papéis e eventos definidos.
 ??? fgv 2
 Na notação BPMN, o losango representa
-= um *gateway*, que controla a divergência ou a convergência do fluxo.
+= um *gateway*, que divide ou reúne o fluxo.
 - uma tarefa executada por um participante.
 - um evento de início ou de fim.
 - um artefato de dados.
@@ -283,7 +283,7 @@ Na matriz poder × interesse, uma parte interessada com **muito poder e pouco in
 > Muito poder e muito interesse: **gerenciar de perto**. Muito poder e pouco interesse: **manter satisfeita**. Pouco poder e muito interesse: **manter informada**. Pouco e pouco: **monitorar**.
 ??? fgv 2
 Na metodologia Seis Sigma, a sequência definir, medir, analisar, melhorar e controlar (DMAIC) destina-se a
-= reduzir a variabilidade e os defeitos de um processo existente.
+= reduzir os defeitos de um processo já existente.
 - criar processos inteiramente novos, sem base anterior.
 - ordenar os itens do *backlog* do produto.
 - eliminar cargos de chefia intermediária.
@@ -291,7 +291,7 @@ Na metodologia Seis Sigma, a sequência definir, medir, analisar, melhorar e con
 > **DMAIC** melhora processo **existente**, com base em dados. Para projetar um novo, a variante é o DMADV. O redesenho radical, "do zero", chama-se **reengenharia**.
 ??? fgv 2
 Um órgão quer desenvolver um aplicativo cujos requisitos ainda são incertos e devem mudar conforme os usuários o experimentem. A abordagem mais adequada é a
-= ágil, com entregas incrementais e revisão frequente das prioridades.
+= ágil, com entregas incrementais e prioridades revistas.
 - preditiva, com escopo fechado no início do projeto.
 - em cascata, com testes apenas na fase final.
 - de caminho crítico, com folga zero em todas as atividades.
@@ -309,7 +309,7 @@ Em um Estado do século XIX, os cargos eram distribuídos como recompensa a alia
 > Confusão entre **o público e o privado**, cargo como prebenda, nepotismo. O modelo **burocrático** surge justamente para combatê-lo, com mérito, impessoalidade e regras.
 ??? fgv 2
 A criação do Departamento Administrativo do Serviço Público (DASP), no governo Vargas, teve como objetivo principal
-= implantar no Brasil princípios da administração burocrática, como concurso e padronização.
+= implantar a administração burocrática, com concurso e padronização.
 - transferir serviços não exclusivos para organizações sociais.
 - privatizar empresas estatais deficitárias.
 - substituir o controle de processos pelo controle de resultados.
@@ -325,7 +325,7 @@ No Plano Diretor da Reforma do Aparelho do Estado, a transferência de universid
 > **Publicização:** serviços **não exclusivos** passam a **organizações sociais**. **Privatização** foi reservada ao setor de **produção para o mercado**. As **agências** (executivas e reguladoras) cuidam das atividades exclusivas.
 ??? fgv 2
 A fase do gerencialismo conhecida como *Public Service Orientation* distingue-se das anteriores por
-= tratar o usuário como cidadão, com ênfase em equidade, transparência e prestação de contas.
+= tratar o usuário como cidadão, com equidade e transparência.
 - buscar apenas o corte de custos e a produtividade.
 - focar a qualidade dos serviços para a satisfação do cliente.
 - restaurar o controle prévio e formal dos processos.
@@ -333,7 +333,7 @@ A fase do gerencialismo conhecida como *Public Service Orientation* distingue-se
 > Três fases: gerencialismo **puro** (custo, contribuinte), ***consumerism*** (qualidade, **cliente**) e ***Public Service Orientation*** (equidade e *accountability*, **cidadão**).
 ??? fgv 2
 A imagem do governo que deve "navegar em vez de remar", formulada por Osborne e Gaebler, significa que cabe ao Estado, prioritariamente,
-= dirigir e catalisar a ação dos diversos atores, sem executar tudo diretamente.
+= dirigir a ação dos diversos atores, sem executar tudo.
 - executar por servidores próprios todos os serviços essenciais.
 - abandonar a regulação e deixar as escolhas ao mercado.
 - centralizar as decisões em um único órgão de planejamento.
@@ -341,7 +341,7 @@ A imagem do governo que deve "navegar em vez de remar", formulada por Osborne e 
 > Governo **catalisador**: define rumos, coordena, contrata e fiscaliza. Não é Estado ausente: quem navega **dirige**.
 ??? fgv 2
 Um usuário registrou reclamação na ouvidoria de um órgão federal. Pela Lei nº 13.460/2017, a decisão administrativa final deve ser encaminhada a ele no prazo de
-= trinta dias, prorrogável uma vez por igual período, com justificativa.
+= trinta dias, prorrogável uma vez por igual período.
 - quinze dias, improrrogáveis.
 - vinte dias, prorrogável por dez.
 - quarenta e cinco dias, prorrogável por igual período.
@@ -365,7 +365,7 @@ Organizações da sociedade civil e a imprensa denunciam irregularidades em um p
 > **Vertical:** voto. **Horizontal:** entre órgãos do Estado (tribunal de contas, Ministério Público). **Societal:** associações, movimentos e imprensa, sem sanção jurídica direta, mas com poder de expor e provocar.
 ??? fgv 3
 Sobre a Emenda Constitucional nº 19/1998, é correto afirmar que
-= incluiu a eficiência entre os princípios expressos da administração e previu a perda do cargo do estável por insuficiência de desempenho, na forma de lei complementar.
+= incluiu a eficiência entre os princípios expressos da administração.
 - extinguiu a estabilidade dos servidores públicos civis.
 - transformou todas as autarquias em agências executivas.
 - vedou a celebração de contratos de gestão entre órgãos públicos.
@@ -383,7 +383,7 @@ Depois de perder o apoio da maioria no Congresso e de enfrentar protestos, um go
 > **Governabilidade:** condições **políticas** de governar (apoio, legitimidade). **Governança:** capacidade **técnica e institucional** de formular e executar. O enunciado diz que a segunda foi preservada.
 ??? fgv 2
 Segundo o Decreto nº 9.203/2017, a governança pública é o conjunto de mecanismos de
-= liderança, estratégia e controle para avaliar, direcionar e monitorar a gestão.
+= liderança, estratégia e controle para direcionar a gestão.
 - planejamento, execução e controle para operar as rotinas.
 - auditoria, correição e ouvidoria para punir desvios.
 - arrecadação, despesa e dívida para equilibrar o orçamento.
@@ -399,7 +399,7 @@ Um auditor de aduana, ao decidir no pátio quais volumes inspecionar, interpreta
 > Quem atende, ensina, multa e inspeciona tem **discricionariedade** e acaba **fazendo** a política. É a base da visão *bottom-up* da implementação. Empreendedor de política (Kingdon) é quem acopla problema, solução e momento.
 ??? fgv 2
 No modelo da lata de lixo, de Cohen, March e Olsen, as decisões resultam
-= do encontro, em boa parte casual, entre problemas, soluções, participantes e oportunidades de escolha.
+= do encontro casual entre problemas, soluções e participantes.
 - da comparação exaustiva de todas as alternativas e consequências.
 - de ajustes marginais negociados sobre a política existente.
 - da vontade de uma elite que controla a agenda.
@@ -431,7 +431,7 @@ Um órgão avaliou como alto o risco de perda de dados em um centro próprio e d
 > **Evitar:** não fazer a atividade. **Reduzir:** agir sobre probabilidade ou impacto. **Compartilhar:** seguro, contrato, parceria. **Aceitar:** conviver. O que sobra depois do tratamento é o risco **residual**.
 ??? fgv 2
 Sobre o acordo de leniência da Lei nº 12.846/2013, é correto afirmar que
-= não exime a pessoa jurídica da obrigação de reparar integralmente o dano.
+= não exime a empresa de reparar integralmente o dano.
 - extingue a punibilidade penal dos dirigentes envolvidos.
 - dispensa a empresa de cessar a participação no ilícito.
 - pode ser celebrado mesmo sem resultado útil para a investigação.

@@ -5,8 +5,8 @@ The truth probably lies somewhere in between. The levy can be fair if it is tran
 ??? fgv 2
 [texto: borda]
 According to the first paragraph, the purpose of the charge on imports is to
-= prevent companies from avoiding a carbon price by producing elsewhere.
-- encourage factories to move to developing countries.
+= stop companies from producing elsewhere to avoid a carbon price.
+- encourage factories to move their production to developing countries.
 - reduce the price of steel, cement and fertilizers.
 - punish consumers who buy domestic goods.
 - replace all other taxes on international trade.
@@ -14,7 +14,7 @@ According to the first paragraph, the purpose of the charge on imports is to
 ??? fgv 2
 [texto: borda]
 In the sentence "Critics see protectionism in green clothing", the author means that, for the critics, the measure
-= uses the environment as an excuse to protect domestic industry.
+= uses the environment as an excuse to protect local firms.
 - protects the environment better than any other policy.
 - should also be applied to the textile industry.
 - is too weak to protect local producers.
@@ -32,7 +32,7 @@ In "fear they will be shut out of markets they took decades to win", the express
 ??? fgv 3
 [texto: borda]
 In the last paragraph, the author argues that the levy
-= may be fair, provided that certain conditions are met.
+= may be fair if certain conditions are met.
 - is unfair under any circumstances.
 - will certainly be remembered as a success.
 - should be paid only by poorer producers.
@@ -54,7 +54,7 @@ The finding was cheap, quick and surprisingly robust, and it has since been copi
 ??? fgv 2
 [texto: carta]
 The experiment described in the first paragraph showed that
-= telling people that most of their neighbors pay on time made late payers more likely to pay.
+= telling people that most neighbors pay on time increased payment.
 - threatening taxpayers with new penalties was the only effective measure.
 - shorter letters were more effective than longer ones.
 - people who received the standard text stopped paying.
@@ -72,7 +72,7 @@ In "people who intend to pay but keep putting it off", the phrasal verb "put off
 ??? fgv 3
 [texto: carta]
 In "they hardly move people who have decided to cheat, let alone those who simply cannot afford the bill", the expression "let alone" indicates that
-= the messages are even less likely to affect people who cannot pay.
+= the messages work even less for people who cannot pay.
 - people who cannot pay should be left in peace.
 - the messages have the same effect on both groups.
 - people who cannot pay are the main target of the letters.
@@ -81,8 +81,8 @@ In "they hardly move people who have decided to cheat, let alone those who simpl
 ??? fgv 2
 [texto: carta]
 The author's opinion about "nudges" is that they
-= are helpful, but cannot replace fair rules and good enforcement.
-- are dishonest and should be forbidden.
+= help, but cannot replace fair rules and enforcement.
+- are dishonest and should be forbidden by tax authorities.
 - make audits and penalties unnecessary.
 - work equally well with every kind of taxpayer.
 - are too expensive to be used on a large scale.
@@ -103,7 +103,7 @@ The expression "put a floor under that race" means that the agreement
 ??? fgv 2
 [texto: minimo]
 It can be inferred from the text that, once the largest economies adopt the rules, a country that stays out
-= will tend to lose, since others can collect the tax it chose not to charge.
+= will tend to lose revenue that other countries can collect.
 - will attract all multinationals with its low rates.
 - will be expelled from international trade.
 - will no longer be allowed to have its own tax laws.
@@ -125,7 +125,7 @@ Plain language is not baby talk. It means putting the main point first, using fa
 ??? fgv 2
 [texto: linguagem]
 In "Research suggests otherwise", the word "otherwise" conveys the idea that
-= legal precision does not require complicated language.
+= legal precision does not require hard words.
 - legal precision is not important at all.
 - public bodies no longer write to citizens.
 - more research is needed on the subject.
@@ -134,8 +134,8 @@ In "Research suggests otherwise", the word "otherwise" conveys the idea that
 ??? fgv 2
 [texto: linguagem]
 The last sentence of the text implies that
-= those who write badly do not suffer the consequences of their own obscurity.
-- citizens should pay for the translation of official forms.
+= those who write badly do not bear the cost of their obscurity.
+- citizens should pay for the translation of official documents.
 - public bodies spend too much money on printing.
 - unclear texts are cheaper for the reader.
 - writers are paid according to the length of the text.
@@ -168,7 +168,7 @@ In "The auditor may have overlooked the invoice", the modal structure expresses
 > *May have* + particípio = "**talvez** tenha". *Must have* = quase certeza; *should have* = deveria ter (e não fez); *can't have* = não pode ter.
 ??? fgv 2
 In "The report highlights loopholes in the law that companies exploit to avoid taxes", the word "loopholes" is closest in meaning to
-= gaps that allow people to escape a rule.
+= gaps that let people escape a rule.
 - penalties provided for by a rule.
 - public hearings about a bill.
 - limits on corporate income.

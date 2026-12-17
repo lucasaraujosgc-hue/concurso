@@ -3,6 +3,8 @@ import { SUBJECTS } from '../src/content/subjects';
 
 const { content, errors } = loadContent();
 const warn: string[] = [];
+// \b não enxerga letra acentuada ("última"), daí o limite por \p{L}
+const POS = /(?<!\p{L})(letra|alternativa|opção) [A-E](?!\p{L})|(?<!\p{L})(primeira|segunda|terceira|quarta|quinta|penúltima|última) (opção|alternativa)(?!\p{L})/iu;
 const ids = new Set<string>();
 for (const l of content.lessons) {
   if (ids.has(l.id)) errors.push(`aula repetida: ${l.id}`);
@@ -15,12 +17,18 @@ for (const l of content.lessons) {
   if (l.blocks.length < 6) errors.push(`${l.id}: aula curta demais`);
   for (const q of l.qs) {
     if (!['fgv', 'ces'].includes(q.b)) errors.push(`${q.id}: banca ${q.b}`);
-    if (/\b(letra|alternativa|opção) [A-E]\b|\b(primeira|segunda|terceira|quarta|quinta|última) (opção|alternativa)\b/i.test(q.x ?? '')) errors.push(`${q.id}: a explicação cita a posição, mas as alternativas são embaralhadas`);
+    if (POS.test(q.x ?? '')) errors.push(`${q.id}: a explicação cita a posição, mas as alternativas são embaralhadas`);
   }
+}
+// A certa bem mais comprida que as outras entrega a resposta a quem não estudou
+const size = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&\w+;/g, '.').length;
+for (const q of content.lessons.flatMap((l) => l.qs)) {
+  const [right, ...wrong] = q.a.map(size);
+  if (right > 40 && right > 1.3 * Math.max(...wrong)) errors.push(`${q.id}: a alternativa certa se destaca pelo tamanho (${right} letras; a maior das outras tem ${Math.max(...wrong)})`);
 }
 const qids = new Set<string>(content.lessons.flatMap((l) => l.qs.map((q) => q.id)));
 for (const q of content.banco) {
-  if (/\b(letra|alternativa|opção) [A-E]\b|\b(primeira|segunda|terceira|quarta|quinta|última) (opção|alternativa)\b/i.test(q.x ?? '')) errors.push(`${q.id}: a explicação cita a posição da alternativa`);
+  if (POS.test(q.x ?? '')) errors.push(`${q.id}: a explicação cita a posição da alternativa`);
   if (qids.has(q.id)) errors.push(`questão repetida no banco: ${q.id}`);
   qids.add(q.id);
   if (q.a.length < 2) errors.push(`${q.id}: poucas alternativas`);

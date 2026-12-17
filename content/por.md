@@ -74,7 +74,7 @@ A argumentação do trecho apoia-se, principalmente, em
 Leia o trecho.
 "A empresa voltou a declarar suas receitas corretamente depois da última fiscalização."
 É correto afirmar que o trecho traz, como informação pressuposta, que a empresa
-= já havia declarado corretamente suas receitas em algum momento anterior.
+= já havia declarado corretamente suas receitas antes.
 - nunca havia sido fiscalizada.
 - sempre declarou corretamente suas receitas.
 - foi multada na última fiscalização.

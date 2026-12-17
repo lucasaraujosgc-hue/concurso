@@ -459,7 +459,7 @@ Em 10/03/2021, a empresa Teta recolheu indevidamente tributo sujeito a lançamen
 > CTN, art. 168, I, e LC 118/2005, art. 3º: 5 anos contados do **pagamento antecipado**, e não da homologação. A antiga tese dos "5 + 5" só vale para ações ajuizadas antes de 9/6/2005 (STF, Tema 4).
 ??? fgv 3
 Sobre as modalidades de extinção do crédito tributário, assinale a afirmativa correta.
-= A lei pode autorizar a compensação com créditos vincendos do sujeito passivo, desde que líquidos e certos.
+= A lei pode autorizar a compensação com créditos vincendos, líquidos e certos.
 - A transação dispensa autorização legal quando celebrada em processo judicial.
 - A dação em pagamento pode recair sobre quaisquer bens, na forma da lei.
 - O pagamento da penalidade pecuniária ilide o pagamento integral do tributo.

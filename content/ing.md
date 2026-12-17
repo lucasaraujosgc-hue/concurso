@@ -85,7 +85,7 @@ Read the sentence.
 "Although revenues rose sharply last year, the government eventually missed its fiscal target."
 The sentence means that
 = the target was not met in the end, despite the strong growth in revenues.
-- the target was not met because revenues rose sharply.
+- the target was not met because revenues rose more sharply than expected.
 - the government may occasionally miss its fiscal target.
 - the government currently misses its revenues.
 - the target was met as a result of the growth in revenues.

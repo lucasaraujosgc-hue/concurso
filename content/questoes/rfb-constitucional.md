@@ -35,7 +35,7 @@ Um sindicato ajuizou ação coletiva em favor dos servidores que representa, sem
 > **Sindicato** (CF, art. 8º, III): **substituição** processual ampla, sem autorização. **Associação**, em ação comum (art. 5º, XXI): **representação**, com autorização **expressa**. No mandado de segurança coletivo, nenhum dos dois precisa dela.
 ??? fgv 2
 Uma empresa foi notificada, há cinco meses, de ato ilegal que cassou seu registro e quer impetrar mandado de segurança para discuti-lo. A medida
-= não cabe, pois passou o prazo de 120 dias, mas a empresa pode usar a via ordinária.
+= não cabe, pois passaram os 120 dias, mas resta a via ordinária.
 - cabe, pois o prazo é de seis meses.
 - cabe, pois o mandado de segurança não tem prazo.
 - não cabe, pois pessoa jurídica não pode impetrar mandado de segurança.
@@ -71,7 +71,7 @@ Um edital ofereceu 20 vagas, e Carla foi aprovada em 18º lugar. O prazo de vali
 > **Dentro** das vagas: direito **subjetivo** (Tema 161). A Administração escolhe o **momento**, até o fim da validade. Só uma situação excepcional, superveniente, grave e motivada afasta o dever. **Fora** das vagas: expectativa.
 ??? fgv 2
 Nos termos da Constituição, o servidor público estável pode perder o cargo em virtude de
-= procedimento de avaliação periódica de desempenho, na forma de lei complementar, com ampla defesa.
+= avaliação periódica de desempenho, com ampla defesa.
 - decisão discricionária da chefia, com 30 dias de aviso.
 - sentença judicial ainda sujeita a recurso.
 - extinção do cargo por decreto.
@@ -107,7 +107,7 @@ Diante de urgência, o Presidente da República editou medida provisória que de
 === con-executivo
 ??? fgv 2
 Sobre a súmula vinculante, é correto afirmar que
-= vincula os demais órgãos do Judiciário e a administração pública de todas as esferas, mas não o Legislativo em sua função de legislar.
+= vincula o Judiciário e a administração pública, mas não o legislador.
 - vincula todos os Poderes, inclusive o Legislativo na elaboração de leis.
 - pode ser editada pelo Superior Tribunal de Justiça, em matéria federal.
 - exige decisão da maioria simples dos Ministros.
@@ -125,7 +125,7 @@ A execução judicial da dívida ativa de natureza tributária da União cabe
 === con-controle
 ??? fgv 2
 Uma empresa entende que lei **municipal** de 2020 contraria diretamente a Constituição Federal. No controle concentrado perante o Supremo Tribunal Federal, a lei
-= não pode ser objeto de ação direta de inconstitucionalidade, mas pode ser questionada em arguição de descumprimento de preceito fundamental.
+= pode ser objeto de arguição de descumprimento de preceito fundamental.
 - pode ser objeto de ação direta de inconstitucionalidade, proposta pela empresa.
 - pode ser objeto de ação declaratória de constitucionalidade.
 - não pode ser questionada por nenhuma ação.
@@ -133,15 +133,15 @@ Uma empresa entende que lei **municipal** de 2020 contraria diretamente a Consti
 > **ADI:** lei **federal ou estadual**. **ADC:** só federal. **ADPF:** subsidiária, alcança lei **municipal** e anterior à Constituição. A **empresa** não é legitimada: usa o controle **difuso**, em processo próprio.
 ??? fgv 2
 Ao declarar inconstitucional uma contribuição, o Supremo Tribunal Federal decidiu que os efeitos só valeriam a partir da publicação da ata de julgamento. Essa modulação exige
-= voto de dois terços dos Ministros, por segurança jurídica ou excepcional interesse social.
-- maioria simples, em qualquer hipótese.
+= voto de dois terços dos Ministros.
+- voto da maioria simples dos Ministros.
 - concordância do Congresso Nacional.
 - pedido expresso do autor da ação.
 - unanimidade dos Ministros.
-> Lei 9.868/1999, art. 27: **8** dos 11 Ministros. A regra é o efeito **retroativo** (*ex tunc*). Em tributos a modulação protege o caixa público, e costuma ressalvar quem já tinha ação em curso.
+> Lei 9.868/1999, art. 27: **8** dos 11 Ministros, por **segurança jurídica** ou excepcional **interesse social**. A regra é o efeito **retroativo** (*ex tunc*). Em tributos a modulação protege o caixa público, e costuma ressalvar quem já tinha ação em curso.
 ??? fgv 3
 Uma empresa obteve, em 1995, decisão transitada em julgado que a dispensou de recolher certa contribuição anual. Mais tarde, o Supremo Tribunal Federal, em ação direta, declarou constitucional a contribuição. De acordo com os Temas 881 e 885, a decisão individual
-= perde automaticamente os efeitos para o futuro, respeitadas as anterioridades aplicáveis.
+= perde os efeitos futuros de modo automático, após as anterioridades.
 - continua a produzir efeitos, por força da coisa julgada.
 - só perde os efeitos com ação rescisória, no prazo legal.
 - perde os efeitos desde a origem, com cobrança de todo o período.
@@ -159,17 +159,17 @@ A lei que compreende as metas e prioridades da administração pública federal,
 > **PPA:** diretrizes, objetivos e metas (**D-O-M**), por 4 anos. **LDO:** metas e **prioridades**, a ponte entre os dois. **LOA:** receitas e despesas do ano. Tratar de mudança tributária na LDO **não** substitui a lei que cria ou aumenta o tributo.
 ??? fgv 2
 A chamada "regra de ouro" das finanças públicas, prevista na Constituição, veda a realização de operações de crédito que excedam
-= o montante das despesas de capital, ressalvadas as autorizadas por maioria absoluta do Legislativo, com finalidade precisa.
-- o montante das despesas correntes, sem exceção.
+= o montante das despesas de capital, salvo exceção.
+- o montante das despesas correntes, salvo exceção.
 - 60% da receita corrente líquida.
 - o montante da receita tributária do exercício.
 - o valor dos juros da dívida pública.
-> Art. 167, III. A ideia: não se endividar para pagar despesa do **dia a dia**. Quem toma empréstimo deixa um investimento para a geração que vai pagá-lo. Os 60% são limite de despesa com **pessoal** de Estados e Municípios.
+> Art. 167, III. Não se endividar para pagar despesa do **dia a dia**: quem toma empréstimo deixa um investimento para a geração que vai pagá-lo. A **exceção** é o crédito suplementar ou especial com finalidade precisa, aprovado por **maioria absoluta**. Os 60% são limite de despesa com **pessoal** de Estados e Municípios.
 
 === con-ordem
 ??? fgv 2
 Para forçar uma empresa a pagar imposto atrasado, o Fisco estadual interditou seu estabelecimento. Segundo a jurisprudência sumulada do Supremo Tribunal Federal, a medida é
-= inadmissível, por constituir meio coercitivo indireto de cobrança de tributo.
+= inadmissível, por ser meio indireto de cobrar o tributo.
 - admissível, pois o crédito tributário tem privilégio.
 - admissível, se a dívida superar o patrimônio da empresa.
 - admissível, desde que haja lei estadual.
@@ -177,9 +177,9 @@ Para forçar uma empresa a pagar imposto atrasado, o Fisco estadual interditou s
 > **Sanção política** (Súmulas 70, 323 e 547): fere a livre-iniciativa e o devido processo, porque o Fisco tem via própria, a **execução fiscal**. Caso diferente é o do **devedor contumaz** em setor com registro especial, como o de cigarros.
 ??? fgv 2
 Segundo a Constituição, ressalvados os casos nela previstos, a exploração direta de atividade econômica pelo Estado só é permitida quando
-= necessária aos imperativos da segurança nacional ou a relevante interesse coletivo, conforme definidos em lei.
+= necessária à segurança nacional ou a relevante interesse coletivo.
 - houver lucro superior ao das empresas privadas.
-- a iniciativa privada concordar, em audiência pública.
+- a iniciativa privada do setor concordar, em audiência pública.
 - o Estado tiver recursos disponíveis no orçamento.
 - se tratar de serviço público essencial.
 > Art. 173: a regra é a **livre-iniciativa**, e o Estado atua como exceção, com lei que **defina** o interesse. Serviço **público** é outra coisa (art. 175): ali o Estado é o titular.

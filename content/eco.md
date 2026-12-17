@@ -150,7 +150,7 @@ Equilíbrio de Nash? :: Nenhum jogador melhora mudando sozinho de estratégia.
 Lucro econômico de longo prazo na concorrência monopolística? :: Zero.
 ??? fgv 2
 Uma fábrica polui um rio e não arca com os custos impostos aos pescadores. Para levar a produção ao nível socialmente ótimo, o governo pode
-= instituir imposto por unidade equivalente ao custo marginal externo.
+= instituir imposto igual ao custo marginal externo.
 - conceder subsídio à produção da fábrica.
 - fixar preço máximo para o produto.
 - isentar a fábrica de tributos sobre insumos.

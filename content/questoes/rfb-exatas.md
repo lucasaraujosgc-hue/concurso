@@ -43,7 +43,7 @@ Em concorrência perfeita, o preço de mercado é 10. Para uma firma, o mínimo 
 > Parada: se fechar, perde **todo** o custo fixo. Produzindo, paga o variável e parte do fixo: perde **menos**. Só fecha se o preço cair abaixo de **8**. No **longo** prazo, sem melhora, sai do mercado.
 ??? fgv 3
 Duas empresas decidem, ao mesmo tempo, se anunciam ou não. Se as duas anunciam, cada uma lucra 4. Se nenhuma anuncia, cada uma lucra 6. Se só uma anuncia, ela lucra 8 e a outra, 1. O equilíbrio de Nash é
-= as duas anunciam, embora lucrassem mais se nenhuma anunciasse.
+= as duas anunciam, embora lucrassem mais sem anúncio.
 - nenhuma anuncia, por ser o melhor resultado conjunto.
 - só uma anuncia, pois assim há um ganhador.
 - inexistente, pois o resultado depende da sorte.
@@ -127,7 +127,7 @@ Uma seca severa e a alta do petróleo elevaram os custos de produção em toda a
 > Choque de **oferta** adverso: a curva de oferta agregada vai para a esquerda: **estagflação**. Choque de **demanda** move preços e produto no **mesmo** sentido.
 ??? fgv 2
 O chamado tripé macroeconômico, adotado no Brasil a partir de 1999, é formado por
-= câmbio flutuante, metas de inflação e metas de resultado primário.
+= câmbio flutuante, metas de inflação e metas fiscais.
 - câmbio fixo, controle de preços e equilíbrio orçamentário.
 - âncora cambial, abertura comercial e privatização.
 - câmbio flutuante, indexação salarial e teto de gastos.
@@ -137,7 +137,7 @@ O chamado tripé macroeconômico, adotado no Brasil a partir de 1999, é formado
 === eco-publicas
 ??? fgv 2
 Uma família com renda de R$ 2.000,00 gasta tudo em consumo; outra, com renda de R$ 20.000,00, gasta R$ 10.000,00. Todo o consumo é tributado a 20%. Em relação à renda, esse tributo é
-= regressivo, pois consome 20% da renda da primeira família e 10% da renda da segunda.
+= regressivo, pois pesa 20% na primeira renda e 10% na segunda.
 - progressivo, pois a segunda família paga mais em valor absoluto.
 - proporcional, pois a alíquota é a mesma.
 - neutro, pois não altera os preços relativos.
@@ -145,7 +145,7 @@ Uma família com renda de R$ 2.000,00 gasta tudo em consumo; outra, com renda de
 > 400 ÷ 2.000 = **20%**; 2.000 ÷ 20.000 = **10%**. Compara-se a **fração da renda**, e não o valor pago. É o motivo do *cashback* e da alíquota zero da cesta básica.
 ??? fgv 2
 Na apuração do resultado fiscal pelo critério "abaixo da linha",
-= o Banco Central mede a variação da dívida líquida do setor público.
+= o Banco Central mede a variação da dívida líquida.
 - o Tesouro Nacional soma receitas e subtrai despesas.
 - o Tribunal de Contas examina as causas do déficit.
 - a Receita Federal compara a arrecadação com a meta.
@@ -161,8 +161,8 @@ Dois trabalhadores com a mesma renda e a mesma situação familiar pagam imposto
 > **Horizontal:** iguais pagam **igual**. **Vertical:** quem tem mais capacidade paga **mais**. O fenômeno da "pejotização" também fere a **neutralidade**: a forma de contratar passa a depender do imposto.
 ??? fgv 3
 O governo cortou impostos e financiou o déficit com dívida. Segundo a hipótese da equivalência ricardiana, o consumo das famílias
-= não se altera, pois elas poupam o valor recebido para pagar impostos futuros.
-- aumenta no valor total do corte de impostos.
+= não se altera, pois elas poupam à espera de mais impostos.
+- aumenta, no valor total do corte, já no primeiro ano.
 - aumenta, multiplicado pela propensão a consumir.
 - diminui, pois os juros sobem.
 - não se altera, pois elas não percebem o corte.
@@ -200,7 +200,7 @@ A negação lógica da sentença "Algum auditor não entregou o relatório" é:
 - Algum auditor entregou o relatório.
 - Todos os auditores não entregaram o relatório.
 - Nem todo auditor entregou o relatório.
-> Negar "**algum não** fez" é dizer "**todos** fizeram". A última alternativa diz **o mesmo** que a sentença original, e não o contrário.
+> Negar "**algum não** fez" é dizer "**todos** fizeram". Cuidado com "nem todo auditor entregou": isso é **o mesmo** que "algum não entregou", e não a negação.
 
 === rlm-argumentos
 ??? fgv 2
@@ -405,7 +405,7 @@ Um candidato tirou 70 na prova A, de média 60 e desvio padrão 5, e 80 na prova
 === est-inferencia
 ??? fgv 2
 Um intervalo de 95% de confiança para a arrecadação média foi calculado em [480; 520]. A interpretação correta é:
-= o método usado produz intervalos que contêm a média verdadeira em cerca de 95% das amostras possíveis.
+= em cerca de 95% das amostras, o método captura a média verdadeira.
 - 95% das arrecadações individuais estão entre 480 e 520.
 - há 95% de chance de a próxima arrecadação ficar entre 480 e 520.
 - a média da amostra tem 95% de chance de estar no intervalo.
@@ -431,7 +431,7 @@ Para uma pesquisa, sorteou-se um conjunto de 10 agências de atendimento, e exam
 === est-regressao
 ??? fgv 2
 Um estudo encontrou correlação de 0,85 entre o número de auditores de cada cidade e o valor sonegado nela. A conclusão adequada é a de que
-= as variáveis se associam, mas o dado não prova que uma cause a outra.
+= as variáveis se associam, mas o dado não prova causa.
 - aumentar o número de auditores provoca sonegação.
 - 85% da sonegação é causada pela presença de auditores.
 - as variáveis são independentes.

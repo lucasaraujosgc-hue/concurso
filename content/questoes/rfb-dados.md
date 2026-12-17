@@ -25,7 +25,7 @@ Um relatório mostra que 12% dos registros de importação estão sem o campo "p
 > Faltar valor obrigatório é falta de **completude**. **Consistência:** o mesmo dado não se contradiz entre bases. **Tempestividade:** está atualizado a tempo do uso. **Acurácia:** corresponde à realidade.
 ??? fgv 2
 Para calcular a distância média entre municípios, um analista usou o código IBGE de cada município como se fosse um número e tirou a média. O erro decorre de o código ser variável
-= qualitativa nominal, embora escrita com algarismos.
+= qualitativa nominal.
 - quantitativa contínua.
 - quantitativa discreta.
 - qualitativa ordinal.
@@ -33,7 +33,7 @@ Para calcular a distância média entre municípios, um analista usou o código 
 > Código, CPF e CNAE são **rótulos**: nomeiam, sem ordem nem quantidade. Média de código não significa nada. **Ordinal** tem ordem (porte micro, pequeno, médio); **discreta** conta; **contínua** mede.
 ??? fgv 3
 Em um catálogo, a opção "linhagem" mostra que o indicador de arrecadação vem de duas tabelas, passou por três transformações e alimenta cinco painéis. Para a governança de dados, a linhagem serve, principalmente, para
-= rastrear a origem e o caminho do dado e avaliar o impacto de mudanças.
+= rastrear a origem do dado e avaliar o impacto de mudanças.
 - cifrar os dados sigilosos durante o transporte.
 - definir quem tem permissão de leitura em cada tabela.
 - eliminar a redundância por meio de normalização.
@@ -75,8 +75,8 @@ Segundo o teorema CAP, um banco de dados distribuído que, durante uma falha de 
 > Com a rede partida, é preciso escolher: responder com dado talvez velho (**disponibilidade**) ou recusar até ter certeza (**consistência**). A tolerância a partições não é opcional em sistema distribuído. O dado velho se acerta depois: consistência **eventual**.
 ??? fgv 2
 A criação de um índice sobre a coluna cnpj de uma tabela com milhões de registros tende a
-= acelerar as buscas por CNPJ e tornar um pouco mais lentas as inclusões e alterações.
-- acelerar igualmente as buscas e as inclusões.
+= acelerar as buscas por CNPJ e atrasar um pouco as inclusões.
+- acelerar, na mesma medida, as buscas, as inclusões e as alterações.
 - reduzir o espaço ocupado em disco.
 - impedir a gravação de valores repetidos em qualquer caso.
 - ordenar fisicamente todas as colunas da tabela.
@@ -103,7 +103,7 @@ Considere a tabela NOTA(numero, uf, valor), em que algumas linhas têm uf nula. 
 Considere a tabela AUTO(id, auditor, valor). Para listar cada auto com a posição que ocupa, do maior para o menor valor, **dentro** do respectivo auditor, sem reduzir o número de linhas, usa-se
 = `RANK() OVER (PARTITION BY auditor ORDER BY valor DESC)`
 - `GROUP BY auditor ORDER BY valor DESC`
-- `COUNT(*) GROUP BY auditor HAVING valor DESC`
+- `COUNT(*) OVER (GROUP BY auditor HAVING valor DESC)`
 - `RANK() GROUP BY auditor, valor`
 - `ORDER BY auditor PARTITION BY valor DESC`
 > **Função de janela:** calcula sobre um grupo de linhas e **mantém** todas elas. `PARTITION BY` separa os grupos; `ORDER BY` dentro do `OVER` ordena. `GROUP BY` reduziria a uma linha por auditor.
@@ -117,7 +117,7 @@ Duas tabelas, RJ(cnpj) e SP(cnpj), listam empresas com atividade em cada Estado.
 > `UNION` junta e **elimina** repetidos; `UNION ALL` mantém. `INTERSECT` (e o `JOIN`) devolve só quem está **nas duas**; `EXCEPT`, quem está na primeira e não na segunda.
 ??? fgv 2
 O comando `DELETE FROM log;`, sem outra cláusula, executado em um banco relacional,
-= apaga todas as linhas da tabela, mas mantém sua estrutura.
+= apaga todas as linhas, mas mantém a tabela.
 - apaga a tabela e sua estrutura.
 - apaga apenas a primeira linha.
 - gera erro, pois a cláusula WHERE é obrigatória.
@@ -159,7 +159,7 @@ Um órgão contratou, em nuvem, um ambiente pronto para desenvolver e publicar a
 > **IaaS:** máquina virtual, você cuida do sistema operacional. **PaaS:** cuida só da aplicação. **SaaS:** só usa (correio eletrônico, por exemplo). Privada e híbrida são modelos de **implantação**, não de serviço.
 ??? fgv 3
 Um painel mostra a arrecadação do Estado A, de R$ 980 milhões, e do Estado B, de R$ 1 bilhão, em barras cujo eixo vertical começa em R$ 970 milhões. Essa escolha
-= exagera visualmente a diferença, pois o comprimento da barra deixa de ser proporcional ao valor.
+= exagera a diferença, pois a barra perde a proporção com o valor.
 - é recomendada, por facilitar a leitura de valores próximos em barras.
 - não altera a percepção, porque os valores estão rotulados.
 - transforma o gráfico em histograma.
@@ -223,7 +223,7 @@ O resultado exibido é
 > O índice começa em **zero** e o fim do intervalo **não** entra: posições 1, 2 e 3 (E, C, E). `s[-2:]` pega do penúltimo caractere até o fim: TA.
 ??? fgv 3
 Dois analistas alteraram a mesma linha de um arquivo em ramos (*branches*) diferentes. Ao unir os ramos com `git merge`, o Git
-= acusa conflito e aguarda que alguém escolha ou edite a versão final.
+= acusa conflito e aguarda que alguém defina a versão final.
 - mantém automaticamente a alteração mais recente.
 - descarta as duas alterações e restaura o original.
 - duplica a linha, com as duas versões, e conclui a união.
@@ -257,16 +257,16 @@ Um analista separou 20% dos dados antes do treinamento e só os usou no fim, par
 > **Treino:** ajusta os parâmetros. **Validação:** escolhe modelo e hiperparâmetros. **Teste:** mede, uma vez, com dados nunca vistos. Usar o teste para escolher é vazamento e dá resultado otimista.
 ??? fgv 3
 Ao treinar um modelo para prever quem será autuado, incluiu-se a variável "valor da multa aplicada". O modelo acertou quase tudo no teste e falhou em produção. O problema foi
-= vazamento de dados (*data leakage*), porque a variável só existe depois do fato que se quer prever.
-- subajuste, porque o modelo era simples demais.
+= vazamento de dados, porque a variável só surge depois do fato.
+- subajuste, porque o modelo era simples demais para o problema.
 - desbalanceamento, porque havia poucas autuações.
 - falta de normalização das variáveis numéricas.
 - uso de aprendizado não supervisionado.
 > A multa é **consequência** da autuação: na hora de prever, ela não existe. Desconfie de desempenho bom demais e pergunte, para cada variável: eu teria essa informação naquele momento?
 ??? fgv 2
 Para reduzir 60 indicadores econômicos muito correlacionados a poucas variáveis novas, que preservem a maior parte da variação, a técnica indicada é
-= a análise de componentes principais (PCA).
-- a regressão linear múltipla.
+= a análise de componentes principais.
+- a regressão linear múltipla com intercepto.
 - o *k-means*.
 - a validação cruzada.
 - a árvore de decisão.
@@ -333,7 +333,7 @@ A assinatura digital de um documento, feita com certificado ICP-Brasil, assegura
 > Assinar: cifrar o *hash* com a chave **privada** do signatário; qualquer um confere com a **pública**. O conteúdo continua legível: para **sigilo**, cifra-se com a chave pública do **destinatário**.
 ??? fgv 2
 Um *ransomware* cifrou os arquivos de uma unidade e exigiu pagamento. A medida que melhor permite recuperar os dados sem negociar com o criminoso é
-= ter cópias de segurança recentes, testadas e mantidas fora da rede.
+= ter cópias de segurança testadas e mantidas fora da rede.
 - trocar as senhas de todos os usuários depois do ataque.
 - reinstalar o antivírus e executar nova varredura.
 - manter a única cópia em outra pasta do mesmo servidor.
@@ -349,7 +349,7 @@ No modelo de segurança "confiança zero" (*zero trust*), o acesso de um servido
 > "Nunca confie, sempre verifique": identidade, dispositivo e contexto são checados **sempre**, dentro ou fora da rede, e cada um acessa só o necessário.
 ??? fgv 3
 Um servidor com acesso legítimo aos sistemas consultou, por curiosidade, a declaração de um artista famoso. A conduta
-= viola a confidencialidade e o princípio da necessidade de conhecer, ainda que nada seja divulgado.
+= viola a confidencialidade, ainda que nada seja divulgado.
 - é regular, porque o acesso foi feito com senha própria.
 - só seria irregular se os dados fossem publicados.
 - viola apenas a disponibilidade da informação.

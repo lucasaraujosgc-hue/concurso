@@ -151,7 +151,7 @@ No caso de não se lembrar do número exato do artigo que fundamenta a resposta,
 = citar a lei e o instituto, sem o número do artigo.
 - indicar um número aproximado.
 - deixar o subitem em branco.
-- informar que não se lembra do número.
+- informar ao examinador que não se lembra do número.
 - transcrever outro artigo da mesma lei.
 > Número errado pode custar pontos; a ausência do número, em geral, não.
 ??? ces 1

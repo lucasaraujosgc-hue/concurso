@@ -479,7 +479,7 @@ Suponha que, na avaliação quinquenal, a soma das alíquotas de referência est
 > Art. 475, §§ 10 e 11. A "trava" não reduz alíquota automaticamente: obriga o Executivo a **propor** a redução de benefícios. Resolução do Senado não pode revogar regime previsto em lei complementar.
 ??? ces 2
 Um Município não editou lei fixando a sua alíquota do IBS. Nesse caso, nas operações com destino a esse Município
-= será aplicada a alíquota de referência da esfera municipal, fixada por resolução do Senado Federal.
+= será aplicada a alíquota de referência municipal, fixada pelo Senado Federal.
 - não haverá cobrança da parcela municipal do imposto.
 - será aplicada a alíquota do Estado em que se situa o Município, em dobro.
 - será aplicada a menor alíquota municipal vigente no Estado.

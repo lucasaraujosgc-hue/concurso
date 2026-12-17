@@ -24,7 +24,7 @@ No último parágrafo, a expressão "uma porta lateral" sugere
 ??? fgv 3
 [texto: fila]
 Em "apenas a tornaram invisível e, com sorte, sentada", o efeito de humor decorre
-= da atribuição à fila de uma característica das pessoas que esperam.
+= da atribuição à fila do que é próprio das pessoas.
 - do uso de linguagem técnica em texto informal.
 - da negação da existência de filas eletrônicas.
 - do exagero quanto à duração do atendimento.
@@ -33,7 +33,7 @@ Em "apenas a tornaram invisível e, com sorte, sentada", o efeito de humor decor
 ??? fgv 2
 [texto: fila]
 Em "Mas o remédio para a fila longa é encurtá-la, não furá-la", o autor
-= admite um problema, mas rejeita a solução que desrespeita a ordem.
+= admite o problema, mas rejeita a solução desonesta.
 - nega que existam filas longas.
 - defende que se fure a fila quando o atendimento demora.
 - propõe acabar com todas as filas.
@@ -41,9 +41,9 @@ Em "Mas o remédio para a fila longa é encurtá-la, não furá-la", o autor
 > Estrutura de **concessão**: "É claro que a fila comprida denuncia alguma falha... Mas". Reconhece o defeito e defende a correção (encurtar), não o atalho (furar).
 ??? fgv 2
 Leia o trecho: "O prazo termina na sexta. Quem deixa tudo para a última hora costuma descobrir, na última hora, que os outros tiveram a mesma ideia." O segundo período tem a função de
-= advertir, com ironia, sobre o risco de congestionamento no fim do prazo.
+= advertir, com ironia, sobre o risco de atraso.
 - informar que o prazo foi prorrogado.
-- elogiar a organização dos contribuintes.
+- elogiar a organização dos contribuintes pontuais.
 - definir o conceito de prazo.
 - comparar dois prazos diferentes.
 > O leitor precisa **inferir**: se todos deixam para o fim, o sistema fica lento. A repetição de "última hora" produz a ironia, que funciona como conselho.
@@ -67,7 +67,7 @@ Em "A empresa contestou a autuação, e o auditor manteve o lançamento, pois aq
 > "Aquela" (feminino) tem dois antecedentes possíveis: empresa e autuação. Só a **empresa** pode **apresentar** provas. Os demonstrativos "este/aquele" retomam, respectivamente, o mais próximo e o mais distante.
 ??? fgv 2
 A frase em que "onde" está empregado de acordo com a norma-padrão é:
-= A cidade onde a fábrica foi instalada oferece isenção de IPTU.
+= A cidade onde a fábrica se instalou reduziu o IPTU.
 - Vivemos uma época onde tudo se resolve pelo celular.
 - O relatório traz uma tese onde o autor critica a lei.
 - Há situações onde o silêncio é a melhor resposta.
@@ -75,15 +75,15 @@ A frase em que "onde" está empregado de acordo com a norma-padrão é:
 > "Onde" só retoma **lugar físico**. Época, tese, situação e fase pedem **em que** (ou "na qual").
 ??? fgv 3
 "Os índices pioraram, mas a equipe trabalhou muito." e "A equipe trabalhou muito, mas os índices pioraram." A diferença entre as frases está em que
-= o argumento introduzido por "mas" é o que pesa mais na conclusão sugerida.
+= pesa mais, em cada uma, o argumento introduzido por "mas".
 - só a segunda informa que os índices pioraram.
-- só a primeira estabelece oposição entre as ideias.
+- só a primeira estabelece relação de oposição entre as ideias.
 - a primeira nega o esforço da equipe.
 - a segunda usa "mas" com valor de adição.
 > Os fatos são os mesmos; muda a **orientação argumentativa**. Na primeira, o esforço desculpa a equipe; na segunda, o resultado ruim prevalece. O que vem depois do "mas" ganha.
 ??? fgv 2
 Há relação de sinonímia **contextual** entre as palavras destacadas em:
-= O fisco AUTUOU a empresa; dias depois, voltou a MULTÁ-LA por outro motivo.
+= O fisco AUTUOU a empresa e depois voltou a MULTÁ-LA.
 - O fisco AUTUOU a empresa, que decidiu RECORRER da decisão.
 - O auditor EMITIU o relatório e o chefe o ARQUIVOU.
 - A empresa CONFESSOU a dívida e PARCELOU o valor.
@@ -136,7 +136,7 @@ As palavras "infelizmente", "entardecer" e "passatempo" são formadas, respectiv
 ??? fgv 2
 Em "Faltaram ao relatório dados sobre a importação", o sujeito da oração é
 = "dados sobre a importação".
-- "ao relatório".
+- "ao relatório", objeto indireto.
 - indeterminado.
 - inexistente.
 - oculto, "eles".
@@ -227,9 +227,9 @@ A retirada da vírgula **altera o sentido** da frase em:
 > "Fiscais, cansados," = **todos** estavam cansados e por isso saíram. "Fiscais cansados foram embora" = só os **cansados** saíram. Nas outras, o adjunto adverbial curto deslocado aceita as duas formas.
 ??? fgv 2
 Os dois-pontos, em "A fiscalização encontrou três problemas: notas sem registro, estoque divergente e caixa negativo", introduzem
-= uma enumeração que esclarece o termo anterior.
+= uma enumeração que detalha o que foi dito.
 - a fala de um personagem.
-- uma conclusão oposta ao que foi dito.
+- uma conclusão que se opõe ao que foi dito.
 - uma citação literal da lei.
 - uma condição para o que foi dito.
 > Anunciam a lista que **detalha** "três problemas" (aposto enumerativo). Poderiam ser trocados por "a saber" ou por travessão.
@@ -243,17 +243,17 @@ Complete: "Não entendi o ______ da multa, nem ______ ela foi tão alta. Será _
 > **Porquê** (substantivo, com artigo) = motivo. **Por que** = por qual razão, inclusive em pergunta indireta. **Porque** = explicação ou causa, mesmo dentro de pergunta. **Por quê**: no fim da frase.
 ??? fgv 2
 Segundo o Manual de Redação da Presidência da República (3ª edição), na comunicação oficial,
-= o fecho "Atenciosamente" é usado para autoridades de mesma hierarquia ou de hierarquia inferior.
+= o fecho "Atenciosamente" serve a autoridades de mesma hierarquia.
 - o fecho "Respeitosamente" é usado para autoridades de hierarquia inferior.
 - devem ser usados os tratamentos "digníssimo" e "ilustríssimo".
 - mantêm-se os três expedientes distintos: aviso, ofício e memorando.
 - o ofício dispensa a indicação do assunto.
-> "**Respeitosamente**": superior hierárquico. "**Atenciosamente**": mesma hierarquia, inferior e demais casos. A 3ª edição unificou aviso, memorando e ofício no **padrão ofício** e aboliu DD. e Ilmo.
+> "**Respeitosamente**": só para superior hierárquico. "**Atenciosamente**": mesma hierarquia, inferior e demais casos. A 3ª edição unificou aviso, memorando e ofício no **padrão ofício** e aboliu DD. e Ilmo.
 ??? fgv 2
 Todas as palavras estão acentuadas pela mesma regra em:
-= história, relatório, contrário.
+= história, relatório, sério.
 - saúde, país, rápido.
-- você, café, tributário.
+- você, café, tributário, avó.
 - pôr, pôde, têm.
 - público, técnico, até.
 > Paroxítonas terminadas em **ditongo crescente**. Em "saúde" e "país", a regra é a do **hiato**; "rápido", "público" e "técnico" são proparoxítonas; "você", "café" e "até", oxítonas; "pôr", "pôde" e "têm" levam acento **diferencial**.

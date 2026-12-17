@@ -591,7 +591,7 @@ Uma empresa deixou de entregar, no prazo, declaração exigida pela legislação
 > Art. 113, §§ 1º e 3º. A obrigação de **declarar** é acessória; descumprida, converte-se em principal relativamente à penalidade pecuniária.
 ??? fgv 2
 Em 10 de março, Carla celebrou contrato de doação de um imóvel a Davi, sob a condição de que ele concluísse o curso de medicina. Davi concluiu o curso em 15 de dezembro do ano seguinte. Quanto ao fato gerador do ITCMD, considera-se ocorrido
-= em 15 de dezembro do ano seguinte, quando a condição se implementou.
+= em 15 de dezembro do ano seguinte, com a condição.
 - em 10 de março, data da celebração do contrato.
 - em 1º de janeiro do ano da celebração.
 - na data do registro do contrato preliminar.

@@ -10,16 +10,16 @@ Uma delegacia constatou que havia concedido certidão a quem não preenchia os r
 ??? fgv 3
 Um auditor-fiscal, em decisão fundamentada, adotou interpretação razoável da lei, depois superada pelos tribunais, o que causou prejuízo à União. Segundo a Lei de Introdução às Normas do Direito Brasileiro, ele
 = não responde pessoalmente, pois não houve dolo nem erro grosseiro.
-- responde pessoalmente, pois houve prejuízo.
+- responde pessoalmente, pois houve prejuízo efetivo aos cofres públicos.
 - responde pessoalmente, se a interpretação foi minoritária.
 - responde apenas na esfera disciplinar, por culpa leve.
 - responde solidariamente com o contribuinte beneficiado.
 > LINDB, art. 28: responsabilidade pessoal por decisão ou opinião técnica só em caso de **dolo ou erro grosseiro**. Serve para que o agente decida sem medo de errar em matéria discutível.
 ??? fgv 2
 Decreto do Presidente da República, a pretexto de regulamentar lei, criou obrigação que ela não prevê. Nesse caso, a Constituição autoriza
-= o Congresso Nacional a sustar o ato, na parte em que exorbita do poder regulamentar.
+= o Congresso Nacional a sustar a parte que exorbita do poder regulamentar.
 - o Congresso Nacional a converter o decreto em lei, por maioria simples.
-- o Senado Federal a vetar o decreto.
+- o Senado Federal a vetar o decreto, ouvida a Comissão de Justiça.
 - o Tribunal de Contas da União a anular o decreto.
 - o Ministro da Fazenda a ratificar o excesso.
 > Decreto de execução **detalha**, sem inovar. O que passa disso pode ser **sustado** por decreto legislativo (CF, art. 49, V), sem prejuízo do controle judicial. É exemplo de freio e contrapeso.
@@ -43,25 +43,25 @@ Um restaurante funcionava com autorização em área residencial. Lei posterior 
 > **Caducidade:** a **lei** mudou. **Cassação:** o **beneficiário** descumpriu condições. **Contraposição:** novo ato de efeito oposto. Na concessão de serviço público, "caducidade" tem **outro** sentido: extinção por culpa da concessionária.
 ??? fgv 2
 Uma empresa alega que os fatos narrados em auto de infração não ocorreram, mas não apresenta nenhuma prova. Prevalece o auto em razão do atributo da
-= presunção de legitimidade e veracidade, que é relativa e transfere ao particular o ônus da prova.
-- presunção de legitimidade e veracidade, que é absoluta.
+= presunção de legitimidade, que é relativa e inverte o ônus da prova.
+- presunção de legitimidade, que é absoluta e não admite prova contrária.
 - autoexecutoriedade, que dispensa o processo administrativo.
-- imperatividade, que impede a impugnação.
+- imperatividade, que impede a impugnação pelo particular autuado.
 - tipicidade, que obriga o particular a aceitar o ato.
 > Presunção **relativa** (*juris tantum*): admite prova em contrário. Isso não dispensa o Fisco de **instruir** o auto com os elementos que sustentam a acusação.
 
 === adm-organizacao
 ??? fgv 2
 Os dirigentes das agências reguladoras federais têm autonomia reforçada porque
-= exercem mandato fixo, depois de aprovados pelo Senado Federal, e não podem ser exonerados livremente.
-- são eleitos pelos usuários dos serviços regulados.
-- ocupam cargos vitalícios.
+= exercem mandato fixo, e não podem ser exonerados livremente.
+- são eleitos pelos usuários dos serviços regulados, em votação direta.
+- ocupam cargos vitalícios, dos quais só saem por sentença judicial.
 - são escolhidos pelas empresas reguladas, em assembleia.
 - estão subordinados hierarquicamente ao Ministro da área.
-> A agência é **autarquia em regime especial**. O mandato **não coincidente** com o do Presidente protege a decisão técnica. A ligação com o Ministério é de **vinculação**, e não de hierarquia.
+> A agência é **autarquia em regime especial**. O dirigente é aprovado pelo **Senado** e tem mandato **não coincidente** com o do Presidente, o que protege a decisão técnica. A ligação com o Ministério é de **vinculação**, e não de hierarquia.
 ??? fgv 3
 Inconformada com decisão de uma autarquia, uma empresa interpôs recurso ao Ministro a cuja pasta a entidade está vinculada. Esse recurso
-= só é cabível se houver previsão legal, por não existir hierarquia entre os dois.
+= só é cabível se a lei o previr, pois não há hierarquia entre eles.
 - é sempre cabível, por força do poder hierárquico.
 - é incabível em qualquer hipótese, por violar a autonomia da autarquia.
 - é cabível, desde que a empresa deposite o valor em discussão.
@@ -79,16 +79,16 @@ A respeito da criação de entidades da administração indireta, é correto afi
 === adm-servidores
 ??? fgv 2
 Uma servidora federal pediu remoção para acompanhar o marido, também servidor público, deslocado de ofício no interesse da Administração. Segundo a Lei nº 8.112/1990, a remoção
-= deve ser concedida, independentemente do interesse da Administração.
-- pode ser negada, por conveniência do serviço.
+= deve ser concedida, ainda que não interesse à Administração.
+- pode ser negada, por conveniência do serviço, em decisão motivada.
 - só é possível se houver permuta com outro servidor.
 - depende de concurso interno.
 - acarreta a redistribuição do cargo.
 > Três casos de remoção a pedido **independente** do interesse: acompanhar cônjuge servidor deslocado **de ofício**; motivo de **saúde**, comprovado por junta; **processo seletivo** interno. **Redistribuição** desloca o **cargo**.
 ??? fgv 3
 Um servidor praticou, em 2019, infração punível com demissão, que não é crime. A autoridade só soube do fato em março de 2024 e instaurou processo disciplinar em maio de 2026. Nessa data, a ação disciplinar
-= não estava prescrita, pois o prazo de cinco anos corre da data em que o fato se tornou conhecido.
-- estava prescrita, pois o prazo de cinco anos corre da data do fato.
+= não estava prescrita, pois os cinco anos correm do conhecimento do fato.
+- estava prescrita, pois os cinco anos correm da data em que ele foi praticado.
 - estava prescrita, pois o prazo é de dois anos do conhecimento.
 - não estava prescrita, pois a demissão é imprescritível.
 - estava prescrita, pois o prazo é de 180 dias.
@@ -113,10 +113,10 @@ Em processo administrativo federal, descobriu-se que a autoridade encarregada de
 > **Suspeição** (subjetiva): amizade **íntima** ou inimizade **notória**. **Impedimento** (objetivo): interesse na matéria, atuação como perito, litígio com o interessado, parentesco até o 3º grau. Só o impedimento gera **dever** de comunicar, sob pena de falta grave.
 ??? fgv 2
 Em certo processo, a lei exige parecer obrigatório e vinculante de um órgão consultivo, que não o emitiu no prazo. Segundo a Lei nº 9.784/1999, o processo
-= não terá seguimento até a apresentação do parecer, apurada a responsabilidade pelo atraso.
-- poderá prosseguir e ser decidido sem o parecer.
+= não terá seguimento até que o parecer seja apresentado.
+- poderá prosseguir e ser decidido com dispensa do parecer.
 - será arquivado, por decurso de prazo.
-- será decidido em favor do interessado.
+- será decidido em favor do interessado, pelo silêncio do órgão.
 - será remetido ao Poder Judiciário.
 > **Vinculante:** quem decide está preso ao parecer, e sem ele não há como decidir. **Não vinculante:** o processo **pode** seguir. Nos dois casos apura-se a responsabilidade de quem se omitiu.
 ??? fgv 3
@@ -139,16 +139,16 @@ Um homem, para tirar a própria vida, atirou-se diante de um ônibus municipal q
 > Objetiva **não** quer dizer absoluta. No **risco administrativo**, excluem a responsabilidade a culpa **exclusiva** da vítima, o caso fortuito ou força maior e o fato **exclusivo** de terceiro.
 ??? fgv 3
 A construção regular de uma linha de metrô interditou por dois anos a rua de um posto de gasolina, que perdeu quase toda a clientela, ao contrário dos demais comerciantes da cidade. Quanto à indenização,
-= é devida, pois a conduta lícita também gera responsabilidade quando causa dano anormal e específico.
-- não é devida, pois a obra é lícita e atende ao interesse público.
+= é devida, pois houve dano anormal e específico, ainda que por ato lícito.
+- não é devida, pois a obra é lícita e atende ao interesse de toda a cidade.
 - não é devida, pois não houve culpa dos agentes.
 - é devida apenas se a obra tiver atrasado.
 - é devida apenas pela empreiteira.
 > O fundamento é a **isonomia**: todos se beneficiam da obra, e um só não pode pagar a conta. Exige-se dano **anormal** (fora do incômodo comum) e **específico** (atinge pessoa determinada).
 ??? fgv 2
 Uma empresa pública federal que explora atividade econômica em concorrência com empresas privadas causou dano a terceiro. Quanto à responsabilidade civil, a Constituição, no art. 37, § 6º,
-= não a alcança, pois a regra da responsabilidade objetiva abrange só as prestadoras de serviço público.
-- a alcança, por integrar a administração indireta.
+= não a alcança, pois abrange só as prestadoras de serviço público.
+- a alcança, por integrar a administração indireta do ente federado.
 - a alcança, porque seu capital é público.
 - não a alcança, pois as estatais são imunes a indenizações.
 - a alcança, mas só em caso de dolo do empregado.
@@ -173,7 +173,7 @@ Com dolo, um prefeito manteve benefício que reduzia a 1% a carga efetiva de ISS
 > Art. 10, XXII: conceder, aplicar ou **manter** benefício contrário ao piso de **2%** do ISS (LC 116/2003, art. 8º-A). Exige **dolo**. Essa hipótese já foi espécie autônoma (art. 10-A) e voltou ao art. 10 em 2021.
 ??? fgv 2
 Uma empresa particular, sem participação de qualquer agente público, fraudou documentos e prejudicou o erário. Quanto à ação de improbidade administrativa, é correto afirmar que
-= não pode ser proposta só contra o particular, sem agente público no polo passivo.
+= não pode ser proposta sem agente público entre os réus.
 - pode ser proposta só contra a empresa, por haver dano ao erário.
 - só pode ser proposta contra os sócios da empresa.
 - depende de prévia condenação criminal da empresa.
@@ -183,9 +183,9 @@ Uma empresa particular, sem participação de qualquer agente público, fraudou 
 === adm-licitacoes
 ??? fgv 2
 Um órgão quer contratar todos os laboratórios interessados que aceitem as condições e os preços fixados em edital, deixando ao servidor a escolha de onde fazer exames. A Lei nº 14.133/2021 prevê, para o caso,
-= credenciamento, com contratação por inexigibilidade.
-- pregão, com vários vencedores.
-- dispensa de licitação, pelo valor.
+= credenciamento, por inexigibilidade de licitação.
+- pregão, com registro de preços e vários vencedores.
+- dispensa de licitação, em razão do baixo valor.
 - diálogo competitivo.
 - leilão, pelo maior desconto.
 > Se **todos** podem ser contratados, não há disputa: competição **inviável**, logo **inexigibilidade** (art. 74, IV). O credenciamento é também um dos **procedimentos auxiliares**.
@@ -199,15 +199,15 @@ A Administração precisa de solução tecnológica inovadora, que o mercado ain
 > **Diálogo competitivo:** conversa-se com licitantes pré-selecionados até achar a solução; depois, eles apresentam a proposta final. **Pregão** é para objeto **comum**. **Tomada de preços** não existe mais.
 ??? fgv 2
 Uma cidadã, que não é licitante, identificou exigência ilegal em edital de licitação regido pela Lei nº 14.133/2021. Ela
-= pode impugnar o edital até três dias úteis antes da data de abertura do certame.
+= pode impugnar o edital até três dias úteis antes da abertura.
 - não pode impugnar, por não ser licitante.
-- pode impugnar a qualquer tempo, inclusive depois da homologação.
+- pode impugnar o edital a qualquer tempo, inclusive depois da homologação.
 - só pode representar ao Tribunal de Contas.
 - pode impugnar até cinco dias corridos depois da publicação.
 > Art. 164: **qualquer pessoa** é parte legítima para impugnar o edital ou pedir esclarecimento, até **3 dias úteis** antes da abertura. A resposta sai em até 3 dias úteis, no sítio oficial.
 ??? fgv 2
 Um pregão não teve interessados. Cinco meses depois, o órgão pretende contratar diretamente o mesmo objeto, mantendo todas as condições do edital. A contratação direta é
-= possível, por dispensa, porque a licitação deserta ocorreu há menos de um ano e as condições foram mantidas.
+= possível, por dispensa, pois a licitação deserta tem menos de um ano.
 - possível, por inexigibilidade, porque ficou provada a inviabilidade de competição.
 - proibida, pois é obrigatório repetir o pregão.
 - possível somente para valores inferiores ao limite de dispensa.
@@ -233,8 +233,8 @@ A Administração está há 70 dias sem pagar uma fatura regularmente emitida. S
 > O limite é de **2 meses** de atraso (na lei antiga, eram 90 dias). A partir daí, cabe **suspender** até a normalização ou obter a **extinção**. Não é preciso ir ao Judiciário.
 ??? fgv 3
 Uma empresa terceirizada, que fornecia mão de obra com dedicação exclusiva a um órgão federal, não pagou os salários. Na ação trabalhista contra a União, segundo a Lei nº 14.133/2021 e o STF, a responsabilidade da União é
-= subsidiária, se o trabalhador provar falha na fiscalização do contrato.
-- subsidiária, presumida a falha na fiscalização.
+= subsidiária, se for provada falha na fiscalização.
+- subsidiária, presumida a falha na fiscalização do contrato.
 - solidária, por ter se beneficiado do trabalho.
 - objetiva e direta, como empregadora.
 - inexistente em qualquer hipótese.
@@ -251,8 +251,8 @@ Em contrato de limpeza com dedicação exclusiva de mão de obra, nova convenç�
 === adm-servicos
 ??? fgv 2
 Durante a concessão de um serviço público, o poder concedente quer retomá-lo por razões de interesse público, sem falha da concessionária. Para isso, deve promover a
-= encampação, com lei autorizativa específica e indenização prévia.
-- caducidade, por decreto, com indenização posterior.
+= encampação, com lei autorizativa e indenização prévia.
+- caducidade, por decreto, com indenização posterior dos bens.
 - rescisão, por iniciativa da concessionária.
 - anulação, com efeitos retroativos.
 - reversão, sem indenização.
@@ -278,15 +278,15 @@ Para passar uma linha de transmissão de energia, o poder público instituiu dir
 ??? fgv 2
 Invocando a Lei de Acesso à Informação, um cidadão pediu à Receita Federal cópia da declaração de imposto de renda de seu vizinho. O pedido deve ser
 = negado, pois a lei de acesso não afasta o sigilo fiscal.
-- atendido, pois a publicidade é a regra.
+- atendido, pois a publicidade é a regra na administração pública.
 - atendido, desde que o cidadão indique o motivo.
 - negado, pois o cidadão não é advogado.
 - atendido, com ocultação do nome do vizinho.
 > Lei 12.527/2011, art. 22: permanecem as demais hipóteses legais de **sigilo**. O **fiscal** está no art. 198 do CTN. Motivo do pedido é dado que o órgão **nem pode** exigir.
 ??? fgv 3
 Um Estado publicou na internet a relação das empresas beneficiadas por incentivos fiscais, com os respectivos valores. Quanto ao sigilo fiscal previsto no CTN, a divulgação é
-= permitida, pois o Código não veda a publicação de incentivos e benefícios concedidos a pessoas jurídicas.
-- proibida, pois revela a situação econômica do contribuinte.
+= permitida, pois o Código ressalva benefícios de pessoas jurídicas.
+- proibida, pois revela a situação econômica e financeira do contribuinte.
 - permitida, desde que cada empresa autorize por escrito.
 - proibida, salvo ordem judicial.
 - permitida, pois pessoas jurídicas não têm sigilo fiscal.
@@ -301,9 +301,9 @@ A Receita Federal contratou empresa de tecnologia para processar dados de contri
 > **Controlador:** quem **decide** sobre o tratamento. **Operador:** quem trata **em nome** dele. **Encarregado:** canal entre controlador, titulares e ANPD. O contribuinte é o **titular**.
 ??? fgv 2
 É dado pessoal **sensível**, segundo a LGPD,
-= a impressão digital usada para controle de acesso.
+= a impressão digital usada no controle de ponto.
 - o endereço residencial.
-- a renda mensal.
+- a renda mensal declarada ao Fisco em anos anteriores.
 - o número do CPF.
 - o histórico de compras em supermercado.
 > Sensíveis: origem racial ou étnica, religião, opinião **política**, filiação a **sindicato**, **saúde**, vida sexual, dado **genético** ou **biométrico**. Renda e CPF merecem cuidado, mas a lei não os classifica como sensíveis.

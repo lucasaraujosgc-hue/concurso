@@ -1,12 +1,12 @@
 === cont-estrutura
 ??? fgv 2
 De acordo com a Estrutura Conceitual (CPC 00 R2), para que um recurso seja reconhecido como ativo, é indispensável que
-= a entidade o controle, como resultado de eventos passados, e que ele tenha potencial de produzir benefícios econômicos.
+= a entidade o controle, em decorrência de eventos passados.
 - a entidade seja sua proprietária, com documento registrado.
 - o benefício econômico futuro seja considerado praticamente certo.
 - ele tenha substância física.
 - ele tenha sido adquirido de terceiros, mediante pagamento.
-> Ativo pede **controle**, e não propriedade. Desde a revisão da norma, basta o **potencial** de benefício: a probabilidade deixou de fazer parte da **definição** e passou a influir no reconhecimento e na mensuração.
+> Ativo é recurso econômico **presente**, **controlado** pela entidade por evento **passado**. Pede controle, e não propriedade. Desde a revisão da norma, basta o **potencial** de benefício: a probabilidade saiu da **definição** e passou a influir no reconhecimento e na mensuração.
 ??? fgv 2
 Em 1º de novembro de 2026, uma empresa recebeu R$ 36.000,00 pelo aluguel de um imóvel nos 12 meses seguintes. Em 31 de dezembro de 2026, o balanço deve apresentar
 = passivo de R$ 30.000,00, e o resultado, receita de R$ 6.000,00.
@@ -73,8 +73,8 @@ Uma unidade geradora de caixa tem *goodwill* de R$ 50 mil, máquinas de R$ 100 m
 === cont-intangivel
 ??? fgv 2
 Uma empresa gastou R$ 2 milhões em publicidade, e sua marca, criada internamente, tornou-se líder de mercado. Quanto à marca, a contabilidade deve
-= não reconhecer ativo e lançar os gastos como despesa.
-- reconhecer ativo intangível de R$ 2 milhões.
+= lançar os gastos como despesa, sem ativo.
+- reconhecer ativo intangível de R$ 2 milhões, sem amortizá-lo.
 - reconhecer ativo intangível pelo valor justo.
 - reconhecer ativo e amortizá-lo em dez anos.
 - reconhecer os gastos como despesa antecipada.
@@ -91,7 +91,7 @@ Uma rede de lojas aluga seus pontos por contratos de dez anos. Com a aplicação
 === cont-instrumentos
 ??? fgv 3
 Uma empresa comprou ações sem intenção de negociá-las e fez a opção irrevogável de mensurá-las a valor justo por meio de outros resultados abrangentes. Anos depois, vendeu-as com ganho acumulado. Esse ganho
-= não transita pelo resultado, podendo ser transferido dentro do patrimônio líquido.
+= não passa pelo resultado e permanece no patrimônio líquido.
 - é reclassificado para o resultado na data da venda.
 - é reconhecido como receita de vendas.
 - é reconhecido como redução do custo das ações.
@@ -117,11 +117,11 @@ Uma fábrica vendeu 2.000 aparelhos com garantia. Estima que 10% terão defeito 
 > Muitos itens: valor **esperado**. 200 × 30 + 40 × 400 = 6.000 + 16.000 = **22.000**. O evento que cria a obrigação é a **venda** com garantia, e não a reclamação.
 ??? fgv 2
 Uma empresa move ação para receber indenização, e os advogados consideram **provável** o ganho, estimado em R$ 3 milhões. No balanço, a empresa deve
-= divulgar o assunto em nota explicativa, sem reconhecer ativo.
+= divulgar o assunto em nota, sem reconhecer ativo.
 - reconhecer ativo de R$ 3 milhões.
 - reconhecer ativo de R$ 1,5 milhão, pela metade.
 - reconhecer receita diferida no passivo.
-- omitir o assunto, por prudência.
+- omitir o assunto, por prudência, até a decisão final.
 > **Ativo contingente:** provável, só **nota**. Reconhece-se quando o ganho é **praticamente certo**. Para a ré, se a perda fosse provável, haveria **provisão**. A assimetria é proposital.
 
 === cont-participacoes
@@ -207,7 +207,7 @@ Uma empresa mensurou um imóvel a valor justo com base nos preços de venda rece
 > **1:** preço cotado de item **idêntico** em mercado **ativo** (ação em bolsa). **2:** dado **observável** de item **similar**. **3:** modelo com premissas **não observáveis** (fluxo de caixa projetado).
 ??? fgv 2
 Uma empresa deixou de avaliar estoques pelo PEPS e passou a usar a média ponderada, por gerar informação mais relevante. Segundo o CPC 23, o efeito da mudança deve ser reconhecido
-= de forma retrospectiva, por ser mudança de política contábil.
+= de forma retrospectiva, por ser mudança de política.
 - de forma prospectiva, por ser mudança de estimativa.
 - somente no resultado do ano da mudança.
 - de forma retrospectiva, por ser correção de erro.

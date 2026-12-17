@@ -412,7 +412,7 @@ Considerando a jurisprudência do STF e do STJ, NÃO incide contribuição previ
 > Tema 72 (RE 576.967): a incidência da cota patronal oneraria a contratação de mulheres. O terço de férias **gozadas** integra (Tema 985).
 ??? ces 1
 Nos termos da Lei nº 8.212/1991, o salário de contribuição do segurado facultativo corresponde
-= ao valor por ele declarado, observados os limites mínimo e máximo.
+= ao valor por ele declarado, dentro dos limites legais.
 - ao salário mínimo, sempre.
 - à remuneração registrada na carteira de trabalho.
 - à renda familiar per capita.

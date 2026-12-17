@@ -35,7 +35,7 @@ Uma equipe pontuou problemas pela matriz GUT (gravidade, urgência, tendência):
 > Multiplicam-se as notas: P1 = 60; P2 = 64; P3 = 50; **P4 = 75**. Gravidade, sozinha, não decide.
 ??? fgv 2
 Segundo a metodologia de Objetivos e Resultados-Chave (OKR), é exemplo adequado de resultado-chave
-= "reduzir de 60 para 30 dias o prazo médio de restituição até junho".
+= "reduzir a 30 dias o prazo de restituição até junho".
 - "tornar-se referência em atendimento ao cidadão".
 - "melhorar a imagem institucional do órgão".
 - "realizar reuniões semanais de acompanhamento".
@@ -163,7 +163,7 @@ Segundo o modelo de Kingdon, um tema entra na agenda governamental quando, em de
 > A convergência abre uma **janela de oportunidade**. Formulação, implementação e avaliação são fases do **ciclo**, não os fluxos.
 ??? fgv 2
 No modelo das três linhas, do Instituto dos Auditores Internos, compete à auditoria interna
-= avaliar, com independência, a gestão de riscos e os controles.
+= avaliar, com independência, riscos e controles.
 - executar os controles no dia a dia das operações.
 - definir o apetite a riscos da organização.
 - assumir a gestão dos riscos mais relevantes.
@@ -281,7 +281,7 @@ Durante o exame, o auditor aceitou sem questionar uma explicação da diretoria 
 === aud-planejamento
 ??? fgv 2
 A materialidade para execução da auditoria é fixada em valor
-= inferior à materialidade global, para reduzir a probabilidade de que distorções somadas a ultrapassem.
+= inferior à materialidade global, para que a soma de distorções não a ultrapasse.
 - superior à materialidade global, para ampliar a margem de segurança do auditor.
 - igual ao das distorções claramente triviais, para evitar testes desnecessários.
 - definido pela administração da entidade, de acordo com o seu orçamento.
@@ -478,7 +478,7 @@ Segundo a Constituição do Estado da Bahia, o calendário oficial do Estado inc
 > Art. 290. **2 de julho** é a data magna da Bahia (independência do Estado); **21 de março**, dia internacional contra a discriminação racial.
 ??? ces 3
 Configura discriminação racial, nos termos do Estatuto da Igualdade Racial (Lei nº 12.288/2010),
-= a preferência baseada em cor que tenha por objeto restringir o exercício de direitos em igualdade de condições.
+= a preferência baseada em cor que tenha por objeto restringir direitos.
 - toda diferenciação de acesso a bens e serviços, ainda que justificada.
 - a assimetria existente entre mulheres negras e os demais segmentos sociais.
 - a adoção de medidas especiais pelo Estado para corrigir desigualdades.

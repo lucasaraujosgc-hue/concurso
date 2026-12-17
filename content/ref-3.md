@@ -158,7 +158,7 @@ Quem faz o controle externo do CGIBS? :: Tribunais de Contas dos entes, de forma
 Composição do Comitê de Harmonização? :: 4 da RFB e 4 do CGIBS, decisão unânime dos presentes com quórum de 3/4.
 ??? fgv 2
 O Conselho Superior do Comitê Gestor do IBS deliberou sobre proposta de alteração do regulamento. Votaram favoravelmente 15 representantes dos Estados e do DF, correspondentes a 46% da população do País, e 20 representantes do conjunto dos Municípios e do DF. Nos termos da Constituição Federal, a proposta foi
-= rejeitada, pois os votos favoráveis dos Estados não representam mais de 50% da população do País.
+= rejeitada, pois os Estados favoráveis não somam mais de 50% da população.
 - aprovada, pois houve maioria absoluta nos dois conjuntos de representantes.
 - aprovada, pois a soma dos votos favoráveis supera dois terços do Conselho.
 - rejeitada, pois a aprovação exige unanimidade dos Estados e do DF.
@@ -544,7 +544,7 @@ A empresa Sigma, optante pelo Simples Nacional, vende 90% da sua produção a in
 > CF, art. 146, § 2º, e LC 214, art. 41, § 3º. É o regime "híbrido". Transferência de créditos a terceiros é vedada (art. 55).
 ??? ces 1
 Em relação ao microempreendedor individual (MEI) no contexto da reforma tributária do consumo, é correto afirmar que ele
-= recolhe IBS e CBS em valor fixo mensal, sem possibilidade de opção pelo regime regular desses tributos.
+= recolhe IBS e CBS em valor fixo mensal, sem poder optar pelo regime regular.
 - está excluído da incidência do IBS e da CBS, por ser nanoempreendedor.
 - deve apurar IBS e CBS pelo regime regular a partir de 2027.
 - pode optar semestralmente pelo regime regular do IBS e da CBS.

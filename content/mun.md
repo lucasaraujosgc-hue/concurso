@@ -301,7 +301,7 @@ Teto de juros e correção dos créditos municipais? :: A Selic (Tema 1.217).
 Parcela do ITR do Município conveniado? :: 100%.
 ??? ces 2
 A Câmara de um Município aprovou lei concedendo isenção de ISS, em caráter não geral, a empresas de um setor. Para atender ao art. 14 da Lei de Responsabilidade Fiscal, a concessão deverá estar acompanhada de estimativa do impacto orçamentário-financeiro
-= no exercício em que deva iniciar sua vigência e nos dois seguintes.
+= no exercício em que inicia a vigência e nos dois seguintes.
 - apenas no exercício em que deva iniciar sua vigência.
 - nos quatro exercícios do plano plurianual.
 - nos dois exercícios anteriores à sua vigência.
@@ -317,8 +317,8 @@ Um Município pretende ajuizar milhares de execuções fiscais de pequeno valor,
 > RE 1.355.208. A ideia é a eficiência administrativa: o custo do processo não pode superar o crédito.
 ??? ces 1
 A contribuição para o custeio do serviço de iluminação pública, após a Emenda Constitucional nº 132/2023, pode financiar também
-= sistemas de monitoramento para segurança e preservação de logradouros públicos.
-- a pavimentação de vias urbanas.
+= o monitoramento para segurança de logradouros.
+- a pavimentação e a conservação de vias urbanas.
 - o transporte coletivo municipal.
 - a coleta de resíduos sólidos.
 - a remuneração da guarda municipal.

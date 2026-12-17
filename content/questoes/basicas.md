@@ -39,7 +39,7 @@ In "much of the revenue simply slipped through the cracks", the idiom indicates 
 = was lost because nobody effectively collected it.
 - was invested in digital infrastructure.
 - was shared among several countries.
-- increased at a slow but steady pace.
+- increased at a slow but steady pace over the years.
 - was returned to the consumers.
 > *Slip through the cracks*: passar despercebido, escapar por falha do sistema.
 ??? fgv 2
@@ -119,7 +119,7 @@ In "The bill was rejected. Nevertheless, the government introduced a similar pro
 > *Nevertheless* marca **concessão**: mesmo assim. *Therefore* conclui, *moreover* acrescenta, *likewise* compara.
 ??? fgv 3
 In "Not only did the reform simplify the rules, but it also reduced litigation", the structure "did the reform simplify" is used because
-= the sentence begins with a negative expression, which requires inversion.
+= the sentence begins with a negative expression.
 - the sentence is a question addressed to the reader.
 - the past tense always requires the auxiliary "did".
 - the author is not sure whether the rules were simplified.
@@ -346,9 +346,9 @@ Um erro foi cometido por exatamente um dos auditores Ana, Beto e Caio. Ana disse
 === rlm-argumentos
 ??? fgv 2
 Considere verdadeiras: "Todo auditor é servidor" e "Alguns servidores são professores". É correto concluir que
-= nada se pode afirmar sobre a existência de auditores professores.
+= nada se pode afirmar sobre auditores professores.
 - alguns auditores são professores.
-- nenhum auditor é professor.
+- nenhum auditor é professor, pois são grupos distintos.
 - todo professor é servidor.
 - alguns professores são auditores.
 > Os servidores professores podem estar **fora** do grupo dos auditores. Com "todo" e "alguns" ligados só pelo termo maior, não há conclusão.
