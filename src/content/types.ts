@@ -1,3 +1,5 @@
+import type { Faixa, LeiIndex, Trecho } from './leis';
+
 export type BlockType = 'h2' | 'h3' | 'p' | 'ul' | 'ol' | 'table' | 'trap' | 'tip' | 'law' | 'formula' | 'code' | 'quote';
 
 export interface Block {
@@ -96,4 +98,8 @@ export interface Content {
   lessons: Lesson[];
   editais: Edital[];
   banco: Question[];
+  /** Lei Seca: normas sem o texto, trechos cobrados e os artigos de cada aula */
+  leis: LeiIndex[];
+  trechos: Trecho[];
+  faixas: [string, Faixa[]][];
 }
