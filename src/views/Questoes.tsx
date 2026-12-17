@@ -9,6 +9,7 @@ import { dueErrors, model, openErrors, pick, qDoc, subjOf, weakLessons } from '.
 import { go } from '../lib/router';
 import { useVersion } from '../lib/store';
 
+const mil = (x: number) => x.toLocaleString('pt-BR');
 const start = (ids: string[]) => {
   sessionStorage.setItem('tf.livre', ids.join(','));
   go('/sessao/livre/' + Date.now().toString(36));
@@ -51,7 +52,7 @@ export default function Questoes() {
     <main className="main">
       <SubNav at="/questoes" />
       <Cab t="Questões">
-        {pool.length} questões {todos ? 'de todos os editais' : `do que cai ${m.exams.map(na).join(' e ')}`}: {answered} já respondidas e {pool.length - answered} inéditas.
+        {mil(pool.length)} questões {todos ? 'de todos os editais' : `do que cai ${m.exams.map(na).join(' e ')}`}: {mil(answered)} já respondidas e {mil(pool.length - answered)} inéditas.
       </Cab>
       <div className="dois solto">
         <div className="col">

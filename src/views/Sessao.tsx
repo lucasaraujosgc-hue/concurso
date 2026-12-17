@@ -36,8 +36,9 @@ export const clock = (s: number) => {
   return (h ? `${h}:${String(m).padStart(2, '0')}` : `${m}`) + `:${String(x).padStart(2, '0')}`;
 };
 
-export function Origin({ q }: { q: Question }) {
-  const l = q.l ? lessonById.get(q.l) : undefined;
+/** `t`: título que já está na tela, para não repetir o nome da aula */
+export function Origin({ q, t }: { q: Question; t?: string }) {
+  const where = (q.l && lessonById.get(q.l)?.t) || (q.s && subjectOf(q.s).t);
   const real = q.src ? [q.o === 'oab' ? '' : bancaName(q.b), q.src, q.year && !q.src.includes(String(q.year)) ? String(q.year) : ''].filter(Boolean).join(', ') : `Questão autoral, no estilo ${bancaName(q.b)}`;
   return (
     <p className="dim sm origem">
@@ -45,7 +46,7 @@ export function Origin({ q }: { q: Question }) {
       {q.g && <span className="tag">Números novos a cada vez</span>}
       {q.v === 'pendente' && <span className="tag alerta">{SITUACAO.pendente}</span>}
       {real}
-      {l ? <>. {l.t}</> : q.s ? <>. {subjectOf(q.s).t}</> : null}
+      {where && where !== t ? `. ${where}` : null}
     </p>
   );
 }
@@ -253,7 +254,7 @@ function Runner({ init }: { init: Session }) {
             </b>
             <span className="dim">{s.t}</span>
           </p>
-          <Origin q={q} />
+          <Origin q={q} t={s.t} />
           <Html className="enun" h={q.q} />
           <Alternatives
             q={q}

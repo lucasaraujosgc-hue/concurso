@@ -2435,7 +2435,7 @@ blockquote {
   font-size: 1.04rem;
 }
 .apoio p + p {
-  margin-top: 2px;
+  margin-top: 10px;
 }
 .alts {
   margin-top: 20px;
@@ -2879,6 +2879,12 @@ details.disc > summary::-webkit-details-marker {
   color: var(--tinta2);
 }
 
+/* com fichas de escolha, o texto precisa de mais largura para elas caberem em uma linha */
+@media (min-width: 1081px) {
+  .agora-c:has(.chips) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 190px);
+  }
+}
 /* ---------- telas estreitas ---------- */
 @media (max-width: 1080px) and (min-width: 860px) {
   .agora-c {

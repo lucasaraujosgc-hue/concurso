@@ -1,14 +1,15 @@
 # Trilha Fiscal
 
-Sistema de estudo para concursos de **auditor fiscal**: SEFAZ-BA (Cesgranrio), Receita Federal (FGV) e municipal. Funciona no navegador e instalado no tablet (PWA), com ou sem internet, e guarda tudo na sua VPS.
+Sistema de estudo para concursos de **auditor fiscal**: Receita Federal (FGV), SEFAZ-BA (Cesgranrio) e municipal. Você escolhe em qual edital focar, e o que for comum conta para os outros. Funciona no navegador e instalado no tablet (PWA), com ou sem internet, e guarda tudo na sua VPS.
 
+- **Edital em foco**: o botão com o nome do concurso, no alto da tela, diz qual edital manda na trilha, no plano, nas revisões e nos simulados. Dá para focar em um ou em vários, cada um com a sua data de prova. Os outros ficam guardados, sem cobrança.
 - **Painel**: a próxima atividade, o plano do dia dentro dos seus minutos, metas, pendências, quanto do edital você estudou e quanto domina, onde está o maior ganho e como seu desempenho evolui. Retoma a última aula, revisão ou sessão de onde parou.
-- **Trilha**: as aulas em ordem, misturando disciplinas e priorizando o que vale mais nos concursos escolhidos. A aula é carimbada com 70% de acertos, descontada a sorte; abaixo disso, volta no dia seguinte como reforço.
+- **Trilha**: as aulas em ordem, por etapas, com o álbum de selos do que já foi fechado, misturando disciplinas e priorizando o que vale mais nos concursos escolhidos. A aula é carimbada com 70% de acertos, descontada a sorte; abaixo disso, volta no dia seguinte como reforço.
 - **Aulas** com o material completo dentro do sistema. A S Pen escreve direto sobre o texto (o dedo continua rolando a página), com caneta, marca-texto e borracha, caderno pautado ao lado e notas digitadas.
 - **Revisão espaçada** com intervalo próprio para cada aula: cresce quando você lembra, encolhe quando hesita e recomeça quando esquece. A agenda tem limite por dia, para nada acumular.
-- **Questões** com confiança declarada (chute, dúvida ou certeza), treino inteligente, caderno de erros, filtros por origem, banca e situação, e importação de provas em PDF.
+- **Questões**: mais de mil próprias, comentadas, e 53 modelos de conta que sorteiam números novos a cada sessão. Confiança declarada (chute, dúvida ou certeza), treino inteligente, caderno de erros, filtros por origem, banca e situação, e importação de provas em PDF.
 - **Simulados** cronometrados na proporção e com os mínimos de cada edital, com leitura do resultado e próximos passos, avaliação ao fim de cada etapa e teste de nivelamento.
-- **Edital** com duas contas separadas, estudado e dominado, e a lista dos assuntos por pontos a ganhar.
+- **Edital** com duas contas separadas, estudado e dominado, a lista dos assuntos por pontos a ganhar e, em cada disciplina, os outros concursos para os quais ela também conta.
 - **Desempenho**: indicador de preparação com faixa e limites declarados, relatórios por disciplina, assunto, banca e origem (inéditas separadas das repetidas), padrões de erro e relação entre confiança e acerto.
 - **Banco de questões**: de onde vem cada uma, banca, ano e situação (gabarito oficial, conferida, a conferir, autoral), com conferência das importadas e retirada das que têm problema.
 
@@ -17,6 +18,7 @@ Sistema de estudo para concursos de **auditor fiscal**: SEFAZ-BA (Cesgranrio), R
 | Conta | Regra |
 |---|---|
 | **Estudado** | Aula lida e fechada com questões, ou item marcado por você no edital |
+| **Em vários editais** | O progresso é da aula. Estudou Português uma vez, o avanço aparece em todos os editais que cobram as mesmas aulas, em foco ou não. Revisões e erros do que só cai fora do foco ficam em espera e voltam quando você mudar |
 | **Dominado** | Domínio de 80% ou mais, em quatro questões diferentes e em dois dias diferentes |
 | **Domínio** | Média das questões diferentes, pesando dificuldade, confiança e data. Repetir a mesma questão logo em seguida quase não conta; acerto no chute vale um quarto; assunto com revisão vencida perde domínio aos poucos |
 | **Revisão** | 1 dia, depois de 3 a 6, e daí em diante o intervalo se multiplica conforme a sua facilidade naquele assunto |
@@ -73,6 +75,7 @@ banca: ces                      (ces, fgv, fcc…)
 situacao: texto livre
 base: de onde veio o conteúdo
 fonte: link do edital
+prova: 2027-05-30               (opcional: data da prova, ano-mês-dia; pode ser mudada no app)
 parte: P1 | Conhecimentos básicos | 50 | 120      (código | nome | mínimo em % | minutos)
 ---
 # Língua Portuguesa | P1 | 15 | 1                 (disciplina | parte | nº de questões | peso)
@@ -109,7 +112,24 @@ Enunciado
 
 Para só acrescentar questões a aulas que já existem, use `content/questoes/*.md`: uma linha `=== id-da-aula` e, abaixo, as questões no mesmo formato. Assim o histórico das questões antigas não muda.
 
-Como as alternativas são embaralhadas na tela, a explicação não deve citar letra nem posição ("a segunda alternativa").
+Várias questões sobre o **mesmo texto**: escreva o texto uma vez, antes delas, e chame-o pelo nome logo abaixo da linha `???`.
+
+```
+=== ing-leitura
+@@@ borda | Text: A tax at the border
+Primeiro parágrafo do texto.
+Segundo parágrafo.
+??? fgv 2
+[texto: borda]
+Enunciado
+= alternativa correta
+- errada (quatro)
+> explicação
+```
+
+As alternativas são embaralhadas na tela: a explicação não pode citar letra nem posição ("a segunda alternativa"), e a certa não pode ser bem mais comprida que as outras, porque isso entrega a resposta. O validador recusa as duas coisas.
+
+**Exercícios de conta com números sorteados** ficam em `src/content/geradas.ts`. Cada modelo traz o enunciado, a conta, os erros mais comuns (que viram as alternativas erradas) e a explicação passo a passo. O histórico é do modelo, e não dos números.
 
 Para corrigir o texto de uma aula que você já anotou à caneta, ponha `[id: código]` na linha de cima do bloco, com o id que ele tinha (atributo `data-b` na página). A tinta continua presa a ele.
 
@@ -121,8 +141,10 @@ Tudo é salvo primeiro no aparelho e sincronizado com o servidor (SQLite em `/da
 
 **Mudança de formato.** A versão 2 acrescenta campos aos registros de aulas e de questões (intervalo próprio de revisão, primeira resposta, total de respostas) e não apaga nenhum. A conversão é automática: acontece ao abrir o app, ao sincronizar e ao restaurar uma cópia antiga. Antes da primeira gravação no formato novo, o servidor guarda uma cópia do banco em `/data/trilha-antes-do-formato-2.db`.
 
+A versão 3 não muda o formato. Ela acrescenta aos ajustes o edital em foco e uma data de prova por edital (a data única de antes continua valendo para quem não definiu outra). Aula que já tinha anotação à caneta mantém as letras e as medidas antigas, para a tinta não sair do lugar; as demais usam o visual novo.
+
 ## Créditos
 
 - As aulas e as questões sem indicação de origem foram escritas com IA (Claude) a partir da legislação e da jurisprudência citadas em cada aula. Confira a lei antes da prova.
 - 205 questões reais do Exame da OAB (FGV), com comentários próprios: [legal-nlp/oab-exams](https://github.com/legal-nlp/oab-exams), licença MIT (`content/banco/LICENCA-OAB.txt`).
-- Fontes Atkinson Hyperlegible (Braille Institute) e Zilla Slab (Mozilla), licença SIL OFL.
+- Fontes Gabarito (Naipe Foundry) e Literata (TypeTogether); Atkinson Hyperlegible (Braille Institute) e Zilla Slab (Mozilla) nas aulas anotadas antes da versão 3. Todas com licença SIL OFL.
