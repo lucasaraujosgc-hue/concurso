@@ -257,7 +257,7 @@ Com o objetivo de conter a inflação de demanda, o Banco Central poderá
 - reduzir os depósitos compulsórios.
 - comprar títulos públicos no mercado aberto.
 - reduzir a taxa básica de juros.
-> Vender títulos **retira** moeda de circulação e eleva os juros.
+> Quem compra o título entrega dinheiro ao Banco Central: **retira** moeda de circulação, eleva os juros e esfria a demanda. As outras medidas são **expansionistas** e alimentariam a inflação.
 ??? fgv 3
 Considere uma economia em que: consumo das famílias = 600; investimento bruto = 200; gastos do governo = 250, dos quais 50 em transferências; exportações = 100; importações = 120; renda líquida enviada ao exterior = 30. O produto nacional bruto é de
 = 950.

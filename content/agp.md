@@ -151,7 +151,7 @@ Ao elaborar sua matriz SWOT, uma secretaria de fazenda listou a defasagem tecnol
 - fraqueza e força.
 - ameaça e força.
 - fraqueza e ameaça.
-> Sistemas próprios: ambiente **interno**. Lei: ambiente **externo**.
+> Sistemas próprios são ambiente **interno**: se atrapalham, **fraqueza**. A lei vem de fora, ambiente **externo**: se ajuda, **oportunidade**. Primeiro pergunte de onde vem o fator; depois, se ajuda ou atrapalha.
 ??? fgv 2
 No Balanced Scorecard adaptado ao setor público, é correto afirmar que
 = a perspectiva da sociedade costuma ganhar destaque sobre a financeira.
@@ -159,7 +159,7 @@ No Balanced Scorecard adaptado ao setor público, é correto afirmar que
 - as perspectivas são independentes entre si.
 - os indicadores limitam-se a resultados passados.
 - a perspectiva de aprendizado e crescimento é eliminada.
-> As perspectivas se ligam por relações de **causa e efeito**.
+> No setor público, o fim é o resultado para a **sociedade**, e o orçamento é meio. As perspectivas se ligam por relações de **causa e efeito**: aprender melhora processos, que melhoram o serviço. E há indicadores de **tendência**, não só de resultado.
 ??? fgv 2
 Um gestor, diante de várias alternativas e pouco tempo, escolheu a primeira que atendia aos critérios mínimos estabelecidos. Esse comportamento é descrito pelo modelo
 = da racionalidade limitada.
@@ -167,7 +167,7 @@ Um gestor, diante de várias alternativas e pouco tempo, escolheu a primeira que
 - da lata de lixo.
 - incremental de políticas.
 - político de barganha.
-> Simon: o decisor **satisfaz**, em vez de maximizar.
+> Simon: sem tempo, informação e capacidade para comparar tudo, o decisor **satisfaz** em vez de maximizar: para na que já é **boa o bastante**. Na **racionalidade plena**, ele examinaria todas.
 
 === agp-pessoas
 t: Gestão de pessoas: liderança, motivação e competências
@@ -238,7 +238,7 @@ Um avaliador atribuiu notas altas em todos os critérios a um servidor porque el
 - recenticidade.
 - leniência.
 - projeção.
-> Leniência seria dar notas altas a **todos** os avaliados.
+> **Halo:** uma característica (pontualidade) contamina a nota das outras. **Leniência** seria dar notas altas a **todos** os avaliados; **tendência central**, notas médias; **recenticidade**, julgar só pelos últimos fatos.
 ??? fgv 2
 Um servidor recém-chegado demonstra entusiasmo, mas pouco conhecimento da função. De acordo com a liderança situacional de Hersey e Blanchard, o líder deve adotar, inicialmente, estilo de
 = alta orientação para a tarefa, com instruções específicas e supervisão próxima.
@@ -333,7 +333,7 @@ No Scrum, o evento em que a equipe avalia seu próprio modo de trabalho e planej
 - Sprint Planning.
 - Daily Scrum.
 - Product Backlog Refinement.
-> A *Review* apresenta o **incremento** às partes interessadas.
+> **Retrospective:** a equipe olha para **si** e melhora o modo de trabalhar. **Review:** olha para o **produto** e mostra o incremento às partes interessadas. *Daily* ajusta o dia; *Planning* abre a *Sprint*.
 ??? fgv 2
 Após mapear a situação atual de um processo de restituição, a equipe desenhou o fluxo futuro, com eliminação de etapas sem valor. Essas duas representações são conhecidas, respectivamente, como
 = as is e to be.

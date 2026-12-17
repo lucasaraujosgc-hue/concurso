@@ -302,7 +302,7 @@ A fiscalização constatou que a escrituração de uma empresa tributada pelo lu
 - aplicar o lucro presumido, sem acréscimo, por ser menos oneroso.
 - exigir multa isolada, vedada a apuração do imposto.
 - aguardar a reconstituição da escrita pelo prazo mínimo de um ano.
-> Lei 8.981/1995, art. 47, e Lei 9.249/1995, art. 16.
+> Escrita **imprestável** leva ao **lucro arbitrado** (Lei 8.981/1995, art. 47). Como a receita é conhecida, usam-se os percentuais do presumido **mais 20%** (Lei 9.249/1995, art. 16): no comércio, 9,6%. Não é punição: a multa vem à parte.
 
 === fed-ir-internacional
 t: IRPJ avançado: exterior, preços de transferência, equivalência e reorganizações

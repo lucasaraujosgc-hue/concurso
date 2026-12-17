@@ -70,7 +70,7 @@ Conforme a Constituição Federal, a administração da seguridade social tem ca
 - bipartite, com participação do Governo e da sociedade civil.
 - quadripartite, com participação da União, dos Estados, do Distrito Federal e dos Municípios.
 - quadripartite, com participação dos trabalhadores, dos empregadores, dos pensionistas e do Ministério Público.
-> Art. 194, p. único, VII. A quarta parte são os **aposentados**.
+> CF, art. 194, parágrafo único, VII: trabalhadores, empregadores, **aposentados** e **Governo**. A quarta parte, os aposentados, entrou em 1998 e é a que a banca esquece ou troca por pensionistas.
 ??? fgv 2
 Lei federal estendeu a pensão por morte a nova categoria de dependentes, sem indicar a fonte de custeio. Essa extensão viola o princípio da
 = preexistência do custeio em relação ao benefício.
@@ -86,7 +86,7 @@ Um cidadão exerce exclusivamente cargo em comissão em órgão federal. Outro �
 - regime próprio, ambos.
 - Regime Geral, ambos.
 - regime complementar e ao regime próprio.
-> CF, art. 40, caput e § 13.
+> CF, art. 40: o regime próprio é só do servidor titular de cargo **efetivo**. Comissionado sem vínculo efetivo, temporário e empregado público vão para o **Regime Geral** (§ 13).
 
 === prev-segurados
 t: Segurados do RGPS: categorias, filiação e inscrição
@@ -417,7 +417,7 @@ Nos termos da Lei nº 8.212/1991, o salário de contribuição do segurado facul
 - à remuneração registrada na carteira de trabalho.
 - à renda familiar per capita.
 - ao teto do Regime Geral, sempre.
-> Art. 28, IV.
+> Lei 8.212/1991, art. 28, IV. O facultativo não tem remuneração que sirva de base: ele **escolhe** o valor, entre o salário mínimo e o teto. A carteira de trabalho é a referência do empregado **doméstico**.
 
 === prev-arrecadacao
 t: Arrecadação, solidariedade, decadência, isenções e crimes previdenciários
@@ -501,4 +501,4 @@ Está correto o que se afirma em
 - II e III, apenas.
 - I e III, apenas.
 - I, II e III.
-> III: SV 8 — prazo de 5 anos do CTN.
+> I: Lei 8.212/1991, art. 30, IX. II: art. 33, § 5º. III: errada, porque a **Súmula Vinculante 8** derrubou os dez anos; vale o prazo de **5 anos** do CTN, pois prazo de decadência tributária é matéria de lei complementar.

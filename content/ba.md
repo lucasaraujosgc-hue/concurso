@@ -705,4 +705,4 @@ Nos termos da Lei estadual nº 11.631/2009, as taxas cobradas no âmbito do Pode
 - a utilização de bens públicos e a prestação de serviços públicos indivisíveis.
 - a prestação de serviços do Poder Judiciário e a realização de obras públicas.
 - a intervenção no domínio econômico e a concessão de serviços públicos.
-> Art. 1º, espelhando o art. 145, II, da CF.
+> Art. 1º, que espelha o art. 145, II, da Constituição: taxa só por **polícia** ou por serviço **específico e divisível**. Valorização por obra é contribuição de **melhoria**; serviço **indivisível**, como segurança, é pago por impostos.

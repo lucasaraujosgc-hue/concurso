@@ -473,7 +473,7 @@ Em 2018, a Administração federal concedeu vantagem pecuniária mensal a servid
 - a anulação é possível, pois o prazo se renova a cada pagamento.
 - decaiu o direito de anular, pois o prazo é de três anos.
 - a anulação é possível, desde que com efeitos a partir da decisão.
-> Art. 54, § 1º. Só a **má-fé** afastaria a decadência.
+> Lei 9.784/1999, art. 54: **5 anos** para anular ato favorável ao destinatário. Em vantagem paga todo mês, o prazo corre do **primeiro pagamento** (§ 1º) e terminou em março de 2023. Só a **má-fé** afastaria a decadência.
 ??? ces 1
 Nos termos da Lei nº 9.784/1999, NÃO pode ser objeto de delegação
 = a decisão de recursos.

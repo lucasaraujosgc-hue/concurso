@@ -186,7 +186,7 @@ Na Lei nº 14.133/2021, para a aquisição de bens e serviços comuns, a modalid
 - pregão; e técnica e preço.
 - diálogo competitivo; e maior retorno econômico.
 - concorrência ou pregão, conforme o valor; e menor preço.
-> Art. 6º, XLI. O valor deixou de definir a modalidade.
+> Art. 6º, XLI: para bens e serviços **comuns**, o **pregão** é obrigatório, com **menor preço** ou **maior desconto**. O que define a modalidade é o **objeto**; o valor deixou de importar. Técnica e preço é de objeto especial, na concorrência.
 ??? ces 3
 Em razão de enchente, um Município contratou, sem licitação, empresa para serviços emergenciais, pelo prazo de um ano. Encerrado o prazo, persistindo a necessidade, a Administração pretende celebrar nova contratação direta com a mesma empresa, pelo mesmo fundamento. Essa pretensão é
 = ilegal, pois é vedado recontratar a mesma empresa nessa hipótese.

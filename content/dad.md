@@ -174,7 +174,7 @@ Em um banco de dados relacional, o relacionamento entre AUDITOR e PROCESSO em qu
 - uma chave estrangeira na tabela PROCESSO.
 - uma chave primária comum às duas tabelas.
 - um atributo multivalorado na tabela PROCESSO.
-> Cardinalidade **N:N**.
+> Cardinalidade **N:N**: cria-se uma terceira tabela, com uma linha para cada par auditor-processo. Chave estrangeira em uma das pontas só resolve **1:N**, pois guardaria um único auditor por processo.
 ??? fgv 2
 Em uma transferência bancária, se ocorrer falha depois do débito e antes do crédito, o sistema deve desfazer a operação por completo. Essa garantia corresponde à propriedade de
 = atomicidade.
@@ -396,7 +396,7 @@ Em um data warehouse, o usuário analisa a arrecadação anual por Estado e, em 
 - slice.
 - pivot.
 - dice.
-> Desce na hierarquia geográfica: **mais** detalhe.
+> De Estado para município: **desce** na hierarquia, com mais detalhe. O caminho inverso é ***roll up***. ***Slice*** fixa um valor de uma dimensão; ***dice***, de várias; ***pivot*** gira os eixos.
 ??? fgv 2
 Sobre arquiteturas de dados, é correto afirmar que, em um data lake,
 = os dados ficam em formato bruto, com esquema aplicado na leitura.
@@ -614,7 +614,7 @@ Uma secretaria deseja identificar grupos de empresas com comportamento de fatura
 - regressão linear múltipla.
 - classificação, como a regressão logística.
 - aprendizado por reforço.
-> Não há **rótulo**: aprendizado não supervisionado.
+> Não há **rótulo** a aprender: é aprendizado **não supervisionado**, e o algoritmo forma os grupos pela proximidade. Classificação e regressão exigem exemplos com a resposta conhecida.
 ??? fgv 2
 Ao avaliar um modelo, um analista observou acurácia de 99% nos dados de treinamento e de 62% nos dados de teste. Para melhorar a generalização, é adequado
 = aplicar regularização ou reduzir a complexidade do modelo.

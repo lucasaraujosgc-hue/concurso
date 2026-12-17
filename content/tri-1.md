@@ -419,7 +419,7 @@ Uma instituição de assistência social sem fins lucrativos é proprietária de
 - é devido pela farmácia, na condição de contribuinte.
 - não é devido, desde que haja lei municipal concedendo isenção.
 - é devido pela metade, proporcionalmente ao uso comercial.
-> Súmula Vinculante 52.
+> **Súmula Vinculante 52:** mesmo **alugado** a terceiro, o imóvel da entidade é imune, se o aluguel for aplicado nas atividades para as quais ela foi constituída. O que importa é o **destino da renda**, e não quem usa o prédio. A imunidade vem da Constituição: não depende de lei municipal.
 ??? fgv 3
 Sobre as imunidades tributárias, analise as afirmativas a seguir.
 I. A entidade beneficente de assistência social, atendidos os requisitos de lei complementar, é imune às contribuições para a seguridade social.
@@ -515,7 +515,7 @@ Contribuinte deixou de recolher parte de um tributo porque seguiu orientação c
 - deverá pagar o tributo com juros de mora, mas sem multa.
 - deverá pagar apenas a multa, reduzida à metade.
 - deverá pagar o tributo, os juros e a multa, pois a ignorância da lei não escusa.
-> Art. 100, parágrafo único.
+> CTN, art. 100, parágrafo único: quem segue norma complementar, como a instrução normativa, fica livre de **penalidade**, **juros** e **correção** da base. O **tributo**, porém, continua devido, porque decorre da lei.
 ??? fgv 3
 Lei federal de 2026 ampliou os poderes de investigação do Fisco, permitindo acesso a novas bases de dados. A Receita Federal utilizou essa prerrogativa para apurar fatos geradores ocorridos em 2024, ainda não atingidos pela decadência. O procedimento é
 = válido, pois a lei que amplia poderes de investigação alcança fatos anteriores.

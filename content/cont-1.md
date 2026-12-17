@@ -197,7 +197,7 @@ No Sistema Público de Escrituração Digital (SPED), as informações relativas
 - EFD ICMS/IPI.
 - EFD-Reinf.
 - Nota Fiscal Eletrônica.
-> A ECF substituiu a DIPJ e incorpora o e-Lalur e o e-Lacs.
+> **ECF:** apuração **fiscal** do IRPJ e da CSLL; substituiu a DIPJ e incorpora o e-Lalur e o e-Lacs. **ECD:** livros **contábeis**, como Diário e Razão. **Reinf:** retenções na fonte.
 
 === cont-estoques
 t: Estoques e operações com mercadorias (CPC 16)

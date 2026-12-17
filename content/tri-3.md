@@ -149,7 +149,7 @@ No curso de procedimento fiscal regularmente instaurado, auditor-fiscal requisit
 - legítima apenas se precedida de autorização do Ministério Público.
 - ilegítima, salvo se a empresa já tiver sido condenada por crime tributário.
 - legítima, podendo o auditor divulgar os dados em processo de terceiros.
-> LC 105/2001, art. 6º; ADI 2390 e RE 601.314 (Tema 225).
+> LC 105/2001, art. 6º, validada na ADI 2390 e no **Tema 225**. São três condições: processo ou **procedimento fiscal em curso**, exame **indispensável** e preservação do sigilo, que se **transfere** ao Fisco. Autorização judicial não é necessária.
 ??? ces 1
 De acordo com o Código Tributário Nacional, NÃO é vedada à Fazenda Pública a divulgação de informações relativas a
 = inscrições na dívida ativa.
@@ -157,7 +157,7 @@ De acordo com o Código Tributário Nacional, NÃO é vedada à Fazenda Pública
 - situação financeira de terceiros obtida em fiscalização.
 - natureza das atividades econômicas do contribuinte.
 - faturamento mensal do contribuinte.
-> Art. 198, § 3º, II.
+> CTN, art. 198, § 3º: ficam fora do sigilo a representação fiscal para fins **penais**, a **dívida ativa**, o parcelamento ou a moratória e os **benefícios** de pessoa jurídica. Negócios, renda e atividades do contribuinte são o núcleo do que se protege.
 ??? ces 2
 Uma empresa tem débito tributário objeto de execução fiscal em que já foi efetivada penhora suficiente. Para participar de licitação, ela requereu certidão de regularidade. Nessa situação, a empresa tem direito a certidão
 = positiva com efeitos de negativa.
@@ -368,7 +368,7 @@ O programa de conformidade previsto na LC nº 225/2026 destinado aos intervenien
 - Programa Sintonia.
 - Cadastro de Bons Pagadores.
 - Regime Especial de Fiscalização.
-> Arts. 33 a 39. O devedor contumaz não pode aderir.
+> **OEA** (arts. 33 a 39): comércio exterior e cadeia logística. **Confia:** grandes empresas, em cooperação com o Fisco. **Sintonia:** classifica os contribuintes em geral. O devedor contumaz não pode aderir ao OEA.
 
 === tri-ilicito
 t: Ilícito tributário, crimes contra a ordem tributária e planejamento
@@ -536,7 +536,7 @@ Da arrecadação do IPVA sobre veículos licenciados em seu território, pertenc
 - 25%.
 - 30%.
 - 100%.
-> Art. 158, III.
+> CF, art. 158, III: **metade** do IPVA fica onde o veículo é **licenciado**. Não confunda com os **25%** do ICMS, repartidos por valor adicionado e critérios da lei estadual. O ITR é 50%, ou 100% se o Município fiscalizar.
 ??? fgv 2
 Um Município reteve na fonte Imposto de Renda sobre pagamento efetuado a empresa privada pela prestação de serviços. A titularidade dessa receita é
 = do próprio Município, inclusive o retido de pessoas jurídicas contratadas.
@@ -544,7 +544,7 @@ Um Município reteve na fonte Imposto de Renda sobre pagamento efetuado a empres
 - da União, devendo 25,5% retornar por meio do FPM.
 - do Estado em que se localiza o Município.
 - dividida igualmente entre a União e o Município.
-> CF, art. 158, I, e STF, Tema 1.130 (RE 1.293.453).
+> CF, art. 158, I: o imposto retido na fonte sobre rendimentos pagos **pelo próprio Município** pertence a ele. O STF (**Tema 1.130**) confirmou que isso inclui **fornecedores**, pessoas físicas ou jurídicas, e não só servidores.
 ??? ces 2
 Um Estado da Federação instituiu programa que devolve a empresas parte do ICMS já recolhido aos cofres estaduais, calculando a cota-parte dos Municípios somente sobre o valor líquido da devolução. Segundo o STF, a prática é
 = inconstitucional, pois a parcela dos Municípios não pode ser reduzida por incentivo estadual.

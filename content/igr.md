@@ -77,7 +77,7 @@ Segundo a Constituição do Estado da Bahia, sempre que for veiculada publicidad
 - pessoa com deficiência.
 - pessoa idosa.
 - pessoa indígena.
-> Art. 289, no capítulo "Do Negro".
+> Constituição da Bahia, art. 289, no capítulo "Do Negro". A regra vale para publicidade **estadual** com **mais de duas** pessoas. A banca troca o grupo protegido ou o número.
 ??? ces 2
 Durante atendimento em repartição pública, um usuário ofendeu a dignidade de uma servidora, usando expressões relativas à cor de sua pele. De acordo com a legislação vigente, a conduta configura
 = crime de injúria racial, previsto na Lei nº 7.716/1989.
@@ -93,4 +93,4 @@ Para os efeitos do Estatuto da Igualdade Racial (Lei nº 12.288/2010), considera
 - são assim identificadas por comissão de especialistas.
 - descendem de comunidades remanescentes de quilombos.
 - se autodeclaram exclusivamente pretas.
-> Art. 1º, p. único, IV.
+> Art. 1º, parágrafo único, IV: o critério é a **autodeclaração**, e população negra soma **pretos e pardos**, no quesito cor ou raça do IBGE. A comissão de heteroidentificação existe nas cotas, para conferir a declaração.

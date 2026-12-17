@@ -303,8 +303,11 @@ test('edital priorizado: só ele entra no plano; o que é comum conta para todos
   assert.deepEqual(E.paused(), { reviews: 1, errors: 1 });
   assert.equal(E.examState(E.model().exams[0]).all.cover, before);
   assert.ok(E.hits().every((h) => h.l === both));
-  const ids = made(A.session.build('treino', 'x', P({ n: 60 }))).ids.map((q) => E.model().qById.get(q)!);
-  assert.ok(ids.length === 60 && ids.every((q) => !q.l || trail().has(q.l)));
+  const inside = (ids: string[]) => ids.every((q) => [undefined, ...trail()].includes(E.model().qById.get(q)!.l));
+  const treino = made(A.session.build('treino', 'x', P({ n: 60 }))).ids;
+  assert.ok(treino.length >= 8 && inside(treino));
+  const sorteio = E.pick(60);
+  assert.ok(sorteio.length === 60 && inside(sorteio));
   assert.ok(E.guide().items.every((i) => !i.s || i.kind === 'nivel' || trail().has(i.id)));
   assert.ok(made(A.session.build('prova', 'sefaz-ba', P({ n: 40 }))).ids.some((q) => E.model().qById.get(q)!.l?.startsWith('ba-')), 'simulado de outro edital continua possível');
 

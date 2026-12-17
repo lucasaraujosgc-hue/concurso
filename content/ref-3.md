@@ -557,4 +557,4 @@ O optante pelo Simples Nacional que recolhe o IBS e a CBS dentro do regime únic
 - apropria-se de créditos e gera crédito integral aos adquirentes.
 - não se apropria de créditos nem gera qualquer crédito aos adquirentes.
 - gera crédito ao adquirente apenas se a venda for interestadual.
-> CF, art. 146, § 3º, I e II.
+> CF, art. 146, § 3º. Quem paga pelo regime único **não** se credita, mas o cliente aproveita o valor **devido** nele, que é pequeno. Para dar crédito **integral**, a empresa recolhe IBS e CBS por fora e continua no Simples.

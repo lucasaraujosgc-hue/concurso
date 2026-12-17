@@ -322,4 +322,4 @@ A contribuição para o custeio do serviço de iluminação pública, após a Em
 - o transporte coletivo municipal.
 - a coleta de resíduos sólidos.
 - a remuneração da guarda municipal.
-> CF, art. 149-A, na redação da EC 132/2023.
+> CF, art. 149-A, na redação da EC 132/2023: além da iluminação, a contribuição custeia a expansão do serviço e sistemas de **monitoramento** para segurança e preservação de logradouros públicos, como câmeras. Não paga guarda nem asfalto.
