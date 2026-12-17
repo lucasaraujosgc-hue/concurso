@@ -1,10 +1,13 @@
 import { useState } from 'react';
-import { bancaName } from '../content';
+import { bancaName, subjectOf } from '../content';
+import { MiniArte, Roseta, Vinheta } from '../components/art';
+import { Escolha, countdown, face } from '../components/Foco';
 import { Cab, Card, Chips, LevelTag, Meter, MixBar, MixKey, pct } from '../components/ui';
 import { remedy } from '../lib/coach';
-import { examList, examState, model, type ExamState, type SubjectState } from '../lib/engine';
+import { br } from '../lib/dates';
+import { alsoIn, examDate, examList, examState, markTopic, model, type ExamState, type SubjectState } from '../lib/engine';
 import { chance } from '../lib/report';
-import { put, useVersion } from '../lib/store';
+import { useVersion } from '../lib/store';
 
 type View = 'edital' | 'ganho';
 type Show = 'tudo' | 'falta' | 'reforco';
@@ -16,35 +19,49 @@ export default function Edital({ id }: { id?: string }) {
   const [ex, setEx] = useState(id ?? m.exams[0]?.id);
   const [view, setView] = useState<View>('edital');
   const [show, setShow] = useState<Show>('tudo');
+  const [pick, setPick] = useState(false);
   const e = examList(m).find((x) => x.id === ex) ?? m.exams[0];
   if (!e) return <div className="vazio">Nenhum edital cadastrado.</div>;
   const st = examState(e, m);
   return (
     <main className="main">
-      <Cab t="Edital">Estudado é o que você já leu e fechou com questões. Dominado é o que você prova saber, em questões diferentes e dias diferentes. As duas contas seguem o peso de cada assunto na prova.</Cab>
+      <Cab t="Edital">Estudado é o que você leu e fechou com questões. Dominado é o que você provou saber, em questões e dias diferentes.</Cab>
       <div style={{ marginBottom: 16 }}>
         <Chips label="Concurso" v={e.id} set={setEx} items={examList(m).map((x) => [x.id, x.curto])} />
       </div>
-      <div className="dois">
-        <Card t={e.nome}>
-          <div className="par">
-            <p>
-              <span className="grande num">{pct(st.all.cover)}</span>
-              <span className="dim sm">do edital estudado</span>
+      <div className="painel-g">
+        <section className={'agora-c bloco-cor ' + face(e.id)[1]}>
+          <Roseta />
+          <div>
+            <h2>{e.nome}</h2>
+            <p className="que">
+              {bancaName(e.banca)}. Prova em {br(examDate(e.id))}
+              {m.s.dates?.[e.id] ? '' : ' (estimada)'}, {countdown(examDate(e.id))}.
             </p>
-            <p>
-              <span className="grande num">{pct(st.all.dom)}</span>
-              <span className="dim sm">do edital dominado</span>
-            </p>
+            <div className="par" style={{ marginTop: 18, maxWidth: 330 }}>
+              <p>
+                <span className="grande num">{pct(st.all.cover)}</span>
+                <span className="sm">estudado</span>
+              </p>
+              <p>
+                <span className="grande num">{pct(st.all.dom)}</span>
+                <span className="sm">dominado</span>
+              </p>
+            </div>
+            {!m.exams.includes(e) && (
+              <div className="acao">
+                <button className="btn claro" onClick={() => setPick(true)}>
+                  Priorizar este edital
+                </button>
+              </div>
+            )}
           </div>
-          <MixBar mix={st.all.mix} />
-          <MixKey mix={st.all.mix} />
-          {st.all.m !== null && <p className="sm dim">Domínio médio no que você já testou: {pct(st.all.m)}.</p>}
-        </Card>
+          <Vinheta s={face(e.id)[0]} />
+        </section>
         <Card t="Situação do concurso">
           <p>{e.situacao}</p>
           <p className="sm dim">
-            Base do conteúdo: {e.base} Banca: {bancaName(e.banca)}.{' '}
+            Base: {e.base}{' '}
             {e.fonte.startsWith('http') && (
               <a href={e.fonte} target="_blank" rel="noreferrer">
                 Fonte
@@ -53,6 +70,11 @@ export default function Edital({ id }: { id?: string }) {
           </p>
         </Card>
       </div>
+      <Card className="espaco">
+        <MixBar mix={st.all.mix} />
+        <MixKey mix={st.all.mix} />
+      </Card>
+      {pick && <Escolha first={e.id} onClose={() => setPick(false)} />}
       <div className="row wrap" style={{ margin: '22px 0 14px' }}>
         <div className="grow">
           <Chips
@@ -80,6 +102,20 @@ export default function Edital({ id }: { id?: string }) {
 
 const worth = (s: SubjectState) => `${s.d.q ? `${s.d.q} ${s.d.q === 1 ? 'questão' : 'questões'}${s.d.p !== 1 ? `, peso ${s.d.p}` : ''}: ` : ''}${pct(s.share)} da prova`;
 
+/** O progresso é da aula: avança, ao mesmo tempo, em todo edital que cobra a disciplina. */
+const also = (s: SubjectState, e: ExamState['e']) => {
+  const xs = alsoIn(
+    s.topics.flatMap((t) => t.l.map((x) => x.l.id)),
+    e,
+  ).map((x) => x.curto);
+  return xs.length ? `. Conta também ${xs.length > 1 ? `para ${xs.slice(0, -1).join(', ')} e ${xs.at(-1)}` : `para ${xs[0]}`}` : '. Só cai aqui';
+};
+/** Desenho da disciplina do edital: o da aula a que o primeiro item se liga. */
+const art = (s: SubjectState) => {
+  const id = s.topics.find((t) => t.l.length)?.l[0].l.s ?? 'met';
+  return { s: id, ink: subjectOf(id).ink };
+};
+
 function Parts({ st, show }: { st: ExamState; show: Show }) {
   const keep = (t: SubjectState['topics'][number]) => show === 'tudo' || (show === 'falta' ? t.lvl === 'novo' || t.lvl === 'lendo' : t.l.some((x) => x.lvl === 'reforcar'));
   return st.e.parts.map((part) => {
@@ -93,9 +129,13 @@ function Parts({ st, show }: { st: ExamState; show: Show }) {
         {subjects.map((s) => (
           <details className="disc" key={s.d.t} open={show !== 'tudo'}>
             <summary className="ed-s">
+              <MiniArte {...art(s)} />
               <span className="grow">
                 <b>{s.d.t}</b>
-                <span className="dim sm">{worth(s)}</span>
+                <span className="dim sm">
+                  {worth(s)}
+                  {also(s, st.e)}
+                </span>
               </span>
               <span className="ed-n">
                 <span className="row sm num">
@@ -112,7 +152,7 @@ function Parts({ st, show }: { st: ExamState; show: Show }) {
                   aria-label={`Estudado por fora: ${t.t}`}
                   title="Marque se estudou por fora"
                   checked={t.manual || (t.l.length > 0 && t.l.every((x) => x.studied))}
-                  onChange={(ev) => put(t.key, { ok: ev.target.checked ? 1 : 0 })}
+                  onChange={(ev) => markTopic(st.e.id, s.d, s.d.topics.find((x) => x.t === t.t)!, ev.target.checked)}
                 />
                 <div className="grow">
                   <p>

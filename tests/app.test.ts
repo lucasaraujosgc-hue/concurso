@@ -27,7 +27,7 @@ async function fresh(p: object = {}) {
   localStorage.clear();
   mock.timers.setTime((now = START));
   A.store.checkDay();
-  A.engine.saveSettings({ ready: true, date: '2027-05-30', ...p });
+  A.engine.saveSettings({ ready: true, dates: { rfb: '2027-05-30' }, ...p });
 }
 const P = (o: Record<string, unknown> = {}) => new URLSearchParams(Object.entries(o).map(([k, v]) => [k, String(v)]));
 const made = (s: Session | string): Session => {
@@ -178,7 +178,7 @@ test('seguindo o plano por dois meses, nada se acumula e o edital anda', async (
         else if (i.kind === 'aula' || i.kind === 'reforco') lesson(i.id, who);
         else if (i.kind === 'revisao') play(A.session.build('revisao', i.id, P({ c: 0.85 })), who);
         else if (i.kind === 'etapa') play(A.session.build('etapa', i.id, P()), who);
-        else if (i.kind === 'simulado') play(A.session.build('prova', E.settings().exams[0], P({ n: 30 })), who);
+        else if (i.kind === 'simulado') play(A.session.build('prova', E.settings().focus[0], P({ n: 30 })), who);
         else play(A.session.build(i.kind, 'x', P({ n: i.n })), who);
       }
     }
@@ -214,7 +214,7 @@ test('seguindo o plano por dois meses, nada se acumula e o edital anda', async (
 });
 
 test('data da prova vencida: avisa e não encurta as revisões', async () => {
-  await fresh({ date: '2027-01-03' });
+  await fresh({ dates: { rfb: '2027-01-03' } });
   const id = pickLesson();
   lesson(id);
   go(1);
@@ -278,4 +278,77 @@ test('revisão interrompida volta de onde parou e não mexe no contador da sincr
   assert.match(A.coach.resume(null)!.sub, /flashcard 3/);
   A.coach.saveReview(null);
   assert.deepEqual([A.store.getRev(), A.coach.resume(null)], [378, null]);
+});
+
+test('edital priorizado: só ele entra no plano; o que é comum conta para todos; o resto espera', async () => {
+  await fresh({ focus: ['sefaz-ba'] });
+  const E = A.engine;
+  const trail = () => new Set(E.model().order.map((x) => x.l.id));
+  const ba = [...E.examWeights(E.model().exams[0]).keys()];
+  const only = ba.find((id) => id.startsWith('ba-'))!;
+  const both = ba.find((id) => E.examWeights(A.content.editalById.get('rfb')!).has(id) && E.model().by.get(id)!.avail >= 6)!;
+  for (const id of [only, both]) lesson(id, (i) => [i > 0, 2]);
+  go(3);
+  assert.deepEqual(new Set(E.dueReviews().map((x) => x.l.id)), new Set([only, both]));
+  assert.equal(E.dueErrors().length, 2);
+  const before = E.examState(A.content.editalById.get('rfb')!).all.cover;
+  assert.ok(before > 0, 'a aula comum já conta para a Receita, mesmo fora do foco');
+
+  E.saveSettings({ focus: ['rfb'] });
+  assert.ok(!trail().has(only) && trail().has(both));
+  assert.ok([...trail()].every((id) => id.startsWith('met-') || E.model().by.get(id)!.w > 0));
+  assert.deepEqual(E.dueReviews().map((x) => x.l.id), [both]);
+  assert.equal(E.dueErrors().length, 1);
+  assert.deepEqual(E.paused(), { reviews: 1, errors: 1 });
+  assert.equal(E.examState(E.model().exams[0]).all.cover, before);
+  assert.ok(E.hits().every((h) => h.l === both));
+  const ids = made(A.session.build('treino', 'x', P({ n: 60 }))).ids.map((q) => E.model().qById.get(q)!);
+  assert.ok(ids.length === 60 && ids.every((q) => !q.l || trail().has(q.l)));
+  assert.ok(E.guide().items.every((i) => !i.s || i.kind === 'nivel' || trail().has(i.id)));
+  assert.ok(made(A.session.build('prova', 'sefaz-ba', P({ n: 40 }))).ids.some((q) => E.model().qById.get(q)!.l?.startsWith('ba-')), 'simulado de outro edital continua possível');
+
+  E.saveSettings({ focus: ['sefaz-ba'] });
+  assert.deepEqual([E.dueReviews().length, E.dueErrors().length, E.paused().reviews], [2, 2, 0], 'nada se perde');
+  E.saveSettings({ focus: ['rfb', 'sefaz-ba'] });
+  assert.ok(trail().has(only) && E.model().by.get(both)!.w > 0);
+  E.saveSettings({ focus: ['edital-que-saiu'] });
+  assert.equal(E.model().exams[0].id, 'rfb', 'edital desconhecido volta ao padrão');
+});
+
+test('data da prova: cada edital tem a sua, com reserva na data antiga', async () => {
+  await fresh({ dates: undefined, date: '2027-06-20' });
+  const E = A.engine;
+  assert.equal(E.model().date, A.content.editalById.get('rfb')!.prova);
+  assert.equal(E.examDate('sefaz-ba'), '2027-06-20');
+  E.saveDate('rfb', '2027-03-21');
+  assert.equal(E.model().date, '2027-03-21');
+  E.saveSettings({ focus: ['sefaz-ba'] });
+  assert.equal(E.model().date, '2027-06-20');
+  assert.equal(E.examDate('rfb'), '2027-03-21');
+});
+
+test('estudado por fora vale em todos os editais que cobram as mesmas aulas', async () => {
+  await fresh();
+  const E = A.engine;
+  const rfb = E.model().exams[0];
+  const ba = A.content.editalById.get('sefaz-ba')!;
+  const d = rfb.subjects.find((s) => s.topics.some((t) => t.l.includes('tri-conceito')))!;
+  const t = d.topics.find((x) => x.l.includes('tri-conceito'))!;
+  E.markTopic('rfb', d, t, true);
+  assert.ok(E.examState(rfb).all.cover > 0 && E.examState(ba).all.cover > 0);
+  E.markTopic('rfb', d, t, false);
+  assert.deepEqual([E.examState(rfb).all.cover, E.examState(ba).all.cover], [0, 0]);
+});
+
+test('avaliação de etapa segue as aulas, não o número da etapa', async () => {
+  await fresh();
+  const E = A.engine;
+  play(A.session.build('etapa', '1', P()), all(true, 2));
+  assert.ok(E.model().units[0].exam === 1 && E.model().units[1].exam === null);
+  E.saveSettings({ focus: ['mun'] });
+  const same = new Set(E.model().units.filter((u) => u.exam !== null).map((u) => u.n));
+  E.saveSettings({ focus: ['rfb'] });
+  const first = new Set(E.model().units[0].lessons.map((x) => x.l.id));
+  E.saveSettings({ focus: ['mun'] });
+  for (const u of E.model().units) if (same.has(u.n)) assert.ok(u.lessons.filter((x) => first.has(x.l.id)).length >= u.lessons.length * 0.6);
 });

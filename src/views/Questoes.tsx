@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { ORIGENS, bancaName, subjectOf } from '../content';
 import type { Origin } from '../content/types';
+import { Roseta, Vinheta } from '../components/art';
+import { face, na } from '../components/Foco';
 import { Cab, Card, Chips, Meter, SubNav } from '../components/ui';
 import { ERROR_RULE, trainLesson } from '../lib/coach';
 import { dueErrors, model, openErrors, pick, qDoc, subjOf, weakLessons } from '../lib/engine';
@@ -21,10 +23,12 @@ export default function Questoes() {
   const [b, setB] = useState('');
   const [o, setO] = useState<'' | 'real' | Origin>('');
   const [st, setSt] = useState<'' | 'inedita' | 'vista' | 'errada' | 'sorte' | 'marcada'>('');
+  const [todos, setTodos] = useState(false);
+  const pool = todos ? m.questions : m.questions.filter(m.has);
   const due = dueErrors(m).length;
   const open = openErrors(m).length;
-  const subjects = useMemo(() => [...new Set(m.questions.map(subjOf).filter((x): x is string => !!x))].sort((a, z) => subjectOf(a).t.localeCompare(subjectOf(z).t)), [v]);
-  const match = m.questions.filter((q) => {
+  const subjects = useMemo(() => [...new Set(pool.map(subjOf).filter((x): x is string => !!x))].sort((a, z) => subjectOf(a).t.localeCompare(subjectOf(z).t)), [v, todos]);
+  const match = pool.filter((q) => {
     const d = qDoc(q.id);
     const last = d.h?.at(-1);
     return (
@@ -37,36 +41,49 @@ export default function Questoes() {
   });
   const run = () => {
     const ok = new Set(match.map((q) => q.id));
-    start(pick(n, { filter: (q) => ok.has(q.id) }, m));
+    start(pick(n, { filter: (q) => ok.has(q.id), any: true }, m));
   };
-  const answered = m.questions.filter((q) => qDoc(q.id).h).length;
+  const answered = pool.filter((q) => qDoc(q.id).h).length;
+  const e = m.exams[0];
   const weak = weakLessons(m).slice(0, 5);
 
   return (
     <main className="main">
       <SubNav at="/questoes" />
       <Cab t="Questões">
-        {m.questions.length} questões em uso, {answered} já respondidas, {m.questions.length - answered} inéditas.
+        {pool.length} questões {todos ? 'de todos os editais' : `do que cai ${m.exams.map(na).join(' e ')}`}: {answered} já respondidas e {pool.length - answered} inéditas.
       </Cab>
       <div className="dois solto">
         <div className="col">
-          <Card t="Treino inteligente">
-            <p className="dim">Escolhe o que rende mais pontos: assuntos de maior peso em que seu acerto é menor, misturando o que você já estudou.</p>
-            <Chips label="Quantidade" v={n} set={setN} items={[10, 15, 25, 40].map((x) => [x, x])} />
-            <a className="btn p" href={`#/sessao/treino/${Date.now().toString(36)}?n=${n}`}>
-              Começar com {n} questões
-            </a>
-          </Card>
+          <section className={'agora-c bloco-cor ' + face(e.id)[1]}>
+            <Roseta />
+            <div>
+              <h2>Treino inteligente</h2>
+              <p className="por" style={{ marginTop: 8 }}>
+                Escolhe o que rende mais pontos: assuntos de maior peso em que você ainda erra.
+              </p>
+              <div style={{ marginTop: 16 }}>
+                <Chips label="Quantidade" v={n} set={setN} items={[10, 15, 25, 40].map((x) => [x, x])} />
+              </div>
+              <div className="acao" style={{ marginTop: 14 }}>
+                <a className="btn claro" href={`#/sessao/treino/${Date.now().toString(36)}?n=${n}`}>
+                  Começar com {n}
+                </a>
+              </div>
+            </div>
+            <Vinheta s={face(e.id)[0]} />
+          </section>
           <Card t="Caderno de erros">
-            <p className="dim">
-              {open ? `${open} ${open === 1 ? 'questão aberta' : 'questões abertas'}, ${due} para refazer hoje. ` : 'Nada aberto por enquanto. '}
-              {ERROR_RULE}
-            </p>
+            <p>{open ? `${open} ${open === 1 ? 'questão aberta' : 'questões abertas'}, ${due} para refazer hoje.` : 'Nada aberto por enquanto.'}</p>
             {open > 0 && (
               <a className="btn p" href="#/sessao/erros">
                 Refazer {due ? `${Math.min(20, due)} de hoje` : 'as abertas'}
               </a>
             )}
+            <details className="sm">
+              <summary>Como funciona</summary>
+              <p className="dim">{ERROR_RULE}</p>
+            </details>
           </Card>
           {weak.length > 0 && (
             <Card t="Seus pontos fracos">
@@ -81,6 +98,15 @@ export default function Questoes() {
         <section className="caixa stack">
           <h2>Montar um treino</h2>
           <div className="stack">
+            <Chips
+              label="Edital"
+              v={todos ? 1 : 0}
+              set={(x) => (setTodos(!!x), setS(''), setL(''))}
+              items={[
+                [0, m.exams.length > 1 ? 'Editais priorizados' : e.curto],
+                [1, 'Todos os editais'],
+              ]}
+            />
             <label className="campo">
               <span>Disciplina</span>
               <select value={s} onChange={(e) => (setS(e.target.value), setL(''))}>
@@ -97,7 +123,7 @@ export default function Questoes() {
               <select value={l} onChange={(e) => setL(e.target.value)} disabled={!s}>
                 <option value="">Todos</option>
                 {[...m.by.values()]
-                  .filter((x) => x.l.s === s)
+                  .filter((x) => x.l.s === s && (todos || x.w > 0 || s === 'met'))
                   .map((x) => (
                     <option key={x.l.id} value={x.l.id}>
                       {x.l.t}

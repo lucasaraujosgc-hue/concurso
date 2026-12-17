@@ -29,6 +29,8 @@ function useTool() {
   return tool;
 }
 
+/** tipografia atual das aulas: muda junto com as medidas de `.txt` em styles.css */
+const FACE = 2;
 const boards = new Set<InkBoard>();
 let lastBoard: InkBoard | null = null;
 const target = () => (lastBoard && boards.has(lastBoard) ? lastBoard : [...boards][0]);
@@ -104,7 +106,8 @@ export function InkPage({
   id?: string;
   lw: number;
   scroller: RefObject<HTMLElement | null>;
-  children: ReactNode;
+  /** recebe `old` quando a página já tinha traços feitos com a tipografia antiga */
+  children: ReactNode | ((old: boolean) => ReactNode);
   maxScale?: number;
   onInk?: (n: number) => void;
 }) {
@@ -129,6 +132,10 @@ export function InkPage({
 
   // aula já escrita mantém a largura em que foi escrita; em telas estreitas o texto se reacomoda
   const own = doc?.s?.at(-1)?.lw;
+  // traços de antes da versão 3 foram feitos sobre outra letra: a página continua como era
+  const old = !!doc?.s?.length && doc.f !== FACE;
+  const face = useRef(FACE);
+  face.current = old ? (doc?.f ?? 1) : FACE;
   const narrow = width > 0 && width < 470;
   const lw = narrow ? Math.round(width) : own && own >= 470 ? own : wanted;
   const scale = width ? Math.min(maxScale, width / lw) : 1;
@@ -147,7 +154,7 @@ export function InkPage({
     if (!timer.current) return;
     clearTimeout(timer.current);
     timer.current = 0;
-    if (id && board.current) put(id, board.current.save());
+    if (id && board.current) put(id, { ...board.current.save(), f: face.current });
   }, [id]);
 
   useEffect(() => {
@@ -213,9 +220,9 @@ export function InkPage({
 
   return (
     <div className="pg-caixa" ref={box} style={{ width: lw * scale, height: height ? height * scale : undefined }}>
-      <div className={'pg' + (t.any ? ' escreve' : '')} ref={page} style={{ width: lw, transform: scale === 1 ? undefined : `scale(${scale})` }}>
+      <div className={'pg' + (t.any ? ' escreve' : '') + (old ? ' v1' : '') + (doc === undefined ? ' espera' : '')} ref={page} style={{ width: lw, transform: scale === 1 ? undefined : `scale(${scale})` }}>
         <div className="pg-under" ref={under} />
-        {children}
+        {typeof children === 'function' ? children(old) : children}
         <div className="pg-over" ref={over} />
       </div>
     </div>

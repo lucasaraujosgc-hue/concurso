@@ -41,11 +41,12 @@ export function alerts(m: Model = model()): Alert[] {
     out.push({ id: 'semana', hard: false, t: `Semana passada: ${hm(r.last.done)} de ${hm(r.last.goal)}`, sub: 'Se a rotina mudou, ajuste os minutos por dia, e o plano se adapta.', act: 'Ajustar', href: '/ajustes' });
   else if (r.week.due >= 120 && r.week.done < r.week.due * 0.6 && wd >= 3)
     out.push({ id: 'ritmo', hard: false, t: `Semana ${hm(r.week.due - r.week.done)} abaixo do previsto`, sub: 'Dê preferência a revisões e ao caderno de erros: rendem mais em pouco tempo.' });
-  if (f.daysLeft < 0) out.push({ id: 'data', hard: true, t: 'A data da prova já passou', sub: 'Informe a nova data para o plano e as revisões voltarem a fazer sentido.', act: 'Mudar a data', href: '/ajustes' });
-  else if (f.slack !== null && f.reach < 0.9 && f.rest > 0 && m.order.some((x) => x.done))
+  if (f.daysLeft < 0) out.push({ id: 'data', hard: true, t: 'A data da prova já passou', sub: 'Informe a nova data ou priorize outro edital: o que você já estudou em comum continua valendo.', act: 'Ajustar', href: '/ajustes' });
+  // o ritmo aparece sempre no cartão do edital; só vira aviso quando falta muito
+  else if (f.slack !== null && f.reach < 0.6 && f.rest > 0 && m.order.some((x) => x.done))
     out.push({
       id: 'prazo',
-      hard: f.reach < 0.6,
+      hard: true,
       t: `Neste ritmo, você estuda ${pc(f.reach)} do edital até a prova`,
       sub: `O plano põe na frente as aulas que mais pesam (${e?.curto ?? 'concurso principal'}). Para ver tudo e terminar três semanas antes, seriam ${hm(f.need)} por semana.`,
       act: 'Ajustar',
@@ -95,7 +96,7 @@ export function recommend(m: Model = model(), max = 4): Advice[] {
   // acerto na sorte: parece bom, mas não é
   for (const r of rows.values()) {
     const x = m.by.get(r.k);
-    if (!x || r.luck < 2 || r.luck < r.ok * 0.34 || out.some((o) => o.id.endsWith(':' + r.k))) continue;
+    if (!x?.w || r.luck < 2 || r.luck < r.ok * 0.34 || out.some((o) => o.id.endsWith(':' + r.k))) continue;
     out.push({ id: 'sorte:' + r.k, icon: 'dado', t: x.l.t, why: `${r.luck} dos ${r.ok} acertos foram no chute${worth(x)}`, act: 'Reler a aula', href: `/aula/${r.k}`, s: x.l.s, gain: (x.w1 || x.w) * 0.35 });
   }
   if (e) {

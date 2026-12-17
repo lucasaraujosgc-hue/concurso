@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import './fonts.css';
 import './styles.css';
+import './v1.css';
 import App from './App';
 import { checkDay, loadStore } from './lib/store';
 

@@ -161,8 +161,9 @@ export function makePlan(x: PlanIn): Plan {
   }
   // o caderno de erros vem antes do treino; sobra um quarto para questões inéditas, que medem o que você sabe
   const q = left < 5 ? 0 : Math.floor(left / PER_Q);
-  let nErr = Math.min(x.errors, 25, Math.ceil(q * 0.75));
-  if (q - nErr < 5 || x.studied < 2) nErr = Math.min(x.errors, 25, q);
+  const cap = Math.min(50, Math.max(25, Math.ceil(q * 0.6)));
+  let nErr = Math.min(x.errors, cap, Math.ceil(q * 0.75));
+  if (q - nErr < 5 || x.studied < 2) nErr = Math.min(x.errors, cap, q);
   if (nErr)
     take(quest, {
       kind: 'erros',

@@ -16,8 +16,11 @@ export type { Conf, Level } from './learn';
 
 // ---------- registros ----------
 export interface Settings {
-  /** concursos em foco; o primeiro é o principal */
-  exams: string[];
+  /** editais em foco: o primeiro manda no plano; os demais, se houver, somam */
+  focus: string[];
+  /** data da prova que você informou para cada edital */
+  dates?: Record<string, string>;
+  /** data única das versões anteriores: vale para o edital que não tem data própria */
   date: string;
   /** minutos por dia da semana, começando no domingo */
   week: number[];
@@ -27,15 +30,25 @@ export interface Settings {
   ready?: boolean;
 }
 export const DEFAULTS: Settings = {
-  exams: ['sefaz-ba', 'rfb', 'mun'],
+  focus: ['rfb'],
   date: '2027-05-30',
   week: [0, 120, 120, 120, 120, 120, 180],
   theme: 'claro',
   size: 640,
   penWrites: true,
 };
-export const settings = (): Settings => ({ ...DEFAULTS, ...get('settings') });
+export function settings(): Settings {
+  const s: Settings = { ...DEFAULTS, ...get('settings') };
+  const focus = s.focus.filter((id) => editalById.has(id));
+  return { ...s, focus: focus.length ? focus : [EDITAIS.find((e) => DEFAULTS.focus.includes(e.id))?.id ?? EDITAIS[0].id] };
+}
 export const saveSettings = (p: Partial<Settings>) => patch('settings', p);
+/** Data da prova de um edital: a sua, a estimada no próprio edital ou a das versões anteriores. Sem edital, a do principal. */
+export function examDate(id?: string, s = settings()): string {
+  const k = id ?? s.focus[0];
+  return s.dates?.[k] ?? editalById.get(k)?.prova ?? s.date;
+}
+export const saveDate = (id: string, date: string) => saveSettings({ dates: { ...settings().dates, [id]: date } });
 
 export interface QDoc {
   h?: Attempt[];
@@ -89,7 +102,7 @@ export function examWeights(e: Edital): Map<string, number> {
 export interface LessonState {
   l: Lesson;
   d: LesDoc;
-  /** peso nos concursos em foco e só no principal */
+  /** peso nos editais em foco e só no principal; zero = fora do foco */
   w: number;
   w1: number;
   /** domínio estimado hoje, 0–1; null quando ainda não há evidência */
@@ -122,7 +135,12 @@ export interface Unit {
 export interface Model {
   v: number;
   s: Settings;
+  /** editais em foco */
   exams: Edital[];
+  /** data da prova do principal */
+  date: string;
+  /** a questão é de assunto que cai em algum edital em foco */
+  has: (q?: Question) => boolean;
   by: Map<string, LessonState>;
   order: LessonState[];
   units: Unit[];
@@ -165,8 +183,7 @@ let memo: Model | null = null;
 export function model(): Model {
   if (memo?.v === getVersion()) return memo;
   const s = settings();
-  const exams = s.exams.map((id) => editalById.get(id)).filter((e): e is Edital => !!e);
-  if (!exams.length) exams.push(...EDITAIS);
+  const exams = s.focus.map((id) => editalById.get(id)!);
   const weights = new Map<string, number>();
   const main = examWeights(exams[0]);
   exams.forEach((e, i) => {
@@ -220,31 +237,52 @@ export function model(): Model {
   if (list('top:').some(([, x]) => x.ok)) for (const e of EDITAIS) for (const d of e.subjects) for (const x of d.topics) if (get(topicKey(e.id, d.t, x.t))?.ok) x.l.forEach((id) => outside.add(id));
   const order = trailOrder(weights).map((l) => by.get(l.id)!);
   const units: Unit[] = [];
-  const passed = new Map<number, number>();
-  for (const [, x] of list('sim:')) if (x.kind === 'etapa' && x.end) passed.set(x.u, Math.max(passed.get(x.u) ?? 0, x.score));
+  const qById = new Map(all.map((q) => [q.id, q]));
+  // a avaliação vale para a etapa que tem as mesmas aulas, ainda que a trilha mude com o foco
+  const tests = list('sim:').flatMap(([, x]) => (x.kind === 'etapa' && x.end ? [{ score: x.score as number, ls: new Set((x.ids as string[]).map((id) => qById.get(id)?.l)) }] : []));
   const size = order.length / Math.max(1, Math.round(order.length / UNIT));
   for (let n = 0; n * size < order.length - 0.5; n++) {
     const lessons = order.slice(Math.round(n * size), Math.round((n + 1) * size));
-    units.push({ n: n + 1, lessons, min: lessons.reduce((a, x) => a + x.l.m, 0), done: lessons.filter((x) => x.done).length, exam: passed.get(n + 1) ?? null });
+    const marks = tests.filter((x) => lessons.filter((y) => x.ls.has(y.l.id)).length >= lessons.length * 0.6).map((x) => x.score);
+    units.push({ n: n + 1, lessons, min: lessons.reduce((a, x) => a + x.l.m, 0), done: lessons.filter((x) => x.done).length, exam: marks.length ? Math.max(...marks) : null });
   }
+  const inTrail = new Set(order.map((x) => x.l.id));
+  const inFocus = new Set(order.map((x) => x.l.s));
   memo = {
     v: getVersion(),
     s,
     exams,
+    date: examDate(undefined, s),
+    has: (q) => !q || (q.l ? inTrail.has(q.l) : !q.s || inFocus.has(q.s)),
     by,
     order,
     units,
     current: order.find((x) => !x.d.st || x.d.st === 'lendo') ?? null,
     outside,
     questions,
-    qById: new Map(all.map((q) => [q.id, q])),
+    qById,
     byLesson,
   };
   return memo;
 }
 
-/** Concursos em foco primeiro, depois os demais. */
-export const examList = (m = model()) => [...m.exams, ...EDITAIS.filter((e) => !m.exams.includes(e))];
+const size = (e: Edital) => e.subjects.reduce((a, d) => a + d.q, 0);
+/** Todos os editais, da prova mais próxima para a mais distante. */
+export const examsByDate = (s = settings()) => [...EDITAIS].sort((a, b) => examDate(a.id, s).localeCompare(examDate(b.id, s)) || size(b) - size(a));
+/** Editais em foco primeiro; depois os demais. */
+export const examList = (m = model()) => [...m.exams, ...examsByDate(m.s).filter((e) => !m.exams.includes(e))];
+/** Outros editais que cobram estas aulas (todas ou a maior parte): o progresso nelas conta para eles também. */
+export const alsoIn = (ids: string[], not?: Edital) => {
+  const own = [...new Set(ids)];
+  return own.length ? examsByDate().filter((e) => e !== not && own.filter((id) => examWeights(e).has(id)).length >= own.length / 2) : [];
+};
+/** Quanto de um edital a trilha de outros cobre, em fração dos pontos: é o que já se estuda para os dois. */
+export function shared(of: Edital, by: Edital[]): number {
+  const have = new Set(by.flatMap((e) => [...examWeights(e).keys()]));
+  let sum = 0;
+  for (const [id, w] of examWeights(of)) if (have.has(id)) sum += w;
+  return sum;
+}
 /** Disciplina de uma questão, mesmo sem aula ligada. */
 export const subjOf = (q?: Question) => (q ? (q.l ? lessonById.get(q.l)?.s : undefined) ?? q.s : undefined);
 
@@ -276,6 +314,17 @@ export interface ExamState {
   subjects: SubjectState[];
 }
 export const topicKey = (e: string, s: string, t: string) => `top:${e}:${hash(s + t)}`;
+/** Marca (ou desmarca) um item como estudado por fora. Desmarcar vale para todo edital em que as mesmas aulas aparecem. */
+export function markTopic(e: string, d: EditalSubject, t: EditalSubject['topics'][number], on: boolean) {
+  put(topicKey(e, d.t, t.t), { ok: on ? 1 : 0 });
+  if (on || !t.l.length) return;
+  for (const x of EDITAIS)
+    for (const y of x.subjects)
+      for (const z of y.topics) {
+        const key = topicKey(x.id, y.t, z.t);
+        if (get(key)?.ok && z.l.some((id) => t.l.includes(id))) put(key, { ok: 0 });
+      }
+}
 const ORDER: Level[] = ['novo', 'lendo', 'reforcar', 'consolidar', 'dominado'];
 const closeCover = (mix: Mix, sm: number, sw: number): Cover => ({ mix, cover: mix.reforcar + mix.consolidar + mix.dominado, dom: mix.dominado, m: sw ? sm / sw : null });
 
@@ -298,12 +347,12 @@ export function examState(e: Edital, m = model()): ExamState {
     const topics = d.topics.map((t) => {
       const ls = t.l.map((id) => m.by.get(id)).filter((x): x is LessonState => !!x);
       const key = topicKey(e.id, d.t, t.t);
-      const manual = !!get(key)?.ok;
+      const manual = !!get(key)?.ok || (ls.length > 0 && ls.every((x) => m.outside.has(x.l.id)));
       let low: Level = ls.length ? 'dominado' : manual ? 'consolidar' : 'novo';
       for (const x of ls) {
         const w = 1 / live / ls.length;
-        // marcado à mão como estudado por fora: conta como estudado, sem provar domínio
-        const lvl = manual && (x.lvl === 'novo' || x.lvl === 'lendo') ? 'consolidar' : x.lvl;
+        // marcado à mão como estudado por fora, neste edital ou em outro: conta como estudado, sem provar domínio
+        const lvl = (manual || m.outside.has(x.l.id)) && (x.lvl === 'novo' || x.lvl === 'lendo') ? 'consolidar' : x.lvl;
         mix[lvl] += w;
         exp += w * chance(x.m);
         if (x.m !== null) {
@@ -462,6 +511,18 @@ export function routine(m = model(), ds = days()): Routine {
     idle: lastDay ? diffDays(lastDay, t) : null,
   };
 }
+/** O que já foi concluído hoje: aulas carimbadas, revisões e provas, na ordem em que aconteceram. */
+export function doneToday(m = model()): { t: string; kind: 'aula' | 'revisao' | 'simulado'; s?: string; href: string }[] {
+  const t0 = new Date().setHours(0, 0, 0, 0);
+  const out: { at: number; t: string; kind: 'aula' | 'revisao' | 'simulado'; s?: string; href: string }[] = [];
+  for (const { l, d } of m.by.values()) {
+    const rev = d.rv?.at(-1)?.[0] ?? 0;
+    if (rev >= t0) out.push({ at: rev, t: l.t, kind: 'revisao', s: l.s, href: `/aula/${l.id}` });
+    else if (d.st === 'feita' && (d.t1 ?? 0) >= t0) out.push({ at: d.t1!, t: l.t, kind: 'aula', s: l.s, href: `/aula/${l.id}` });
+  }
+  for (const x of sims(['prova', 'etapa', 'nivel'])) if (x.end >= t0) out.push({ at: x.end, t: x.t, kind: 'simulado', href: `/resultado/${x.id}` });
+  return out.sort((a, b) => a.at - b.at);
+}
 /** Tempo por disciplina. Antes da versão 2 só havia o total por aula: ele é usado enquanto não houver uma hora do registro novo. */
 export function timeBySubject(span = 30): { rows: [string, number][]; total: number; ever: boolean } {
   let s = sumDays(addDays(today(), -span + 1), today()).s;
@@ -478,13 +539,13 @@ export function timeBySubject(span = 30): { rows: [string, number][]; total: num
 }
 
 let hmemo: { v: number; h: Hit[] } | null = null;
-/** Todas as respostas guardadas, em ordem de data. */
+/** As respostas guardadas dos assuntos em foco, em ordem de data. */
 export function hits(m = model()): Hit[] {
   if (hmemo?.v === m.v) return hmemo.h;
   const out: Hit[] = [];
   for (const [k, d] of list<QDoc>('q:')) {
     const q = m.qById.get(k.slice(2));
-    if (!q || d.bad || !d.h) continue;
+    if (!q || d.bad || !d.h || !m.has(q)) continue;
     const s = subjOf(q);
     const lastBad = d.h.findLastIndex((a) => !a[1]);
     let known = 0;
@@ -514,8 +575,8 @@ export function hits(m = model()): Hit[] {
 
 // ---------- revisão ----------
 /** Dias até a prova. Com a data vencida, vale como se faltassem quatro meses, até você informar a nova. */
-export const horizon = (s = settings()) => {
-  const n = diffDays(today(), s.date);
+export const horizon = (date = examDate()) => {
+  const n = diffDays(today(), date);
   return n >= 0 ? n : 120;
 };
 /** Revisões que cabem em um dia da agenda sem tomar o tempo de aula e de questões. */
@@ -528,11 +589,14 @@ const reviewRoom = (min: number) => (min ? Math.max(2, Math.round((min * 0.33) /
 function place(iv: number, self: string): string {
   const t = today();
   const s = settings();
-  const lim = Math.max(1, horizon(s) - 3);
+  const lim = Math.max(1, horizon(examDate(undefined, s)) - 3);
   const load = new Map<string, number>();
   let debt = 0;
+  // revisão de assunto fora do foco está parada e não ocupa a agenda
+  const { by } = model();
   for (const [k, d] of list<LesDoc>('les:')) {
-    if (!d.due || d.st !== 'feita' || k === `les:${self}`) continue;
+    const x = by.get(k.slice(4));
+    if (!d.due || d.st !== 'feita' || k === `les:${self}` || !x || (!x.w && x.l.s !== 'met')) continue;
     if (d.due <= t) debt++;
     else load.set(d.due, (load.get(d.due) ?? 0) + 1);
   }
@@ -568,7 +632,7 @@ export function answer(id: string, ok: boolean, choice: number, sec: number, c?:
     const miss = (d.h ?? []).filter((x) => !x[1]).length + (ok ? 0 : 1);
     const step = errorStep({ on: !!d.due, sk: d.sk ?? 0, miss }, ok, c);
     if (step) {
-      const lim = addDays(settings().date, -2);
+      const lim = addDays(examDate(), -2);
       const due = addDays(today(), step.in);
       next.sk = step.sk;
       next.due = due > lim && lim > today() ? lim : due;
@@ -641,7 +705,8 @@ const errorRank = (d: QDoc, q: Question | undefined, m: Model) => {
   const miss = d.h?.filter((a) => !a[1]).length ?? 0;
   return (last?.[4] === 2 ? 0.03 : 0) + Math.min(4, miss) * 0.01 + (q?.l ? (m.by.get(q.l)?.w ?? 0) : 0);
 };
-const openOf = (m: Model) => list<QDoc>('q:').filter(([k, d]) => d.due && !d.bad && m.qById.has(k.slice(2)));
+const openAll = (m: Model) => list<QDoc>('q:').filter(([k, d]) => d.due && !d.bad && m.qById.has(k.slice(2)));
+const openOf = (m: Model) => openAll(m).filter(([k]) => m.has(m.qById.get(k.slice(2))));
 /** Erro de assunto que você ainda não estudou espera a aula: antes dela, refazer é decorar a resposta. */
 const waits = (id: string, m: Model) => {
   const l = m.qById.get(id)?.l;
@@ -654,6 +719,11 @@ export const dueErrors = (m = model()) =>
     .map(([k]) => k.slice(2));
 export const openErrors = (m = model()) => openOf(m).map(([k]) => k.slice(2)).filter((id) => !waits(id, m));
 export const waitingErrors = (m = model()) => openOf(m).map(([k]) => k.slice(2)).filter((id) => waits(id, m));
+/** O que está parado por ser de assunto fora do foco: volta quando o edital dele for priorizado. */
+export const paused = (m = model()) => ({
+  reviews: [...m.by.values()].filter((x) => !x.w && x.l.s !== 'met' && (x.done || x.d.st === 'reforco')).length,
+  errors: openAll(m).filter(([k]) => !m.has(m.qById.get(k.slice(2)))).length,
+});
 /** Aponta um problema na questão (ou desfaz, com texto vazio). */
 export const report = (id: string, bad: string) => patch(`q:${id}`, { bad });
 export const reported = (m = model()) => list<QDoc>('q:').filter(([k, d]) => d.bad && m.qById.has(k.slice(2))).map(([k, d]) => ({ q: m.qById.get(k.slice(2))!, why: d.bad! }));
@@ -661,7 +731,7 @@ export const reported = (m = model()) => list<QDoc>('q:').filter(([k, d]) => d.b
 /** Assuntos já estudados ou testados que pedem reforço, do maior para o menor ganho possível na prova. */
 export const weakLessons = (m = model()) =>
   [...m.by.values()]
-    .filter((x) => x.l.s !== 'met' && x.m !== null && (x.ev >= 1.5 || x.d.st === 'reforco') && x.m < PASS)
+    .filter((x) => x.w > 0 && x.m !== null && (x.ev >= 1.5 || x.d.st === 'reforco') && x.m < PASS)
     .sort((a, b) => (b.w + 0.002) * (1 - b.m!) - (a.w + 0.002) * (1 - a.m!));
 
 // ---------- escolha das questões ----------
@@ -669,19 +739,25 @@ const rnd = (n: number) => Math.random() * n;
 /** As questões do Exame da OAB são da FGV: contam como a banca do concurso quando ela é a FGV. */
 const sameBoard = (b: string, fav?: string) => b === fav || (fav === 'fgv' && b === 'oab');
 export interface PickOpt {
+  /** sem esta lista, só entram assuntos dos editais em foco */
   lessons?: string[];
   studied?: boolean;
   unseen?: boolean;
   avoid?: Set<string>;
   filter?: (q: Question) => boolean;
+  /** com `filter`: aceita também o que está fora do foco */
+  any?: boolean;
+  /** pesos e banca deste edital, em vez dos editais em foco */
+  exam?: Edital;
 }
-/** Escolhe n questões: pesa o edital, o que você ainda não domina, o tempo sem ver e a banca do concurso principal. Inéditas têm preferência. */
+/** Escolhe n questões: pesa o edital, o que você ainda não domina, o tempo sem ver e a banca do edital principal. Inéditas têm preferência. */
 export function pick(n: number, opt: PickOpt = {}, m = model()): string[] {
   const now = Date.now();
   const only = opt.lessons && new Set(opt.lessons);
-  const fav = m.exams[0]?.banca;
+  const fav = (opt.exam ?? m.exams[0]).banca;
+  const ws = opt.exam && examWeights(opt.exam);
   const pool = m.questions
-    .filter((q) => !(only && !only.has(q.l ?? '')) && !opt.avoid?.has(q.id) && (!opt.filter || opt.filter(q)))
+    .filter((q) => (only ? only.has(q.l ?? '') : opt.any || m.has(q)) && !opt.avoid?.has(q.id) && (!opt.filter || opt.filter(q)))
     .map((q) => {
       const st = q.l ? m.by.get(q.l) : undefined;
       const last = qDoc(q.id).h?.at(-1);
@@ -689,7 +765,8 @@ export function pick(n: number, opt: PickOpt = {}, m = model()): string[] {
       // acerto no chute é tratado como erro: a questão volta cedo
       const solid = last && last[1] && last[4] !== 0;
       const fresh = !last ? 1 : age < 2 ? 0.05 : solid ? (age < 14 ? 0.15 : age < 45 ? 0.45 : 0.75) : age < 5 ? 0.35 : 0.9;
-      const need = ((st?.w ?? 0) + 0.003) * (1.15 - (st?.m ?? 0.45));
+      const w = (ws ? ws.get(q.l ?? '') : st?.w) ?? 0;
+      const need = (w + 0.003) * (1.15 - (st?.m ?? 0.45));
       return { q, st, u: need * fresh * (sameBoard(q.b, fav) ? 1.25 : 1) * (q.v === 'pendente' ? 0.85 : 1) * (0.75 + rnd(0.5)), seen: !!last };
     })
     .filter((x) => !(opt.studied && !x.st?.d.st) && !(opt.unseen && x.seen));
@@ -736,7 +813,7 @@ export function buildExam(e: Edital, scale: number, studied: boolean, m = model(
     if (!d.q) continue;
     const want = Math.max(1, Math.round(d.q * scale));
     const lessons = [...new Set(d.topics.flatMap((t) => t.l))];
-    const got = pick(want, { lessons, studied, avoid: used }, m);
+    const got = pick(want, { lessons, studied, avoid: used, exam: e }, m);
     got.forEach((id) => used.add(id));
     ids.push(...got);
     secs.push({ t: d.t, part: d.part, n: got.length, p: d.p, miss: want - got.length });
@@ -771,11 +848,11 @@ export function pace(m = model()): number {
   const rest = m.order.reduce((a, x) => a + lessonLeft(x), 0);
   if (!rest) return 0;
   let free = 0;
-  for (let d = 0, n = horizon(m.s) - 21; d < n; d++) free += m.s.week[(new Date().getDay() + d) % 7] || 0;
+  for (let d = 0, n = horizon(m.date) - 21; d < n; d++) free += m.s.week[(new Date().getDay() + d) % 7] || 0;
   return free ? rest / free : 1;
 }
 /** Sem tempo para ver a trilha inteira, as aulas passam a vir por peso. */
-export const byWeight = (m = model()) => pace(m) > 0.65 || horizon(m.s) <= 30;
+export const byWeight = (m = model()) => pace(m) > 0.65 || horizon(m.date) <= 30;
 /**
  * Próximas aulas. Com tempo para tudo, vale a ordem da trilha. Sem tempo, passa na frente a próxima aula da
  * disciplina que dá mais pontos por minuto de estudo, sem pular a sequência dentro dela.
@@ -805,7 +882,7 @@ export function guide(m = model()): Guide {
   const worth = (x: LessonState) => (x.w1 >= 0.004 ? `Vale ${(x.w1 * 100).toFixed(1).replace('.', ',')}% dos pontos da prova (${e.curto})` : 'Próxima aula da trilha');
   const todo = m.order.filter((x) => !x.d.st || x.d.st === 'lendo');
   const open = todo.filter((x) => x.d.st === 'lendo' && (x.d.pos ?? 0) > 0.02 && now - (x.d.at ?? 0) < 14 * DAY).sort((a, b) => (b.d.at ?? 0) - (a.d.at ?? 0));
-  const daysLeft = horizon(m.s);
+  const daysLeft = horizon(m.date);
   const need = pace(m);
   const short = byWeight(m);
   const lessons = [...open, ...nextLessons(6 + open.length, short, m).filter((x) => !open.includes(x))].slice(0, 6).map((x): Cand => {
@@ -869,22 +946,23 @@ export interface Forecast {
   end: string | null;
   /** dias entre o fim da trilha e a prova */
   slack: number | null;
-  /** fração dos pontos do concurso principal que dá para estudar até a prova neste ritmo, começando pelo que mais pesa */
+  /** fração dos pontos do edital principal que dá para estudar até a prova neste ritmo, começando pelo que mais pesa */
   reach: number;
 }
 export function forecast(m = model()): Forecast {
   const rest = m.order.reduce((a, x) => a + lessonLeft(x), 0) / THEORY;
   const perDay = m.s.week.reduce((a, b) => a + b, 0) / 7;
-  const daysLeft = diffDays(today(), m.s.date);
+  const daysLeft = diffDays(today(), m.date);
   const need = daysLeft > 21 ? rest / (daysLeft - 21) : rest;
   const end = perDay > 0 ? addDays(today(), Math.ceil(rest / perDay)) : null;
-  let room = perDay * Math.max(0, daysLeft - 7) * THEORY;
+  // no último mês, o plano troca metade da teoria por revisão, questões e simulado
+  let room = perDay * (Math.max(0, daysLeft - 30) + Math.max(0, Math.min(30, daysLeft) - 7) / 2) * THEORY;
   let reach = m.exams[0] ? examState(m.exams[0], m).all.cover : 0;
   for (const x of nextLessons(m.order.length, true, m)) {
     room -= lessonLeft(x);
     if (room < 0) break;
     if (!x.studied) reach += x.w1;
   }
-  return { rest, perDay, daysLeft, need: need * 7, end, slack: end ? diffDays(end, m.s.date) : null, reach: Math.min(1, reach) };
+  return { rest, perDay, daysLeft, need: need * 7, end, slack: end ? diffDays(end, m.date) : null, reach: Math.min(1, reach) };
 }
 export { WEAK };

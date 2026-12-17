@@ -1,5 +1,6 @@
 import { useDeferredValue, useMemo, useState } from 'react';
 import { LESSONS, subjectOf } from '../content';
+import { MiniArte } from '../components/art';
 import { Cab } from '../components/ui';
 import { norm } from '../lib/examparse';
 
@@ -29,12 +30,12 @@ export default function Busca() {
     <main className="main">
       <Cab t="Buscar no material" />
       <input type="search" autoFocus placeholder="Ex.: split payment, ITBI, regime de competência" aria-label="Buscar" value={q} onChange={(e) => setQ(e.target.value)} />
-      <div className="form" style={{ marginTop: 16, border: found.length ? undefined : 0 }}>
+      <div className="form" style={{ marginTop: 16 }}>
         {found.map((x, i) => {
           const at = Math.max(0, x.n.indexOf(words[0]) - 60);
           return (
             <a className="ln" key={i} href={`#/aula/${x.l.id}${x.b && x.h ? `?bloco=${x.b}` : x.b ? `?bloco=${x.b}` : ''}`}>
-              <i className={'cor ' + subjectOf(x.l.s).ink} />
+              <MiniArte s={x.l.s} ink={subjectOf(x.l.s).ink} />
               <span className="grow">
                 <b>{x.l.t}</b>
                 {x.b && <span className="dim sm">{(at ? '…' : '') + x.t.slice(at, at + 190)}</span>}

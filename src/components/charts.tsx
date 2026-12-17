@@ -1,4 +1,6 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import type { Mix } from '../lib/engine';
+import { NIVEL } from './ui';
 
 export interface Point {
   k: string;
@@ -139,6 +141,62 @@ export function Chart({
           </ul>
         </details>
       )}
+    </div>
+  );
+}
+
+/** Quanto da meta já foi feito. */
+export function Anel({ v, children, label }: { v: number; children: ReactNode; label: string }) {
+  const r = 46.5;
+  const c = 2 * Math.PI * r;
+  const p = Math.max(0, Math.min(1, v));
+  return (
+    <div className="anel" role="img" aria-label={label}>
+      <svg viewBox="0 0 106 106" aria-hidden="true">
+        <circle className="trilho" cx="53" cy="53" r={r} />
+        {p > 0 && <circle className="feito" cx="53" cy="53" r={r} strokeDasharray={`${c * p} ${c}`} />}
+      </svg>
+      <span>{children}</span>
+    </div>
+  );
+}
+
+/** Um tubo por dia: a altura é a meta, o preenchimento é o que foi estudado. */
+export function Semana({ days }: { days: { k: string; t: string; goal: number; done: number; now: boolean; tip: string }[] }) {
+  const top = Math.max(60, ...days.map((d) => Math.max(d.goal, d.done)));
+  return (
+    <div className="semana" role="img" aria-label={days.map((d) => d.tip).join('. ')}>
+      {days.map((d) => {
+        const h = Math.max(d.goal, d.done, top * 0.1);
+        return (
+          <span key={d.k} className={d.now ? 'agora' : ''} title={d.tip}>
+            <i className="tubo" style={{ height: `${(h / top) * 100}%` }}>
+              <i className={d.goal && d.done >= d.goal ? 'cheio' : ''} style={{ height: `${(d.done / h) * 100}%` }} />
+            </i>
+            {d.t}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+/** O edital em meia-volta: dominado, em consolidação e a reforçar; o resto é o que falta estudar. */
+export function Arco({ mix, children }: { mix: Mix; children: ReactNode }) {
+  const d = 'M16 106a94 94 0 0 1 188 0';
+  const parts = (['dominado', 'consolidar', 'reforcar'] as const).map((k) => ({ k, v: mix[k] * 100 }));
+  let at = 0;
+  return (
+    <div className="arco">
+      <svg viewBox="0 0 220 118" role="img" aria-label={parts.map((p) => `${NIVEL[p.k]}: ${Math.round(p.v)}%`).join(', ')}>
+        <path className="trilho" d={d} pathLength={100} />
+        {parts.map(({ k, v }) => {
+          const from = at;
+          at += v;
+          return v > 0.3 ? <path key={k} className={k} d={d} pathLength={100} strokeDasharray={`0 ${from} ${Math.max(0.3, v - 0.5)} 200`} /> : null;
+        })}
+      </svg>
+      <span>{children}</span>
     </div>
   );
 }

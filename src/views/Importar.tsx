@@ -25,7 +25,7 @@ export default function Importar() {
   const [text, setText] = useState('');
   const [key, setKey] = useState('');
   const [t, setT] = useState('');
-  const [b, setB] = useState('ces');
+  const [b, setB] = useState(() => model().exams[0].banca);
   const [o, setO] = useState<Origin>('fiscal');
   const [year, setYear] = useState('');
   const [rows, setRows] = useState<Row[] | null>(null);

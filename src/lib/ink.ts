@@ -20,6 +20,8 @@ export interface SavedStroke {
 export interface InkDoc {
   s: SavedStroke[];
   d: string[];
+  /** tipografia da página quando os traços foram feitos; sem este campo, é a das versões 1 e 2 */
+  f?: number;
   n?: number;
   at?: number;
 }

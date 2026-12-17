@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { lessonById, subjectOf } from '../content';
+import { MiniArte } from '../components/art';
 import { Chart } from '../components/charts';
 import { Cab, Card, Html, Icon, pct } from '../components/ui';
 import { useClock } from '../lib/clock';
 import { ERROR_RULE, openReview, saveReview } from '../lib/coach';
 import { addDays, brShort, longDate, relative, today } from '../lib/dates';
-import { count, dueErrors, dueReviews, finishReview, hits, model, openErrors, qDoc, reinforcements, spreadBacklog, waitingErrors, type LessonState } from '../lib/engine';
+import { count, dueErrors, dueReviews, finishReview, hits, model, openErrors, paused, qDoc, reinforcements, spreadBacklog, waitingErrors, type LessonState } from '../lib/engine';
 import { patterns } from '../lib/report';
 import { go, toast } from '../lib/router';
 import { useVersion } from '../lib/store';
@@ -20,18 +21,18 @@ export function RevisarLista() {
   const late = due.filter((x) => x.late > 0);
   const now = due.filter((x) => !x.late);
   const reinf = reinforcements(m);
+  const stop = paused(m);
   const next = m.order.filter((x) => x.done && x.due && x.due > t).sort((a, b) => (a.due! < b.due! ? -1 : 1));
   const soon = next.filter((x) => x.due! <= addDays(t, 7));
   const agenda = Array.from({ length: 14 }, (_, i) => addDays(t, i)).map((d, i) => ({ d, n: i ? next.filter((x) => x.due === d).length : due.length }));
   const row = (x: LessonState, href = `/revisar/${x.l.id}`) => (
     <a className="ln" key={x.l.id} href={'#' + href}>
-      <i className={'cor ' + subjectOf(x.l.s).ink} />
+      <MiniArte s={x.l.s} ink={subjectOf(x.l.s).ink} />
       <span className="grow">
         <b>{x.l.t}</b>
         <span className="dim sm">
           {subjectOf(x.l.s).t}
-          {x.m !== null && <>. Domínio de {pct(x.m)}</>}
-          {x.d.iv && x.done ? `, intervalo de ${x.d.iv} ${x.d.iv === 1 ? 'dia' : 'dias'}` : ''}
+          {x.m !== null && <>, domínio de {pct(x.m)}</>}
         </span>
       </span>
       <span className={'min' + (x.late ? ' tarde' : '')}>{x.due ? (x.over && !x.late ? 'hoje' : relative(x.due)) : ''}</span>
@@ -39,7 +40,7 @@ export function RevisarLista() {
   );
   return (
     <main className="main">
-      <Cab t="Revisão">O intervalo de cada aula cresce quando você lembra, encurta quando hesita e volta ao começo quando esquece. A lista começa pelo que mais pesa na prova e está mais perto de sumir da memória.</Cab>
+      <Cab t="Revisão">Cada aula volta pouco antes de você esquecer. Comece de cima: é o que mais pesa na prova e está mais perto de sumir da memória.</Cab>
       {!due.length && !next.length && !reinf.length ? (
         <p className="vazio">Conclua a primeira aula para começar as revisões.</p>
       ) : (
@@ -61,6 +62,11 @@ export function RevisarLista() {
                   Repartir
                 </button>
               </div>
+            )}
+            {(stop.reviews > 0 || stop.errors > 0) && (
+              <p className="aviso sm" style={{ background: 'var(--album)' }}>
+                Em pausa, por serem só de outros editais: {[stop.reviews && `${stop.reviews} ${stop.reviews === 1 ? 'aula' : 'aulas'} em revisão`, stop.errors && `${stop.errors} ${stop.errors === 1 ? 'erro' : 'erros'}`].filter(Boolean).join(' e ')}. Voltam se você mudar a prioridade.
+              </p>
             )}
             {!due.length && !reinf.length && <p className="caixa">Nada vencido hoje. {next[0] && `A próxima revisão é ${relative(next[0].due!)}: ${next[0].l.t}.`}</p>}
             {(
@@ -189,13 +195,24 @@ export default function Revisar({ id }: { id: string }) {
     }
   };
   return (
-    <main className="main" style={{ maxWidth: 760 }}>
-      <Cab t={l.t}>
-        {step === 'cards' ? `Flashcard ${i + 1} de ${l.cards.length}. Responda de cabeça antes de virar.` : 'Pegadinhas, macetes e súmulas desta aula.'}
-      </Cab>
+    <main className={'main estreita ' + subjectOf(l.s).ink}>
+      <header className="cab" style={{ alignItems: 'center' }}>
+        <MiniArte s={l.s} ink={subjectOf(l.s).ink} />
+        <div className="grow">
+          <h1 style={{ fontSize: '1.45rem' }}>{l.t}</h1>
+          <p>{step === 'cards' ? `Flashcard ${i + 1} de ${l.cards.length}. Responda de cabeça antes de virar.` : 'Pegadinhas, macetes e súmulas desta aula.'}</p>
+        </div>
+      </header>
+      {step === 'cards' && (
+        <div className="passos" aria-hidden="true">
+          {l.cards.map((c, n) => (
+            <i key={c.id} className={n < i || (n === i && open) ? 'feito' : ''} />
+          ))}
+        </div>
+      )}
       {step === 'lembretes' ? (
         <div className="stack">
-          <div className="caixa txt" style={{ padding: 18 }}>
+          <div className="caixa txt">
             {tips.map((b) => (
               <BlockView key={b.id} b={b} />
             ))}
@@ -211,19 +228,19 @@ export default function Revisar({ id }: { id: string }) {
             {open ? <Html as="span" className="resp" h={l.cards[i].a} /> : <span className="dim sm">Toque para ver a resposta</span>}
           </button>
           {open ? (
-            <div className="row">
-              <button className="btn grow" onClick={() => grade(0)}>
+            <div className="notas-3">
+              <button className="btn" onClick={() => grade(0)}>
                 Errei
               </button>
-              <button className="btn grow" onClick={() => grade(0.5)}>
+              <button className="btn k1" onClick={() => grade(0.5)}>
                 Mais ou menos
               </button>
-              <button className="btn p grow" onClick={() => grade(1)}>
+              <button className="btn k2" onClick={() => grade(1)}>
                 Lembrei
               </button>
             </div>
           ) : (
-            <button className="btn p" onClick={() => setOpen(true)}>
+            <button className="btn p" style={{ width: '100%', minHeight: 58 }} onClick={() => setOpen(true)}>
               Ver resposta
             </button>
           )}

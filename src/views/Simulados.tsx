@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { bancaName } from '../content';
+import { Roseta, Vinheta } from '../components/art';
 import { Chart } from '../components/charts';
+import { da, face } from '../components/Foco';
 import { Bar, Cab, Card, Chips, SubNav, pct } from '../components/ui';
 import { br, brShort, hm, iso } from '../lib/dates';
-import { examList, model, pick } from '../lib/engine';
+import { examList, model, qDoc } from '../lib/engine';
 import { go } from '../lib/router';
 import type { SimDoc } from '../lib/session';
 import { list, useVersion } from '../lib/store';
@@ -21,20 +22,22 @@ export default function Simulados() {
   const time = e ? (e.parts.reduce((a, p) => a + p.time, 0) || total * 3) * (size / (total || 1)) : 0;
   const past = list<SimDoc>('sim:').sort((a, b) => b[1].end - a[1].end);
   const line = past.filter(([, d]) => d.kind === 'prova' && d.e === e?.id).reverse().slice(-12);
-  const fresh = pick(400, { unseen: true, lessons: e ? [...new Set(e.subjects.flatMap((s) => s.topics.flatMap((t) => t.l)))] : undefined }, m).length;
+  const lessons = new Set(e?.subjects.flatMap((s) => s.topics.flatMap((t) => t.l)));
+  const fresh = m.questions.filter((q) => q.l && lessons.has(q.l) && !qDoc(q.id).h).length;
   return (
     <main className="main">
       <SubNav at="/simulados" />
-      <Cab t="Simulados">Prova cronometrada, sem correção no meio, na proporção de questões e nos mínimos do edital. A nota sai no fim, por disciplina.</Cab>
+      <Cab t="Simulados">Prova cronometrada, na proporção e com os mínimos do edital. A correção sai no fim, por disciplina.</Cab>
       <div className="dois solto">
-        <section className="caixa stack">
-          <h2>Novo simulado</h2>
-          <Chips label="Concurso" v={e?.id ?? ''} set={setId} items={exams.map((x) => [x.id, x.curto])} />
-          {e && (
-            <>
-              <p className="sm dim">
-                Modelo: {e.base} Banca: {bancaName(e.banca)}.
-              </p>
+        {e && (
+          <section className={'agora-c inteira bloco-cor ' + face(e.id)[1]}>
+            <Roseta />
+            <div className="stack">
+              <div className="row">
+                <h2 className="grow">Simulado {da(e)}</h2>
+                <Vinheta s={face(e.id)[0]} />
+              </div>
+              {exams.length > 1 && <Chips label="Concurso" v={e.id} set={setId} items={exams.map((x) => [x.id, x.curto])} />}
               <Chips
                 label="Tamanho"
                 v={n}
@@ -49,18 +52,25 @@ export default function Simulados() {
                 <input type="checkbox" checked={so} onChange={(ev) => setSo(ev.target.checked)} />
                 <span>
                   Só assuntos que já estudei
-                  <span className="dim sm" style={{ display: 'block' }}>
+                  <span className="sm por" style={{ display: 'block' }}>
                     Bom para treinar tempo. Não entra no indicador de preparação.
                   </span>
                 </span>
               </label>
-              <button className="btn p" onClick={() => go(`/sessao/prova/${e.id}?n=${size}${so ? '&so=1' : ''}&novo=${Date.now().toString(36)}`)}>
-                Começar: {size} questões em {hm(time)}
-              </button>
-              <p className="sm dim">{fresh >= size ? `Há ${fresh} questões inéditas para este edital, e elas vêm primeiro.` : `Restam ${fresh} questões inéditas para este edital: parte da prova vai repetir. Importe provas para medir melhor.`}</p>
-            </>
-          )}
-        </section>
+              <div className="acao">
+                <button className="btn claro" onClick={() => go(`/sessao/prova/${e.id}?n=${size}${so ? '&so=1' : ''}&novo=${Date.now().toString(36)}`)}>
+                  Começar
+                </button>
+                <span>
+                  {size} questões em {hm(time)}
+                </span>
+              </div>
+              <p className="sm por">
+                {fresh >= size ? `Há ${fresh} questões inéditas para este edital, e elas vêm primeiro.` : `Restam ${fresh} questões inéditas para este edital: parte da prova vai repetir. Importe provas para medir melhor.`} Modelo: {e.base}
+              </p>
+            </div>
+          </section>
+        )}
         <div className="col">
           {line.length >= 2 && (
             <Card t={`Evolução: ${e!.curto}`}>

@@ -1,35 +1,30 @@
+/* Gabarito: títulos e interface. Literata: leitura das aulas e das questões. */
 @font-face {
-  font-family: 'Atkinson Hyperlegible';
-  font-weight: 400;
+  font-family: 'Gabarito';
+  font-weight: 400 900;
   font-style: normal;
   font-display: block;
-  src: url('../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2');
+  src: url('../node_modules/@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Atkinson Hyperlegible';
-  font-weight: 400;
+  font-family: 'Literata';
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: block;
+  src: url('../node_modules/@fontsource-variable/literata/files/literata-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Literata';
+  font-weight: 200 900;
   font-style: italic;
   font-display: block;
-  src: url('../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-italic.woff2') format('woff2');
+  src: url('../node_modules/@fontsource-variable/literata/files/literata-latin-wght-italic.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Atkinson Hyperlegible';
-  font-weight: 700;
+  font-family: 'Literata';
+  font-weight: 200 900;
   font-style: normal;
   font-display: block;
-  src: url('../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Atkinson Hyperlegible';
-  font-weight: 700;
-  font-style: italic;
-  font-display: block;
-  src: url('../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-italic.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Zilla Slab';
-  font-weight: 600;
-  font-style: normal;
-  font-display: block;
-  src: url('../node_modules/@fontsource/zilla-slab/files/zilla-slab-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0370-03FF;
+  src: url('../node_modules/@fontsource-variable/literata/files/literata-greek-wght-normal.woff2') format('woff2');
 }

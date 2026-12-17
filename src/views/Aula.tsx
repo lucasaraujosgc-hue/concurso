@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { lessonById, subjectOf } from '../content';
+import { EDITAIS } from '../content';
 import type { Block } from '../content/types';
+import { Fundo, Vinheta } from '../components/art';
 import { InkBar, InkPage, Sheets } from '../components/Ink';
 import { Html, Icon, useMedia, pct } from '../components/ui';
 import { useClock } from '../lib/clock';
@@ -83,12 +85,12 @@ export default function Aula({ id, bloco }: { id: string; bloco: string | null }
       </div>
     );
   const s = subjectOf(l.s);
-  const exams = m.exams.filter((e) => e.subjects.some((x) => x.topics.some((t) => t.l.includes(id)))).map((e) => e.curto);
+  const exams = EDITAIS.filter((e) => e.subjects.some((x) => x.topics.some((t) => t.l.includes(id)))).map((e) => e.curto);
   const qn = Math.min(6, m.byLesson.get(id)?.length ?? 0);
   const toggle = (p: typeof panel) => setPanel((x) => (x === p ? '' : p));
 
   return (
-    <div className={'aula' + (panel ? (wide ? ' lado' : ' embaixo') : '')}>
+    <div className={'aula ' + s.ink + (panel ? (wide ? ' lado' : ' embaixo') : '')}>
       <div className="aula-top">
         <button className="ico" aria-label="Voltar" onClick={() => go('/trilha')}>
           <Icon n="volta" />
@@ -106,14 +108,34 @@ export default function Aula({ id, bloco }: { id: string; bloco: string | null }
 
       <div className="rolo" ref={rolo}>
         <InkPage key={id} id={`ink:${id}`} lw={settings().size} scroller={rolo}>
+          {(old) => (
           <article className={'txt' + (window.innerWidth < 500 ? ' pq' : '')}>
-            <div data-b="topo">
-              <h1>{l.t}</h1>
-              <p className="dim sm">
-                {s.t}, {l.m} minutos. Fontes: {l.f}
-                {exams.length > 0 && <>. Cai em: {exams.join(', ')}</>}
-              </p>
-            </div>
+            {old ? (
+              <div data-b="topo">
+                <h1>{l.t}</h1>
+                <p className="dim sm">
+                  {s.t}, {l.m} minutos. Fontes: {l.f}
+                  {exams.length > 0 && <>. Cai em: {exams.join(', ')}</>}
+                </p>
+              </div>
+            ) : (
+              <div data-b="topo">
+                <div className="topo-cor bloco-cor">
+                  <Fundo id={id} />
+                  <div>
+                    <h1>{l.t}</h1>
+                    <p>
+                      {s.t}, {l.m} minutos
+                    </p>
+                  </div>
+                  <Vinheta s={l.s} />
+                </div>
+                <p className="ficha-t">
+                  {exams.length > 0 && <>Cai em {exams.length > 1 ? `${exams.slice(0, -1).join(', ')} e ${exams.at(-1)}` : exams[0]}. </>}
+                  Fontes: {l.f}
+                </p>
+              </div>
+            )}
             {l.blocks.map((b) => (
               <BlockView key={b.id} b={b} aula />
             ))}
@@ -123,6 +145,7 @@ export default function Aula({ id, bloco }: { id: string; bloco: string | null }
               <div className="pauta" style={{ height: 480, marginInline: -10 }} />
             </div>
           </article>
+          )}
         </InkPage>
         <div className="fim stack">
           {d.st === 'feita' ? (

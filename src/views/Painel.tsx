@@ -1,11 +1,13 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { subjectOf } from '../content';
-import { Chart } from '../components/charts';
-import { Bar, Card, Chips, Cupom, Delta, Icon, KIND_ICON, Meter, MixBar, MixKey, Selo, pct, useMedia } from '../components/ui';
+import { Roseta, Vinheta } from '../components/art';
+import { Anel, Arco, Chart, Semana } from '../components/charts';
+import { Foco, countdown, da, face } from '../components/Foco';
+import { Bar, Card, Chips, Delta, Icon, KIND_ICON, Meter, MixKey, pct, useMedia } from '../components/ui';
 import { useNet } from '../lib/api';
 import { alerts, recommend, resume, trainSubject } from '../lib/coach';
 import { addDays, br, brShort, hm, iso, longDate, today } from '../lib/dates';
-import { days, dueErrors, dueReviews, examState, forecast, guide, hits, model, ready, routine, sims, spreadBacklog, timeBySubject, weekKey, type GuideItem, type Model, type Routine } from '../lib/engine';
+import { days, doneToday, dueErrors, dueReviews, examList, examState, forecast, guide, hits, model, ready, reinforcements, routine, sims, spreadBacklog, timeBySubject, weekKey, type GuideItem, type Model, type Routine } from '../lib/engine';
 import { trend } from '../lib/report';
 import { toast } from '../lib/router';
 import { loadSession } from '../lib/session';
@@ -19,7 +21,6 @@ export default function Painel() {
   const net = useNet();
   const m = model();
   const g = guide(m);
-  const f = forecast(m);
   const r = routine(m);
   const log = hits(m);
   const started = log.length >= 10;
@@ -32,21 +33,44 @@ export default function Painel() {
   const [tab, setTab] = useState<'hoje' | 'progresso'>('hoje');
   const act = !narrow || tab === 'hoje';
   const state = !narrow || tab === 'progresso';
+  const left = countdown(m.date);
+  const retoma = back && !same && (
+    <a className="retoma" href={'#' + back.href}>
+      <span className="figura">
+        <Icon n="marcador" />
+      </span>
+      <span className="grow">
+        <b>{back.t}</b>
+        <span className="dim sm">{back.sub}</span>
+      </span>
+      <span className="btn mini">Retomar</span>
+    </a>
+  );
   return (
     <main className="main">
-      <header className="cab">
+      {narrow && (
+        <div className="row" style={{ marginBottom: 14 }}>
+          <Foco className="solta grow" />
+          <a className="ico" href="#/busca" aria-label="Buscar no material">
+            <Icon n="busca" />
+          </a>
+        </div>
+      )}
+      <header className="cab dia">
         <div className="grow">
-          <h1>Painel</h1>
-          <p>
-            {day[0].toUpperCase() + day.slice(1)}. {f.daysLeft >= 0 ? `${f.daysLeft === 0 ? 'A prova é hoje' : f.daysLeft === 1 ? 'Falta 1 dia' : `Faltam ${f.daysLeft} dias`} para ${br(m.s.date)}, data estimada da prova.` : ''}
+          <h1>{day[0].toUpperCase() + day.slice(1)}</h1>
+          <p className="largo">
+            {left[0].toUpperCase() + left.slice(1)} para a prova {da(m.exams[0])}, {m.s.dates?.[m.exams[0].id] ? 'em' : 'estimada para'} {br(m.date)}.
           </p>
         </div>
-        <a className="ico" href="#/busca" aria-label="Buscar no material">
-          <Icon n="busca" />
-        </a>
+        {!narrow && (
+          <a className="ico" href="#/busca" aria-label="Buscar no material">
+            <Icon n="busca" />
+          </a>
+        )}
       </header>
       {net.checked && net.status && !net.status.authed && (
-        <p className="aviso" style={{ marginBottom: 14 }}>
+        <p className="aviso" style={{ marginBottom: 16 }}>
           {net.status.setup ? 'O servidor está sem a variável APP_PASSWORD. ' : 'Entre com a senha para guardar o progresso no servidor. '}
           <a href="#/ajustes">Abrir ajustes</a>
         </p>
@@ -64,30 +88,23 @@ export default function Painel() {
           />
         </div>
       )}
-      {act && <Alerts m={m} narrow={narrow} />}
+      {!narrow && <Alerts m={m} narrow={false} />}
 
       <div className="painel-g">
         {act && (
           <div className="col">
-            {back && !same && (
-              <a className="retoma" href={'#' + back.href}>
-                <Icon n="marcador" />
-                <span className="grow">
-                  <b>Retomar: {back.t}</b>
-                  <span className="dim sm">{back.sub}</span>
-                </span>
-                <span className="btn mini">Continuar</span>
-              </a>
-            )}
+            {!narrow && retoma}
             <Next g={first} extra={g.extra} m={m} />
-            {narrow && <Goals r={r} />}
-            {rest.length > 0 && <Later g={g} rest={rest} />}
+            {narrow && <Alerts m={m} narrow />}
+            {narrow && retoma}
+            {narrow && <Goals r={r} m={m} />}
+            <Route g={g} rest={rest} m={m} />
             {narrow && <Pending m={m} />}
             {started && <Priorities m={m} />}
           </div>
         )}
         <div className="col">
-          {!narrow && <Goals r={r} />}
+          {!narrow && <Goals r={r} m={m} />}
           {!narrow && <Pending m={m} />}
           {state && <Syllabus m={m} />}
           {state && started && <Habit m={m} r={r} />}
@@ -115,66 +132,102 @@ export default function Painel() {
   );
 }
 
-function Later({ g, rest }: { g: ReturnType<typeof guide>; rest: GuideItem[] }) {
+/** O plano do dia como caminho: o que já foi feito, com visto, e o que vem depois da próxima atividade. */
+function Route({ g, rest, m }: { g: ReturnType<typeof guide>; rest: GuideItem[]; m: Model }) {
+  const done = doneToday(m);
+  const q = days().get(today())?.q ?? 0;
+  if (!rest.length && !done.length && !q) return null;
   const n = g.later;
   const left = [n.reviews && `${n.reviews} ${n.reviews === 1 ? 'revisão' : 'revisões'}`, n.errors && `${n.errors} questões do caderno de erros`].filter(Boolean).join(' e ');
+  const shown = done.slice(-3);
   return (
     <section className="bloco">
       <header className="caixa-t">
-        <h2>{g.extra ? 'Se quiser seguir' : 'Depois, ainda hoje'}</h2>
-        <span className="dim sm num">{hm(rest.reduce((a, i) => a + i.min, 0))}</span>
+        <h2>{g.extra && rest.length ? 'Se quiser seguir' : 'Plano de hoje'}</h2>
+        {rest.length > 0 && <span className="dim num">mais {hm(rest.reduce((a, i) => a + i.min, 0))}</span>}
       </header>
-      <div className="form">
-        {rest.map((i) => (
-          <a className="ln" key={i.kind + i.id} href={'#' + i.href}>
-            <span className={'figura ' + (i.s ? subjectOf(i.s).ink : '')}>
-              <Icon n={KIND_ICON[i.kind]} />
-            </span>
-            <span className="grow">
-              <b>{i.t}</b>
-              <span className="dim sm">
-                {i.s && i.kind !== 'aula' ? `${TYPE[i.kind]}. ` : ''}
-                {i.why}
+      <ol className="rota">
+        {(done.length > 0 || q > 0) && (
+          <li className="feito">
+            <div className="passo">
+              <span className="no">
+                <Icon n="ok" />
               </span>
-            </span>
-            <span className="min num">{hm(i.min)}</span>
-          </a>
+              <span>
+                <b>
+                  {[...shown.map((x) => x.t), done.length > 3 && `mais ${done.length - 3}`].filter(Boolean).join('; ')}
+                  {q > 0 && `${done.length ? '; ' : ''}${q} ${q === 1 ? 'questão respondida' : 'questões respondidas'}`}
+                </b>
+              </span>
+              <span className="min">feito</span>
+            </div>
+          </li>
+        )}
+        {rest.map((i) => (
+          <li key={i.kind + i.id}>
+            <a className={'passo ' + (i.s ? subjectOf(i.s).ink : '')} href={'#' + i.href}>
+              <span className="no">
+                <Icon n={KIND_ICON[i.kind]} />
+              </span>
+              <span>
+                <b>{i.t}</b>
+                <span className="dim sm">
+                  {i.s ? `${i.kind === 'aula' ? (i.reading ? 'Aula começada' : 'Aula nova') : TYPE[i.kind]} de ${subjectOf(i.s).t}` : i.why}
+                </span>
+              </span>
+              <span className="min num">{hm(i.min)}</span>
+            </a>
+          </li>
         ))}
-      </div>
-      <p className="sm dim">
-        {g.note} {split(g.mix)}
-        {left && ` Fica para os próximos dias, sem acumular hoje: ${left}.`}
-      </p>
+      </ol>
+      {(g.note || left) && (
+        <p className="sm dim">
+          {g.note}
+          {left && ` Fica para os próximos dias, sem acumular hoje: ${left}.`}
+        </p>
+      )}
     </section>
   );
 }
 
-function Goals({ r }: { r: Routine }) {
-  const behind = r.week.goal > 0 && r.week.due > 0 && r.week.done < r.week.due;
+const WD = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+const DIA = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+/** Meta do dia em anel, semana em colunas e a sequência de dias. */
+function Goals({ r, m }: { r: Routine; m: Model }) {
+  const t = today();
+  const ds = days();
+  const mon = weekKey(Date.now());
+  const week = Array.from({ length: 7 }, (_, i) => addDays(mon, i)).map((d) => {
+    const w = new Date(d + 'T12:00').getDay();
+    const goal = m.s.week[w] || 0;
+    const done = Math.round((ds.get(d)?.sec ?? 0) / 60);
+    return { k: d, t: WD[w], goal, done, now: d === t, tip: `${DIA[w]}: ${hm(done)}${goal ? ` de ${hm(goal)}` : ', dia livre'}` };
+  });
+  const { goal, done } = r.day;
   return (
-    <Card t="Metas" link={['Ajustar', '/ajustes']}>
-      <Goal t="Hoje" done={r.day.done} goal={r.day.goal} empty="Dia livre na sua agenda" />
-      <Goal t="Semana" done={r.week.done} goal={r.week.goal} at={r.week.goal && r.week.due ? r.week.due / r.week.goal : undefined} empty="Sem meta definida" />
-      <p className="sm dim">
-        {hm(r.month)} estudados neste mês.{behind ? ' O traço marca onde a semana deveria estar hoje.' : ''}
+    <section className="caixa stack" aria-label="Metas">
+      <div className="metas">
+        <Anel v={goal ? done / goal : done ? 1 : 0} label={goal ? `Hoje: ${hm(done)} de ${hm(goal)}` : `Hoje: ${hm(done)}, dia livre`}>
+          <b className="num">{hm(done)}</b>
+          <span className="dim sm">{goal ? (done >= goal ? 'meta cumprida' : `de ${hm(goal)}`) : 'dia livre'}</span>
+        </Anel>
+        <div>
+          <Semana days={week} />
+          <p className="sm" style={{ marginTop: 8 }}>
+            <b className="num">{hm(r.week.done)}</b> <span className="dim">{r.week.goal ? `de ${hm(r.week.goal)} na semana` : 'na semana'}</span>
+          </p>
+        </div>
+      </div>
+      <p className="row sm">
+        <span className="figura" style={{ width: 34, height: 34 }}>
+          <Icon n="fogo" />
+        </span>
+        <span className="grow">{r.streak > 1 ? `${r.streak} dias seguidos de estudo` : r.streak === 1 ? 'Um dia de estudo: volte amanhã e vira sequência' : 'Estude hoje para começar uma sequência'}</span>
+        <a href="#/ajustes">Ajustar metas</a>
       </p>
-    </Card>
+    </section>
   );
 }
-
-const split = (mix: Record<'a' | 'r' | 't' | 'p', number>) => {
-  const xs = (
-    [
-      ['a', 'teoria'],
-      ['r', 'revisão'],
-      ['t', 'questões'],
-      ['p', 'simulado'],
-    ] as const
-  )
-    .filter(([k]) => mix[k] >= 0.05)
-    .map(([k, t]) => `${pct(mix[k])} ${t}`);
-  return xs.length > 1 ? `O dia está dividido em ${xs.slice(0, -1).join(', ')} e ${xs.at(-1)}.` : '';
-};
 
 /** Avisos em uma linha; o detalhe abre ao toque. No celular, só o mais importante fica à vista. */
 function Alerts({ m, narrow }: { m: Model; narrow: boolean }) {
@@ -219,80 +272,68 @@ function Alerts({ m, narrow }: { m: Model; narrow: boolean }) {
   );
 }
 
-/** A próxima atividade, com tipo, disciplina, assunto, duração e o motivo. */
+/** A próxima atividade, em cor cheia: o que é, por que agora e quanto leva. */
 function Next({ g, extra, m }: { g?: GuideItem; extra: boolean; m: Model }) {
   if (!g)
     return (
-      <section className="guia-1">
-        <div className="grow">
+      <section className="agora-c bloco-cor">
+        <Roseta />
+        <div>
           <h2>Tudo feito por hoje</h2>
-          <p className="dim">Nenhuma revisão vencida e nenhuma aula pendente. Se sobrar tempo, resolva um simulado.</p>
-          <a className="btn" href="#/simulados">
-            Ver simulados
-          </a>
+          <p className="que">Nenhuma revisão vencida e nenhuma aula pendente. Se sobrar tempo, resolva um simulado.</p>
+          <div className="acao">
+            <a className="btn claro" href="#/simulados">
+              Ver simulados
+            </a>
+          </div>
         </div>
+        <Vinheta s={face(m.exams[0].id)[0]} />
       </section>
     );
-  const les = g.kind === 'aula' ? m.by.get(g.id) : undefined;
-  const kind = g.kind === 'aula' ? (g.reading ? 'Continuar a aula' : 'Aula nova') : TYPE[g.kind];
+  const kind = g.kind === 'aula' ? (g.reading ? 'Aula começada' : 'Aula nova') : TYPE[g.kind];
   return (
-    <section className="guia-1" aria-label="Próxima atividade">
-      <div className="selo-g">{les ? <Selo x={les} atual /> : <Cupom kind={g.kind} t={TYPE[g.kind]} min={g.min} s={g.s} />}</div>
-      <div className="grow">
-        <p className="sm tipo">
-          {!extra ? 'Próxima atividade: ' : m.s.week[new Date().getDay()] ? 'Meta de hoje cumprida. Se quiser seguir: ' : 'Dia livre na sua agenda. Se quiser estudar: '}
-          <b>
-            {kind}
-            {g.s ? ` de ${subjectOf(g.s).t}` : ''}
-          </b>
-        </p>
+    <section className={'agora-c bloco-cor ' + (g.s ? subjectOf(g.s).ink : face(m.exams[0].id)[1])} aria-label="Próxima atividade">
+      <Roseta />
+      <div>
+        {extra && <p className="nota">{m.s.week[new Date().getDay()] ? 'Meta de hoje cumprida. Se quiser seguir:' : 'Dia livre na sua agenda. Se quiser estudar:'}</p>}
         <h2>{g.t}</h2>
-        <p className="dim">
-          {g.why}. {g.part ? `Cabem ${hm(g.min)} hoje: pode parar no meio, a página fica marcada.` : `Cerca de ${hm(g.min)}.`}
+        <p className="que">
+          {kind}
+          {g.s ? ` de ${subjectOf(g.s).t}` : ''}
         </p>
-        <a className="btn p" href={'#' + g.href}>
-          {g.reading ? 'Continuar' : ACT[g.kind]}
-        </a>
+        <p className="por">
+          {g.why}.{g.part ? ` Cabem ${hm(g.min)} hoje: pode parar no meio, a página fica marcada.` : ''}
+        </p>
+        <div className="acao">
+          <a className="btn claro" href={'#' + g.href}>
+            {g.reading ? 'Continuar' : ACT[g.kind]}
+          </a>
+          <span className="num">{hm(g.min)}</span>
+        </div>
       </div>
+      <Vinheta s={g.s ?? (g.kind === 'erros' || g.kind === 'treino' ? 'aud' : face(m.exams[0].id)[0])} />
     </section>
-  );
-}
-
-function Goal({ t, done, goal, at, empty }: { t: string; done: number; goal: number; at?: number; empty: string }) {
-  return goal ? (
-    <div className="meta-l">
-      <p className="row">
-        <span className="grow">{t}</span>
-        <span className="num">
-          <b>{hm(done)}</b> <span className="dim sm">de {hm(goal)}</span>
-        </span>
-      </p>
-      <Bar v={done / goal} min={at && at < 1 && at > 0 && done < goal ? at : undefined} label={`${t}: ${hm(done)} de ${hm(goal)}`} />
-    </div>
-  ) : (
-    <p className="row">
-      <span className="grow">{t}</span>
-      <span className="dim sm">{done ? hm(done) : empty}</span>
-    </p>
   );
 }
 
 function Pending({ m }: { m: Model }) {
   const due = dueReviews(m);
   const late = due.filter((x) => x.late > 0).length;
-  const reinf = m.order.filter((x) => x.d.st === 'reforco').length;
+  const reinf = reinforcements(m).length;
   const er = dueErrors(m).length;
-  const rows: [string, number, string, boolean][] = [
-    ['Revisões para hoje', due.length - late, '/revisao', false],
-    ['Revisões atrasadas', late, '/revisao', late > 0],
-    ['Aulas em reforço', reinf, '/revisao', false],
-    ['Questões do caderno de erros', er, '/sessao/erros', false],
-  ];
-  if (!rows.some((r) => r[1])) return null;
+  const rows = (
+    [
+      [due.length - late, 'para revisar', '/revisao', false],
+      [late, late === 1 ? 'atrasada' : 'atrasadas', '/revisao', true],
+      [reinf, 'em reforço', '/revisao', false],
+      [er, er === 1 ? 'erro a refazer' : 'erros a refazer', '/sessao/erros', false],
+    ] as [number, string, string, boolean][]
+  ).filter((r) => r[0] > 0);
+  if (!rows.length) return null;
   return (
-    <Card t="Pendências" link={['Abrir revisão', '/revisao']}>
-      <div className="pend">
-        {rows.map(([t, n, h, red]) => (
+    <Card t="Na fila" link={['Abrir revisão', '/revisao']}>
+      <div className="fila">
+        {rows.map(([n, t, h, red]) => (
           <a key={t} href={'#' + h} className={red ? 'r' : ''}>
             <b className="num">{n}</b>
             <span className="sm">{t}</span>
@@ -303,30 +344,39 @@ function Pending({ m }: { m: Model }) {
   );
 }
 
-/** Estudado e dominado são duas contas: a barra mostra as duas em cada concurso. */
+/** O edital priorizado em arco; nos outros, o que já ficou pronto de tabela. */
 function Syllabus({ m }: { m: Model }) {
+  const e = m.exams[0];
+  const { all } = examState(e, m);
+  const f = forecast(m);
+  const others = examList(m).slice(1);
   return (
-    <Card t="Edital" link={['Abrir', '/edital']}>
-      <div className="ed-c">
-        <p className="sm dim">
-          <span />
-          <span>Estudado</span>
-          <span>Dominado</span>
+    <Card t={e.curto} link={['Abrir edital', '/edital/' + e.id]}>
+      <Arco mix={all.mix}>
+        <b className="num">{pct(all.cover)}</b>
+        <span className="sm">estudado</span>
+      </Arco>
+      <MixKey mix={all.mix} />
+      {f.rest > 0 && f.daysLeft > 0 && m.order.some((x) => x.done) && (
+        <p className="sm">
+          No seu ritmo, você chega à prova com {f.reach > 0.98 ? 'o edital inteiro' : `${pct(f.reach)} do edital`} estudado. <a href="#/ajustes">Mudar as horas</a>
         </p>
-        {m.exams.slice(0, 3).map((e) => {
-          const { all } = examState(e, m);
-          return (
-            <a key={e.id} href={`#/edital/${e.id}`}>
-              <b>{e.curto}</b>
-              <span className="num">{pct(all.cover)}</span>
-              <b className="num">{pct(all.dom)}</b>
-              <MixBar mix={all.mix} />
-            </a>
-          );
-        })}
-      </div>
-      <MixKey />
-      <p className="sm dim">Dominado é 80% ou mais, em quatro questões diferentes e em dois dias diferentes. Tudo pesa conforme a prova.</p>
+      )}
+      {others.length > 0 && (
+        <div className="tambem">
+          <p className="sm dim">O mesmo estudo avança também em:</p>
+          {others.map((x) => {
+            const c = examState(x, m).all;
+            return (
+              <a key={x.id} href={`#/edital/${x.id}`} className={face(x.id)[1]}>
+                <span>{x.curto}</span>
+                <Bar v={c.cover} label={`${pct(c.cover)} estudado`} />
+                <b className="num">{pct(c.cover)}</b>
+              </a>
+            );
+          })}
+        </div>
+      )}
     </Card>
   );
 }
@@ -411,11 +461,11 @@ function Progress({ m }: { m: Model }) {
   );
 }
 
-/** Domínio médio de cada disciplina com evidência suficiente. */
+/** Domínio médio de cada disciplina em foco com evidência suficiente. */
 export function subjectRank(m: Model) {
   const by = new Map<string, { w: number; s: number; n: number }>();
   for (const x of m.by.values()) {
-    if (x.m === null || x.l.s === 'met') continue;
+    if (x.m === null || !x.w) continue;
     const r = by.get(x.l.s) ?? { w: 0, s: 0, n: 0 };
     const w = (x.w + 0.001) * Math.min(1, x.ev / 3);
     r.w += w;
@@ -455,21 +505,13 @@ function Habit({ m, r }: { m: Model; r: Routine }) {
   const cal = Array.from({ length: 28 }, (_, i) => addDays(t, i - 27 + ((7 - new Date().getDay()) % 7)));
   return (
     <Card t="Rotina">
-      <p className="row wrap">
-        <span className="grande num">{r.streak}</span>
-        <span className="dim sm">
-          {r.streak === 1 ? 'dia seguido' : 'dias seguidos'} de estudo.
-          <br />
-          Folga da agenda não quebra a conta.
-        </span>
-      </p>
       <div className="dias" role="img" aria-label="Dias estudados nas últimas quatro semanas">
         {cal.map((d) => {
           const x = ds.get(d);
           const min = (x?.sec ?? 0) / 60;
           const goal = m.s.week[new Date(d + 'T12:00').getDay()] || 60;
           return (
-            <span key={d} className={(min >= goal ? 'v2' : min >= 10 || (x?.q ?? 0) >= 10 ? 'v1' : '') + (d === t ? ' agora' : '')} title={`${br(d)}: ${hm(min)}, ${x?.q ?? 0} questões`} style={d > t ? { opacity: 0.35 } : undefined}>
+            <span key={d} className={(min >= goal ? 'v2' : min >= 10 || (x?.q ?? 0) >= 10 ? 'v1' : '') + (d === t ? ' agora' : d > t ? ' futuro' : '')} title={`${br(d)}: ${hm(min)}, ${x?.q ?? 0} questões`}>
               {Number(d.slice(8))}
             </span>
           );
@@ -477,7 +519,7 @@ function Habit({ m, r }: { m: Model; r: Routine }) {
       </div>
       {r.planned > 2 && (
         <p className="sm">
-          Regularidade: você estudou em {r.kept} dos {r.planned} dias previstos na agenda ({pct(r.kept / r.planned)}). <span className="dim">Verde cheio é meta do dia cumprida.</span>
+          Você estudou em {r.kept} dos {r.planned} dias previstos na agenda. <span className="dim">Verde cheio é meta cumprida; folga não quebra a sequência.</span>
         </p>
       )}
     </Card>

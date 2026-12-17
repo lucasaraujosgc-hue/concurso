@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { LESSONS, subjectOf } from '../content';
+import { MiniArte } from '../components/art';
 import { Cab, Icon } from '../components/ui';
 import { get, hasInk, list, useVersion } from '../lib/store';
 import { norm } from '../lib/examparse';
@@ -19,7 +20,7 @@ export default function Anotacoes() {
         <div className="form">
           {rows.map((r) => (
             <a className="ln" key={r.l.id} href={`#/aula/${r.l.id}`}>
-              <i className={'cor ' + subjectOf(r.l.s).ink} />
+              <MiniArte s={r.l.s} ink={subjectOf(r.l.s).ink} />
               <span className="grow">
                 <b>{r.l.t}</b>
                 <span className="dim sm">{r.t.trim() ? r.t.trim().slice(0, 160) : [r.ink && 'Marcações na aula', r.cad && 'Folhas do caderno'].filter(Boolean).join(' e ')}</span>

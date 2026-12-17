@@ -1,8 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { subjectOf } from '../content';
 import type { LessonState, Level, Mix } from '../lib/engine';
 import type { Kind } from '../lib/plan';
 import { brShort, iso } from '../lib/dates';
+import { Fundo, Vinheta } from './art';
 
 const P: Record<string, ReactNode> = {
   hoje: <path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z" />,
@@ -28,17 +30,34 @@ const P: Record<string, ReactNode> = {
   busca: <path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21" />,
   marcador: <path d="M6 3h12v18l-6-4.500L6 21z" />,
   grade: <path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z" />,
-  corta: <path d="M4 12h16M8 6h8M9 18h6" />,
+  corta: <path d="M6.500 4.500a2.500 2.500 0 1 0 .01 0zM6.500 14.500a2.500 2.500 0 1 0 .01 0zM8.600 8.400 20 17M8.600 15.600 20 7" />,
   lixo: <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" />,
   ok: <path d="M5 12.500 10 17.500 19.500 7" />,
   aula: <path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20" />,
   alvo: <path d="M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 12h.01" />,
   dado: <path d="M5 5h14v14H5zM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" />,
+  duvida: <path d="M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM9.500 9.700c.2-1.500 1.200-2.400 2.600-2.400 1.500 0 2.500.9 2.500 2.200 0 2-2.500 2-2.500 3.900M12.100 16.600h.01" />,
+  troca: <path d="m8 9.500 4-4 4 4M8 14.500l4 4 4-4" />,
+  fogo: <path d="M12.500 3c.5 3.500 5 5.800 5 10.800a5.500 5.500 0 0 1-11 0c0-2 1-3.600 2.200-4.600 0 1.600.7 2.600 1.700 3C10 9 10.500 5.500 12.500 3z" />,
   alerta: <path d="M12 4 21 20H3zM12 10v4.500M12 17.200h.01" />,
   cal: <path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V7M15.500 3.500V7" />,
   banco: <path d="M5 6c0-1.400 3.100-2.500 7-2.500s7 1.100 7 2.500-3.100 2.500-7 2.500S5 7.400 5 6zM5 6v12c0 1.400 3.100 2.500 7 2.500s7-1.100 7-2.500V6M5 12c0 1.400 3.100 2.500 7 2.500s7-1.100 7-2.500" />,
 };
 /** Ícone de cada tipo de atividade do plano. */
+export const Marca = () => (
+  <svg viewBox="0 0 34 34" aria-hidden="true">
+    <path
+      fill="#fff"
+      d={`M3 3h28v28H3z${Array.from({ length: 5 }, (_, i) => 5.8 + i * 5.6)
+        .flatMap((x) => [[x, 3], [x, 31], [3, x], [31, x]])
+        .map(([x, y]) => `M${x - 1.6} ${y}a1.6 1.6 0 1 0 3.200 0a1.6 1.6 0 1 0-3.200 0z`)
+        .join('')}`}
+      fillRule="evenodd"
+    />
+    <path d="M7.500 7.500h19v19h-19z" fill="#0a7a58" />
+    <path d="m11.500 17.500 4 4 7.500-9" fill="none" stroke="#fff" strokeWidth="3.200" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
 export const KIND_ICON: Record<Kind, string> = { reforco: 'alvo', revisao: 'refaz', erros: 'erros', aula: 'aula', treino: 'questoes', simulado: 'simulado', etapa: 'ok', nivel: 'ok' };
 export function Icon({ n }: { n: keyof typeof P | string }) {
   return (
@@ -172,47 +191,37 @@ export function Chips<T extends string | number>({ v, set, items, label, small }
 /** Carimbo de inutilização: data e nota sobre o selo. */
 export function Carimbo({ a, b, ref2, novo }: { a: string; b: string; ref2?: boolean; novo?: boolean }) {
   return (
-    <svg className={'carimbo' + (ref2 ? ' ref' : '') + (novo ? ' novo' : '')} viewBox="0 0 92 70" aria-hidden="true">
+    <svg className={'carimbo' + (ref2 ? ' ref' : '') + (novo ? ' novo' : '')} viewBox="11 0 81 70" aria-hidden="true">
       <g fill="none" stroke="currentColor" strokeWidth="1.8">
         <circle cx="56" cy="35" r="31" />
         <circle cx="56" cy="35" r="26" strokeWidth="1" />
-        <path d="M0 24c5-4 9 4 14 0s7 3 10 1M0 33c5-4 9 4 14 0s7 3 9 1M0 42c5-4 9 4 14 0s7 3 10 1" />
+        <path d="M12 26c4-4 7 3 12 0M11 34c4-4 7 3 12 0M12 42c4-4 7 3 12 0" />
       </g>
-      <text x="56" y="35" textAnchor="middle" fill="currentColor" style={{ font: '700 15px var(--slab)' }}>
+      <text x="56" y="35" textAnchor="middle" fill="currentColor" style={{ font: '700 15.5px var(--ui)' }}>
         {a}
       </text>
-      <text x="56" y="48" textAnchor="middle" fill="currentColor" style={{ font: '700 11px var(--sans)' }}>
+      <text x="56" y="48" textAnchor="middle" fill="currentColor" style={{ font: '650 11.5px var(--ui)' }}>
         {b}
       </text>
     </svg>
   );
 }
 
-/** Selo de uma atividade que não é aula: tipo, ícone e minutos. */
-export const Cupom = ({ kind, t, min, s }: { kind: Kind; t: string; min: number; s?: string }) => (
-  <span className={`selo cupom ${s ? subjectOf(s).ink : 'verde'}`} aria-hidden="true">
-    <span className="disc">{t}</span>
-    <span className="fig">
-      <Icon n={KIND_ICON[kind]} />
-    </span>
-    <span className="val num">
-      {min}
-      <small> min</small>
-    </span>
-  </span>
-);
-
 export function Selo({ x, atual, novo }: { x: LessonState; atual?: boolean; novo?: boolean }) {
   const s = subjectOf(x.l.s);
   const st = x.d.st;
+  const pos = x.d.pos ?? 0;
   const label = (st === 'feita' ? 'concluída' : st === 'reforco' ? 'precisa de reforço' : st === 'lendo' ? 'em andamento' : atual ? 'próxima aula' : 'ainda não feita') + (x.studied ? `, ${NIVEL[x.lvl].toLowerCase()}` : '');
   return (
-    <a className={`selo ${s.ink}${atual ? ' atual' : ''}${st === 'feita' ? ' feito' : ''}`} href={`#/aula/${x.l.id}`} aria-label={`${x.l.t}, ${s.t}, ${x.l.m} minutos, ${label}`}>
-      <span className="disc">{s.short}</span>
+    <a className={`selo ${s.ink}${atual ? ' atual' : ''}${st === 'feita' ? ' feito' : ''}${st === 'feita' || st === 'reforco' ? ' carimbado' : ''}`} href={`#/aula/${x.l.id}`} aria-label={`${x.l.t}, ${s.t}, ${x.l.m} minutos, ${label}`}>
+      <span className="arte">
+        <Fundo id={x.l.id} />
+        <Vinheta s={x.l.s} />
+      </span>
       <span className="tit">{x.l.t}</span>
-      <span className="val num">
-        {x.l.m}
-        <small> min</small>
+      <span className="pe">
+        <b>{s.short}</b>
+        {(!st || st === 'lendo') && <span className="num">{st && pos > 0.02 ? `${pct(Math.min(0.99, pos))} lida` : `${x.l.m} min`}</span>}
       </span>
       {st === 'feita' && <Carimbo a={x.d.jump ? 'Já sei' : pct(x.m ?? x.d.score ?? 1)} b={x.d.t1 ? brShort(iso(new Date(x.d.t1))) : ''} novo={novo} />}
       {st === 'reforco' && <Carimbo a="Refazer" b={pct(x.d.score ?? 0)} ref2 />}
@@ -221,18 +230,20 @@ export function Selo({ x, atual, novo }: { x: LessonState; atual?: boolean; novo
   );
 }
 
-export function Dialog({ onClose, children, label }: { onClose: () => void; children: ReactNode; label: string }) {
+export function Dialog({ onClose, children, label, larga }: { onClose: () => void; children: ReactNode; label: string; larga?: boolean }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', k);
     return () => document.removeEventListener('keydown', k);
   }, [onClose]);
-  return (
+  // fora da árvore da tela: não herda cores nem medidas de onde foi aberto
+  return createPortal(
     <div className="veu" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="dlg stack" role="dialog" aria-modal="true" aria-label={label}>
+      <div className={'dlg stack' + (larga ? ' larga' : '')} role="dialog" aria-modal="true" aria-label={label}>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

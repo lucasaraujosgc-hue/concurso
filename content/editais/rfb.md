@@ -2,8 +2,9 @@ id: rfb
 nome: Receita Federal, Auditor-Fiscal
 curto: Receita Federal
 banca: fgv
-situacao: FGV contratada (extrato no Diário Oficial de 7/12/2026), com 30 vagas para auditor. O edital deve sair até o começo de janeiro de 2027, então a prova pode vir antes de maio.
-base: conteúdo provisório divulgado pela Receita em 27/11/2026; número de questões e mínimos do edital de 2022.
+situacao: FGV contratada em 4/12/2026, com 30 vagas para auditor. Em 16/12, a Receita informou que o edital sai entre o fim daquela semana e o começo da seguinte. O contrato prevê as provas em até 104 dias da assinatura, ou seja, até meados de março de 2027, com cerca de 140 questões objetivas e duas discursivas.
+prova: 2027-03-14
+base: conteúdo provisório divulgado em 27/11/2026, na versão retificada; número de questões e mínimos do edital de 2022.
 fonte: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-receita-federal-formaliza-contratacao-da-fgv-para-realizacao-do-concurso-da-carreira-tributaria-e-aduaneira
 parte: M1 | Módulo I | 50 | 240
 parte: M2 | Módulo II | 50 | 240

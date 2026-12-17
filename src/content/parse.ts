@@ -321,6 +321,7 @@ export function parseEdital(text: string, err: (m: string) => void): Edital {
       subjects.at(-1)?.topics.push({ t: l.slice(2).replace(/\s*@[a-z0-9-]+/g, '').trim(), l: refs });
     } else if (l.trim()) err(`${meta.id}: linha estranha no edital: ${l}`);
   }
+  if (meta.prova && !/^\d{4}-\d\d-\d\d$/.test(meta.prova)) err(`${meta.id}: data da prova fora do formato AAAA-MM-DD`);
   for (const k of ['id', 'nome', 'curto', 'banca', 'situacao', 'base', 'fonte']) if (!meta[k]) err(`edital sem o campo ${k}`);
   return { ...(meta as unknown as Edital), parts, subjects };
 }

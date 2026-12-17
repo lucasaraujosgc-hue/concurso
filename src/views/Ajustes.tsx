@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { BANCO } from '../content';
+import { Foco } from '../components/Foco';
 import { Cab, Icon } from '../components/ui';
 import { login, logout, syncNow, useNet } from '../lib/api';
 import { hm } from '../lib/dates';
-import { examList, forecast, model, saveSettings, settings } from '../lib/engine';
+import { examDate, examList, forecast, model, saveDate, saveSettings, settings } from '../lib/engine';
 import { toast } from '../lib/router';
 import { dirtyCount, exportAll, importAll, useVersion } from '../lib/store';
 
@@ -16,37 +17,26 @@ export default function Ajustes() {
   const f = forecast(model());
   const [pw, setPw] = useState('');
   const [err, setErr] = useState('');
-  const toggle = (id: string) => {
-    const on = s.exams.includes(id);
-    if (on && s.exams.length === 1) return toast('Deixe pelo menos um concurso em foco.');
-    saveSettings({ exams: on ? s.exams.filter((x) => x !== id) : [...s.exams, id] });
-  };
   return (
     <main className="main">
       <Cab t="Ajustes" />
       <div className="dois">
         <section className="caixa stack">
-          <h2>Concursos em foco</h2>
-          <p className="sm dim">A trilha, o treino e a prioridade seguem os pesos destes editais. O principal vale metade.</p>
-          {examList(model()).map((e) => (
-            <div className="row" key={e.id}>
-              <label className="check grow">
-                <input type="checkbox" checked={s.exams.includes(e.id)} onChange={() => toggle(e.id)} />
-                {e.nome}
+          <h2>Edital priorizado</h2>
+          <p className="dim">A trilha, o plano, as revisões, o treino e os erros seguem só ele. O progresso nas disciplinas em comum avança em todos.</p>
+          <Foco className="solta" />
+          <div className="stack">
+            <h3>Data de cada prova</h3>
+            {examList(model()).map((e) => (
+              <label className="row" key={e.id}>
+                <span className="grow">
+                  {e.curto}
+                  {!s.dates?.[e.id] && <span className="dim sm"> (estimada)</span>}
+                </span>
+                <input type="date" style={{ width: 172 }} value={examDate(e.id)} onChange={(ev) => ev.target.value && saveDate(e.id, ev.target.value)} />
               </label>
-              {s.exams[0] === e.id ? (
-                <b className="sm">Principal</b>
-              ) : (
-                <button className="btn mini g" onClick={() => saveSettings({ exams: [e.id, ...s.exams.filter((x) => x !== e.id)] })}>
-                  Tornar principal
-                </button>
-              )}
-            </div>
-          ))}
-          <label className="campo">
-            <span>Data provável da prova</span>
-            <input type="date" value={s.date} onChange={(e) => e.target.value && saveSettings({ date: e.target.value })} />
-          </label>
+            ))}
+          </div>
         </section>
 
         <section className="caixa stack">

@@ -1,0 +1,168 @@
+/* Tipografia das versões 1 e 2. Só vale para aulas que já tinham traços de caneta antes da versão 3:
+   o texto continua quebrando nos mesmos lugares, e a tinta não sai de cima das palavras.
+   Não mude medidas aqui. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url('../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+  src: url('../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  src: url('../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-weight: 700;
+  font-style: italic;
+  font-display: block;
+  src: url('../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Zilla Slab';
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+  src: url('../node_modules/@fontsource/zilla-slab/files/zilla-slab-latin-600-normal.woff2') format('woff2');
+}
+.v1 .txt {
+  --slab: 'Zilla Slab', Rockwell, Georgia, serif;
+  --sans: 'Atkinson Hyperlegible', system-ui, Roboto, sans-serif;
+  padding: 26px 34px 40px;
+  font: 400 17.5px/1.6 var(--sans);
+}
+.v1 .txt.pq {
+  padding-inline: 16px;
+}
+.v1 .txt h1,
+.v1 .txt h2,
+.v1 .txt h3 {
+  font-family: var(--slab);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: normal;
+  text-wrap: wrap;
+  color: var(--tinta);
+}
+.v1 .txt h1 {
+  font-size: 30px;
+  margin: 0 0 6px;
+}
+.v1 .txt h2 {
+  font-size: 23px;
+  margin: 34px 0 10px;
+  padding-top: 12px;
+  border-top: 2px solid var(--tinta);
+}
+.v1 .txt h3 {
+  font-size: 19px;
+  margin: 24px 0 6px;
+}
+.v1 .txt .sm {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.v1 .txt p,
+.v1 .txt ul,
+.v1 .txt ol {
+  margin: 0 0 14px;
+}
+.v1 .txt .via p {
+  margin: 0;
+}
+.v1 .txt ul,
+.v1 .txt ol {
+  padding-left: 24px;
+}
+.v1 .txt li {
+  margin-bottom: 6px;
+}
+.v1 .txt li > ul {
+  margin: 6px 0 0;
+}
+.v1 .txt li::marker {
+  color: inherit;
+  font-weight: inherit;
+}
+.v1 .txt strong {
+  font-weight: 700;
+}
+.v1 .txt code {
+  font: 0.88em/1.4 ui-monospace, 'Roboto Mono', Consolas, monospace;
+  padding: 1px 5px;
+}
+.v1 .txt pre {
+  font: 14.5px/1.5 ui-monospace, 'Roboto Mono', Consolas, monospace;
+  padding: 12px 14px;
+  margin: 0 0 16px;
+}
+.v1 .txt table {
+  font-size: 0.92em;
+  line-height: 1.4;
+  margin: 2px 0 18px;
+  border-collapse: collapse;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--sans);
+}
+.v1 .txt tr > td,
+.v1 .txt tr > th {
+  padding: 8px 10px;
+  border: 1px solid var(--regua) !important;
+  font-weight: 400;
+}
+.v1 .txt tr > th {
+  border-bottom: 2px solid var(--tinta) !important;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+}
+.v1 .txt .via {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 0;
+  border-left: 5px solid var(--via);
+  border-radius: 0 4px 4px 0;
+}
+.v1 .txt .via::before {
+  display: none;
+}
+.v1 .txt .via b.rot {
+  display: block;
+  font-family: var(--slab);
+  font-weight: 600;
+  font-size: 0.95em;
+  line-height: inherit;
+  color: inherit;
+}
+.v1 .txt blockquote {
+  margin: 0 0 16px;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--regua);
+  font-style: normal;
+}
+.v1 .txt .formula {
+  font: 600 1.14em/1.6 var(--slab);
+  padding: 12px;
+  margin: 0 0 16px;
+  border: 0;
+  border-block: 1px solid var(--regua);
+  border-radius: 0;
+  background: none;
+}
+@media (max-width: 560px) {
+  .v1 .txt table {
+    font-size: 0.86em;
+  }
+}

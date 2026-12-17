@@ -82,6 +82,8 @@ export interface Edital {
   curto: string;
   banca: string;
   situacao: string;
+  /** data da prova (AAAA-MM-DD), marcada ou estimada; vale até você informar outra */
+  prova?: string;
   base: string;
   fonte: string;
   parts: EditalPart[];

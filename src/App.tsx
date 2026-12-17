@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
-import { Icon, useMedia } from './components/ui';
+import { ArtDefs } from './components/art';
+import { Foco } from './components/Foco';
+import { Icon, Marca, useMedia } from './components/ui';
 import { startSync } from './lib/api';
 import { dueErrors, dueReviews, model, reported, settings } from './lib/engine';
 import { useRoute } from './lib/router';
@@ -51,6 +53,11 @@ function Nav({ sec }: { sec: string }) {
   const narrow = useMedia('(max-width: 859px)');
   return (
     <nav className="rail" aria-label="Principal">
+      <a href="#/" className="marca" aria-hidden="true" tabIndex={-1}>
+        <Marca />
+        Trilha Fiscal
+      </a>
+      {!narrow && <Foco className="lateral" />}
       {NAV.map((x) => (
         <a key={x.h} href={'#' + x.h} className={x.wide ? 'so-largo' : undefined} aria-current={x.m.includes(sec) || (narrow && x.small?.includes(sec)) ? 'page' : undefined}>
           <span className="nav-i">
@@ -100,7 +107,7 @@ function Mais() {
       [
         ['/anotacoes', 'notas', 'Anotações', 'Digitadas e à mão'],
         ['/busca', 'busca', 'Buscar', 'Um termo em todas as aulas'],
-        ['/ajustes', 'ajustes', 'Ajustes', 'Data, horas, tema, senha e cópia'],
+        ['/ajustes', 'ajustes', 'Ajustes', 'Edital, horas, tema, senha e cópia'],
       ],
     ],
   ];
@@ -134,7 +141,7 @@ export default function App() {
   useEffect(startSync, []);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    const c = getComputedStyle(document.documentElement).getPropertyValue('--folha').trim();
+    const c = getComputedStyle(document.documentElement).getPropertyValue('--papel').trim();
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', c);
   }, [theme]);
   useEffect(() => {
@@ -217,6 +224,7 @@ export default function App() {
   }
   return (
     <div className={'app' + (full ? '' : ' com-rail')}>
+      <ArtDefs />
       {!full && <Nav sec={sec} />}
       <Suspense fallback={<div className="vazio">Abrindo…</div>}>{page}</Suspense>
       {msg && (

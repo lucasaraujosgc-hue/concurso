@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { ORIGENS, SITUACAO, bancaName, lessonById, subjectOf } from '../content';
 import type { Question } from '../content/types';
+import { Roseta, Vinheta } from '../components/art';
+import { face } from '../components/Foco';
 import { InkBar, Sheets } from '../components/Ink';
-import { Dialog, Html, Icon, pct } from '../components/ui';
+import { Bar, Dialog, Html, Icon, Selo, pct } from '../components/ui';
 import { gist } from '../lib/bank';
 import { useClock } from '../lib/clock';
 import { relative } from '../lib/dates';
-import { answer, model, PASS, qDoc, report, subjOf, type Conf } from '../lib/engine';
+import { alsoIn, answer, examState, model, PASS, qDoc, report, subjOf, type Conf } from '../lib/engine';
 import { calibration } from '../lib/report';
 import { go, toast } from '../lib/router';
 import { build, correct, finish, isExam, loadSession, saveSession, solid, withCards, type Kind, type Session } from '../lib/session';
@@ -25,6 +27,7 @@ export const CONF: [Conf, string][] = [
   [1, 'Dúvida'],
   [2, 'Certeza'],
 ];
+const CONF_ICON = ['dado', 'duvida', 'ok'];
 export const BAD: Record<string, string> = { gabarito: 'Gabarito errado', velha: 'Desatualizada', texto: 'Texto incompleto', repetida: 'Repetida' };
 export const clock = (s: number) => {
   const h = Math.floor(s / 3600);
@@ -59,7 +62,7 @@ export function Alternatives({ q, ord, chosen, shown, cut, onPick, onCut }: { q:
             onClick={() => onPick?.(o)}
             style={{ color: 'inherit' }}
           >
-            <span className="bolha">{L[i]}</span>
+            <span className="bolha">{shown && o === 0 ? <Icon n="ok" /> : shown && o === chosen ? <Icon n="x" /> : L[i]}</span>
             <Html as="span" h={q.a[o]} />
           </button>
           {!shown && onCut && (
@@ -224,12 +227,7 @@ function Runner({ init }: { init: Session }) {
         >
           <Icon n="x" />
         </button>
-        <span className="grow num" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          <b>
-            {s.i + 1} de {s.ids.length}
-          </b>{' '}
-          <span className="dim sm">{s.t}</span>
-        </span>
+        <Progress s={s} exam={exam} />
         {pad && <InkBar />}
         {s.limit ? (
           <b className="num" style={{ color: left < 300 ? 'var(--carimbo)' : undefined, padding: '0 8px' }} aria-label="Tempo restante">
@@ -248,6 +246,12 @@ function Runner({ init }: { init: Session }) {
       </div>
       <div className="ses-corpo" ref={body}>
         <div className="ses-in">
+          <p className="onde">
+            <b className="num">
+              Questão {s.i + 1} de {s.ids.length}
+            </b>
+            <span className="dim">{s.t}</span>
+          </p>
           <Origin q={q} />
           <Html className="enun" h={q.q} />
           <Alternatives
@@ -274,7 +278,7 @@ function Runner({ init }: { init: Session }) {
               ))}
             </div>
           )}
-          {shown && <Feedback key={q.id} q={q} right={s.ans[s.i] === 0} c={s.conf[s.i]} letter={L[s.ord[s.i].indexOf(0)]} />}
+          {shown && <Feedback key={q.id} q={q} right={s.ans[s.i] === 0} />}
         </div>
       </div>
       {pad && (
@@ -284,26 +288,36 @@ function Runner({ init }: { init: Session }) {
           </div>
         </div>
       )}
-      <div className="ses-pe">
+      <div className={'ses-pe' + (shown ? (s.ans[s.i] === 0 ? ' c' : ' e') : '')}>
         {exam && (
           <button className="btn" disabled={s.i === 0} onClick={() => move(s.i - 1)}>
             Anterior
           </button>
         )}
-        {(exam || shown) && <span className="grow" />}
+        {exam && <span className="grow" />}
         {exam ? (
           <button className="btn p" onClick={next}>
             {s.i === s.ids.length - 1 ? 'Conferir e entregar' : 'Próxima'}
           </button>
         ) : shown ? (
-          <button className="btn p" onClick={next}>
-            {s.i === s.ids.length - 1 ? 'Ver resultado' : 'Próxima questão'}
-          </button>
+          <div className="veredito">
+            <span className="sinal">
+              <Icon n={s.ans[s.i] === 0 ? 'ok' : 'x'} />
+            </span>
+            <span className="grow" role="status">
+              <b>{s.ans[s.i] === 0 ? 'Certo!' : `A correta é a ${L[s.ord[s.i].indexOf(0)]}`}</b>
+              <span className="sm">{verdict(s)}</span>
+            </span>
+            <button className="btn p" onClick={next}>
+              {s.i === s.ids.length - 1 ? 'Ver resultado' : 'Próxima'}
+            </button>
+          </div>
         ) : (
           <div className="responder" role="group" aria-label="Responder com que confiança">
-            <span className="sm dim">Responder com</span>
+            <span className="dim">Responder com</span>
             {CONF.map(([k, t]) => (
-              <button key={k} className={'btn' + (k === 2 ? ' p' : '')} disabled={s.ans[s.i] === null} onClick={() => confirm(k)}>
+              <button key={k} className={'btn k' + k} disabled={s.ans[s.i] === null} onClick={() => confirm(k)}>
+                <Icon n={CONF_ICON[k]} />
                 {t}
               </button>
             ))}
@@ -352,6 +366,27 @@ function Runner({ init }: { init: Session }) {
   );
 }
 
+/** Uma parte por questão: verde certa, laranja errada; em prova, só o que já foi respondido. */
+function Progress({ s, exam }: { s: Session; exam: boolean }) {
+  const many = s.ids.length > 45;
+  return (
+    <div className={'segs' + (many ? ' muitas' : '')} role="progressbar" aria-label="Andamento" aria-valuemin={1} aria-valuemax={s.ids.length} aria-valuenow={s.i + 1}>
+      {s.ids.map((id, i) => (
+        <i key={id} className={(exam ? (s.ans[i] !== null ? 'dada' : '') : s.ok[i] ? (s.ans[i] === 0 ? 'c' : 'e') : '') + (i === s.i && !many ? ' vez' : '')} />
+      ))}
+    </div>
+  );
+}
+/** O que a resposta diz além de certo ou errado: conhecimento, sorte ou engano. */
+function verdict(s: Session) {
+  const c = s.conf[s.i];
+  if (s.ans[s.i] !== 0) return c === 2 ? 'Você tinha certeza: é o erro que mais vale corrigir. Leia o porquê com calma.' : 'Ela volta ao caderno de erros até você provar que aprendeu.';
+  if (c === 0) return 'Foi no chute, então quase não conta: ela volta daqui a alguns dias para confirmar.';
+  let n = 0;
+  for (let i = s.i; i >= 0 && s.ok[i] && s.ans[i] === 0; i--) n++;
+  return n >= 3 ? `${n} certas em sequência.` : c === 1 ? 'Certa na dúvida: vale ler a explicação para firmar.' : 'Confira se foi pelo motivo certo.';
+}
+
 /** Motivo do erro: alimenta os padrões de erro e as recomendações. */
 export function Reason({ id }: { id: string }) {
   const [why, setWhy] = useState(qDoc(id).why ?? '');
@@ -395,35 +430,47 @@ export function Problem({ id }: { id: string }) {
   );
 }
 
-export function Feedback({ q, right, c, letter }: { q: Question; right: boolean; c: Conf | null; letter: string }) {
+export function Feedback({ q, right }: { q: Question; right: boolean }) {
   const d = qDoc(q.id);
   const times = d.n ?? d.h?.length ?? 1;
-  const note = right
-    ? c === 0
-      ? 'Acerto no chute quase não conta como domínio: a questão volta daqui a alguns dias para confirmar.'
-      : ''
-    : c === 2
-      ? 'Você tinha certeza. É o erro que mais vale corrigir: leia com calma o porquê.'
-      : '';
   return (
     <div className="expl">
-      <h3 style={{ marginBottom: 6 }}>
-        {right ? 'Certo' : `Errado. A correta é a ${letter}`}
-        <span className="dim sm vez">{times === 1 ? 'Inédita' : `${times}ª vez que você responde`}</span>
+      <h3 style={{ marginBottom: 8 }}>
+        Por quê <span className="dim sm vez">{times === 1 ? '(inédita para você)' : `(${times}ª vez que você responde)`}</span>
       </h3>
-      {note && <p className="conf-n">{note}</p>}
       {q.x ? <Html h={q.x} /> : <p>Esta prova não traz comentário. Confira na aula ligada ao assunto.</p>}
       {!right && (
-        <div style={{ marginTop: 12 }}>
+        <div style={{ marginTop: 16 }}>
           <Reason id={q.id} />
         </div>
       )}
       {q.l && (
-        <p style={{ marginTop: 10 }}>
+        <p style={{ marginTop: 14 }}>
           <a href={`#/aula/${q.l}`}>Abrir a aula: {lessonById.get(q.l)?.t}</a>
         </p>
       )}
       <Problem id={q.id} />
+    </div>
+  );
+}
+
+/** A mesma aula avança em todos os editais que a cobram. */
+function Counted({ id }: { id: string }) {
+  const xs = alsoIn([id]);
+  if (!xs.length) return null;
+  return (
+    <div className="tambem">
+      <h3>{xs.length > 1 ? 'Esta aula conta no progresso de' : 'Progresso'}</h3>
+      {xs.map((e) => {
+        const c = examState(e).all.cover;
+        return (
+          <a key={e.id} href={`#/edital/${e.id}`} className={face(e.id)[1]}>
+            <span>{e.curto}</span>
+            <Bar v={c} label={`${pct(c)} estudado`} />
+            <b className="num">{pct(c)}</b>
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -469,17 +516,31 @@ function Fim({ s }: { s: Session }) {
   const sure = s.ids.filter((_, i) => s.ans[i] !== 0 && s.conf[i] === 2).length;
   const topics = [...new Set(wrong.map((id) => qById.get(id)?.l).filter((x): x is string => !!x))];
   const lesson = s.kind === 'aula' || s.kind === 'revisao' ? by.get(s.arg) : undefined;
+  // sessão de uma disciplina só leva a cor e o desenho dela
+  const subj = new Set(s.ids.map((id) => subjOf(qById.get(id))));
+  const one = lesson?.l.s ?? (subj.size === 1 ? [...subj][0] : undefined);
   const when = lesson?.due ? relative(lesson.due) : 'em breve';
   return (
-    <main className="main" style={{ maxWidth: 760 }}>
-      <div className="caixa stack">
-        <div className="row">
-          <span className="grande num">{pct(total)}</span>
-          <span className="dim">
+    <main className="main estreita">
+      <section className={'placar bloco-cor ' + (one ? subjectOf(one).ink : face(model().exams[0].id)[1])} style={{ marginBottom: 16 }}>
+        <Roseta />
+        <div>
+          <p className="grande num">{pct(total)}</p>
+          <h1 style={{ margin: '8px 0 4px', fontSize: '1.4rem' }}>{lesson ? lesson.l.t : s.t}</h1>
+          <p>
             {ok} de {s.ids.length} questões certas
             {s.cards !== undefined && <>, {pct(s.cards)} nos flashcards</>}
-          </span>
+          </p>
         </div>
+        {lesson && s.kind === 'aula' && pass ? (
+          <div className="selo-g">
+            <Selo x={lesson} />
+          </div>
+        ) : (
+          <Vinheta s={one ?? face(model().exams[0].id)[0]} />
+        )}
+      </section>
+      <div className="caixa stack">
         {total - g >= 0.03 && (
           <p>
             {luck === 1 ? 'Um acerto foi no chute. ' : luck ? `${luck} acertos foram no chute. ` : ''}Contado o que foi no chute ou na dúvida, o aproveitamento firme é de {pct(g)}.
@@ -496,6 +557,7 @@ function Fim({ s }: { s: Session }) {
           </p>
         )}
         {lesson && s.kind === 'revisao' && <p>{g < 0.5 ? 'Este assunto voltou para reforço.' : `Próxima revisão ${when}${lesson.due ? `, em ${lesson.due.split('-').reverse().join('/')}` : ''}.`}</p>}
+        {lesson && s.kind === 'aula' && <Counted id={s.arg} />}
         {!lesson && topics.length > 0 && (
           <div>
             <h3>Vale rever</h3>
