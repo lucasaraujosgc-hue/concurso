@@ -1,10 +1,11 @@
-// O plano do dia: reparte o tempo disponível entre teoria, revisão, questões e simulado.
+// O plano do dia: reparte o tempo disponível entre teoria, revisão, lei seca, questões e simulado.
 // Só contas: recebe o retrato do momento e devolve a lista do dia.
 
-/** tipos de tempo: a = aula, r = revisão, t = questões, p = simulado */
-export type Act = 'a' | 'r' | 't' | 'p';
-export type Kind = 'reforco' | 'revisao' | 'erros' | 'aula' | 'treino' | 'simulado' | 'etapa' | 'nivel';
-export const ACT_OF: Record<Kind, Act> = { reforco: 'r', revisao: 'r', erros: 't', aula: 'a', treino: 't', simulado: 'p', etapa: 'p', nivel: 'p' };
+/** tipos de tempo: a = aula, r = revisão, t = questões, p = simulado, l = lei seca */
+export type Act = 'a' | 'r' | 't' | 'p' | 'l';
+/** `lei` é ler e testar os artigos de uma aula; `letra`, rever os trechos que vencem */
+export type Kind = 'reforco' | 'revisao' | 'erros' | 'aula' | 'treino' | 'simulado' | 'etapa' | 'nivel' | 'lei' | 'letra';
+export const ACT_OF: Record<Kind, Act> = { reforco: 'r', revisao: 'r', erros: 't', aula: 'a', treino: 't', simulado: 'p', etapa: 'p', nivel: 'p', lei: 'l', letra: 'l' };
 
 export interface Cand {
   id: string;
@@ -31,7 +32,9 @@ export interface PlanIn {
   /** não dá para ver a trilha inteira: as aulas vêm por peso, fora da ordem da trilha */
   short?: boolean;
   /** minutos por tipo nos últimos 7 dias */
-  recent: Record<Act, number>;
+  recent: Partial<Record<Act, number>>;
+  /** lei seca: trechos que vencem, novos de artigos já lidos, leituras pendentes e minutos já feitos hoje */
+  lei?: { due: number; fresh: number; read: Cand[]; done: number };
   /** vencidos, já em ordem de prioridade */
   reinf: Cand[];
   reviews: Cand[];
@@ -58,21 +61,25 @@ export interface Plan {
   /** meta já cumprida ou dia livre: tudo é opcional */
   extra: boolean;
   /** o que fica para os próximos dias, sem acumular hoje */
-  later: { reviews: number; errors: number };
+  later: { reviews: number; errors: number; trechos: number };
 }
 
 const SHARE: Record<Plan['phase'], Record<Act, number>> = {
-  base: { a: 0.5, r: 0.25, t: 0.25, p: 0 },
-  meio: { a: 0.35, r: 0.3, t: 0.25, p: 0.1 },
-  final: { a: 0.1, r: 0.35, t: 0.3, p: 0.25 },
+  base: { a: 0.5, r: 0.25, t: 0.25, p: 0, l: 0 },
+  meio: { a: 0.35, r: 0.3, t: 0.25, p: 0.1, l: 0 },
+  final: { a: 0.1, r: 0.35, t: 0.3, p: 0.25, l: 0 },
 };
-const ACTS: Act[] = ['a', 'r', 't', 'p'];
+// em cada fase, a lei seca tira a parte dela de todas as outras
+const LEI: Record<Plan['phase'], number> = { base: 0.12, meio: 0.15, final: 0.2 };
+const ACTS: Act[] = ['a', 'r', 't', 'p', 'l'];
 /** tempo mínimo e máximo de teoria fora da reta final: o ritmo se ajusta para a trilha terminar antes da prova */
 const PACE = [0.2, 0.6];
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 const pc = (x: number) => `${Math.round(x * 100)}%`;
 /** minutos por questão em treino, com a leitura do comentário */
 export const PER_Q = 1.6;
+/** minutos por trecho de lei */
+export const PER_T = 0.35;
 const SIM = 75;
 
 export function makePlan(x: PlanIn): Plan {
@@ -89,11 +96,12 @@ export function makePlan(x: PlanIn): Plan {
   let note = phase === 'final' ? 'Reta final: menos teoria, mais revisão, questões e simulado.' : '';
 
   // compensa o desequilíbrio da última semana
-  const tot = sum(ACTS.map((k) => x.recent[k]));
+  const last = (k: Act) => x.recent[k] ?? 0;
+  const tot = sum(ACTS.map(last)) - last('l');
   if (tot >= 120) {
-    for (const k of ['a', 'r', 't'] as const) share[k] = Math.max(base[k] ? 0.08 : 0, Math.min(0.75, share[k] + 0.5 * (share[k] - x.recent[k] / tot)));
-    const was = x.recent.a / tot;
-    const t = (x.recent.t + x.recent.p) / tot;
+    for (const k of ['a', 'r', 't'] as const) share[k] = Math.max(base[k] ? 0.08 : 0, Math.min(0.75, share[k] + 0.5 * (share[k] - last(k) / tot)));
+    const was = last('a') / tot;
+    const t = (last('t') + last('p')) / tot;
     if (was > base.a + 0.2) note ||= `Nos últimos 7 dias, ${pc(was)} do tempo foi teoria. Hoje entram mais questões e revisão.`;
     else if (t > base.t + base.p + 0.25 && phase !== 'final') note ||= `Nos últimos 7 dias, ${pc(t)} do tempo foi questão. Hoje a trilha volta a andar.`;
   }
@@ -112,12 +120,16 @@ export function makePlan(x: PlanIn): Plan {
   }
   if (heavy) note = `${due.length} revisões esperando: hoje elas vêm antes de aula nova.`;
   const total = sum(ACTS.map((k) => share[k]));
-  for (const k of ACTS) share[k] /= total;
+  const letters = x.lei && (x.lei.due || x.lei.fresh || x.lei.read.length) ? LEI[phase] : 0;
+  for (const k of ACTS) share[k] *= (1 - letters) / total;
+  share.l = letters;
 
   const rev: PlanItem[] = [];
   const aula: PlanItem[] = [];
   const quest: PlanItem[] = [];
   const prova: PlanItem[] = [];
+  const letra: PlanItem[] = [];
+  const lei: PlanItem[] = [];
   let left = room;
   const take = (list: PlanItem[], i: PlanItem) => {
     list.push(i);
@@ -143,6 +155,28 @@ export function makePlan(x: PlanIn): Plan {
     if (left < c.min * 0.5 && rev.length) break;
     take(rev, c);
     rb -= c.min;
+  }
+
+  // lei seca: primeiro o que vence, depois a leitura dos artigos de uma aula já estudada
+  let nT = 0;
+  if (x.lei && letters) {
+    const lb = extra ? 8 : Math.max(0, x.goal * share.l - x.lei.done);
+    const queue = x.lei.due + Math.min(x.lei.fresh, 8);
+    nT = Math.min(queue, 30, Math.max(x.lei.due >= 6 ? 10 : 0, Math.floor((x.lei.read.length && !heavy ? lb * 0.6 : lb) / PER_T)));
+    if (heavy) nT = Math.min(nT, 12);
+    if (nT >= 5 && left >= 5 && (lb >= 3 || x.lei.due >= 12))
+      take(letra, {
+        kind: 'letra',
+        id: '',
+        n: nT,
+        t: `Lei seca: ${nT} trechos`,
+        min: Math.max(3, Math.ceil(nT * PER_T)),
+        why: x.lei.due ? `${x.lei.due} ${x.lei.due === 1 ? 'trecho vence' : 'trechos vencem'} hoje: palavras que a banca troca, na hora de lembrar` : 'Trechos de artigos que você já leu e ainda não testou',
+      });
+    else nT = 0;
+    const c = x.lei.read[0];
+    const room2 = lb - sum(letra.map((i) => i.min));
+    if (c && !heavy && !extra && left >= c.min * 0.8 && (room2 >= Math.min(5, c.min * 0.5) || (!letra.length && !x.lei.done && room >= 45))) take(lei, c);
   }
 
   // questões reservam a sua parte antes da teoria
@@ -177,10 +211,10 @@ export function makePlan(x: PlanIn): Plan {
   if (more >= 5 && x.studied >= 2) take(quest, { kind: 'treino', id: '', n: more, t: `Treino: ${more} questões`, min: Math.round(more * PER_Q), why: 'Assuntos que mais pesam e em que você mais erra' });
 
   if (x.short && phase !== 'final' && aula.length) note ||= 'O tempo até a prova não cobre a trilha inteira: as aulas que mais pesam passaram na frente.';
-  // começa lembrando, segue para a teoria e fecha com questões
-  const items = [...prova, ...rev, ...aula, ...quest];
+  // começa lembrando, segue para a teoria, lê a lei e fecha com questões
+  const items = [...prova, ...rev, ...letra, ...aula, ...lei, ...quest];
   const used = sum(items.map((i) => i.min)) || 1;
-  const mix = { a: 0, r: 0, t: 0, p: 0 };
+  const mix = { a: 0, r: 0, t: 0, p: 0, l: 0 };
   for (const i of items) mix[ACT_OF[i.kind]] += i.min / used;
-  return { phase, items, mix, note, extra, later: { reviews: Math.max(0, x.reinf.length + x.reviews.length - rev.length), errors: Math.max(0, x.errors - nErr) } };
+  return { phase, items, mix, note, extra, later: { reviews: Math.max(0, x.reinf.length + x.reviews.length - rev.length), errors: Math.max(0, x.errors - nErr), trechos: Math.max(0, (x.lei?.due ?? 0) - nT) } };
 }

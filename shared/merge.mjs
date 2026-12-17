@@ -2,6 +2,7 @@
 // Cada registro é um JSON com `at` (hora da última mudança). Vale o mais novo, exceto:
 //  ink:*  une os traços das duas versões e respeita os apagados
 //  q:*    une o histórico de respostas e guarda a primeira de todas
+//  l:*    une as respostas de um trecho de lei
 
 /** @param {string} key @param {any} a @param {any} b */
 export function mergeDoc(key, a, b) {
@@ -25,6 +26,13 @@ export function mergeDoc(key, a, b) {
       out.n = Math.max(a.n ?? 0, b.n ?? 0, all.length);
     }
     return out;
+  }
+  if (key.startsWith('l:')) {
+    const h = new Map();
+    for (const e of [...(older.h ?? []), ...(newer.h ?? [])]) h.set(e[0], e);
+    const all = [...h.values()].sort((x, y) => x[0] - y[0]).slice(-16);
+    const no = all.filter((x) => !x[1]).length;
+    return { ...newer, h: all, n: Math.max(a.n ?? 0, b.n ?? 0, all.length), e: Math.max(a.e ?? 0, b.e ?? 0, no) };
   }
   return newer;
 }

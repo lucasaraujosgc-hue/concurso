@@ -3098,3 +3098,490 @@ details.disc > summary::-webkit-details-marker {
     transition: none !important;
   }
 }
+
+/* ---------- lei seca ----------
+   O texto da lei é composto como num vade-mécum: o número fica na margem e o corpo corre ao lado.
+   As palavras que a banca troca levam marca-texto, uma cor por tipo; a correção é de revisor: risca e escreve ao lado. */
+:root {
+  --cp: #ffe08a;
+  --ce: #ffc9b0;
+  --cv: #c9dcff;
+  --cc: #d9cdfb;
+  --cd: #bfe9cf;
+  --cp-t: #7a5900;
+  --ce-t: #a03f0d;
+  --cv-t: #2549ad;
+  --cc-t: #5f35b0;
+  --cd-t: #06603f;
+}
+[data-theme='sepia'] {
+  --cp: #f7d778;
+  --ce: #f6c3a2;
+  --cv: #c5d6ee;
+  --cc: #d8caea;
+  --cd: #c0e0bf;
+}
+[data-theme='escuro'] {
+  --cp: #5c4a0c;
+  --ce: #66331b;
+  --cv: #25406f;
+  --cc: #45327a;
+  --cd: #17503a;
+  --cp-t: #f2cf6b;
+  --ce-t: #ffb08a;
+  --cv-t: #a9c2ff;
+  --cc-t: #cdb6ff;
+  --cd-t: #7adcbb;
+}
+.c-p {
+  --m: var(--cp);
+  --mt: var(--cp-t);
+}
+.c-e {
+  --m: var(--ce);
+  --mt: var(--ce-t);
+}
+.c-v {
+  --m: var(--cv);
+  --mt: var(--cv-t);
+}
+.c-c {
+  --m: var(--cc);
+  --mt: var(--cc-t);
+}
+.c-d {
+  --m: var(--cd);
+  --mt: var(--cd-t);
+}
+.lei-t {
+  font: 400 1.14rem/1.62 var(--ler);
+  overflow-wrap: break-word;
+}
+.lei-t.folga {
+  background: var(--folha);
+  border-radius: 20px;
+  padding: 18px 22px 20px;
+}
+.txt.lei-t.pagina {
+  padding: 0 34px 34px 40px;
+  font-size: 18px;
+}
+.txt.lei-t.pagina.pq {
+  padding-inline: 16px;
+  font-size: 17px;
+}
+.topo-lei {
+  padding-top: 30px;
+  margin-bottom: 8px;
+}
+.topo-lei h1 {
+  font-size: 29px;
+  text-wrap: balance;
+  color: var(--c, var(--fiscal));
+}
+.topo-lei > .dim {
+  margin: 0 0 4px;
+  font: 400 15px/1.4 var(--ui);
+}
+.txt .topo-lei .ficha-t {
+  margin: 10px 0 12px;
+}
+.disp {
+  --rec: 0px;
+  padding-left: calc(var(--rec) + 1px);
+}
+.txt .disp p,
+.disp p {
+  margin: 0 0 9px;
+}
+.disp.n1 {
+  --rec: 26px;
+}
+.disp.n2 {
+  --rec: 50px;
+}
+.disp.n3 {
+  --rec: 72px;
+}
+.pq .disp.n1 {
+  --rec: 14px;
+}
+.pq .disp.n2 {
+  --rec: 28px;
+}
+.pq .disp.n3 {
+  --rec: 42px;
+}
+.disp.raiz > p:first-child {
+  margin-top: 4px;
+}
+.rotulo {
+  font: 650 0.94em/1 var(--ui);
+  color: var(--c, var(--fiscal));
+  white-space: nowrap;
+}
+.disp.raiz:not(.n1) > p > .rotulo {
+  font-weight: 700;
+}
+.disp.fora {
+  font: 400 0.86em/1.5 var(--ui);
+  color: var(--tinta2);
+  margin: 0 0 6px;
+}
+.disp.fora .rotulo {
+  color: inherit;
+  font-weight: 500;
+}
+.disp.aqui > p:first-child {
+  background: color-mix(in srgb, var(--c, var(--fiscal)) 11%, transparent);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--c, var(--fiscal)) 11%, transparent);
+  border-radius: 3px;
+}
+.mt {
+  color: inherit;
+  background: var(--m);
+  border-radius: 4px;
+  padding: 1px 3px;
+  margin: 0 -1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.mt[role='button'] {
+  cursor: pointer;
+}
+/* achada pelo programa: só um fio embaixo, para não disputar com as que mais caem */
+.mt.auto {
+  background: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  text-decoration: underline 2px;
+  text-decoration-color: color-mix(in srgb, var(--mt) 55%, transparent);
+  text-underline-offset: 4px;
+}
+.mt.erro {
+  box-shadow: 0 2px 0 var(--carimbo);
+}
+.cobre {
+  border: 0;
+  padding: 0 4px;
+  margin: 0 -1px;
+  border-radius: 6px;
+  font: inherit;
+  line-height: 1.3;
+  color: transparent;
+  background: var(--m);
+  background-image: repeating-linear-gradient(-45deg, transparent 0 5px, color-mix(in srgb, var(--mt) 22%, transparent) 5px 7px);
+  text-align: left;
+}
+.novo-lei {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: var(--zebra);
+  color: var(--tinta2);
+  font: 600 0.72em/1.5 var(--ui);
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.disp .obs {
+  font-family: var(--ui);
+  color: var(--tinta2);
+}
+.nota-t {
+  margin: 2px 0 14px;
+  padding: 10px 14px 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--m) 46%, var(--folha));
+  font: 400 1rem/1.5 var(--ui);
+}
+.ses .nota-t {
+  margin-top: 14px;
+  padding: 14px 18px;
+}
+.nota-t b {
+  color: var(--mt);
+}
+.txt .nota-t p,
+.nota-t p {
+  margin: 3px 0 0;
+}
+.nota-t s {
+  text-decoration-color: var(--carimbo);
+}
+.artigo + .artigo {
+  margin-top: 20px;
+}
+.txt .art-pe,
+.art-pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 24px;
+  font-family: var(--ui);
+}
+.art-pe a.chip {
+  text-decoration: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+}
+.lead {
+  color: var(--tinta2);
+  font-size: 0.94em;
+  margin-bottom: 8px;
+}
+.alvo {
+  line-height: 1.72;
+}
+.lei-t .alvo {
+  font-size: 1.06em;
+}
+.lacuna {
+  display: inline-block;
+  min-width: 112px;
+  padding: 0 8px;
+  border-bottom: 3px solid var(--c, var(--fiscal));
+  background: var(--zebra);
+  border-radius: 6px 6px 0 0;
+  white-space: pre;
+  color: var(--fiscal);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.35;
+}
+/* texto tocável: a palavra inteira responde, e a linha abre para o dedo caber */
+.alvo.toca {
+  line-height: 2.15;
+}
+.pal {
+  border: 0;
+  background: none;
+  padding: 5px 2px;
+  margin: 0 -2px;
+  font: inherit;
+  line-height: 1.2;
+  border-radius: 8px;
+  color: inherit;
+}
+.pal:hover {
+  background: var(--zebra);
+}
+.pal.sel {
+  background: var(--tinta);
+  color: var(--folha);
+}
+.errada {
+  text-decoration: line-through 2.5px;
+  text-decoration-color: var(--carimbo);
+  color: var(--tinta2);
+}
+.certa {
+  font-weight: 600;
+  animation: anota 0.45s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+@keyframes anota {
+  from {
+    background-size: 0 100%;
+    opacity: 0.2;
+    transform: translateY(-6px);
+  }
+}
+.mt.certa {
+  display: inline;
+}
+.pede {
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  min-height: 62px;
+  padding: 10px 16px 10px 12px;
+  border: 2.5px solid transparent;
+  border-radius: 18px;
+  background: var(--folha);
+  font: 400 1.06rem/1.4 var(--ler);
+}
+.opcao:hover {
+  border-color: var(--regua);
+}
+.escreve {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.escreve input {
+  min-height: 62px;
+  font: 400 1.25rem/1.3 var(--ler);
+  padding: 8px 16px;
+}
+.dupla {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.dupla .btn,
+.largo-b {
+  min-height: 54px;
+  font-size: 1.04rem;
+}
+.largo-b {
+  flex: 1;
+}
+.segs .le {
+  flex: 0.55;
+  background: color-mix(in srgb, var(--carbono) 28%, var(--papel));
+}
+.segs .le.dada {
+  background: var(--carbono);
+}
+.liga {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  color: var(--carbono);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fonte-alt {
+  padding: 4px 18px 6px 60px;
+  color: var(--tinta2);
+}
+.letra .veredito .btn:not(.p) {
+  min-width: 0;
+}
+.lei-l {
+  font-family: var(--ler);
+}
+button.ln {
+  width: 100%;
+  border: 0;
+  text-align: left;
+}
+.ln .ref {
+  flex: none;
+  width: 132px;
+  text-align: left;
+}
+.quadro .ln {
+  align-items: baseline;
+}
+.quadro .lei-l {
+  line-height: 1.55;
+}
+.cats i {
+  background: var(--m) !important;
+  border: 1.5px solid var(--mt);
+}
+.cat-b {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.cat-b a {
+  display: grid;
+  place-items: center start;
+  min-height: 50px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--m);
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration: none;
+}
+.normas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 12px;
+}
+.normas > a {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  padding: 14px 16px 15px;
+  border-radius: 18px;
+  background: var(--folha);
+  color: inherit;
+  text-decoration: none;
+  border-top: 5px solid var(--c, var(--fiscal));
+}
+.normas b {
+  line-height: 1.25;
+}
+.normas .mix {
+  margin-top: 4px;
+}
+.caps {
+  display: grid;
+  gap: 20px;
+}
+.cap-n {
+  flex: 0 0 110px;
+}
+.lido-i svg {
+  width: 20px;
+  height: 20px;
+  color: var(--fiscal);
+  display: block;
+}
+.volta-l {
+  color: inherit;
+}
+.versao p + p {
+  margin-top: 2px;
+}
+.citados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+@media (max-width: 859px) {
+  .cap-n {
+    flex-basis: 64px;
+  }
+}
+@media (max-width: 559px) {
+  .opcoes {
+    grid-template-columns: 1fr;
+  }
+  .lei-t.folga {
+    padding: 14px 16px 16px;
+    border-radius: 16px;
+  }
+  .ln .ref {
+    width: 92px;
+  }
+  .fonte-alt {
+    padding-left: 18px;
+  }
+  .letra .veredito {
+    flex-wrap: wrap;
+  }
+  .letra .veredito .btn {
+    flex: 1;
+    min-width: 0;
+  }
+  .dupla {
+    grid-template-columns: 1fr 1.25fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .certa {
+    animation: none;
+  }
+}

@@ -10,6 +10,7 @@ import { relative, brShort } from '../lib/dates';
 import { lesDoc, model, reopenLesson, settings, skipLesson } from '../lib/engine';
 import { go, toast } from '../lib/router';
 import { get, patch, put, useVersion } from '../lib/store';
+import { LeiDaAula } from './Lei';
 
 const ROT: Record<string, string> = { trap: 'Pegadinha de prova', tip: 'Para a prova', law: 'Súmula, lei e jurisprudência' };
 
@@ -192,6 +193,7 @@ export default function Aula({ id, bloco }: { id: string; bloco: string | null }
               </div>
             </div>
           )}
+          <LeiDaAula id={id} />
         </div>
       </div>
 

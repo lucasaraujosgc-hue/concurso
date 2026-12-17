@@ -1,6 +1,7 @@
 // Guarda tudo no aparelho (IndexedDB) e sincroniza com o servidor quando há conexão.
 // Registros: settings, les:AULA, q:QUESTÃO, card:…, note:AULA, ink:AULA, day:DATA:APARELHO,
-// sim:ID, bank:ID (provas importadas), top:EDITAL:TÓPICO.
+// sim:ID, bank:ID (provas importadas), top:EDITAL:TÓPICO, l:NORMA:DISPOSITIVO:ALVO (trechos da Lei Seca),
+// a:NORMA:ARTIGO (artigo lido), ink:lei:NORMA:PÁGINA.
 import { useSyncExternalStore } from 'react';
 import { mergeDoc } from '../../shared/merge.mjs';
 import { today } from './dates';
@@ -106,6 +107,20 @@ export function put(k: string, v: any) {
   return doc;
 }
 export const patch = (k: string, v: any) => put(k, { ...mem.get(k), ...v });
+/** Grava vários registros de uma vez, com um só redesenho. */
+export function putAll(xs: [string, any][]) {
+  const at = Date.now();
+  for (const [k, v] of xs) {
+    const doc = { ...v, at };
+    mem.set(k, doc);
+    dirty.add(k);
+    queue.push({ k, v: doc, dirty: 1 });
+  }
+  if (!xs.length) return;
+  void flush();
+  emit();
+  onDirty?.();
+}
 
 export async function readInk(k: string) {
   return inks.has(k) ? (await readRow(k))?.v : undefined;

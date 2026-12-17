@@ -22,6 +22,10 @@ const Importar = lazy(() => import('./views/Importar'));
 const Banco = lazy(() => import('./views/Banco'));
 const Ajustes = lazy(() => import('./views/Ajustes'));
 const Busca = lazy(() => import('./views/Busca'));
+const LeiSeca = lazy(() => import('./views/Lei'));
+const Norma = lazy(() => import('./views/Norma'));
+const Leitor = lazy(() => import('./views/Norma').then((m) => ({ default: m.Leitor })));
+const Letra = lazy(() => import('./views/Letra'));
 
 interface Item {
   h: string;
@@ -37,6 +41,7 @@ interface Item {
 const NAV: Item[] = [
   { h: '/', t: 'Painel', i: 'hoje', m: [''] },
   { h: '/trilha', t: 'Trilha', i: 'trilha', m: ['trilha'] },
+  { h: '/lei', t: 'Lei seca', i: 'lei', m: ['lei', 'letra'] },
   { h: '/revisao', t: 'Revisão', i: 'refaz', m: ['revisao', 'revisar'] },
   { h: '/questoes', t: 'Questões', i: 'questoes', m: ['questoes', 'importar', 'banco'], small: ['simulados', 'resultado'] },
   { h: '/simulados', t: 'Simulados', i: 'simulado', m: ['simulados', 'resultado'], wide: true },
@@ -174,6 +179,16 @@ export default function App() {
       break;
     case 'sessao':
       page = <Sessao kind={id} arg={parts[2] ?? ''} params={params} />;
+      full = true;
+      break;
+    case 'lei':
+      if (parts[2]) {
+        page = <Leitor id={id} a={parts[2]} p={params.get('p')} />;
+        full = true;
+      } else page = id ? <Norma key={id} id={id} /> : <LeiSeca />;
+      break;
+    case 'letra':
+      page = <Letra kind={id} arg={parts[2] ?? ''} params={params} />;
       full = true;
       break;
     case 'revisao':

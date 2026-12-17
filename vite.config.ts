@@ -6,18 +6,35 @@ import { createHash } from 'node:crypto';
 import { loadContent } from './scripts/load';
 
 const VID = 'virtual:content';
+const LEIS = 'virtual:leis';
 
-/** Transforma a pasta content/ em um módulo do app. Erros de formato derrubam o build. */
+/**
+ * Transforma a pasta content/ em módulos do app: o material num só, e o texto de cada norma num arquivo próprio,
+ * baixado quando é usado. Erros de formato derrubam o build.
+ */
 function material(): Plugin {
+  let memo: ReturnType<typeof loadContent> | null = null;
+  const get = () => (memo ??= loadContent());
+  const data = (x: unknown) => `export default JSON.parse(${JSON.stringify(JSON.stringify(x))});`;
   return {
     name: 'trilha-material',
-    resolveId: (id) => (id === VID ? '\0' + VID : undefined),
+    resolveId: (id) => (id === VID || id.startsWith(LEIS) ? '\0' + id : undefined),
+    watchChange: () => void (memo = null),
+    handleHotUpdate: ({ file }) => {
+      if (file.includes('/content/')) memo = null;
+    },
     load(id) {
-      if (id !== '\0' + VID) return;
-      const { content, errors, files } = loadContent();
-      if (errors.length) this.error(`Material com erros:\n- ${errors.join('\n- ')}`);
-      for (const f of files) this.addWatchFile(f);
-      return `export default JSON.parse(${JSON.stringify(JSON.stringify(content))});`;
+      if (id === '\0' + VID) {
+        const { content, errors, files } = get();
+        if (errors.length) this.error(`Material com erros:\n- ${errors.join('\n- ')}`);
+        for (const f of files) this.addWatchFile(f);
+        return data(content);
+      }
+      if (id === '\0' + LEIS) return `export default {${get().leis.map((l) => `${JSON.stringify(l.id)}: () => import(${JSON.stringify(`${LEIS}/lei-${l.id}`)})`).join(',')}};`;
+      if (id.startsWith('\0' + LEIS + '/lei-')) {
+        const l = get().leis.find((x) => x.id === id.slice(LEIS.length + 6));
+        if (l) return data(l.pages.map((p) => [p.k, p.arts.map((a) => [a.a, a.d])]));
+      }
     },
   };
 }

@@ -10,6 +10,7 @@ import { DAY, PASS, START, WEAK, errorStep, evidence, fade, levelOf, nextReview,
 import { firstOf } from './migrate';
 import { makePlan, type Act, type Cand, type Plan, type PlanItem } from './plan';
 import { GUESS, chance, readiness, type Hit, type Ready } from './report';
+import { leiPlan } from './lei';
 import { DEVICE, get, getVersion, list, patch, put } from './store';
 
 export { PASS } from './learn';
@@ -422,12 +423,13 @@ export function ready(e: Edital, m = model()): Ready {
 }
 
 // ---------- registro do estudo ----------
-export type DayField = 'sec' | 'q' | 'ok' | 'les' | 'rev' | 'card' | Act;
+/** `lq` e `lok`: trechos de lei respondidos e certos */
+export type DayField = 'sec' | 'q' | 'ok' | 'les' | 'rev' | 'card' | 'lq' | 'lok' | Act;
 export type Day = Record<DayField, number> & {
   /** segundos por disciplina */
   s: Record<string, number>;
 };
-const emptyDay = (): Day => ({ sec: 0, q: 0, ok: 0, les: 0, rev: 0, card: 0, a: 0, r: 0, t: 0, p: 0, s: {} });
+const emptyDay = (): Day => ({ sec: 0, q: 0, ok: 0, les: 0, rev: 0, card: 0, lq: 0, lok: 0, a: 0, r: 0, t: 0, p: 0, l: 0, s: {} });
 export function count(p: Partial<Record<DayField, number>>, subjects?: Map<string, number>) {
   const k = `day:${today()}:${DEVICE}`;
   const d = get(k) ?? {};
@@ -463,7 +465,7 @@ export function sumDays(from: string, to: string, ds = days()): Day {
   for (const [d, x] of ds) if (d >= from && d <= to) addDay(t, x);
   return t;
 }
-const counts = (d?: Day) => !!d && (d.sec >= 600 || d.q >= 10 || d.les > 0 || d.rev > 0);
+const counts = (d?: Day) => !!d && (d.sec >= 600 || d.q >= 10 || d.lq >= 15 || d.les > 0 || d.rev > 0);
 /** Dias seguidos de estudo. Dia de folga na sua agenda não quebra a sequência. */
 export function streak(ds = days(), week = settings().week) {
   const busy = week.some(Boolean);
@@ -855,6 +857,8 @@ const HREF: Record<Cand['kind'], (i: PlanItem) => string> = {
   simulado: () => '/simulados',
   etapa: (i) => `/sessao/etapa/${i.id}`,
   nivel: () => '/sessao/nivel',
+  lei: (i) => `/letra/aula/${i.id}`,
+  letra: (i) => `/letra/revisao?n=${i.n ?? 18}`,
 };
 /** minutos que faltam para fechar a aula, com as questões do fim */
 const CLOSE_MIN = 8;
@@ -918,6 +922,7 @@ export function guide(m = model()): Guide {
   const pend = m.units.find((u) => u.done === u.lessons.length && u.exam === null);
   const lastSim = sims().at(-1);
   const errors = dueErrors(m).length;
+  const lei = leiPlan(m);
   const p = makePlan({
     goal: m.s.week[wd] || 0,
     done: Math.round((days().get(t)?.sec ?? 0) / 60),
@@ -927,7 +932,13 @@ export function guide(m = model()): Guide {
     studied: m.order.filter((x) => x.d.st).length,
     pace: need,
     short,
-    recent: { a: week.a / 60, r: week.r / 60, t: week.t / 60, p: week.p / 60 },
+    recent: { a: week.a / 60, r: week.r / 60, t: week.t / 60, p: week.p / 60, l: week.l / 60 },
+    lei: {
+      due: lei.due,
+      fresh: lei.fresh,
+      done: Math.round((days().get(t)?.l ?? 0) / 60),
+      read: lei.read.map((x) => ({ kind: 'lei', id: x.id, t: `Lei seca: ${x.arts}`, s: x.s, min: x.min, why: `Você já estudou "${x.t}": agora, o texto da lei${x.part ? `, ${x.part}` : ''}` })),
+    },
     reinf: reinforcements(m)
       .filter((x) => !x.due || x.due <= t)
       .map((x) => ({ kind: 'reforco', id: x.l.id, t: x.l.t, s: x.l.s, min: 20, why: `${x.d.lp ? 'Você esqueceu parte deste assunto' : `Você fechou com ${pc(x.d.score ?? 0)}`}: releia os pontos errados e refaça as questões` })),
@@ -950,8 +961,8 @@ export function guide(m = model()): Guide {
   return { ...p, items };
 }
 
-/** Parte do tempo que sobra para as aulas quando o plano é seguido: o resto vai para revisões, questões e simulados. */
-const THEORY = 0.44;
+/** Parte do tempo que sobra para as aulas quando o plano é seguido: o resto vai para revisões, lei seca, questões e simulados. */
+const THEORY = 0.4;
 export interface Forecast {
   /** minutos que faltam para concluir a trilha, com questões e revisões */
   rest: number;

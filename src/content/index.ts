@@ -14,6 +14,12 @@ export const BASE_QUESTIONS: Question[] = [
   ...data.banco.map((q) => ({ ...q, o: q.o ?? (q.b === 'oab' ? ('oab' as const) : ('concurso' as const)), v: q.v ?? ('oficial' as const) })),
 ];
 export const BANCO = data.banco;
+/** Lei Seca: normas (sem o texto), trechos cobrados e os artigos de cada aula. */
+export const LEIS = data.leis;
+export const leiById = new Map(LEIS.map((l) => [l.id, l]));
+export const TRECHOS = data.trechos;
+export const trechoById = new Map(TRECHOS.map((t) => [t.id, t]));
+export const FAIXAS = new Map(data.faixas);
 export { SUBJECTS };
 
 export const subjectOf = (id: string) => SUBJECTS[id] ?? { t: id, short: id, ink: 'azul' as const, off: 0 };

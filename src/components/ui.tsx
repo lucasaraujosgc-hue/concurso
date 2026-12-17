@@ -41,6 +41,10 @@ const P: Record<string, ReactNode> = {
   fogo: <path d="M12.500 3c.5 3.500 5 5.800 5 10.800a5.500 5.500 0 0 1-11 0c0-2 1-3.600 2.200-4.600 0 1.600.7 2.600 1.700 3C10 9 10.500 5.500 12.500 3z" />,
   alerta: <path d="M12 4 21 20H3zM12 10v4.500M12 17.200h.01" />,
   cal: <path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V7M15.500 3.500V7" />,
+  lei: <path d="M12 4v16M8.500 20h7M5 7.500h14M12 4.500l-7 3M12 4.500l7 3M5 7.500l-2.500 6h5zM19 7.500l-2.500 6h5zM2.500 13.500a2.500 2.200 0 0 0 5 0M16.500 13.500a2.500 2.200 0 0 0 5 0" />,
+  som: <path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11" />,
+  para: <path d="M7 6h3.500v12H7zM13.500 6H17v12h-3.500z" />,
+  olho: <path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />,
   banco: <path d="M5 6c0-1.400 3.100-2.500 7-2.500s7 1.100 7 2.500-3.100 2.500-7 2.500S5 7.400 5 6zM5 6v12c0 1.400 3.100 2.500 7 2.500s7-1.100 7-2.500V6M5 12c0 1.400 3.100 2.500 7 2.500s7-1.100 7-2.500" />,
 };
 /** Ícone de cada tipo de atividade do plano. */
@@ -58,7 +62,7 @@ export const Marca = () => (
     <path d="m11.500 17.500 4 4 7.500-9" fill="none" stroke="#fff" strokeWidth="3.200" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-export const KIND_ICON: Record<Kind, string> = { reforco: 'alvo', revisao: 'refaz', erros: 'erros', aula: 'aula', treino: 'questoes', simulado: 'simulado', etapa: 'ok', nivel: 'ok' };
+export const KIND_ICON: Record<Kind, string> = { reforco: 'alvo', revisao: 'refaz', erros: 'erros', aula: 'aula', treino: 'questoes', simulado: 'simulado', etapa: 'ok', nivel: 'ok', lei: 'lei', letra: 'lei' };
 export function Icon({ n }: { n: keyof typeof P | string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

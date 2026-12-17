@@ -43,8 +43,8 @@ export interface Lei extends LeiMeta {
 }
 /** O que o app carrega logo ao abrir: sem o texto. */
 export interface LeiIndex extends LeiMeta {
-  /** [primeiro artigo, título, seção da lei, artigos, palavras] */
-  pages: [string, string, string, string[], number][];
+  /** [primeiro artigo, título, seção da lei, artigos, palavras de cada artigo] */
+  pages: [string, string, string, string[], number[]][];
 }
 
 /** p = prazo, número ou marco; e = exceção ou alcance; v = pode, deve ou é vedado; c = quem; d = conceito */
@@ -73,7 +73,7 @@ export interface Faixa {
   lei: string;
   /** artigos inteiros */
   arts: string[];
-  /** só estes dispositivos (e o que estiver dentro deles); vazio = os artigos inteiros */
+  /** só estes dispositivos e o que estiver dentro deles ("37!" = só o caput); vazio = os artigos inteiros */
   only?: Path[];
 }
 
@@ -135,7 +135,7 @@ export class Cursor {
 
 const PART = /[§.][^.§]+/g;
 export const artOf = (p: Path) => /^[^§.]+/.exec(p)![0];
-const parts = (p: Path) => p.slice(artOf(p).length).match(PART) ?? [];
+const parts = (p: Path): string[] => [...(p.slice(artOf(p).length).match(PART) ?? [])];
 /** Dispositivos de que este depende para fazer sentido: o inciso precisa do caput ou do parágrafo. */
 export function parents(p: Path): Path[] {
   const a = artOf(p);
@@ -266,7 +266,7 @@ export const gone = (text: string) => /^\((revogad|vetad)/i.test(text);
 const words = (s: string) => s.split(/\s+/).length;
 export function indexOf(l: Lei): LeiIndex {
   const { pages, ...meta } = l;
-  return { ...meta, pages: pages.map((p) => [p.k, p.t, p.h, p.arts.map((a) => a.a), p.arts.reduce((n, a) => n + a.d.reduce((m, d) => m + (gone(d[1]) ? 0 : words(d[1])), 0), 0)]) };
+  return { ...meta, pages: pages.map((p) => [p.k, p.t, p.h, p.arts.map((a) => a.a), p.arts.map((a) => a.d.reduce((m, d) => m + (gone(d[1]) ? 0 : words(d[1])), 0))]) };
 }
 
 // ---------- trechos e aulas ----------
@@ -275,7 +275,10 @@ const squash = (s: string) => {
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
   return (h >>> 0).toString(36).slice(0, 5);
 };
-export const trechoId = (lei: string, p: Path, w: string, k = 0) => `${lei}:${p}:${squash(w + (k ? '#' + k : ''))}`;
+/** O endereço dentro de uma chave de registro: o servidor não aceita "§". */
+export const keyOf = (p: Path) => p.replace('§', '-p');
+export const fromKey = (k: string): Path => k.replace(/-p(?=\d|u$|u\.)/, '§');
+export const trechoId = (lei: string, p: Path, w: string, k = 0) => `${lei}:${keyOf(p)}:${squash(w + (k ? '#' + k : ''))}`;
 
 /** content/letra/NORMA.md: "ENDEREÇO categoria[!]: palavras da lei > troca | troca ~ nota". */
 export function parseTrechos(lei: string, text: string, err: (m: string) => void): Trecho[] {
@@ -301,7 +304,7 @@ export function parseTrechos(lei: string, text: string, err: (m: string) => void
   return out;
 }
 
-/** content/letra/aulas.md: "tri-obrigacao: ctn 113 a 118, 120; cf 146 III". */
+/** content/letra/aulas.md: "tri-obrigacao: ctn 113 a 118, 120; cf 146 III, 5 XXI a XXV, 37 caput". */
 export function parseFaixas(text: string, orders: Map<string, string[]>, err: (m: string) => void): Map<string, Faixa[]> {
   const out = new Map<string, Faixa[]>();
   for (const raw of text.replace(/\r/g, '').split('\n')) {
@@ -329,7 +332,8 @@ export function parseFaixas(text: string, orders: Map<string, string[]>, err: (m
           continue;
         }
         const i = /^(\S+) ([IVXLC]+) a ([IVXLC]+)$/.exec(item);
-        const p = toPath(i ? i[1] : item);
+        const bare = / caput$/.test(item);
+        const p = toPath(i ? i[1] : item.replace(/ caput$/, ''));
         const a = artOf(p);
         if (!order.includes(a)) {
           err(`aulas, ${id}: artigo inexistente em ${lei}: ${item}`);
@@ -337,7 +341,7 @@ export function parseFaixas(text: string, orders: Map<string, string[]>, err: (m
         }
         if (!f.arts.includes(a)) f.arts.push(a);
         if (i) for (let n = roman(i[2]); n <= roman(i[3]); n++) only.push(`${a}.${toRoman(n)}`);
-        else only.push(p);
+        else only.push(bare ? p + '!' : p);
       }
       if (only.some((p) => p !== artOf(p))) f.only = only;
       xs.push(f);
@@ -353,7 +357,7 @@ const toRoman = (n: number) => {
   for (const [v, r] of t) while (n >= v) ((s += r), (n -= v));
   return s;
 };
-export const covers = (f: Faixa, lei: string, p: Path) => f.lei === lei && (f.only ? f.only.some((x) => inside(p, x)) : f.arts.includes(artOf(p)));
+export const covers = (f: Faixa, lei: string, p: Path) => f.lei === lei && (f.only ? f.only.some((x) => (x.endsWith('!') ? p === x.slice(0, -1) : inside(p, x))) : f.arts.includes(artOf(p)));
 
 /** Onde o alvo está no texto; -1 se não estiver. */
 export function find(text: string, w: string, k = 0): number {

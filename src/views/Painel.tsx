@@ -13,8 +13,8 @@ import { toast } from '../lib/router';
 import { loadSession } from '../lib/session';
 import { useVersion } from '../lib/store';
 
-const ACT: Record<GuideItem['kind'], string> = { reforco: 'Reforçar', revisao: 'Revisar', erros: 'Refazer', aula: 'Estudar', treino: 'Treinar', simulado: 'Escolher simulado', etapa: 'Começar', nivel: 'Fazer teste' };
-const TYPE: Record<GuideItem['kind'], string> = { reforco: 'Reforço', revisao: 'Revisão', erros: 'Questões', aula: 'Aula', treino: 'Questões', simulado: 'Simulado', etapa: 'Avaliação', nivel: 'Teste' };
+const ACT: Record<GuideItem['kind'], string> = { reforco: 'Reforçar', revisao: 'Revisar', erros: 'Refazer', aula: 'Estudar', treino: 'Treinar', simulado: 'Escolher simulado', etapa: 'Começar', nivel: 'Fazer teste', lei: 'Ler e testar', letra: 'Revisar' };
+const TYPE: Record<GuideItem['kind'], string> = { reforco: 'Reforço', revisao: 'Revisão', erros: 'Questões', aula: 'Aula', treino: 'Questões', simulado: 'Simulado', etapa: 'Avaliação', nivel: 'Teste', lei: 'Lei seca', letra: 'Lei seca' };
 
 export default function Painel() {
   useVersion();
