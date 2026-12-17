@@ -193,7 +193,10 @@ export function parseBody(lines: string[], err: (m: string) => void): Block[] {
   return blocks;
 }
 
-function parseQuestion(chunk: string[], lesson: string, n: number, err: (m: string) => void): Question | null {
+/** Texto de apoio usado por várias questões: abre junto com cada uma. */
+const support = (title: string, html: string) => `<details class="apoio" open><summary>${esc(title)}</summary>${html}</details>`;
+
+function parseQuestion(chunk: string[], lesson: string, n: number, err: (m: string) => void, before = ''): Question | null {
   const head = chunk[0].trim().split(/\s+/);
   const at = chunk.findIndex((l) => l.startsWith('= '));
   if (at < 0) {
@@ -212,14 +215,17 @@ function parseQuestion(chunk: string[], lesson: string, n: number, err: (m: stri
     id: `${lesson}.${n}`,
     b: head[0],
     n: Number(head[1]) || 2,
-    q: rich(chunk.slice(1, at), err),
+    q: before + rich(chunk.slice(1, at), err),
     a,
     x: xAt < 0 ? undefined : rich([chunk[xAt].slice(2), ...chunk.slice(xAt + 1)].map((l) => l.replace(/^> /, '')), err),
     l: lesson,
   };
 }
 
-/** Questões extras (content/questoes/*.md): blocos "=== id-da-aula" seguidos de questões no mesmo formato das aulas. */
+/**
+ * Questões extras (content/questoes/*.md): blocos "=== id-da-aula" seguidos de questões no mesmo formato das aulas.
+ * Um texto comum a várias questões vem antes delas, em "@@@ nome | Título", e cada uma o chama com "[texto: nome]".
+ */
 export function parseExtras(text: string, err: (m: string) => void): Question[] {
   return text
     .replace(/\r/g, '')
@@ -227,12 +233,24 @@ export function parseExtras(text: string, err: (m: string) => void): Question[] 
     .slice(1)
     .flatMap((raw) => {
       const id = raw.slice(0, raw.indexOf('\n')).trim();
+      const texts = new Map<string, string>();
+      let n = 0;
       return raw
-        .split(/^\?\?\? /m)
+        .split(/^(?=\?\?\? |@@@ )/m)
         .slice(1)
-        .flatMap((c, i) => {
+        .flatMap((c) => {
           const lines = c.split('\n');
-          const q = parseQuestion(lines, id, i + 1, (m) => err(m.startsWith(id) ? m : `${id}, questão extra ${i + 1}: ${m}`));
+          if (c.startsWith('@@@ ')) {
+            const [name, title = 'Texto'] = lines[0].slice(4).split('|').map((x) => x.trim());
+            texts.set(name, support(title, rich(lines.slice(1), (m) => err(`${id}, texto ${name}: ${m}`))));
+            return [];
+          }
+          n++;
+          lines[0] = lines[0].slice(4);
+          const ref = /^\[texto: (\S+)\]$/.exec(lines[1]?.trim() ?? '')?.[1];
+          if (ref && !texts.has(ref)) err(`${id}, questão extra ${n}: texto de apoio inexistente (${ref})`);
+          const chunk = ref ? [lines[0], ...lines.slice(2)] : lines;
+          const q = parseQuestion(chunk, id, n, (m) => err(m.startsWith(id) ? m : `${id}, questão extra ${n}: ${m}`), ref ? (texts.get(ref) ?? '') : '');
           // o id vem do enunciado, para o histórico resistir a mudanças de ordem
           return q ? [{ ...q, id: `${id}.x${hash(q.q)}` }] : [];
         });
