@@ -1,5 +1,6 @@
 // Sessões de questões: treino (correção na hora) e prova (correção no fim).
 import { editalById, lessonById, subjectOf } from '../content';
+import { renew } from '../content/geradas';
 import type { Question } from '../content/types';
 import { answer, buildExam, dueErrors, finishLesson, finishReview, lessonQuestions, model, openErrors, pick, qDoc, subjOf, PASS } from './engine';
 import { grade, type Conf } from './learn';
@@ -104,7 +105,8 @@ function shuffle(q: Question): number[] {
 
 export function create(kind: Kind, arg: string, t: string, ids: string[], extra: Partial<Session> = {}): Session {
   const { qById } = model();
-  const list = ids.filter((id) => qById.has(id));
+  // exercícios de conta ganham números novos a cada sessão
+  const list = ids.filter((id) => qById.has(id)).map(renew);
   return {
     id: Date.now().toString(36),
     kind,

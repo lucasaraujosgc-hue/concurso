@@ -1,14 +1,16 @@
 import data from 'virtual:content';
 import type { Check, Edital, Lesson, Origin, Question } from './types';
+import { GERADAS } from './geradas';
 import { SUBJECTS } from './subjects';
 
 export const LESSONS: Lesson[] = data.lessons;
 export const EDITAIS: Edital[] = data.editais;
 export const lessonById = new Map(LESSONS.map((l) => [l.id, l]));
 export const editalById = new Map(EDITAIS.map((e) => [e.id, e]));
-/** Questões do próprio sistema + banco aberto (provas importadas entram em lib/bank). */
+/** Questões do próprio sistema, modelos de conta e banco aberto (provas importadas entram em lib/bank). */
 export const BASE_QUESTIONS: Question[] = [
   ...LESSONS.flatMap((l) => l.qs.map((q) => ({ ...q, o: 'autoral' as const, v: 'autoral' as const }))),
+  ...GERADAS,
   ...data.banco.map((q) => ({ ...q, o: q.o ?? (q.b === 'oab' ? ('oab' as const) : ('concurso' as const)), v: q.v ?? ('oficial' as const) })),
 ];
 export const BANCO = data.banco;

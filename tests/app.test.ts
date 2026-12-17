@@ -141,7 +141,8 @@ test('simulado: guarda confiança e inéditas, refaz os erros e só conta na pre
   assert.ok(doc.rep.every((x: number) => x === 0));
   assert.ok(A.engine.ready(e).v > before && A.engine.ready(e).bySims !== null);
   const again = made(A.session.build('treino', 'x', P({ sim })));
-  assert.deepEqual(new Set(again.ids), new Set(s.ids.filter((_, i) => i % 2)));
+  const base = (xs: string[]) => new Set(xs.map((id) => id.split('~')[0]));
+  assert.deepEqual(base(again.ids), base(s.ids.filter((_, i) => i % 2)));
   assert.ok(again.rep.every((x) => x === 1));
   A.store.put(`sim:${sim}`, { ...doc, so: 1 });
   assert.equal(A.engine.ready(e).bySims, null);
@@ -351,4 +352,27 @@ test('avaliação de etapa segue as aulas, não o número da etapa', async () =>
   const first = new Set(E.model().units[0].lessons.map((x) => x.l.id));
   E.saveSettings({ focus: ['mun'] });
   for (const u of E.model().units) if (same.has(u.n)) assert.ok(u.lessons.filter((x) => first.has(x.l.id)).length >= u.lessons.length * 0.6);
+});
+
+test('exercício com números novos: cada sessão sorteia, o histórico é um só e o simulado guarda a conta feita', async () => {
+  await fresh();
+  const E = A.engine;
+  const g = E.model().questions.find((q) => q.g && q.l === 'cont-estoques')!;
+  const ses = () => made(A.session.create('livre', 'x', 'Treino', [g.id]));
+  const [a, b, c] = [ses(), ses(), ses()];
+  assert.ok(new Set([a.ids[0], b.ids[0], c.ids[0]]).size > 1 && a.ids[0].startsWith(g.id + '~'));
+  assert.equal(E.model().qById.get(a.ids[0])!.id, g.id);
+  assert.ok(E.model().qById.has(a.ids[0]) && !E.model().qById.has('nada~1'));
+  E.answer(a.ids[0], false, 1, 50, 2);
+  E.answer(b.ids[0], true, 0, 50, 2);
+  assert.equal(E.qDoc(g.id).h!.length, 2);
+  assert.ok(!A.store.list('q:').some(([k]) => k.includes('~')), 'nenhum registro por número sorteado');
+  lesson('cont-estoques');
+  go(1);
+  const er = made(A.session.build('erros', 'x', P()));
+  assert.ok(er.ids.some((id) => id.startsWith(g.id + '~')), 'o erro volta com outros números');
+  const { s, sim } = play(A.session.create('prova', 'rfb', 'Simulado', [g.id, g.id.replace('peps', 'media')], { e: 'rfb', secs: [] }), all(false, 1));
+  const doc = A.store.get(`sim:${sim}`);
+  assert.deepEqual(doc.ids, s.ids);
+  assert.ok(doc.ids.every((id: string) => E.model().qById.get(id)!.a.length === 5));
 });

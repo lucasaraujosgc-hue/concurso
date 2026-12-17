@@ -39,6 +39,8 @@ export interface Question {
   fix?: number;
   /** disciplina, quando não foi possível ligar a uma aula */
   s?: string;
+  /** modelo com números sorteados a cada sessão (content/geradas.ts) */
+  g?: 1;
   /** origem e validação: preenchidas ao carregar (content/index.ts e lib/bank.ts) */
   o?: Origin;
   v?: Check;

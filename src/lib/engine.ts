@@ -1,6 +1,7 @@
 // O "professor": junta o material, os editais e as suas respostas e diz em que pé você está
 // e o que fazer agora. As contas ficam em learn.ts, plan.ts e report.ts.
 import { BASE_QUESTIONS, EDITAIS, LESSONS, editalById, lessonById, subjectOf } from '../content';
+import { baseId, made } from '../content/geradas';
 import { hash } from '../content/parse';
 import type { Edital, EditalSubject, Lesson, Question } from '../content/types';
 import { bankQuestions } from './bank';
@@ -85,7 +86,7 @@ export interface LesDoc {
   at?: number;
 }
 export const lesDoc = (id: string): LesDoc => get(`les:${id}`) ?? {};
-export const qDoc = (id: string): QDoc => get(`q:${id}`) ?? {};
+export const qDoc = (id: string): QDoc => get(`q:${baseId(id)}`) ?? {};
 
 // ---------- pesos ----------
 /** Quanto cada aula vale em um edital (soma 1). */
@@ -178,6 +179,19 @@ export function trailOrder(weights: Map<string, number>): Lesson[] {
   return out;
 }
 
+/** Questões por código. O de um exercício com números sorteados traz a semente depois do til: a conta é refeita na hora. */
+class Book extends Map<string, Question> {
+  private done = new Map<string, Question | undefined>();
+  get(id: string) {
+    if (!id.includes('~') || super.has(id)) return super.get(id);
+    if (!this.done.has(id)) this.done.set(id, made(id));
+    return this.done.get(id);
+  }
+  has(id: string) {
+    return super.has(id) || super.has(baseId(id));
+  }
+}
+
 const UNIT = 9;
 let memo: Model | null = null;
 export function model(): Model {
@@ -237,7 +251,7 @@ export function model(): Model {
   if (list('top:').some(([, x]) => x.ok)) for (const e of EDITAIS) for (const d of e.subjects) for (const x of d.topics) if (get(topicKey(e.id, d.t, x.t))?.ok) x.l.forEach((id) => outside.add(id));
   const order = trailOrder(weights).map((l) => by.get(l.id)!);
   const units: Unit[] = [];
-  const qById = new Map(all.map((q) => [q.id, q]));
+  const qById: Map<string, Question> = new Book(all.map((q) => [q.id, q]));
   // a avaliação vale para a etapa que tem as mesmas aulas, ainda que a trilha mude com o foco
   const tests = list('sim:').flatMap(([, x]) => (x.kind === 'etapa' && x.end ? [{ score: x.score as number, ls: new Set((x.ids as string[]).map((id) => qById.get(id)?.l)) }] : []));
   const size = order.length / Math.max(1, Math.round(order.length / UNIT));
@@ -620,7 +634,8 @@ function place(iv: number, self: string): string {
 }
 
 /** Registra uma resposta e decide se (e quando) a questão volta. */
-export function answer(id: string, ok: boolean, choice: number, sec: number, c?: Conf | null) {
+export function answer(code: string, ok: boolean, choice: number, sec: number, c?: Conf | null) {
+  const id = baseId(code);
   const d = qDoc(id);
   const now = Date.now();
   const a: Attempt = [now, ok ? 1 : 0, choice, Math.min(900, Math.round(sec))];
@@ -725,7 +740,7 @@ export const paused = (m = model()) => ({
   errors: openAll(m).filter(([k]) => !m.has(m.qById.get(k.slice(2)))).length,
 });
 /** Aponta um problema na questão (ou desfaz, com texto vazio). */
-export const report = (id: string, bad: string) => patch(`q:${id}`, { bad });
+export const report = (id: string, bad: string) => patch(`q:${baseId(id)}`, { bad });
 export const reported = (m = model()) => list<QDoc>('q:').filter(([k, d]) => d.bad && m.qById.has(k.slice(2))).map(([k, d]) => ({ q: m.qById.get(k.slice(2))!, why: d.bad! }));
 
 /** Assuntos já estudados ou testados que pedem reforço, do maior para o menor ganho possível na prova. */
@@ -764,7 +779,8 @@ export function pick(n: number, opt: PickOpt = {}, m = model()): string[] {
       const age = last ? (now - last[0]) / DAY : Infinity;
       // acerto no chute é tratado como erro: a questão volta cedo
       const solid = last && last[1] && last[4] !== 0;
-      const fresh = !last ? 1 : age < 2 ? 0.05 : solid ? (age < 14 ? 0.15 : age < 45 ? 0.45 : 0.75) : age < 5 ? 0.35 : 0.9;
+      // conta com números novos não se decora: pode voltar antes
+      const fresh = !last ? 1 : age < 2 ? 0.05 : solid ? (q.g ? 0.5 : age < 14 ? 0.15 : age < 45 ? 0.45 : 0.75) : age < 5 ? 0.35 : 0.9;
       const w = (ws ? ws.get(q.l ?? '') : st?.w) ?? 0;
       const need = (w + 0.003) * (1.15 - (st?.m ?? 0.45));
       return { q, st, u: need * fresh * (sameBoard(q.b, fav) ? 1.25 : 1) * (q.v === 'pendente' ? 0.85 : 1) * (0.75 + rnd(0.5)), seen: !!last };

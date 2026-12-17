@@ -42,6 +42,7 @@ export function Origin({ q }: { q: Question }) {
   return (
     <p className="dim sm origem">
       {(q.o === 'fiscal' || q.o === 'concurso') && <span className="tag">{ORIGENS[q.o].replace('Outros concursos', 'Outro concurso')}</span>}
+      {q.g && <span className="tag">Números novos a cada vez</span>}
       {q.v === 'pendente' && <span className="tag alerta">{SITUACAO.pendente}</span>}
       {real}
       {l ? <>. {l.t}</> : q.s ? <>. {subjectOf(q.s).t}</> : null}
