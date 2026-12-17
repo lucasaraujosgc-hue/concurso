@@ -5,6 +5,7 @@ import { Escolha, countdown, face } from '../components/Foco';
 import { Cab, Card, Chips, LevelTag, Meter, MixBar, MixKey, pct } from '../components/ui';
 import { remedy } from '../lib/coach';
 import { br } from '../lib/dates';
+import { leiExam, leiModel } from '../lib/lei';
 import { alsoIn, examDate, examList, examState, markTopic, model, type ExamState, type SubjectState } from '../lib/engine';
 import { chance } from '../lib/report';
 import { useVersion } from '../lib/store';
@@ -23,6 +24,7 @@ export default function Edital({ id }: { id?: string }) {
   const e = examList(m).find((x) => x.id === ex) ?? m.exams[0];
   if (!e) return <div className="vazio">Nenhum edital cadastrado.</div>;
   const st = examState(e, m);
+  const letra = leiExam(e, leiModel(m));
   return (
     <main className="main">
       <Cab t="Edital">Estudado é o que você leu e fechou com questões. Dominado é o que você provou saber, em questões e dias diferentes.</Cab>
@@ -71,8 +73,23 @@ export default function Edital({ id }: { id?: string }) {
         </Card>
       </div>
       <Card className="espaco">
-        <MixBar mix={st.all.mix} />
-        <MixKey mix={st.all.mix} />
+        <div className="duas-barras">
+          <b>Assuntos</b>
+          <MixBar mix={st.all.mix} />
+          <span className="sm">
+            <b className="num">{pct(st.all.dom)}</b> dominado
+          </span>
+          {letra.n > 0 && (
+            <>
+              <a href="#/lei">Letra da lei</a>
+              <MixBar mix={letra.mix} />
+              <span className="sm">
+                <b className="num">{pct(letra.mix.dominado)}</b> dominado
+              </span>
+            </>
+          )}
+        </div>
+        <MixKey mix={letra.n ? undefined : st.all.mix} />
       </Card>
       {pick && <Escolha first={e.id} onClose={() => setPick(false)} />}
       <div className="row wrap" style={{ margin: '22px 0 14px' }}>
@@ -117,6 +134,7 @@ const art = (s: SubjectState) => {
 };
 
 function Parts({ st, show }: { st: ExamState; show: Show }) {
+  const lei = leiModel();
   const keep = (t: SubjectState['topics'][number]) => show === 'tudo' || (show === 'falta' ? t.lvl === 'novo' || t.lvl === 'lendo' : t.l.some((x) => x.lvl === 'reforcar'));
   return st.e.parts.map((part) => {
     const subjects = st.subjects.filter((s) => s.d.part === part.id && s.topics.some(keep));
@@ -164,6 +182,7 @@ function Parts({ st, show }: { st: ExamState; show: Show }) {
                       <span>
                         {x.l.t}
                         {x.m !== null ? `, domínio de ${pct(x.m)}` : ''}
+                        {lei.lessons.get(x.l.id)?.score != null ? `, letra da lei ${pct(lei.lessons.get(x.l.id)!.score!)}` : ''}
                       </span>
                     </a>
                   ))}

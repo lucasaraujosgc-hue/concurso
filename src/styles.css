@@ -839,6 +839,7 @@ a.ln:hover {
 button.ln {
   width: 100%;
   border: 0;
+  background: none;
   text-align: left;
 }
 .ln b {
@@ -3183,6 +3184,9 @@ details.disc > summary::-webkit-details-marker {
   margin: 0 0 4px;
   font: 400 15px/1.4 var(--ui);
 }
+.topo-lei .legenda {
+  font-family: var(--ui);
+}
 .txt .topo-lei .ficha-t {
   margin: 10px 0 12px;
 }
@@ -3373,12 +3377,12 @@ mark.mt[role='button'] {
   background: var(--tinta);
   color: var(--folha);
 }
-.errada {
+s.errada {
   text-decoration: line-through 2.5px;
   text-decoration-color: var(--carimbo);
   color: var(--tinta2);
 }
-.certa {
+mark.certa {
   font-weight: 600;
   animation: anota 0.45s cubic-bezier(0.2, 1.2, 0.4, 1) both;
 }
@@ -3403,6 +3407,12 @@ mark.mt[role='button'] {
   gap: 10px;
   margin-top: 16px;
 }
+.opcoes.tres {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.opcoes.longas {
+  grid-template-columns: 1fr;
+}
 .opcao {
   display: flex;
   align-items: center;
@@ -3424,6 +3434,7 @@ mark.mt[role='button'] {
   margin-top: 16px;
 }
 .escreve input {
+  width: 100%;
   min-height: 62px;
   font: 400 1.25rem/1.3 var(--ler);
   padding: 8px 16px;
@@ -3461,7 +3472,7 @@ mark.mt[role='button'] {
   padding: 4px 18px 6px 60px;
   color: var(--tinta2);
 }
-.letra .veredito .btn:not(.p) {
+.da-lei .veredito .btn:not(.p) {
   min-width: 0;
 }
 .lei-l {
@@ -3470,6 +3481,7 @@ mark.mt[role='button'] {
 button.ln {
   width: 100%;
   border: 0;
+  background: none;
   text-align: left;
 }
 .ln .ref {
@@ -3556,7 +3568,8 @@ button.ln {
   }
 }
 @media (max-width: 559px) {
-  .opcoes {
+  .opcoes,
+  .opcoes.tres {
     grid-template-columns: 1fr;
   }
   .lei-t.folga {
@@ -3569,10 +3582,16 @@ button.ln {
   .fonte-alt {
     padding-left: 18px;
   }
-  .letra .veredito {
+  .da-lei .veredito {
     flex-wrap: wrap;
   }
-  .letra .veredito .btn {
+  .da-lei .veredito .grow {
+    flex: 1 1 calc(100% - 76px);
+  }
+  .lei-t.folga {
+    font-size: 1.06rem;
+  }
+  .da-lei .veredito .btn {
     flex: 1;
     min-width: 0;
   }
@@ -3581,7 +3600,21 @@ button.ln {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .certa {
+  mark.certa {
     animation: none;
   }
+}
+/* duas réguas lado a lado: assuntos e letra da lei */
+.duas-barras {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 10px 14px;
+  align-items: center;
+}
+.duas-barras > .num,
+.duas-barras > span {
+  text-align: right;
+}
+.duas-barras > .num {
+  font-weight: 650;
 }

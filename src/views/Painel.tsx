@@ -6,6 +6,7 @@ import { Foco, countdown, da, face } from '../components/Foco';
 import { Bar, Card, Chips, Delta, Icon, KIND_ICON, Meter, MixKey, pct, useMedia } from '../components/ui';
 import { useNet } from '../lib/api';
 import { alerts, recommend, resume, trainSubject } from '../lib/coach';
+import { dueTrechos } from '../lib/lei';
 import { addDays, br, brShort, hm, iso, longDate, today } from '../lib/dates';
 import { days, doneToday, dueErrors, dueReviews, examList, examState, forecast, guide, hits, model, ready, reinforcements, routine, sims, spreadBacklog, timeBySubject, weekKey, type GuideItem, type Model, type Routine } from '../lib/engine';
 import { trend } from '../lib/report';
@@ -136,10 +137,11 @@ export default function Painel() {
 function Route({ g, rest, m }: { g: ReturnType<typeof guide>; rest: GuideItem[]; m: Model }) {
   const done = doneToday(m);
   const q = days().get(today())?.q ?? 0;
-  if (!rest.length && !done.length && !q) return null;
+  const lq = days().get(today())?.lq ?? 0;
+  if (!rest.length && !done.length && !q && !lq) return null;
   const n = g.later;
-  const left = [n.reviews && `${n.reviews} ${n.reviews === 1 ? 'revisão' : 'revisões'}`, n.errors && `${n.errors} questões do caderno de erros`].filter(Boolean).join(' e ');
-  const shown = done.slice(-3);
+  const left = [n.reviews && `${n.reviews} ${n.reviews === 1 ? 'revisão' : 'revisões'}`, n.errors && `${n.errors} questões do caderno de erros`, n.trechos && `${n.trechos} ${n.trechos === 1 ? 'trecho' : 'trechos'} de lei`].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1');
+  const did = [...done.slice(-3).map((x) => x.t), done.length > 3 && `mais ${done.length - 3}`, q > 0 && `${q} ${q === 1 ? 'questão respondida' : 'questões respondidas'}`, lq > 0 && `${lq} ${lq === 1 ? 'trecho' : 'trechos'} de lei`].filter(Boolean).join('; ');
   return (
     <section className="bloco">
       <header className="caixa-t">
@@ -147,17 +149,14 @@ function Route({ g, rest, m }: { g: ReturnType<typeof guide>; rest: GuideItem[];
         {rest.length > 0 && <span className="dim num">mais {hm(rest.reduce((a, i) => a + i.min, 0))}</span>}
       </header>
       <ol className="rota">
-        {(done.length > 0 || q > 0) && (
+        {did && (
           <li className="feito">
             <div className="passo">
               <span className="no">
                 <Icon n="ok" />
               </span>
               <span>
-                <b>
-                  {[...shown.map((x) => x.t), done.length > 3 && `mais ${done.length - 3}`].filter(Boolean).join('; ')}
-                  {q > 0 && `${done.length ? '; ' : ''}${q} ${q === 1 ? 'questão respondida' : 'questões respondidas'}`}
-                </b>
+                <b>{did}</b>
               </span>
               <span className="min">feito</span>
             </div>
@@ -321,12 +320,14 @@ function Pending({ m }: { m: Model }) {
   const late = due.filter((x) => x.late > 0).length;
   const reinf = reinforcements(m).length;
   const er = dueErrors(m).length;
+  const le = dueTrechos(m).length;
   const rows = (
     [
       [due.length - late, 'para revisar', '/revisao', false],
       [late, late === 1 ? 'atrasada' : 'atrasadas', '/revisao', true],
       [reinf, 'em reforço', '/revisao', false],
       [er, er === 1 ? 'erro a refazer' : 'erros a refazer', '/sessao/erros', false],
+      [le, le === 1 ? 'trecho de lei' : 'trechos de lei', '/letra/revisao?n=18&novo=1', false],
     ] as [number, string, string, boolean][]
   ).filter((r) => r[0] > 0);
   if (!rows.length) return null;

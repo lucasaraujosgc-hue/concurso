@@ -4,11 +4,13 @@ import type { Question } from '../content/types';
 import { Roseta, Vinheta } from '../components/art';
 import { face } from '../components/Foco';
 import { InkBar, Sheets } from '../components/Ink';
+import { Citados } from '../components/Lei';
 import { Bar, Dialog, Html, Icon, Selo, pct } from '../components/ui';
 import { gist } from '../lib/bank';
 import { useClock } from '../lib/clock';
 import { relative } from '../lib/dates';
 import { alsoIn, answer, examState, model, PASS, qDoc, report, subjOf, type Conf } from '../lib/engine';
+import { leiModel, nextPart, partText, pendingArts } from '../lib/lei';
 import { calibration } from '../lib/report';
 import { go, toast } from '../lib/router';
 import { build, correct, finish, isExam, loadSession, saveSession, solid, withCards, type Kind, type Session } from '../lib/session';
@@ -441,6 +443,7 @@ export function Feedback({ q, right }: { q: Question; right: boolean }) {
         Por quê <span className="dim sm vez">{times === 1 ? '(inédita para você)' : `(${times}ª vez que você responde)`}</span>
       </h3>
       {q.x ? <Html h={q.x} /> : <p>Esta prova não traz comentário. Confira na aula ligada ao assunto.</p>}
+      {q.x && <Citados h={q.x} />}
       {!right && (
         <div style={{ marginTop: 16 }}>
           <Reason id={q.id} />
@@ -522,6 +525,8 @@ function Fim({ s }: { s: Session }) {
   const subj = new Set(s.ids.map((id) => subjOf(qById.get(id))));
   const one = lesson?.l.s ?? (subj.size === 1 ? [...subj][0] : undefined);
   const when = lesson?.due ? relative(lesson.due) : 'em breve';
+  const lm = leiModel().lessons.get(s.arg);
+  const lei = lesson && s.kind === 'aula' && pass && lm && pendingArts(lm).length ? lm : undefined;
   return (
     <main className="main estreita">
       <section className={'placar bloco-cor ' + (one ? subjectOf(one).ink : face(model().exams[0].id)[1])} style={{ marginBottom: 16 }}>
@@ -559,6 +564,11 @@ function Fim({ s }: { s: Session }) {
           </p>
         )}
         {lesson && s.kind === 'revisao' && <p>{g < 0.5 ? 'Este assunto voltou para reforço.' : `Próxima revisão ${when}${lesson.due ? `, em ${lesson.due.split('-').reverse().join('/')}` : ''}.`}</p>}
+        {lei && (
+          <p>
+            Agora, o texto da lei: {partText(nextPart(lei).arts)}. {nextPart(lei).min} minutos, enquanto o conceito está fresco.
+          </p>
+        )}
         {lesson && s.kind === 'aula' && <Counted id={s.arg} />}
         {!lesson && topics.length > 0 && (
           <div>
@@ -582,7 +592,12 @@ function Fim({ s }: { s: Session }) {
               Voltar ao Painel
             </a>
           )}
-          {s.kind === 'aula' && pass && (
+          {lei && (
+            <a className="btn" href={`#/letra/aula/${s.arg}`}>
+              Ler e testar a lei
+            </a>
+          )}
+          {s.kind === 'aula' && pass && !lei && (
             <a className="btn" href="#/trilha">
               Ver o carimbo na trilha
             </a>

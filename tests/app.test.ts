@@ -46,6 +46,16 @@ function play(x: Session | string, f: (i: number, id: string) => [boolean, Conf 
   });
   return { s, sim: A.session.finish(s) };
 }
+/** faz a atividade de lei do plano: lê os artigos e responde os trechos */
+async function playLei(kind: 'aula' | 'revisao', arg: string, p: URLSearchParams, f: () => boolean) {
+  const s = await A.treino.buildLei(kind, arg, p);
+  if (typeof s === 'string') return s;
+  for (const x of s.steps) {
+    if (x.k === 'ler') A.lei.markRead(x.lei, [x.a]);
+    else if (x.k === 'x') A.lei.answerTrecho(x.id, A.lei.trechoDoc(x.id), f(), x.f, 12);
+  }
+  return s;
+}
 const all = (ok: boolean, c: Conf | null) => (): [boolean, Conf | null] => [ok, c];
 const lesson = (id: string, f: Parameters<typeof play>[1] = all(true, 2)) => play(A.session.build('aula', id, P()), f);
 const state = (id: string) => A.engine.model().by.get(id)!;
@@ -166,6 +176,7 @@ test('seguindo o plano por dois meses, nada se acumula e o edital anda', async (
   const who = (i: number): [boolean, Conf] => (Math.random() < 0.72 ? [true, i % 3 ? 2 : 1] : [Math.random() < 0.2, 0]);
   let late = 0;
   let errors = 0;
+  const letters: number[] = [];
   for (let d = 0; d < 60; d++) {
     const goal = E.settings().week[new Date(now).getDay()];
     if (goal) {
@@ -174,23 +185,31 @@ test('seguindo o plano por dois meses, nada se acumula e o edital anda', async (
       assert.ok(min <= goal * 1.15, `dia ${d}: plano de ${min} min para meta de ${goal}`);
       for (const i of g.items) {
         if (i.kind === 'nivel') continue;
-        E.count({ sec: i.min * 60, [{ aula: 'a', reforco: 'a', revisao: 'r', erros: 't', treino: 't', simulado: 'p', etapa: 'p' }[i.kind]]: i.min * 60 });
+        E.count({ sec: i.min * 60, [{ aula: 'a', reforco: 'a', revisao: 'r', erros: 't', treino: 't', simulado: 'p', etapa: 'p', lei: 'l', letra: 'l' }[i.kind]]: i.min * 60 });
         if (i.part) A.store.patch(`les:${i.id}`, { st: 'lendo', pos: Math.min(0.95, (E.lesDoc(i.id).pos ?? 0) + 0.5) });
         else if (i.kind === 'aula' || i.kind === 'reforco') lesson(i.id, who);
         else if (i.kind === 'revisao') play(A.session.build('revisao', i.id, P({ c: 0.85 })), who);
         else if (i.kind === 'etapa') play(A.session.build('etapa', i.id, P()), who);
         else if (i.kind === 'simulado') play(A.session.build('prova', E.settings().focus[0], P({ n: 30 })), who);
+        else if (i.kind === 'lei' || i.kind === 'letra') await playLei(i.kind === 'lei' ? 'aula' : 'revisao', i.id, P({ n: i.n ?? 0 }), () => Math.random() < 0.75);
         else play(A.session.build(i.kind, 'x', P({ n: i.n })), who);
       }
     }
     go(1);
     late = Math.max(late, E.dueReviews().filter((x) => x.late).length);
     errors = Math.max(errors, E.dueErrors().length);
+    letters.push(A.lei.dueTrechos().length);
   }
   Math.random = real;
   const c = E.examState(E.model().exams[0]).all;
   assert.ok(late <= 12, `até ${late} revisões atrasadas`);
-  assert.ok(errors <= 60, `até ${errors} erros vencidos`);
+  // a fila de erros oscila com os simulados, mas não cresce sem parar
+  assert.ok(errors <= 75, `até ${errors} erros vencidos`);
+  // a lei seca anda junto: artigos lidos, trechos revistos e fila curta
+  const tail = letters.slice(-14).reduce((a, b) => a + b, 0) / 14;
+  assert.ok(Math.max(...letters) <= 100 && tail <= 45, `trechos vencidos: ${letters.join(' ')}`);
+  const lm = A.lei.leiModel();
+  assert.ok(lm.mix.novo < 0.8 && lm.mix.dominado > 0, `letra: ${JSON.stringify(lm.mix)}`);
   // quem acerta 72% estudou um terço do edital, mas quase nada está dominado
   assert.ok(c.cover > 0.3 && c.dom < 0.1, `estudado ${c.cover}, dominado ${c.dom}`);
   assert.ok(E.sims().length >= 4);

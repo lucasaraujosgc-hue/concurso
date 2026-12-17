@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { LEIS, subjectOf } from '../content';
 import { CATS, artOf, cite, type Cat } from '../content/leis';
 import { MiniArte, Roseta, Vinheta } from '../components/art';
-import { face } from '../components/Foco';
+import { da, face } from '../components/Foco';
 import { ArtigoDialog, CatKey } from '../components/Lei';
 import { Cab, Card, Icon, MixBar, MixKey, pct } from '../components/ui';
 import { trainLesson } from '../lib/coach';
 import { model, type Model } from '../lib/engine';
-import { DIAG, PER_T, diagnose, dueTrechos, freshTrechos, leiModel, misses, nextPart, normaState, partText, pendingLei, type Diag, type LeiModel } from '../lib/lei';
+import { DIAG, diagnose, dueTrechos, freshTrechos, leiModel, misses, nextPart, normaState, partText, pendingLei, type Diag, type LeiModel } from '../lib/lei';
+import { PER_T } from '../lib/plan';
 import { openLei } from '../lib/sessaolei';
 import { useVersion } from '../lib/store';
 
@@ -29,11 +30,11 @@ export default function LeiSeca() {
           {any && <Diagnostico m={m} lm={lm} />}
         </div>
         <div className="col">
-          <Card t={`Letra da lei em ${m.exams[0].curto}`}>
+          <Card t="Domínio da letra">
             <p className="row">
               <span className="grande num">{pct(lm.mix.dominado)}</span>
               <span className="dim sm">
-                da letra dominada, pelo peso na prova
+                pelo peso na prova {da(m.exams[0])}
                 <br />
                 {firm} de {n} trechos
               </span>

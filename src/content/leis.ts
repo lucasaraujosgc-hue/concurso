@@ -202,7 +202,7 @@ export function span(arts: string[], order: string[]): string {
     if (r && n === r[1] + 1) r[1] = n;
     else if (!r || n !== r[1]) runs.push([n, n]);
   }
-  const t = runs.map(([x, y]) => (x === y ? ordinal(order[x]) : y === x + 1 ? `${ordinal(order[x])} e ${ordinal(order[y])}` : `${ordinal(order[x])} a ${ordinal(order[y])}`));
+  const t = runs.flatMap(([x, y]) => (x === y ? [ordinal(order[x])] : y === x + 1 ? [ordinal(order[x]), ordinal(order[y])] : [`${ordinal(order[x])} a ${ordinal(order[y])}`]));
   return t.length > 1 ? `${t.slice(0, -1).join(', ')} e ${t.at(-1)}` : (t[0] ?? '');
 }
 
@@ -368,3 +368,5 @@ export function find(text: string, w: string, k = 0): number {
   }
   return at;
 }
+/** Troca sem a vírgula que ela leva dentro da frase. */
+export const bare = (s: string) => s.replace(/^[,;:\s]+|[,;:\s]+$/g, '');

@@ -40,6 +40,9 @@ export async function boot() {
     bank: await load<typeof import('../src/lib/bank')>('/src/lib/bank.ts'),
     content: await load<typeof import('../src/content')>('/src/content/index.ts'),
     dates: await load<typeof import('../src/lib/dates')>('/src/lib/dates.ts'),
+    lei: await load<typeof import('../src/lib/lei')>('/src/lib/lei.ts'),
+    treino: await load<typeof import('../src/lib/sessaolei')>('/src/lib/sessaolei.ts'),
+    exercicio: await load<typeof import('../src/lib/exercicio')>('/src/lib/exercicio.ts'),
   };
   return { ...app, close: () => vite.close() };
 }

@@ -7,6 +7,7 @@ import { useClock } from '../lib/clock';
 import { ERROR_RULE, openReview, saveReview } from '../lib/coach';
 import { addDays, brShort, longDate, relative, today } from '../lib/dates';
 import { count, dueErrors, dueReviews, finishReview, hits, model, openErrors, paused, qDoc, reinforcements, spreadBacklog, waitingErrors, type LessonState } from '../lib/engine';
+import { dueTrechos, leiModel } from '../lib/lei';
 import { patterns } from '../lib/report';
 import { go, toast } from '../lib/router';
 import { useVersion } from '../lib/store';
@@ -107,10 +108,40 @@ export function RevisarLista() {
               />
             </Card>
             <Errors />
+            <Letra />
           </div>
         </div>
       )}
     </main>
+  );
+}
+
+/** Trechos de lei que vencem: a agenda deles é própria, por trecho e não por aula. */
+function Letra() {
+  const m = model();
+  const lm = leiModel(m);
+  const due = dueTrechos(m, lm).length;
+  const t = today();
+  const week = [...lm.ts.values()].filter((x) => x.w > 0 && x.due && x.due > t && x.due <= addDays(t, 7)).length;
+  if (!due && !week) return null;
+  return (
+    <Card t="Lei seca" link={['Abrir', '/lei']}>
+      <p>
+        {due ? (
+          <>
+            <b className="num">{due}</b> {due === 1 ? 'trecho vence' : 'trechos vencem'} hoje.
+          </>
+        ) : (
+          'Nenhum trecho vence hoje.'
+        )}{' '}
+        {week > 0 && <span className="dim">Mais {week} nos próximos 7 dias.</span>}
+      </p>
+      {due > 0 && (
+        <a className="btn p" href="#/letra/revisao?n=18&novo=1">
+          Revisar {Math.min(18, due)}
+        </a>
+      )}
+    </Card>
   );
 }
 

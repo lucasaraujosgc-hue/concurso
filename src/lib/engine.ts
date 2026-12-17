@@ -937,7 +937,7 @@ export function guide(m = model()): Guide {
       due: lei.due,
       fresh: lei.fresh,
       done: Math.round((days().get(t)?.l ?? 0) / 60),
-      read: lei.read.map((x) => ({ kind: 'lei', id: x.id, t: `Lei seca: ${x.arts}`, s: x.s, min: x.min, why: `Você já estudou "${x.t}": agora, o texto da lei${x.part ? `, ${x.part}` : ''}` })),
+      read: lei.read.map((x) => ({ kind: 'lei', id: x.id, t: x.arts, s: x.s, min: x.min, why: `Você já estudou "${x.t}": agora, o texto da lei${x.part ? `, ${x.part}` : ''}` })),
     },
     reinf: reinforcements(m)
       .filter((x) => !x.due || x.due <= t)

@@ -109,11 +109,12 @@ export function examItem(ts: Trecho[], text: (t: Trecho) => Map<Path, Disp> | un
       .map((p) => text(t)!.get(p)?.[1])
       .filter(Boolean)
       .at(-1);
-    // inciso entra na frase do caput: "Suspendem a exigibilidade: moratória"
-    const pre = lead ? `${short(lead)} (…) ` : '';
+    // inciso entra na frase do caput: "Suspendem a exigibilidade: moratória."
+    const pre = lead ? `${short(lead)} ` : '';
     const change = neg ? i === right : i !== right;
     const x = t.x[Math.floor(r() * t.x.length)];
-    const body = change ? d[1].slice(0, at) + x + d[1].slice(at + t.w.length) : d[1];
+    const tail = d[1].slice(at + t.w.length).replace(/\s*[;:,](\s+(e|ou))?$/, '.');
+    const body = d[1].slice(0, at) + (change ? x : t.w) + tail;
     return { id: t.id, s: pre + body, ...(change ? { wrong: x, right: t.w, at: pre.length + at } : {}) };
   });
   return alts.some((a) => !a) ? null : { alts: alts as Alternative[], right, neg };

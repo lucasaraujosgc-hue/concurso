@@ -3,7 +3,9 @@ import { lessonById, subjectOf } from '../content';
 import { diffDays, hm, iso, today } from './dates';
 import { dueErrors, dueReviews, examState, forecast, hits, model, ready, routine, sims, weakLessons, type LessonState, type Model } from './engine';
 import { DAY } from './learn';
+import { diagnose, leiModel } from './lei';
 import { patterns, report, type Pattern } from './report';
+import { openLei } from './sessaolei';
 
 const pc = (x: number) => `${Math.round(x * 100)}%`;
 const one = (x: number) => `${(x * 100).toFixed(1).replace('.', ',')}%`;
@@ -92,6 +94,12 @@ export function recommend(m: Model = model(), max = 4): Advice[] {
     const r = rows.get(x.l.id);
     const why = x.ret < 0.85 && (x.m ?? 0) / x.ret >= 0.7 ? `Você dominava, mas está há ${daysSince(x)} dias sem rever: hoje o domínio estimado é de ${pc(x.m!)}` : `Domínio de ${pc(x.m!)}${r?.sure && r.sure >= 2 ? `, com ${r.sure} erros marcados com certeza` : ''}`;
     out.push({ id: 'fraco:' + x.l.id, icon: 'alvo', t: x.l.t, why: why + worth(x), ...(x.ret < 0.85 && x.done ? { act: 'Revisar', href: `/revisar/${x.l.id}` } : remedy(x, ps)), s: x.l.s, gain: (x.w1 || x.w) * (0.85 - x.m!) });
+  }
+  // conceito firme, letra fraca: o erro que só aparece na prova
+  for (const x of leiModel(m).focus) {
+    const c = m.by.get(x.id)!;
+    if (diagnose(x, m) !== 'letra') continue;
+    out.push({ id: 'letra:' + x.id, icon: 'lei', t: x.l.t, why: `Você acerta ${pc(c.m!)} nas questões e ${pc(x.score!)} na letra da lei${worth(c)}`, act: 'Treinar a letra', href: `/letra/treino?aula=${x.id}&novo=1`, s: x.l.s, gain: (c.w1 || c.w) * (0.85 - x.score!) * 0.6 });
   }
   // acerto na sorte: parece bom, mas não é
   for (const r of rows.values()) {
@@ -189,10 +197,12 @@ export function saveReview(r: OpenReview | null) {
     /* sem armazenamento: a revisão recomeça do primeiro cartão */
   }
 }
-/** A última atividade interrompida: sessão de questões, flashcards ou aula pela metade. */
+/** A última atividade interrompida: sessão de questões, treino de lei, flashcards ou aula pela metade. */
 export function resume(ses: { t: string; i: number; ids: string[]; start: number; at?: number } | null, m: Model = model()): Resume | null {
   const out: Resume[] = [];
   if (ses) out.push({ t: ses.t, sub: `Parado na questão ${ses.i + 1} de ${ses.ids.length}`, href: '/sessao/atual', at: ses.at ?? ses.start });
+  const lei = openLei();
+  if (lei) out.push({ t: lei.t, sub: `Lei seca, parada no passo ${lei.i + 1} de ${lei.steps.length}`, href: '/letra/atual', at: lei.at });
   const r = openReview();
   if (r) out.push({ t: lessonById.get(r.id)!.t, sub: `Revisão parada no flashcard ${r.i + 1} de ${lessonById.get(r.id)!.cards.length}`, href: `/revisar/${r.id}`, at: r.at });
   const les = m.order.filter((x) => x.d.st === 'lendo' && (x.d.pos ?? 0) > 0.02 && Date.now() - (x.d.at ?? 0) < 10 * DAY).sort((a, b) => (b.d.at ?? 0) - (a.d.at ?? 0))[0];

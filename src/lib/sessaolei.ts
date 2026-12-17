@@ -55,6 +55,9 @@ export function saveLei(s: LeiSession | null) {
 /** Normas que a sessão usa: o texto delas precisa estar carregado. */
 export const leisOf = (s: LeiSession) => [...new Set(s.steps.flatMap((x) => (x.k === 'ler' ? [x.lei] : x.k === 'x' ? [x.id.split(':')[0]] : x.ids.map((i) => i.split(':')[0]))))];
 
+/** remete a outro ponto do texto: fora do artigo, a alternativa ficaria sem sentido */
+const CONTEXT = /\b(este|deste|neste|desse|nesse|mesmo) (artigo|parágrafo|inciso|capítulo)|\b(artigos?|parágrafos?|incisos?|alíneas?|itens?) (anterior|seguinte|precedente)|\b(no|do|ao|pelo) (caput|§|inciso|parágrafo)|\bnos? termos do (inciso|§)|\ba que se refer|\breferid[oa]s?\b|\b(o|a|dos?|das?|aos?) (inciso|§§?|alínea)/i;
+
 const seed = () => Math.floor(Math.random() * 2 ** 31);
 export const stepFor = (t: Trecho, f?: Form): Step => ({ k: 'x', id: t.id, f: f ?? formFor(t, trechoDoc(t.id)), s: seed() });
 /** Nunca dois trechos seguidos do mesmo artigo: um entrega o outro. */
@@ -159,10 +162,9 @@ export async function buildLei(kind: LeiKind, arg: string, p: URLSearchParams): 
 
   // estilo prova: cinco alternativas de dispositivos diferentes, de preferência do mesmo capítulo
   await Promise.all([...new Set(pool.map((t) => t.lei))].slice(0, 8).map(loadLei));
-  const good = pool.filter((t) => {
-    const s = leiNow(t.lei)?.disp.get(t.p)?.[1];
-    return s && s.length <= 330;
-  });
+  const fits = pool.filter((t) => (leiNow(t.lei)?.disp.get(t.p)?.[1].length ?? 999) <= 330);
+  const alone = fits.filter((t) => !CONTEXT.test(leiNow(t.lei)!.disp.get(t.p)![1]));
+  const good = alone.length >= 15 ? alone : fits;
   const want = n || 8;
   const groups = new Map<string, Trecho[]>();
   for (const t of good) {

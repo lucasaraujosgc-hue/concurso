@@ -1,7 +1,7 @@
 // Texto de lei na tela: rótulo na margem, trechos marcados por tipo, cobertura para lembrar e nota de cada troca.
 import { useEffect, useState, type ReactNode } from 'react';
 import { leiById } from '../content';
-import { CATS, cite, find, gone, keyOf, margin, parents, type Art, type Disp, type Path, type Trecho } from '../content/leis';
+import { CATS, bare, cite, find, gone, keyOf, margin, parents, type Art, type Disp, type Path, type Trecho } from '../content/leis';
 import { autoTrechos } from '../lib/autotrecho';
 import { curated, leiModel, leiNow, loadLei, pageOf, trechoDoc, type LeiText } from '../lib/lei';
 import { Dialog, Icon } from './ui';
@@ -121,7 +121,7 @@ export function NotaTroca({ t, lei }: { t: Trecho; lei: string }) {
         A banca troca por {t.x.map((x, i) => (
           <span key={x}>
             {i > 0 && (i === t.x.length - 1 ? ' ou ' : ', ')}
-            <s>{x}</s>
+            <s>{bare(x)}</s>
           </span>
         ))}
         .

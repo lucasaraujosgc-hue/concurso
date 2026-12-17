@@ -70,7 +70,7 @@ const SHARE: Record<Plan['phase'], Record<Act, number>> = {
   final: { a: 0.1, r: 0.35, t: 0.3, p: 0.25, l: 0 },
 };
 // em cada fase, a lei seca tira a parte dela de todas as outras
-const LEI: Record<Plan['phase'], number> = { base: 0.12, meio: 0.15, final: 0.2 };
+const LEI: Record<Plan['phase'], number> = { base: 0.13, meio: 0.17, final: 0.22 };
 const ACTS: Act[] = ['a', 'r', 't', 'p', 'l'];
 /** tempo mínimo e máximo de teoria fora da reta final: o ritmo se ajusta para a trilha terminar antes da prova */
 const PACE = [0.2, 0.6];
@@ -78,8 +78,8 @@ const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 const pc = (x: number) => `${Math.round(x * 100)}%`;
 /** minutos por questão em treino, com a leitura do comentário */
 export const PER_Q = 1.6;
-/** minutos por trecho de lei */
-export const PER_T = 0.35;
+/** minutos por trecho de lei, com a leitura da correção */
+export const PER_T = 0.45;
 const SIM = 75;
 
 export function makePlan(x: PlanIn): Plan {
@@ -119,6 +119,12 @@ export function makePlan(x: PlanIn): Plan {
     }
   }
   if (heavy) note = `${due.length} revisões esperando: hoje elas vêm antes de aula nova.`;
+  // caderno de erros cheio tira um pouco da aula nova: avançar em cima de erro velho só aumenta a fila
+  if (!heavy && phase !== 'final' && x.errors > 25) {
+    const up = Math.min(0.14, (x.errors - 25) * 0.004, Math.max(0, share.a - 0.15));
+    share.t += up;
+    share.a -= up;
+  }
   const total = sum(ACTS.map((k) => share[k]));
   const letters = x.lei && (x.lei.due || x.lei.fresh || x.lei.read.length) ? LEI[phase] : 0;
   for (const k of ACTS) share[k] *= (1 - letters) / total;
@@ -162,14 +168,14 @@ export function makePlan(x: PlanIn): Plan {
   if (x.lei && letters) {
     const lb = extra ? 8 : Math.max(0, x.goal * share.l - x.lei.done);
     const queue = x.lei.due + Math.min(x.lei.fresh, 8);
-    nT = Math.min(queue, 30, Math.max(x.lei.due >= 6 ? 10 : 0, Math.floor((x.lei.read.length && !heavy ? lb * 0.6 : lb) / PER_T)));
+    nT = Math.min(queue, 45, Math.max(x.lei.due >= 6 ? 10 : 0, Math.floor((x.lei.read.length && !heavy && x.lei.due <= 40 ? lb * 0.6 : lb) / PER_T)));
     if (heavy) nT = Math.min(nT, 12);
     if (nT >= 5 && left >= 5 && (lb >= 3 || x.lei.due >= 12))
       take(letra, {
         kind: 'letra',
         id: '',
         n: nT,
-        t: `Lei seca: ${nT} trechos`,
+        t: `Rever ${nT} trechos de lei`,
         min: Math.max(3, Math.ceil(nT * PER_T)),
         why: x.lei.due ? `${x.lei.due} ${x.lei.due === 1 ? 'trecho vence' : 'trechos vencem'} hoje: palavras que a banca troca, na hora de lembrar` : 'Trechos de artigos que você já leu e ainda não testou',
       });

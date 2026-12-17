@@ -7,6 +7,7 @@ import { autoTrechos } from './autotrecho';
 import { addDays, today } from './dates';
 import { count, examDate, examWeights, horizon, model, type Mix, type Model } from './engine';
 import { DAY, itemScore, type Attempt, type Conf, type Level } from './learn';
+import { PER_T } from './plan';
 import { levelTrecho, schedule, type Form, type Try, type TrechoDoc } from './letra';
 import { get, getVersion, list, put, putAll } from './store';
 
@@ -221,8 +222,6 @@ export function faixaText(fs: Faixa[]): string {
 // ---------- o que fazer ----------
 /** leitura técnica, com releitura: palavras por minuto */
 const WPM = 170;
-/** minutos por exercício */
-export const PER_T = 0.35;
 /** primeiro contato com um artigo: quantos trechos treinar logo depois de ler */
 export const FIRST = 3;
 const PART_MIN = 11;
@@ -345,6 +344,30 @@ export function normaState(id: string, page?: string, lm = leiModel()): LeiState
   const arts = l.pages.filter((p) => !page || p[0] === page).flatMap((p) => p[3]);
   const ts = arts.flatMap((a) => curated(id, a)).map((t) => lm.ts.get(t.id)!);
   return { trechos: ts.length, mix: mixOf(ts.map((x) => ({ lvl: x.lvl }))), read: arts.filter((a) => isRead(id, a)).length, arts: arts.length };
+}
+/** "ctn 174", "cf 150 vi", "art. 41 da 8.112": o dispositivo que a pessoa digitou, se existir. */
+export function citation(q: string): { lei: string; a: string; p: Path } | null {
+  const s = q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/(\d)\.(\d{3})/g, '$1$2').replace(/\/(19|20)\d\d/g, '');
+  const name = (l: (typeof LEIS)[number]) => [l.id, l.id.replace(/^(l|lc|dl)(\d+)$/, '$2'), l.curto.toLowerCase().replace(/[^a-z0-9]/g, '')].filter((x) => x.length > 1);
+  const words = s.replace(/\b(arts?|artigos?|lei|lc|dl|complementar|decreto|da|do|de|inciso|alinea|paragrafo|n[ºo]?)\b\.?/g, ' ').replace(/[,.;]/g, ' ').split(/\s+/).filter(Boolean);
+  for (const l of LEIS) {
+    const i = words.findIndex((w) => name(l).includes(w));
+    if (i < 0) continue;
+    const rest = words.filter((_, k) => k !== i);
+    const a = rest.shift()?.replace(/[ºo°]$/, '').toUpperCase();
+    if (!a || !/^\d+(-[A-Z])?$/.test(a) || !pageOf(l.id, a)) continue;
+    let p: Path = a;
+    for (let k = 0; k < rest.length; k++) {
+      const w = rest[k].replace(/[ºo°]$/, '');
+      if (/^§?(\d+|u|unico)(-[a-z])?$/.test(w)) p += w.includes('u') ? '§u' : '§' + w.replace('§', '').toUpperCase();
+      else if (w === '§') p += '§' + (rest[++k] ?? '').replace(/[ºo°]$/, '').toUpperCase();
+      else if (/^[ivxl]+(-[a-z])?$/.test(w)) p += '.' + w.toUpperCase();
+      else if (/^[a-z]$/.test(w)) p += '.' + w;
+      else return null;
+    }
+    return { lei: l.id, a, p };
+  }
+  return null;
 }
 export const pageOf = (lei: string, a: string) => leiById.get(lei)?.pages.find((p) => p[3].includes(a));
 

@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ORIGENS, bancaName, lessonById, subjectOf } from '../content';
+import { LEIS, ORIGENS, bancaName, lessonById, subjectOf } from '../content';
 import type { Origin } from '../content/types';
 import { Chart } from '../components/charts';
-import { Cab, Card, Chips, Meter, pct } from '../components/ui';
+import { Cab, Card, Chips, Meter, MixBar, MixKey, pct } from '../components/ui';
 import { trainLesson, trainSubject } from '../lib/coach';
+import { leiModel, normaState } from '../lib/lei';
 import { addDays, br, brShort, hm } from '../lib/dates';
 import { days, examList, examState, hits, model, ready, sumDays, weekKey, type Model } from '../lib/engine';
 import { DAY } from '../lib/learn';
 import { patterns, report, rate, type Hit, type Row } from '../lib/report';
 import { useVersion } from '../lib/store';
+import { Diagnostico, Erros } from './Lei';
 import { subjectRank, TimeCard } from './Painel';
 import { ConfTable } from './Sessao';
 
@@ -29,6 +31,7 @@ export default function Desempenho({ ver }: { ver: string }) {
       <Readiness m={m} />
       <Weeks log={log} />
       <Reports m={m} log={log} />
+      <Letra m={m} />
       <div className="dois solto espaco" id="ver-erros" style={{ scrollMarginTop: 12 }}>
         <Errors log={log} />
         <div className="stack">
@@ -112,6 +115,45 @@ function Readiness({ m }: { m: Model }) {
             </ul>
           </details>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Lei seca: domínio da letra por norma, conceito × letra e os dispositivos com mais erro. */
+function Letra({ m }: { m: Model }) {
+  const lm = leiModel(m);
+  const sum = [...days().values()].reduce((a, d) => ({ q: a.q + d.lq, ok: a.ok + d.lok }), { q: 0, ok: 0 });
+  if (!sum.q) return null;
+  const rows = LEIS.map((l) => ({ l, st: normaState(l.id, undefined, lm) }))
+    .filter((r) => r.st.trechos && r.st.mix.novo < 1)
+    .sort((a, b) => a.st.mix.novo - b.st.mix.novo);
+  return (
+    <section className="espaco" id="ver-lei" style={{ scrollMarginTop: 12 }}>
+      <header className="caixa-t" style={{ marginBottom: 12 }}>
+        <h2>Lei seca</h2>
+        <a href="#/lei">Abrir a lei seca</a>
+      </header>
+      <div className="dois solto">
+        <div className="stack">
+          <Card t="Domínio da letra">
+            <p className="sm dim">
+              {sum.q} {sum.q === 1 ? 'resposta' : 'respostas'} em trechos de lei, com {pct(sum.ok / sum.q)} de acertos.
+            </p>
+            <div className="duas-barras">
+              {rows.slice(0, 8).map(({ l, st }) => (
+                <div key={l.id} style={{ display: 'contents' }}>
+                  <a href={`#/lei/${l.id}`}>{l.curto}</a>
+                  <MixBar mix={st.mix} />
+                  <span className="num">{pct(st.mix.dominado)}</span>
+                </div>
+              ))}
+            </div>
+            <MixKey mix={lm.mix} />
+          </Card>
+          <Erros top={8} />
+        </div>
+        <Diagnostico m={m} lm={lm} full />
       </div>
     </section>
   );

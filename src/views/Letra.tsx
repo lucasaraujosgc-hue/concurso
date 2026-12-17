@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { leiById, subjectOf } from '../content';
-import { CATS, artOf, cite, type Trecho } from '../content/leis';
+import { CATS, artOf, bare, cite, type Trecho } from '../content/leis';
 import { Roseta, Vinheta } from '../components/art';
 import { face } from '../components/Foco';
 import { Artigo, ArtigoDialog, SemTexto } from '../components/Lei';
@@ -97,7 +97,7 @@ function Runner({ init }: { init: LeiSession }) {
   const at = s.steps.slice(0, s.i).filter((x) => x.k !== 'ler').length;
   const props = { s, next, reply, amend, body };
   return (
-    <div className="ses letra">
+    <div className="ses da-lei">
       <div className="ses-top">
         <button
           className="ico"
@@ -190,9 +190,9 @@ function useEnter(f: () => void, on = true) {
 
 // ---------- um trecho ----------
 const ASK: Record<Form, string> = {
-  0: 'Qual é a palavra da lei?',
+  0: 'Como está na lei?',
   1: 'Há uma troca neste texto? Toque na palavra errada.',
-  2: 'Escreva a palavra da lei.',
+  2: 'Escreva como está na lei.',
   3: '',
 };
 function Um({ step, next, reply, amend, body }: P & { step: Extract<Step, { k: 'x' }> }) {
@@ -330,11 +330,11 @@ function Um({ step, next, reply, amend, body }: P & { step: Extract<Step, { k: '
         </p>
       </div>
       {!res && step.f === 0 && (
-        <div className="opcoes">
+        <div className={'opcoes' + (ex.opts.some((o) => o.length > 40) ? ' longas' : ex.opts.length === 3 && ex.opts.every((o) => o.length < 24) ? ' tres' : '')}>
           {ex.opts.map((o, i) => (
             <button key={o} className="opcao" onClick={() => done(o === t.w, { gave: o })}>
               <span className="bolha">{i + 1}</span>
-              {o}
+              {bare(o)}
             </button>
           ))}
         </div>
@@ -347,7 +347,7 @@ function Um({ step, next, reply, amend, body }: P & { step: Extract<Step, { k: '
             if (typed.trim()) check();
           }}
         >
-          <input autoFocus value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="Palavra da lei" autoComplete="off" autoCapitalize="off" spellCheck={false} placeholder="Escreva com a caneta ou o teclado" />
+          <input type="text" autoFocus value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="Palavra da lei" autoComplete="off" autoCapitalize="off" spellCheck={false} placeholder="Escreva com a caneta ou o teclado" />
           <span className="dim sm">{hint(t)} Acento e maiúscula não contam; número pode ser em algarismo.</span>
         </form>
       )}
@@ -356,7 +356,7 @@ function Um({ step, next, reply, amend, body }: P & { step: Extract<Step, { k: '
           <b>{CATS[t.c]}</b>
           {t.n ? <p>{t.n}</p> : null}
           <p className="dim">
-            Trocas comuns: {t.x.join('; ')}.{' '}
+            Trocas comuns: {t.x.map(bare).join('; ')}.{' '}
             <button className="liga" onClick={() => setSee(true)}>
               Ver o artigo inteiro
             </button>
