@@ -259,6 +259,12 @@ export function parseLei(text: string, err: (m: string) => void): Lei {
     if (m) d[2] = m[2];
     page.arts.at(-1)!.d.push(d);
   }
+  // a pena vem depois do último inciso, mas vale para o artigo (ou parágrafo) inteiro quando é uma só
+  for (const a of pages.flatMap((p) => p.arts)) {
+    const base = (p: Path) => p.slice(0, -'.pena'.length).replace(/\..*$/, '');
+    const ps = a.d.filter((d) => d[0].endsWith('.pena'));
+    for (const d of ps) if (ps.filter((x) => base(x[0]) === base(d[0])).length === 1) d[0] = `${base(d[0])}.pena`;
+  }
   for (const p of pages) if (p.arts[0]?.a !== p.k) err(`${meta.id}: a página "${p.t}" devia se chamar ${p.arts[0]?.a}`);
   return { ...(meta as unknown as LeiMeta), pages };
 }

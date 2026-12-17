@@ -19,7 +19,7 @@ interface Item {
 }
 
 const NOTE =
-  /\s*\*?\(\s*((?:“?["”]?Caput["”]?|Artigos?|Parágrafos?|Incisos?|Alíneas?|Al[ií]nea|Itens|Item|Redação|Inclu[ií]d|Acresc|Acrésc|Revogad|VETAD|Vide|Vigência|Produção|Regulament|Renumer|Denominação|Título|Capítulo|Seção|Subseção|Primitiv|Valores|Expressão|Expressões|Dispositivo|Execução|Declarad|Suspens|Eficácia|Numera|Transformad|Promulgad|Retificad|Parte|Penalidade|Ementa|Vigente|Efeitos|Prorrog)[^()]*(?:\([^()]*\)[^()]*)*)\)\*?\.?/gi;
+  /\s*\*?\(\s*((?:“?["”]?Caput["”]?|Artigos?|Parágrafos?|Incisos?|Alíneas?|Al[ií]nea|Itens|Item|Redação|Inclu[ií]d|Acresc|Acrésc|Revogad|VETAD|Vide|Vigência|Produção|Regulament|Renumer|Denominação|Título|Capítulo|Seção|Subseção|Primitiv|Valores|Expressão|Expressões|Dispositivo|Execução|Declarad|Suspens|Eficácia|Numera|Transformad|Promulgad|Retificad|Parte|Penalidade|Pena com|Ementa|Vigente|Efeitos|Prorrog)[^()]*(?:\([^()]*\)[^()]*)*)\)\*?\.?/gi;
 /** palavras de links da página oficial que sobram no fim do texto */
 const LOOSE = /([.;:,]|\be|\bou)\s*(?:\(?(?:Regulamento|Vigência|Produção de efeitos?|Vide [^.;:]*|Parágrafo único renumerado[^.;:]*|\(?Incluído pela [^.;:]*)\)?\s*)+$/i;
 const ACT = /(Lei Complementar|Emenda Constitucional de Revisão|Emenda Constitucional|Medida Provisória|Decreto-Lei|Decreto-lei|Decreto|Ato Complementar|Lei)\s+(?:n[º°o.]*\s*)?([\d.]+(?:-\d+)?)\s*,?\s+de\s+(?:\d{1,2}[º°]?\s*(?:\/\d{1,2}\/|\.\d{1,2}\.|\s*de\s+\w+\s+de\s+))?(\d{4})/gi;
