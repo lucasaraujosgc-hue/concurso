@@ -460,12 +460,16 @@ export const PAGINAS: Record<string, string> = {
 1 Contribuição social sobre o lucro`,
   l9718: `
 # PIS e Cofins cumulativos
-1 Base de cálculo e alíquotas`,
+1 Base de cálculo e alíquotas
+# Imposto de renda
+14 Obrigadas ao lucro real`,
   l10637: `
 # PIS não cumulativo
 1 Incidência, base e alíquota
 3 Créditos
-5 Isenções, contribuintes e apuração`,
+5 Isenções, contribuintes e apuração
+# Comércio exterior
+27 Importação por conta e ordem presumida`,
   l10833: `
 # Cofins não cumulativa
 1 Incidência, base e alíquota

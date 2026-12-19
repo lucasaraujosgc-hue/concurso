@@ -1,6 +1,7 @@
 // Texto de lei na tela: rótulo na margem, trechos marcados por tipo, cobertura para lembrar e nota de cada troca.
 import { useEffect, useState, type ReactNode } from 'react';
 import { leiById } from '../content';
+import { citacoes } from '../content/citacao';
 import { CATS, bare, cite, find, gone, keyOf, margin, parents, type Art, type Disp, type Path, type Trecho } from '../content/leis';
 import { autoTrechos } from '../lib/autotrecho';
 import { curated, leiModel, leiNow, loadLei, pageOf, trechoDoc, type LeiText } from '../lib/lei';
@@ -192,49 +193,10 @@ export function ArtigoDialog({ lei, a, p, onClose }: { lei: string; a: string; p
 }
 
 // ---------- citações ----------
-/** Como cada norma aparece nas aulas e nas explicações. */
-const NAMES: [RegExp, string][] = [
-  [/^(CF|Constituição( Federal)?)\b/, 'cf'],
-  [/^(CTN|Código Tributário Nacional)\b/, 'ctn'],
-  [/^(Decreto( nº)? 70\.235(\/1972)?|PAF)\b/, 'paf'],
-  [/^LC 225(\/2026)?\b/, 'lc225'],
-  [/^LC 105(\/2001)?\b/, 'lc105'],
-  [/^LC 123(\/2006)?\b/, 'lc123'],
-  [/^LC 214(\/2025)?\b/, 'lc214'],
-  [/^LINDB\b/, 'lindb'],
-  [/^(LAI|Lei 12\.527(\/2011)?)\b/, 'lai'],
-  [/^(LGPD|Lei 13\.709(\/2018)?)\b/, 'lgpd'],
-  [/^(LEF|Lei 6\.830(\/1980)?)\b/, 'l6830'],
-  [/^(Decreto-Lei|DL) 37(\/1966)?\b/, 'dl37'],
-  [/^(Decreto-Lei|DL) 1\.455(\/1976)?\b/, 'dl1455'],
-  [/^(Regulamento Aduaneiro|RA|Decreto 6\.759(\/2009)?)\b/, 'ra'],
-  [/^(Código Penal|CP|Decreto-Lei 2\.848(\/1940)?)\b/, 'cp'],
-  ...(['8.112', '9.784', '14.133', '8.429', '8.987', '11.079', '12.846', '8.212', '8.213', '8.137', '8.397', '9.430', '9.249', '6.404', '4.729', '11.107', '7.689', '9.718', '10.637', '10.833', '9.393', '10.336'] as const).map((n): [RegExp, string] => [new RegExp(`^Lei ${n.replace('.', '\\.')}(/\\d{4})?\\b`), 'l' + n.replace('.', '')]),
-];
-const LAWS = /\b(CF|Constituição(?: Federal)?|CTN|Código Tributário Nacional|Código Penal|CP|LINDB|LAI|LGPD|LEF|PAF|RA|Regulamento Aduaneiro|(?:LC|Lei|Decreto-Lei|DL|Decreto)(?: nº)? [\d.]+(?:\/\d{4})?)/.source;
-const ART = /\d[\d.]*º?(?:-[A-Z])?/.source;
 /** Acha "CTN, art. 150, § 4º" e "art. 37, XIX, da CF" num texto e devolve os artigos que o app tem. */
 export function refsIn(html: string, max = 4): { lei: string; a: string }[] {
-  const s = html.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
   const out: { lei: string; a: string }[] = [];
-  const add = (name: string, a: string) => {
-    const lei = NAMES.find(([re]) => re.test(name))?.[1];
-    const n = a.replace('.', '').replace(/º/, '');
-    if (lei && pageOf(lei, n) && !out.some((x) => x.lei === lei && x.a === n)) out.push({ lei, a: n });
-  };
-  for (const m of s.matchAll(new RegExp(`${LAWS},? (?:ADCT,? )?arts?\\. (\\d[\\d.]*º?(?:-[A-Z])?)(?:(?:, | e | a )(\\d[\\d.]*º?(?:-[A-Z])?)(?![\\d%/]))?`, 'g'))) {
-    add(m[1], m[2]);
-    if (m[3] && Number.parseInt(m[3], 10) > 9) add(m[1], m[3]);
-  }
-  for (const m of s.matchAll(new RegExp(`arts?\\. (\\d[\\d.]*º?(?:-[A-Z])?)[^.;()]{0,60}? d[ao] ${LAWS}`, 'g'))) add(m[2], m[1]);
-  // num parêntese que cita uma norma, os artigos seguintes são dela, até aparecer outra: "(RA, art. 660, § 1º, e art. 661)"
-  for (const g of s.matchAll(/\(([^()]{1,300})\)/g)) {
-    let cur = '';
-    for (const m of g[1].matchAll(new RegExp(`${LAWS}|arts?\\. (${ART})`, 'g'))) {
-      if (m[1]) cur = m[1];
-      else if (cur) add(cur, m[2]);
-    }
-  }
+  for (const { lei, a } of citacoes(html)) if (lei && pageOf(lei, a) && !out.some((x) => x.lei === lei && x.a === a)) out.push({ lei, a });
   return out.slice(0, max);
 }
 /** Botões para abrir, por cima da tela, os artigos citados numa explicação. */

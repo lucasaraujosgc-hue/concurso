@@ -117,6 +117,27 @@ Processo **contínuo e iterativo**, e não fase isolada.
 
 **Entendimento da entidade (NBC TA 315):** ambiente, setor, controles. Procedimentos de avaliação de risco: **indagação**, **procedimentos analíticos**, **observação e inspeção**. **Riscos significativos** exigem resposta específica.
 
+**Direção, supervisão e revisão (NBC TA 300):** o plano de auditoria inclui a **natureza, a época e a extensão** da direção e da supervisão da equipe e da **revisão** do trabalho. Isso depende do porte e da complexidade da entidade, da área de auditoria, dos riscos avaliados e da **competência** de cada membro da equipe: quanto maior o risco, mais supervisão. A FGV cobrou exatamente esse item em 2023.
+
+**Primeiro trabalho:** antes de começar, comunicar-se com o **auditor antecessor** (com autorização do cliente) e obter evidência sobre os **saldos iniciais** (NBC TA 510), que afetam o resultado do ano auditado.
+
+### NBC TA 315 (R2): como se avalia o risco inerente
+O risco de distorção relevante existe em **dois níveis**: nas **demonstrações como um todo** (risco generalizado, como fraude da administração ou dúvida sobre continuidade, que pede resposta geral: equipe mais experiente, mais imprevisibilidade) e nas **afirmações** de cada classe de transação, saldo ou divulgação (resposta com procedimentos específicos). No nível das afirmações, o **inerente** e o **de controle** são avaliados **separadamente**.
+
+| Fator de risco inerente | Exemplo |
+|---|---|
+| **Complexidade** | Cálculo de instrumento financeiro, consolidação de muitas controladas |
+| **Subjetividade** | Estimativa contábil que depende de julgamento da administração |
+| **Mudança** | Nova lei tributária, novo sistema, aquisição no ano |
+| **Incerteza** | Valor que só se conhece no futuro (litígio, provisão) |
+| **Suscetibilidade a distorção** por viés da administração ou fraude | Bônus atrelado ao lucro, meta de resultado |
+
+O risco inerente fica num **espectro**, de baixo a alto. **Risco significativo** é o que fica perto do **extremo superior** do espectro (pela combinação de probabilidade e magnitude) ou o que outra norma manda tratar assim, como o risco de fraude na receita. A NBC TA 315 (R2) descreve o controle interno em **cinco componentes**: ambiente de controle, **processo de avaliação de risco** da entidade, **processo de monitoramento** do sistema de controle interno, sistema de **informação e comunicação** e **atividades de controle**.
+
+!! Pegadinha: a banca diz que o risco de distorção relevante é "do auditor". Não é: inerente e de controle são da **entidade**; o auditor só os **avalia**. O dele é o de detecção.
+
+§§ Em 17/9/2026 o CFC aprovou a **NBC TA 240 (R2)** (fraude) e a **NBC TA 570 (R1)** (continuidade operacional), que passam a valer em 2027. Esta aula segue o texto que vigorou até 2026; não consegui ler as normas novas na íntegra para conferir o que mudou. Antes da prova, confira se o edital ou a banca as adotam.
+
 ### Afirmações da administração
 **Transações:** ocorrência, integridade, exatidão, corte (competência), classificação. **Saldos:** **existência**, direitos e obrigações, **integridade**, avaliação. **Divulgação:** apresentação, compreensibilidade.
 
@@ -143,6 +164,8 @@ Três vértices do triângulo da fraude? :: Pressão, oportunidade e racionaliza
 Quem é o principal responsável por prevenir fraudes? :: A governança e a administração.
 Teste de existência vai em qual direção? :: Do registro para o documento (detecta superavaliação).
 O que é materialidade para execução? :: Valor inferior à materialidade global, para margem de segurança contra distorções não detectadas.
+Cinco fatores de risco inerente (NBC TA 315)? :: Complexidade, subjetividade, mudança, incerteza e suscetibilidade a viés da administração ou fraude.
+Risco significativo, na NBC TA 315 (R2)? :: O que fica perto do extremo superior do espectro de risco inerente, ou que outra norma manda tratar assim.
 ??? fgv 2
 Durante o planejamento, o auditor concluiu que os controles internos sobre as receitas de uma empresa são ineficazes e que o risco inerente é elevado. Para manter o risco de auditoria em nível aceitável, ele deverá
 = reduzir o risco de detecção, com mais procedimentos substantivos.
@@ -167,6 +190,22 @@ Um auditor selecionou duplicatas pagas em janeiro de 2027 e verificou se as obri
 - direitos e obrigações.
 - classificação.
 > Do documento para o registro: busca **omissão** de passivo (subavaliação). Se fosse do registro para o documento, seria existência.
+??? fgv 2
+Segundo a NBC TA 315 (R2), o fato de uma estimativa contábil depender, em grande parte, de premissas escolhidas pela administração, sem dados observáveis no mercado, aumenta o risco inerente por meio do fator de
+= subjetividade.
+- complexidade.
+- mudança.
+- materialidade.
+- risco de detecção.
+> Os fatores de risco inerente são complexidade, subjetividade, mudança, incerteza e suscetibilidade a viés ou fraude. Materialidade e risco de detecção não são fatores de risco inerente.
+??? fgv 2
+Na fase de planejamento, ao decidir quanto tempo o sócio dedicará à revisão dos papéis de trabalho da equipe, o auditor deve considerar, segundo a NBC TA 300,
+= os riscos de distorção relevante avaliados e a competência dos membros da equipe.
+- apenas o valor dos honorários contratados com a entidade.
+- a opinião da administração sobre as áreas que devem ser revisadas.
+- somente o número de horas previsto no contrato, que não pode ser alterado.
+- a materialidade para execução, que dispensa supervisão nas áreas abaixo dela.
+> NBC TA 300: natureza, época e extensão da direção, da supervisão e da revisão variam com o porte e a complexidade da entidade, a área, os riscos avaliados e a capacidade da equipe.
 
 === aud-evidencia
 t: Evidência, procedimentos, amostragem e documentação
@@ -228,7 +267,42 @@ Aplicar procedimentos em **menos de 100%** dos itens, de modo que todas as unida
 
 **Tamanho da amostra** aumenta com: maior risco avaliado, maior segurança desejada, **maior** distorção **esperada**; diminui com **maior distorção tolerável**. O tamanho da **população** quase não influi, se grande.
 
+| Fator (NBC TA 530, apêndices 2 e 3) | Teste de **controle** | Teste de **detalhes** |
+|---|---|---|
+| Mais confiança que se quer **depositar** no controle | Aumenta | — |
+| Maior risco de distorção relevante avaliado | — | Aumenta |
+| Maior taxa de **desvio tolerável** / distorção **tolerável** | **Diminui** | **Diminui** |
+| Maior taxa de desvio **esperada** / distorção **esperada** | Aumenta | Aumenta |
+| Maior nível de segurança desejado | Aumenta | Aumenta |
+| Mais **outros procedimentos** substantivos na mesma afirmação | — | Diminui |
+| **Estratificação** adequada | — | Diminui |
+| Tamanho da população (grande) | Efeito **desprezível** | Efeito desprezível |
+
+=> Tolerável e esperada andam em sentidos **opostos**: tolerar mais encolhe a amostra; esperar mais erro a aumenta. Foi a primeira questão de Auditoria da FGV na Receita em 2023.
+
 **Anomalia:** distorção comprovadamente **não representativa**. As demais são **projetadas** para a população.
+
+## Procedimento substantivo por conta
+A FGV de 2023 pediu o procedimento certo para cada saldo (recebíveis, estoque de produtos acabados, depreciação, passivo fictício). Associe cada afirmação ao teste que a prova:
+
+| Conta | Afirmação em risco | Procedimento que responde |
+|---|---|---|
+| **Caixa e bancos** | Existência | Contagem **surpresa** (inspeção); **confirmação** bancária; exame da **conciliação** e dos itens pendentes no extrato seguinte |
+| **Contas a receber** | **Existência** | **Confirmação positiva** com clientes; sem resposta, recebimentos **posteriores** e documentos de entrega |
+| | **Avaliação** (perda esperada) | Análise do **vencimento** (aging), recebimentos subsequentes, situação dos devedores |
+| **Estoque de produtos acabados** | Existência | **Acompanhar** a contagem física (observação), com contagens de teste |
+| | Avaliação | Conferir o **custo** (fichas de custo, rateio dos custos fixos indiretos pela capacidade **normal**, NBC TG 16) e comparar com o **valor realizável líquido** (preço das vendas posteriores menos despesas de venda); procurar itens **obsoletos** ou parados |
+| | Direitos | Estoque em poder de **terceiros**: confirmação; consignado de terceiros não é da empresa |
+| | Corte | Últimas notas de saída e de produção antes e depois da data-base |
+| **Imobilizado** | Existência | **Inspeção física** das adições relevantes |
+| | Direitos | Escrituras, registros, notas de compra |
+| | **Avaliação: depreciação** | **Recálculo** da despesa; procedimento **analítico** (despesa ÷ custo médio depreciável, comparada à taxa); vida útil e valor residual revistos ao menos **no fim de cada exercício** (NBC TG 27); terreno não se deprecia; bem totalmente depreciado não gera despesa |
+| | Classificação | Exame das despesas de **manutenção** de valor alto: ativo lançado como despesa |
+| **Fornecedores** | **Integridade** (passivo oculto) | Pagamentos **posteriores** à data-base; confirmação inclusive de fornecedores com saldo **zero**; extratos dos fornecedores |
+| | Existência (passivo **fictício**) | Do registro para o documento: notas, contratos e **quitação**; obrigação já paga que continua no balanço |
+| **Receitas** | Ocorrência e corte | Do registro para a nota e o comprovante de entrega; notas emitidas perto da data-base |
+
+!! Pegadinha clássica: a confirmação de saldo de clientes prova que o crédito **existe**, e não que será **recebido**. Para a avaliação, olha-se o vencimento e o que entrou depois.
 
 ## Documentação (papéis de trabalho) — NBC TA 230
 Registro dos procedimentos, evidências e conclusões. Deve permitir que um auditor **experiente, sem envolvimento** entenda o trabalho. **Propriedade do auditor**. Montagem final: até **60 dias** da data do relatório. Guarda: no mínimo **5 anos**. Arquivos **permanente** (contratos, estatuto) e **corrente** (do exercício).
@@ -246,6 +320,9 @@ Prazo para montar o arquivo final e para guardá-lo? :: 60 dias da data do relat
 Aceitar saldo incorreto é risco que afeta o quê? :: A eficácia da auditoria.
 Distorção tolerável maior: a amostra aumenta ou diminui? :: Diminui.
 Administração se recusa a dar representação formal: efeito? :: Abstenção de opinião.
+Confirmação de clientes prova que afirmação? :: Existência. Para avaliação, vencimento e recebimentos posteriores.
+Taxa tolerável de desvio maior: a amostra do teste de controle aumenta ou diminui? :: Diminui. A taxa esperada maior aumenta.
+Procedimento analítico para depreciação? :: Comparar a despesa registrada com a taxa média aplicada ao custo médio dos bens depreciáveis.
 ??? ces 2
 Durante o inventário físico de uma empresa, o auditor acompanhou os procedimentos de contagem realizados pelos empregados. Esse procedimento de auditoria denomina-se
 = observação.
@@ -270,6 +347,38 @@ Um auditor enviou cartas a 50 clientes, pedindo que confirmassem, por escrito, o
 - solicitar que a empresa obtenha as respostas e as encaminhe.
 - excluir os saldos da amostra, substituindo-os por outros clientes.
 > Confirmação **positiva**: silêncio não é evidência. Na negativa, o silêncio vale, mas com menor força persuasiva.
+??? fgv 2
+O auditor obteve respostas de confirmação positiva para todos os saldos relevantes de contas a receber, sem divergências. Com base apenas nessas respostas, ele tem evidência apropriada principalmente quanto à
+= existência dos créditos.
+- avaliação dos créditos pelo valor provável de realização.
+- integridade das receitas do exercício.
+- adequação da perda estimada com créditos de liquidação duvidosa.
+- classificação dos créditos entre circulante e não circulante.
+> O cliente confirmar que deve não diz se ele pagará. Para avaliação, o auditor analisa o vencimento, os recebimentos posteriores e a situação financeira dos devedores.
+??? fgv 2
+Para obter evidência sobre a razoabilidade da despesa de depreciação do exercício, de forma eficiente, o auditor pode aplicar procedimento analítico substantivo, que consiste em
+= comparar a despesa registrada com a taxa média aplicada ao custo médio dos bens.
+- inspecionar fisicamente todos os bens adquiridos no exercício, um a um.
+- confirmar com os fornecedores o valor pago pelos bens do imobilizado.
+- verificar as escrituras dos imóveis no cartório de registro de imóveis.
+- examinar os pagamentos a fornecedores posteriores à data do balanço.
+> Os demais testam existência, direitos ou passivos, e não a avaliação da depreciação. O recálculo item a item é a alternativa ao analítico.
+??? fgv 3
+Ao auditar o estoque de produtos acabados, relevante, o auditor quer saber se ele está registrado por valor superior ao que a empresa conseguirá obter com a venda. O procedimento mais adequado é
+= comparar o custo com os preços praticados nas vendas posteriores à data-base, menos as despesas de venda.
+- acompanhar a contagem física dos estoques no fim do exercício.
+- confirmar com os clientes os saldos de contas a receber.
+- examinar as notas fiscais de compra de matéria-prima do primeiro mês do exercício.
+- recalcular a depreciação das máquinas da linha de produção.
+> É teste de **avaliação**: estoque vai pelo menor entre custo e valor realizável líquido (NBC TG 16). A contagem física prova a existência, e não o valor.
+??? fgv 2
+Num teste de controle por amostragem, o auditor decidiu aumentar a taxa tolerável de desvio, mantidos os demais fatores. O efeito esperado sobre o tamanho da amostra é
+= redução.
+- aumento.
+- nenhum, pois o tamanho depende só da população.
+- aumento, se a população for grande.
+- nenhum, pois a taxa tolerável só afeta testes de detalhes.
+> Quanto mais desvio o auditor tolera, menos itens precisa examinar. A taxa **esperada** de desvio age ao contrário.
 
 === aud-relatorio
 t: Relatório do auditor independente
@@ -362,15 +471,19 @@ f: Decreto 9.580/2018 (RIR), arts. 292 a 299; Lei 9.430/1996, arts. 40 a 42; Lei
 ## Presunções legais de omissão de receita
 São **relativas**: o Fisco prova o **fato indiciário**; o contribuinte prova o **contrário**.
 
-| Indício | Raciocínio |
-|---|---|
-| **Saldo credor de caixa** | Não dá para pagar com dinheiro que não existe: houve entrada **não escriturada** |
-| **Pagamentos não escriturados** | Foram feitos com receita omitida |
-| **Passivo fictício** (obrigação **já paga** ou não comprovada mantida no passivo) | O pagamento não foi registrado porque o caixa "não tinha" saldo |
-| **Suprimento de caixa** por sócio sem provar **origem** e **efetiva entrega** | Receita omitida volta como "empréstimo" ou aumento de capital |
-| **Depósitos bancários** sem origem comprovada (Lei 9.430, art. 42) | Após **intimação regular** |
-| **Diferença de estoque** (levantamento quantitativo) | Entradas + estoque inicial − saídas ≠ estoque final |
-| **Ativo oculto** (bem não contabilizado) | Comprado com receita omitida |
+| Indício | Raciocínio | Base legal (RIR/2018) |
+|---|---|---|
+| **Saldo credor de caixa** | Não dá para pagar com dinheiro que não existe: houve entrada **não escriturada** | DL 1.598/1977, art. 12, § 2º (art. 293) |
+| **Pagamentos não escriturados** | Foram feitos com receita omitida | Lei 9.430, art. 40 (art. 293) |
+| **Passivo fictício** (obrigação **já paga** ou de exigibilidade não comprovada mantida no passivo) | O pagamento não foi registrado porque o caixa "não tinha" saldo | Lei 9.430, art. 40 (art. 293) |
+| **Suprimento de caixa** por administrador, sócio ou acionista controlador sem provar **origem** e **efetiva entrega** | Receita omitida volta como "empréstimo" ou aumento de capital | DL 1.598, art. 12, § 3º (art. **294**) |
+| **Diferença de estoque** (levantamento quantitativo por espécie) | Entradas + estoque inicial − saídas ≠ estoque final | Lei 9.430, art. 41 (art. 298) |
+| **Depósitos bancários** sem origem comprovada | Após **intimação regular** | Lei 9.430, art. 42 (art. 299) |
+| **Ativo oculto** (bem não contabilizado) | Comprado com receita omitida | Prova indireta, não presunção legal própria |
+
+No levantamento quantitativo, a receita omitida é a **diferença de quantidade** vezes o **preço médio de venda** (saída sem nota) ou **de compra** (entrada sem nota), em cada período de apuração (Lei 9.430, art. 41, § 2º). A regra vale também para a revenda de mercadorias no comércio (§ 3º).
+
+**Como a receita omitida é tributada (Lei 9.249, art. 24):** pelo **regime** da empresa no período (real, presumido ou arbitrado). Se a empresa no presumido tem várias atividades e não se sabe a qual pertence a receita, aplica-se o **percentual mais alto** (§ 1º). A mesma receita entra na base da CSLL, do PIS/Pasep, da Cofins e das contribuições previdenciárias (§ 2º).
 
 Na **Bahia**, as mesmas situações geram presunção de **saída de mercadoria tributável** sem pagamento do ICMS (Lei 7.014, art. 4º, § 4º), inclusive valores de **cartão** declarados abaixo dos informados pelas administradoras.
 
@@ -410,7 +523,18 @@ Aumento de capital em dinheiro: provar **origem** (capacidade do sócio) **e ent
 Despesas **sem comprovação**, desnecessárias, em duplicidade, de **empresas "noteiras"** (nota fria: multa **qualificada**), de outro exercício; despesas pessoais de sócios.
 
 ## Distribuição disfarçada de lucros (DDL)
-Negócio com **pessoa ligada** em condição de favorecimento: vender **barato** ou comprar **caro**, perder sinal, alugar por valor excessivo, emprestar tendo lucros acumulados. A diferença é **adicionada** ao lucro real.
+Presume-se DDL no negócio com **pessoa ligada** (RIR/2018, art. 528, com base no DL 1.598, art. 60) quando a empresa:
+
+1. **vende** bem por valor notoriamente **inferior** ao de mercado;
+2. **compra** bem por valor notoriamente **superior** ao de mercado;
+3. **perde** sinal, depósito ou valor pago por opção de compra, em benefício da pessoa ligada;
+4. **transfere** direito de preferência na subscrição de valores mobiliários sem pagamento ou abaixo do mercado;
+5. **paga** aluguéis, *royalties* ou assistência técnica **acima** do mercado;
+6. faz **qualquer outro negócio** em condições de **favorecimento** (mais vantajosas que as de mercado).
+
+**Pessoa ligada** (art. 529): o **sócio** ou acionista, mesmo pessoa jurídica; o **administrador** ou titular; e o **cônjuge** e os **parentes até o terceiro grau**, inclusive afins, dos anteriores. A diferença em relação ao valor de mercado é **adicionada** ao lucro real.
+
+!! O art. 528 não lista "emprestar dinheiro ao sócio". Um empréstimo só entra na presunção pelo item 6, se for feito em condições de favorecimento (sem juros, por exemplo).
 
 ## Importação
 Subfaturamento (valor aduaneiro), **interposição fraudulenta** (ocultação do real adquirente; presumida sem comprovar origem dos recursos), erro de classificação, quantidade divergente.
@@ -420,9 +544,35 @@ Subfaturamento (valor aduaneiro), **interposição fraudulenta** (ocultação do
 - **Art. 6º:** o Fisco **examina** documentos e contas quando houver **processo administrativo instaurado** ou **procedimento fiscal em curso** e o exame for considerado **indispensável** pela autoridade competente.
 - Instrumento federal: **RMF** (Requisição de Informações sobre Movimentação Financeira), após **TDPF** e, em regra, **intimação** do contribuinte.
 - STF (**Tema 225** e ADIs 2390, 2386, 2397 e 2859): constitucional; é **transferência** de sigilo, e não quebra. **Estados e Municípios** precisam de **regulamentação** própria, com garantias (notificação, sistemas seguros, sigilo).
-- Quem viola o sigilo: crime (reclusão de 1 a 4 anos).
+- Os dados obtidos continuam **sigilosos** no Fisco (art. 6º, parágrafo único). Quebrar o sigilo fora das hipóteses da lei é crime, com reclusão de **1 a 4 anos** e multa; responde também quem omite, retarda ou presta falsamente as informações requeridas (art. 10).
+
+## Depósitos bancários de origem não comprovada (Lei 9.430, art. 42)
+| Regra | Onde |
+|---|---|
+| Só depois de **intimar** o titular a comprovar a origem, com documentação hábil e idônea | *caput* |
+| A receita omitida conta no **mês do crédito** | § 1º |
+| Créditos analisados **individualmente**; fora: transferências entre contas da **própria** pessoa | § 3º, I |
+| Pessoa física: fora os créditos de até **R$ 12.000,00** cada, se a soma no ano não passar de **R$ 80.000,00** | § 3º, II, com os valores da Lei 9.481/1997, art. 4º |
+| Conta usada por **interposta pessoa**: lança-se contra o **terceiro**, o titular de fato | § 5º |
+| Conta **conjunta** com declarações separadas: divide-se pelo número de titulares | § 6º |
+
+!! O texto do inciso II do § 3º ainda diz R$ 1.000,00 e R$ 12.000,00. A Lei 9.481/1997 (art. 4º) elevou os dois valores **sem reescrever** o inciso, e o CARF aplica os novos (Súmula CARF 61). A banca pode cobrar qualquer dos dois: leia se a pergunta é "segundo o texto do art. 42" ou "segundo a legislação em vigor".
+
+- **STF, Tema 842 (RE 855.649, 2021):** o art. 42 é **constitucional**. O que se tributa é a renda omitida que a lei presume, e não o depósito em si.
+- **Súmula CARF 26:** a presunção **dispensa** o Fisco de provar o **consumo** da renda (gastos, sinais exteriores).
+- **Súmula CARF 30:** depósitos de um mês não servem para comprovar a origem dos depósitos de meses **seguintes**.
+- **Súmula CARF 32:** a conta é de quem está no **cadastro** do banco, salvo prova de que outro a usava.
 
 => Lançar com base em depósitos: **intime** para comprovar a origem, **conta a conta**, crédito a crédito; exclua transferências entre contas do **mesmo titular**, estornos e cheques devolvidos.
+
+## Multa no lançamento de ofício (Lei 9.430, art. 44)
+| Situação | Multa |
+|---|---|
+| Falta de pagamento, de declaração ou declaração inexata | **75%** (inciso I) |
+| Sonegação, fraude ou conluio (Lei 4.502/1964, arts. 71 a 73) | **100%** (§ 1º, VI) |
+| Os mesmos atos, com **reincidência** em 2 anos | **150%** (§ 1º, VII, e § 1º-A) |
+
+Os percentuais de 100% e 150% vêm da **Lei 14.689/2023**; antes, a qualificada era de 150%. A simples apuração de **omissão de receita**, sozinha, não autoriza a multa qualificada: é preciso provar o **dolo** (Súmula CARF 14). Nota fria de empresa "noteira", conta em nome de interposta pessoa e livro paralelo costumam ser a prova.
 +++
 Por que saldo credor de caixa indica omissão de receita? :: Porque pagamentos superiores ao dinheiro disponível só são possíveis com entradas não escrituradas.
 O que é passivo fictício? :: Obrigação já paga, ou inexistente, mantida no passivo.
@@ -431,6 +581,9 @@ A presunção de omissão é absoluta? :: Não. É relativa: admite prova em con
 Levantamento de estoque com saídas presumidas menores que as notas de saída indica o quê? :: Entradas (compras) sem nota.
 Requisitos do art. 6º da LC 105? :: Processo instaurado ou procedimento fiscal em curso e exame considerado indispensável.
 Subavaliar o estoque final tem qual efeito? :: Aumenta o CMV e reduz o lucro e o imposto.
+Limites do art. 42 da Lei 9.430 para pessoa física, em vigor? :: Créditos de até R$ 12.000,00 cada, somando até R$ 80.000,00 no ano (Lei 9.481/1997; Súmula CARF 61).
+Multas de ofício da Lei 9.430, art. 44? :: 75% na regra; 100% com sonegação, fraude ou conluio; 150% na reincidência em 2 anos.
+Quem é pessoa ligada para a DDL? :: Sócio ou acionista, administrador ou titular, e cônjuge e parentes até o terceiro grau, inclusive afins.
 Imobilizado lançado como despesa causa o quê? :: Redução indevida do lucro do período (antecipação de dedução).
 ??? ces 2
 Em levantamento quantitativo de um exercício, a fiscalização apurou, para determinada mercadoria: estoque inicial de 200 unidades; entradas com nota de 1.500; saídas com nota de 1.350; estoque final inventariado de 250. Com base nesses dados, conclui-se que houve
@@ -464,6 +617,30 @@ Uma empresa apresentou, em determinado dia, saldo inicial de caixa de R$ 8.000,0
 - credor de R$ 3.000,00.
 - devedor de R$ 17.000,00.
 > 8 + 18 − 33 = **−7**. O suprimento não comprovado é, por si, outra presunção: cuidado para não tributar em dobro o mesmo valor.
+??? fgv 3
+Intimada, uma pessoa física não comprovou a origem de 30 depósitos feitos em sua conta no ano, todos de R$ 2.500,00, que somam R$ 75.000,00. Não há transferências entre contas próprias. Pela legislação em vigor, esses créditos
+= não entram na presunção do art. 42 da Lei 9.430, por estarem dentro dos limites individual e anual.
+- entram na presunção, pois o texto do art. 42 só exclui créditos de até R$ 1.000,00.
+- entram na presunção, pois o limite só vale para pessoa jurídica.
+- só entram na presunção se o Fisco provar o consumo da renda.
+- entram na presunção pela metade, por serem créditos de pequeno valor.
+> A Lei 9.481/1997 elevou os limites do § 3º, II, para R$ 12.000,00 por crédito e R$ 80.000,00 no ano (Súmula CARF 61). Aqui: R$ 2.500,00 cada e R$ 75.000,00 no total. Os limites valem só para **pessoa física**.
+??? fgv 2
+Uma empresa foi autuada por usar, com dolo, notas fiscais de fornecedor inexistente. Dezoito meses depois desse lançamento, a fiscalização provou que ela voltou a fazer o mesmo. No novo lançamento, a multa de ofício será de
+= 150%, pela reincidência.
+- 75%, pois a multa qualificada foi extinta.
+- 100%, qualquer que seja o histórico.
+- 225%, somando a qualificada e o agravamento.
+- 20%, por se tratar de multa de mora.
+> Lei 9.430, art. 44, § 1º, VI e VII, e § 1º-A, com a redação da Lei 14.689/2023: dolo dá **100%**; reincidência em **2 anos** do lançamento anterior, **150%**.
+??? fgv 2
+Uma empresa do lucro presumido exerce comércio e prestação de serviços. A fiscalização apurou receita omitida, sem conseguir identificar de qual atividade ela veio. Segundo a Lei 9.249/1995, a receita omitida será
+= somada à atividade de percentual de presunção mais elevado.
+- dividida entre as atividades, na proporção da receita declarada.
+- tributada pelo lucro arbitrado, obrigatoriamente.
+- somada à atividade de percentual de presunção mais baixo.
+- excluída da base, por falta de certeza sobre a atividade.
+> Art. 24, § 1º. A omissão não obriga ao arbitramento: o imposto segue o regime da empresa (art. 24, *caput*).
 
 === aud-fiscal2
 t: Auditoria fiscal na prática: caixa, recebíveis, estoques, ativos, passivos, PL e importação
@@ -553,7 +730,7 @@ Lucro distribuído **acima** do lucro apurado na escrituração não tem a isen�
 | Risco | Teste |
 |---|---|
 | **Subfaturamento** | Comparar fatura, câmbio pago, preço de mercado e preço de transferência |
-| **Interposição fraudulenta** | Quem pagou? Origem dos recursos do importador e do real adquirente |
+| **Interposição fraudulenta** | Quem pagou? Origem, **disponibilidade** e **transferência** dos recursos do importador e do real adquirente |
 | **Classificação** incorreta | NCM com alíquota menor, sem o produto corresponder |
 | **Custo do estoque** importado | Entram II, frete, seguro, armazenagem e despesas aduaneiras; tributos **recuperáveis** ficam fora |
 | **Momento** do registro | O controle passa conforme o **Incoterm**: mercadoria em trânsito pode já ser da empresa |
@@ -592,7 +769,7 @@ Uma empresa registrou, em seu balanço, um aumento de capital em dinheiro realiz
 - configura distribuição disfarçada de lucros ao sócio, a ser adicionada ao lucro real do período.
 - autoriza a desconsideração da personalidade jurídica pela autoridade fiscal.
 - deve ser tratada como passivo fictício, independentemente de prova.
-> RIR/2018, art. 293. Origem **e** entrega, cumulativamente.
+> RIR/2018, art. 294 (DL 1.598, art. 12, § 3º). Origem **e** entrega, cumulativamente.
 ??? fgv 3
 Uma indústria recebeu subvenção governamental e a lançou diretamente em conta de reserva de incentivos fiscais, no patrimônio líquido, sem trânsito pelo resultado. Sob a ótica contábil e fiscal, é correto afirmar que
 = contraria a NBC TG 07: a subvenção passa pelo resultado e, desde a Lei 14.789/2023, compõe a base do IRPJ e da CSLL.
