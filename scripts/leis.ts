@@ -102,6 +102,8 @@ function extract(f: Fonte, src: string, log: (m: string) => void): Item[] {
   for (const { h, t: full } of paragraphs(src, f.kind)) {
     let t = full
       .replace(/^([IVXLC]+)\s+(?=[a-zà-ú])/u, '$1 - ')
+      // "§ 1ºA. Texto": falta o hífen, e o parágrafo tomaria o lugar do § 1º
+      .replace(/^(§\s*\d+º)([A-Z])\.?\s+(?=[A-ZÁÉÍÓÚ])/u, '$1-$2 ')
       // "XII-A *(Vide…)*": inciso que só tem a nota; sem o travessão, o "-A" viraria o texto do inciso XII
       .replace(/^([IVXLC]+-[A-Z]{1,2})(?=\s+\*?\()/u, '$1 - ')
       .replace(/^Par[áa]gra[fg]o [úu]nico/, 'Parágrafo único')
