@@ -26,7 +26,7 @@ Sistema de estudo para o concurso de **Auditor-Fiscal da Receita Federal** (FGV,
 | **Caderno de erros** | A questão volta em 1, 4 e 10 dias e sai com dois acertos marcados como certeza, ou três no total. Erro de assunto ainda não estudado espera a aula |
 | **Plano do dia** | Reparte os minutos entre teoria, revisão, questões e simulado conforme o prazo até a prova, o peso dos assuntos, o que está vencido e o que a última semana teve de menos. Se não dá para ver tudo, as aulas que mais pesam passam na frente da ordem da trilha |
 | **Preparação** | Domínio de cada assunto pelo peso na prova, somado aos simulados dos últimos 60 dias, com margem que diminui quando há mais evidência. Não considera concorrência, nota de corte, discursiva nem títulos |
-| **Lei seca** | Trecho novo entra depois da aula que o cobra. Nível por evidência: novo, reforçar, consolidar e dominado (acertos em 3 dias diferentes desde o último erro, um deles sem alternativas, revisão em dia). Erro volta na mesma sessão e no dia seguinte. No plano, a lei leva de 13% a 22% do tempo, mais perto da prova |
+| **Lei seca** | Trecho novo entra depois da aula que o cobra. Nível por evidência: novo, reforçar, consolidar e dominado (acertos em 3 dias diferentes desde o último erro, um deles sem alternativas, revisão em dia). Erro volta na mesma sessão e no dia seguinte. No plano, a lei leva de 13% a 22% do tempo, mais perto da prova; com mais de 30 trechos vencidos, esse tempo vai todo para a revisão antes de ler artigos novos |
 
 Essas contas estão em `src/lib/learn.ts`, `plan.ts` e `report.ts`, sem dependência da tela, e são cobertas por `npm test`.
 
@@ -149,7 +149,9 @@ A versão 3 não muda o formato. Ela acrescenta aos ajustes o edital em foco e u
 
 ## Lei seca: formato dos arquivos
 
-O texto de cada norma fica em `content/leis/NORMA.md`, com cabeçalho (`id`, `curto`, `nome`, `norma`, `fonte`, `texto` = data do texto, `ultima` = última alteração e, se houver, `aviso`) e o corpo dividido por `=== artigo | título | grupo`, um dispositivo por linha. ` {LC 236/2026}` no fim da linha marca a lei que deu a redação.
+O texto de cada norma fica em `content/leis/NORMA.md`, com cabeçalho (`id`, `curto`, `nome`, `norma`, `fonte`, `texto` = data do texto, `ultima` = última alteração e, se houver, `aviso`) e o corpo dividido por `=== artigo | título | grupo`, um dispositivo por linha. ` {LC 236/2026}` no fim da linha marca a lei que deu a redação; uma linha começada por `~ ` logo abaixo é a observação daquele dispositivo.
+
+Esses arquivos saem de `scripts/leis.ts` (`npx tsx scripts/leis.ts PASTA-DAS-FONTES norma…`), conforme `scripts/leis.config.ts`. Lá ficam, por norma, as faixas de artigos, o `aviso` (por exemplo, a revogação do PIS e da Cofins em 1º/1/2027), as observações escritas à mão (`obs`, por endereço) e a redação que a cópia compilada ainda não traz (`novo`: [endereço, texto, norma que deu a redação]), usada no Simples para os dispositivos que a LC 214 põe em vigor em 2027.
 
 Os trechos cobrados ficam em `content/letra/NORMA.md`, um por linha:
 
