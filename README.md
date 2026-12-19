@@ -1,8 +1,8 @@
 # Trilha Fiscal
 
-Sistema de estudo para concursos de **auditor fiscal**: Receita Federal (FGV), SEFAZ-BA (Cesgranrio) e municipal. Você escolhe em qual edital focar, e o que for comum conta para os outros. Funciona no navegador e instalado no tablet (PWA), com ou sem internet, e guarda tudo na sua VPS.
+Sistema de estudo para o concurso de **Auditor-Fiscal da Receita Federal** (FGV, edital nº 1/2026, prova em 21/3/2027). Funciona no navegador e instalado no tablet (PWA), com ou sem internet, e guarda tudo na sua VPS.
 
-- **Edital em foco**: o botão com o nome do concurso, no alto da tela, diz qual edital manda na trilha, no plano, nas revisões e nos simulados. Dá para focar em um ou em vários, cada um com a sua data de prova. Os outros ficam guardados, sem cobrança.
+- **Edital oficial**: as 15 disciplinas do Anexo I, com o número de questões e o peso de cada módulo (básicas valem 1 ponto, específicas 2), os mínimos de 50% por módulo e a regra de que zerar uma disciplina elimina. A trilha, o plano, as revisões, os simulados e a lei seca seguem esse edital. Os editais da SEFAZ-BA e municipal continuam no código, ocultos (`oculto: sim`).
 - **Painel**: a próxima atividade, o plano do dia dentro dos seus minutos, metas, pendências, quanto do edital você estudou e quanto domina, onde está o maior ganho e como seu desempenho evolui. Retoma a última aula, revisão ou sessão de onde parou.
 - **Trilha**: as aulas em ordem, por etapas, com o álbum de selos do que já foi fechado, misturando disciplinas e priorizando o que vale mais nos concursos escolhidos. A aula é carimbada com 70% de acertos, descontada a sorte; abaixo disso, volta no dia seguinte como reforço.
 - **Aulas** com o material completo dentro do sistema. A S Pen escreve direto sobre o texto (o dedo continua rolando a página), com caneta, marca-texto e borracha, caderno pautado ao lado e notas digitadas.
@@ -12,6 +12,7 @@ Sistema de estudo para concursos de **auditor fiscal**: Receita Federal (FGV), S
 - **Edital** com duas contas separadas, estudado e dominado, a lista dos assuntos por pontos a ganhar e, em cada disciplina, os outros concursos para os quais ela também conta.
 - **Desempenho**: indicador de preparação com faixa e limites declarados, relatórios por disciplina, assunto, banca e origem (inéditas separadas das repetidas), padrões de erro e relação entre confiança e acerto.
 - **Banco de questões**: de onde vem cada uma, banca, ano e situação (gabarito oficial, conferida, a conferir, autoral), com conferência das importadas e retirada das que têm problema.
+- **Lei seca**: o texto das normas do edital, organizado por norma, título e artigo, com a data do texto e a última alteração. Cada aula aponta os artigos que cobra. O treino usa os trechos que a banca costuma trocar (prazos, exceções, quem faz, pode ou deve, conceitos) em quatro exercícios de dificuldade crescente: completar, achar a troca, escrever de memória e questão no estilo da prova. Marcar como lido não basta: o trecho só é dominado com acertos em três dias diferentes, um deles sem alternativas. Há caneta sobre o texto, leitura em voz alta, índice de erro por artigo e um diagnóstico que separa o que você erra de conceito do que erra de letra.
 
 ## Como o sistema decide
 
@@ -25,6 +26,7 @@ Sistema de estudo para concursos de **auditor fiscal**: Receita Federal (FGV), S
 | **Caderno de erros** | A questão volta em 1, 4 e 10 dias e sai com dois acertos marcados como certeza, ou três no total. Erro de assunto ainda não estudado espera a aula |
 | **Plano do dia** | Reparte os minutos entre teoria, revisão, questões e simulado conforme o prazo até a prova, o peso dos assuntos, o que está vencido e o que a última semana teve de menos. Se não dá para ver tudo, as aulas que mais pesam passam na frente da ordem da trilha |
 | **Preparação** | Domínio de cada assunto pelo peso na prova, somado aos simulados dos últimos 60 dias, com margem que diminui quando há mais evidência. Não considera concorrência, nota de corte, discursiva nem títulos |
+| **Lei seca** | Trecho novo entra depois da aula que o cobra. Nível por evidência: novo, reforçar, consolidar e dominado (acertos em 3 dias diferentes desde o último erro, um deles sem alternativas, revisão em dia). Erro volta na mesma sessão e no dia seguinte. No plano, a lei leva de 13% a 22% do tempo, mais perto da prova |
 
 Essas contas estão em `src/lib/learn.ts`, `plan.ts` e `report.ts`, sem dependência da tela, e são cobertas por `npm test`.
 
@@ -141,10 +143,25 @@ Tudo é salvo primeiro no aparelho e sincronizado com o servidor (SQLite em `/da
 
 **Mudança de formato.** A versão 2 acrescenta campos aos registros de aulas e de questões (intervalo próprio de revisão, primeira resposta, total de respostas) e não apaga nenhum. A conversão é automática: acontece ao abrir o app, ao sincronizar e ao restaurar uma cópia antiga. Antes da primeira gravação no formato novo, o servidor guarda uma cópia do banco em `/data/trilha-antes-do-formato-2.db`.
 
+A versão 4 não muda o formato: acrescenta os registros da lei seca (`l:`), mesclados entre aparelhos como os de questões, e a tinta das páginas de lei.
+
 A versão 3 não muda o formato. Ela acrescenta aos ajustes o edital em foco e uma data de prova por edital (a data única de antes continua valendo para quem não definiu outra). Aula que já tinha anotação à caneta mantém as letras e as medidas antigas, para a tinta não sair do lugar; as demais usam o visual novo.
+
+## Lei seca: formato dos arquivos
+
+O texto de cada norma fica em `content/leis/NORMA.md`, com cabeçalho (`id`, `curto`, `nome`, `norma`, `fonte`, `texto` = data do texto, `ultima` = última alteração e, se houver, `aviso`) e o corpo dividido por `=== artigo | título | grupo`, um dispositivo por linha. ` {LC 236/2026}` no fim da linha marca a lei que deu a redação.
+
+Os trechos cobrados ficam em `content/letra/NORMA.md`, um por linha:
+
+```
+113 §1 I a p!: no prazo de 30 dias > no prazo de 15 dias | no prazo de 60 dias ~ nota curta
+```
+
+Endereço do dispositivo, categoria (`p` prazo ou número, `e` exceção ou alcance, `v` pode, deve ou vedado, `c` quem faz, `d` conceito; `!` quando cai muito), as palavras exatas da lei, as trocas que a tornariam falsa e uma nota opcional. `content/letra/aulas.md` liga cada aula aos artigos que ela cobra. `npm run validate` confere se cada trecho existe no texto e aparece uma vez só.
 
 ## Créditos
 
 - As aulas e as questões sem indicação de origem foram escritas com IA (Claude) a partir da legislação e da jurisprudência citadas em cada aula. Confira a lei antes da prova.
 - 205 questões reais do Exame da OAB (FGV), com comentários próprios: [legal-nlp/oab-exams](https://github.com/legal-nlp/oab-exams), licença MIT (`content/banco/LICENCA-OAB.txt`).
+- Texto das normas: legislação federal, de domínio público, conferida no Planalto. Extraída com apoio de [ctresb/leis](https://github.com/ctresb/leis) (MIT), do [JurisForce Vade Mecum](https://github.com/JurisForce/jurisforce-vade-mecum) (CC BY-NC 4.0) e do [Lex Vade Mecum](https://github.com/oliveiracarlosadv/lex-vade-mecum) (CC BY 4.0).
 - Fontes Gabarito (Naipe Foundry) e Literata (TypeTogether); Atkinson Hyperlegible (Braille Institute) e Zilla Slab (Mozilla) nas aulas anotadas antes da versão 3. Todas com licença SIL OFL.

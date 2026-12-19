@@ -28,9 +28,11 @@ export default function Edital({ id }: { id?: string }) {
   return (
     <main className="main">
       <Cab t="Edital">Estudado é o que você leu e fechou com questões. Dominado é o que você provou saber, em questões e dias diferentes.</Cab>
-      <div style={{ marginBottom: 16 }}>
-        <Chips label="Concurso" v={e.id} set={setEx} items={examList(m).map((x) => [x.id, x.curto])} />
-      </div>
+      {examList(m).length > 1 && (
+        <div style={{ marginBottom: 16 }}>
+          <Chips label="Concurso" v={e.id} set={setEx} items={examList(m).map((x) => [x.id, x.curto])} />
+        </div>
+      )}
       <div className="painel-g">
         <section className={'agora-c bloco-cor ' + face(e.id)[1]}>
           <Roseta />

@@ -22,8 +22,8 @@ export default function Ajustes() {
       <Cab t="Ajustes" />
       <div className="dois">
         <section className="caixa stack">
-          <h2>Edital priorizado</h2>
-          <p className="dim">A trilha, o plano, as revisões, o treino e os erros seguem só ele. O progresso nas disciplinas em comum avança em todos.</p>
+          <h2>{examList(model()).length > 1 ? 'Edital priorizado' : 'Sua prova'}</h2>
+          <p className="dim">{examList(model()).length > 1 ? 'A trilha, o plano, as revisões, o treino e os erros seguem só ele. O progresso nas disciplinas em comum avança em todos.' : 'A trilha, o plano, as revisões, o treino e a lei seca seguem o edital da Receita Federal.'}</p>
           <Foco className="solta" />
           <div className="stack">
             <h3>Data de cada prova</h3>

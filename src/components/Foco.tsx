@@ -26,9 +26,10 @@ export function Foco({ className }: { className: string }) {
   const m = model();
   const e = m.exams[0];
   const more = m.exams.length - 1;
+  const solo = examsByDate(m.s).length < 2;
   return (
     <>
-      <button className={'foco ' + className} aria-haspopup="dialog" aria-label={`Edital priorizado: ${m.exams.map((x) => x.curto).join(' e ')}. Trocar`} onClick={() => setOpen(true)}>
+      <button className={'foco ' + className} aria-haspopup="dialog" aria-label={solo ? `Prova: ${e.curto}. Ajustar a data` : `Edital priorizado: ${m.exams.map((x) => x.curto).join(' e ')}. Trocar`} onClick={() => setOpen(true)}>
         <Vinheta s={face(e.id)[0]} />
         <span className="grow">
           <b>
@@ -61,9 +62,13 @@ export function Escolha({ onClose, first }: { onClose: () => void; first?: strin
   const out = [...lessonsOf(rest)].filter((id) => !inside.has(id)).length;
   const e = chosen[0];
   return (
-    <Dialog label="Qual edital priorizar" onClose={onClose} larga>
-      <h2>Qual edital priorizar?</h2>
-      <p className="dim">A trilha, o plano do dia, as revisões, o treino e os erros passam a seguir só ele. O progresso nas disciplinas em comum continua avançando em todos.</p>
+    <Dialog label={list.length > 1 ? 'Qual edital priorizar' : 'Sua prova'} onClose={onClose} larga>
+      <h2>{list.length > 1 ? 'Qual edital priorizar?' : 'Sua prova'}</h2>
+      <p className="dim">
+        {list.length > 1
+          ? 'A trilha, o plano do dia, as revisões, o treino e os erros passam a seguir só ele. O progresso nas disciplinas em comum continua avançando em todos.'
+          : 'A trilha, o plano do dia, as revisões, o treino e a lei seca seguem este edital. Se a data da prova mudar, ajuste aqui.'}
+      </p>
       <div className="editais" role="radiogroup" aria-label="Edital principal">
         {list.map((x) => {
           const [arte, tinta] = face(x.id);
@@ -126,11 +131,11 @@ export function Escolha({ onClose, first }: { onClose: () => void; first?: strin
           onClick={() => {
             saveSettings({ focus: chosen.map((x) => x.id) });
             for (const [id, d] of Object.entries(date)) saveDate(id, d);
-            toast(`Prioridade: ${join(chosen.map((x) => x.curto))}. Prova em ${br(date[main] ?? examDate(main))}.`);
+            toast(list.length > 1 ? `Prioridade: ${join(chosen.map((x) => x.curto))}. Prova em ${br(date[main] ?? examDate(main))}.` : `Prova em ${br(date[main] ?? examDate(main))}.`);
             onClose();
           }}
         >
-          Priorizar {join(chosen.map((x) => x.curto))}
+          {list.length > 1 ? `Priorizar ${join(chosen.map((x) => x.curto))}` : 'Salvar'}
         </button>
         <button className="btn g" onClick={onClose}>
           Cancelar
