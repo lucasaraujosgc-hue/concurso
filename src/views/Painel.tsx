@@ -8,7 +8,7 @@ import { useNet } from '../lib/api';
 import { alerts, recommend, resume, trainSubject } from '../lib/coach';
 import { dueTrechos } from '../lib/lei';
 import { addDays, br, brShort, hm, iso, longDate, today } from '../lib/dates';
-import { days, doneToday, dueErrors, dueReviews, examList, examState, forecast, guide, hits, model, ready, reinforcements, routine, sims, spreadBacklog, timeBySubject, weekKey, type GuideItem, type Model, type Routine } from '../lib/engine';
+import { dateKind, days, doneToday, dueErrors, dueReviews, examList, examState, forecast, guide, hits, model, ready, reinforcements, routine, sims, spreadBacklog, timeBySubject, weekKey, type GuideItem, type Model, type Routine } from '../lib/engine';
 import { trend } from '../lib/report';
 import { toast } from '../lib/router';
 import { loadSession } from '../lib/session';
@@ -61,7 +61,7 @@ export default function Painel() {
         <div className="grow">
           <h1>{day[0].toUpperCase() + day.slice(1)}</h1>
           <p className="largo">
-            {left[0].toUpperCase() + left.slice(1)} para a prova {da(m.exams[0])}, {m.s.dates?.[m.exams[0].id] ? 'em' : 'estimada para'} {br(m.date)}.
+            {left[0].toUpperCase() + left.slice(1)} para a prova {da(m.exams[0])}, {{ sua: 'em', edital: 'marcada pelo edital para', estimada: 'estimada para' }[dateKind(m.exams[0].id, m.s)]} {br(m.date)}.
           </p>
         </div>
         {!narrow && (

@@ -510,3 +510,117 @@ Sobre a Lei nº 12.846/2013 (Lei Anticorrupção), é correto afirmar que
 - o acordo de leniência afasta o dever de reparar integralmente o dano.
 - a multa é limitada a 20 salários mínimos.
 > Arts. 1º a 3º e 16, § 3º. Dirigentes respondem na medida de sua **culpabilidade**.
+
+=== agp-comportamento
+t: Cultura e comunicação organizacional, força de trabalho, gestão do desempenho e valor público
+m: 35
+k: comportamento organizacional, cultura organizacional, Schein, artefatos, valores compartilhados, pressupostos básicos, clima organizacional, subcultura, comunicação organizacional, comunicação formal, informal, ascendente, descendente, lateral, redes de comunicação, ruído, filtragem, riqueza do canal, dimensionamento da força de trabalho, gestão do desempenho, avaliação 360 graus, administração por objetivos, efeito halo, tendência central, leniência, recência, valor público, Mark Moore, triângulo estratégico, Decreto 9.203/2017
+f: Edital RFB (Administração Geral e Pública, itens 1.2 e 2.1.2.4); Schein, Cultura organizacional e liderança; Robbins, Comportamento organizacional; Moore, Creating Public Value; Decreto 9.203/2017
+---
+## Comportamento organizacional
+Estuda como **pessoas** e **grupos** agem nas organizações, em três níveis: **individual** (percepção, motivação, atitudes), **grupal** (equipes, liderança, comunicação, conflito) e **organizacional** (estrutura, cultura, mudança).
+
+## Cultura organizacional (Schein)
+Cultura é o conjunto de **pressupostos básicos** que um grupo aprendeu ao resolver seus problemas e que passa aos novos membros como **o jeito certo** de pensar e agir.
+
+| Nível | O que é | Visibilidade |
+|---|---|---|
+| **Artefatos** | Estruturas e comportamentos **visíveis**: layout, roupas, rituais, linguagem, histórias | Fácil de ver, **difícil de decifrar** |
+| **Valores compartilhados** (crenças declaradas) | Estratégias, objetivos, filosofias que se **dizem** | Parcialmente consciente |
+| **Pressupostos básicos** | Crenças **inconscientes**, tidas como certas | **Invisível**: a essência da cultura |
+
+- **Cultura × clima:** cultura é **profunda e estável**; **clima** é a **percepção** momentânea dos membros sobre o ambiente (satisfação, moral) e muda rápido.
+- **Cultura dominante** e **subculturas** (de áreas, regiões, profissões) convivem. Cultura **forte** é aquela cujos valores são intensamente aceitos e amplamente compartilhados: dá coesão, mas resiste à mudança.
+- **Funções:** identidade, comprometimento, estabilidade e controle informal do comportamento.
+
+## Comunicação organizacional
+| Fluxo | Sentido | Exemplo |
+|---|---|---|
+| **Descendente** | Chefia → subordinados | Ordens, metas, normas |
+| **Ascendente** | Subordinados → chefia | Relatórios, sugestões, reclamações |
+| **Lateral** (horizontal) | Entre pares | Coordenação entre setores |
+| **Diagonal** | Entre níveis e áreas diferentes | Analista de uma área com gerente de outra |
+
+A comunicação **formal** segue a estrutura; a **informal** (a "rádio-peão") corre pela rede social, é rápida e nem sempre precisa.
+
+**Redes de comunicação:** em **cadeia** (segue a hierarquia, precisa), em **roda** (um líder central, rápida) e de **todos os canais** (todos falam com todos: melhor para satisfação e problemas complexos).
+
+**Barreiras:** **filtragem** (o emissor manipula a mensagem para agradar), **percepção seletiva**, **sobrecarga** de informação, emoções, linguagem e jargão, **medo** de falar (silêncio organizacional).
+
+**Riqueza do canal:** face a face é o mais rico (resposta imediata, sinais não verbais); depois telefone e vídeo, e-mail e mensagens, e por fim documentos impessoais. Mensagem **ambígua** ou delicada pede canal **rico**; rotina pede canal enxuto.
+
+## Planejamento da força de trabalho
+Responde **quantas** pessoas e **com quais competências** a organização precisa para cumprir sua estratégia, **comparando** a força atual com a necessária (análise de lacunas). Combina dimensionamento **quantitativo** (volume de trabalho, produtividade, séries históricas, tempos de processos) e **qualitativo** (perfis e competências). No governo federal, orienta concursos, movimentação e capacitação.
+
+## Gestão do desempenho
+Ciclo contínuo: **planejar** (metas e competências esperadas) → **acompanhar** (feedback ao longo do período) → **avaliar** → **revisar** e desenvolver.
+
+| Técnica | Ideia |
+|---|---|
+| **Escalas gráficas** | Notas por fator (qualidade, iniciativa) |
+| **Incidentes críticos** | Registro de comportamentos muito bons e muito ruins |
+| **Escolha forçada** | Escolher frases que melhor ou pior descrevem, reduzindo a condescendência |
+| **Administração por objetivos** (Drucker) | Metas **negociadas** entre chefe e subordinado, avaliadas pelos resultados |
+| **360 graus** | Avaliam o chefe, os pares, os subordinados, clientes e o próprio avaliado |
+
+| Erro do avaliador | Em uma frase |
+|---|---|
+| **Efeito halo** | Um traço marcante contamina a avaliação de todos os outros |
+| **Tendência central** | Dá nota mediana a todos, para não se comprometer |
+| **Leniência** ou **severidade** | Todos bons demais ou ruins demais |
+| **Recência** | Pesa só o que aconteceu por último |
+| **Contraste** | Compara com o colega, não com o padrão |
+
+## Valor público
+**Valor público** (Mark Moore, 1995) é o que a ação estatal **entrega de útil** à sociedade, o equivalente público do valor para o acionista. O Decreto 9.203/2017 o define como **produtos e resultados** gerados, preservados ou entregues pela organização que **respondem efetivamente** às necessidades de interesse público e **modificam** aspectos da sociedade ou de grupos destinatários legítimos.
+
+**Triângulo estratégico** de Moore: a estratégia pública só funciona quando se alinham
+1. o **valor público** pretendido (substância);
+2. a **legitimidade e o apoio** do ambiente político (ambiente autorizador);
+3. a **capacidade operacional** para entregar.
+
+=> **Entregas** (produtos) não bastam: valor público aparece nos **resultados** e no **impacto** percebido pelo cidadão. Gastar mais ou produzir mais não é, por si, gerar valor.
++++
+Três níveis da cultura de Schein? :: Artefatos, valores compartilhados e pressupostos básicos.
+Qual nível é a essência da cultura? :: Os pressupostos básicos, inconscientes.
+Cultura × clima? :: Cultura é profunda e estável; clima é percepção momentânea e muda rápido.
+Comunicação de subordinados para a chefia? :: Ascendente.
+O que é filtragem? :: O emissor manipula a mensagem para que seja vista de forma favorável.
+Canal mais rico? :: Face a face.
+O que é o planejamento da força de trabalho? :: Comparar a força atual com a necessária, em quantidade e competências, para cumprir a estratégia.
+O que é a avaliação 360 graus? :: Avaliação por chefe, pares, subordinados, clientes e o próprio avaliado.
+O que é o efeito halo? :: Um traço marcante contamina a avaliação dos demais.
+Quem formulou o conceito de valor público? :: Mark Moore.
+Vértices do triângulo estratégico de Moore? :: Valor público, legitimidade e apoio, capacidade operacional.
+??? fgv 2
+Em diagnóstico de cultura organizacional, a equipe observou o layout aberto, os rituais de premiação e o vocabulário próprio dos servidores, mas concluiu que ainda não compreendia as crenças tidas como certas que orientavam as decisões. Segundo Schein, a equipe identificou
+= os artefatos, faltando identificar os pressupostos básicos.
+- os pressupostos básicos, faltando identificar os artefatos.
+- os valores compartilhados, que constituem a essência da cultura.
+- o clima organizacional, que é mais profundo que a cultura.
+- as subculturas, que se confundem com os pressupostos básicos.
+> Artefatos são **visíveis** e difíceis de decifrar; a essência está nos **pressupostos básicos**, inconscientes.
+??? fgv 2
+Um gerente avaliou um servidor com nota máxima em todos os fatores porque ele se destacava pela pontualidade, embora tivesse desempenho fraco em qualidade técnica. O erro de avaliação cometido é o
+= efeito halo.
+- de tendência central.
+- de recência.
+- de contraste.
+- de severidade.
+> Um traço positivo **contaminou** os demais.
+??? fgv 2
+Segundo Mark Moore, uma estratégia de gestão pública bem-sucedida exige o alinhamento entre
+= o valor público pretendido, a legitimidade com apoio político e a capacidade operacional.
+- a eficiência, a eficácia e a efetividade dos processos internos da organização pública.
+- o planejamento estratégico, o planejamento tático e o planejamento operacional da organização.
+- transparência, prestação de contas e participação social.
+- avaliar, direcionar e monitorar.
+> Triângulo estratégico. "Avaliar, direcionar e monitorar" são as **funções** da governança.
+??? fgv 1
+Mensagem com conteúdo delicado e sujeita a interpretações ambíguas, como a comunicação de reestruturação de uma unidade, deve ser transmitida preferencialmente por canal
+= de alta riqueza, como a conversa face a face.
+- escrito e impessoal, para evitar interpretações.
+- de baixa riqueza, para reduzir a sobrecarga de informação.
+- informal, como a rede de boatos.
+- exclusivamente descendente e por e-mail.
+> Riqueza do canal: ambiguidade pede **interação** e sinais não verbais.

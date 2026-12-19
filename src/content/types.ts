@@ -88,6 +88,10 @@ export interface Edital {
   situacao: string;
   /** data da prova (AAAA-MM-DD), marcada ou estimada; vale até você informar outra */
   prova?: string;
+  /** "sim" quando a data veio do próprio edital publicado (data provável), não de estimativa */
+  marcada?: string;
+  /** "sim" tira o edital da tela: não entra no foco, nas listas nem na escolha de concurso */
+  oculto?: string;
   base: string;
   fonte: string;
   parts: EditalPart[];

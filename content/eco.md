@@ -453,3 +453,116 @@ Um país tem dívida pública de 80% do PIB, taxa real de juros de 6% ao ano e c
 - 4,0% do PIB.
 - 8,0% do PIB.
 > (6% − 2%) × 80% = **3,2%**.
+
+=== eco-comportamental
+t: Conceitos básicos (escassez, fluxo circular, fluxo e estoque) e economia comportamental
+m: 35
+k: economia comportamental, racionalidade limitada, Herbert Simon, Kahneman, Tversky, Thaler, Sistema 1, Sistema 2, heurística, disponibilidade, representatividade, ancoragem, viés cognitivo, aversão à perda, teoria do prospecto, comportamento de manada, sobrecarga de opções, paradoxo da escolha, viés do status quo, opção padrão, nudge, arquitetura da escolha, paternalismo libertário, variável-fluxo, variável-estoque
+f: Edital RFB (Economia, itens 1.1 e 1.10); Kahneman, Rápido e devagar; Thaler e Sunstein, Nudge
+---
+## O problema econômico fundamental
+Recursos são **escassos** e as necessidades, **ilimitadas**: toda sociedade precisa decidir **o que** produzir, **como** produzir e **para quem**. Escolher implica abrir mão de algo, e o que se renuncia é o **custo de oportunidade**. Numa economia de **mercado**, essas respostas saem da interação entre compradores e vendedores, coordenada pelos **preços**.
+
+**Fluxo circular da renda:** as **famílias** oferecem fatores de produção (trabalho, capital, terra) às **empresas** no **mercado de fatores** e recebem renda (salários, juros, aluguéis, lucros); com essa renda, compram bens e serviços das empresas no **mercado de bens**. Há um fluxo **real** (fatores e produtos) e um fluxo **monetário** (renda e gastos), em sentidos opostos. Com governo e setor externo, entram tributos, gastos públicos, exportações e importações.
+
+## Fluxo × estoque
+| | **Variável-fluxo** | **Variável-estoque** |
+|---|---|---|
+| Medida | **Por período** (por mês, por ano) | **Em um instante** (em 31/12) |
+| Exemplos | PIB, renda, consumo, investimento, **déficit**, exportações | Riqueza, **capital**, **dívida pública**, reservas, moeda em circulação, população |
+
+A ponte entre eles: **estoque de hoje = estoque de ontem + fluxo do período**. A dívida (estoque) cresce com o déficit (fluxo); o capital (estoque) cresce com o investimento líquido (fluxo).
+
+!! "O PIB de um país em 31 de dezembro" não existe: PIB é fluxo. Já a **dívida** é medida **em uma data**.
+
+## A ideia central
+A teoria tradicional supõe um agente **racional**, que pesa custos e benefícios e escolhe o melhor. A **economia comportamental** incorpora a **psicologia**: as pessoas têm **racionalidade limitada** (Herbert Simon), usam atalhos mentais e erram de forma **previsível**, isto é, sistemática, não aleatória. Nomes que caem: **Kahneman e Tversky** (teoria do prospecto) e **Richard Thaler** (nudge, Nobel de 2017).
+
+## Dois sistemas de pensamento
+| | **Sistema 1** | **Sistema 2** |
+|---|---|---|
+| Velocidade | **Rápido** | **Lento** |
+| Esforço | Automático, sem esforço | Exige **atenção** e esforço |
+| Natureza | Intuitivo, associativo, emocional | Deliberado, analítico, lógico |
+| Exemplo | Reconhecer um rosto, responder 2 + 2 | Calcular 17 × 24, preencher a declaração de IR |
+
+O Sistema 1 resolve quase tudo e erra em situações específicas; o Sistema 2 é "preguiçoso" e muitas vezes só endossa a intuição.
+
+## Heurísticas e vieses
+**Heurística** é um atalho mental útil; **viés** é o erro sistemático que ele provoca.
+
+| Atalho ou viés | O que acontece | Exemplo |
+|---|---|---|
+| **Disponibilidade** | Julga a frequência pela **facilidade de lembrar** | Superestimar o risco de avião depois de um acidente noticiado |
+| **Representatividade** | Julga pela **semelhança** com um estereótipo, ignorando probabilidades de base | "Quieto e organizado: deve ser bibliotecário" |
+| **Ancoragem** | Um número inicial, mesmo irrelevante, **puxa** a estimativa | O preço "de" antes do "por" |
+| **Enquadramento** (*framing*) | A **forma** de apresentar muda a escolha | "90% de sobrevivência" × "10% de mortalidade" |
+| **Excesso de confiança** | Superestima o próprio acerto | Investidor que gira demais a carteira |
+| **Custo afundado** | Continua porque **já gastou** | Manter projeto ruim pelo que já investiu |
+| **Viés do presente** | Supervaloriza o agora | Adiar a poupança para a aposentadoria |
+
+## Os cinco que o edital nomeia
+- **Aversão à perda:** perder dói mais do que ganhar o mesmo valor alegra (cerca de **duas vezes**). Na **teoria do prospecto**, as pessoas avaliam ganhos e perdas em relação a um **ponto de referência**, e não pela riqueza final: são avessas ao risco nos ganhos e **propensas ao risco nas perdas**.
+- **Comportamento de manada:** imitar o que os outros fazem, deixando de lado a própria informação. Explica **bolhas**, corridas bancárias e modas de investimento.
+- **Sobrecarga de opções** (paradoxo da escolha): opções demais **paralisam**, fazem adiar a decisão ou geram arrependimento. No experimento das geleias, a banca com **24** sabores atraiu mais gente, mas a de **6** vendeu muito mais.
+- **Viés do status quo:** preferência por deixar tudo **como está**. Por isso a **opção padrão** (*default*) é tão poderosa: a adesão automática a planos de previdência eleva muito a participação, mesmo podendo sair.
+- **Heurísticas e vieses** em geral, acima.
+
+## Nudge: empurrar sem obrigar
+**Nudge** (Thaler e Sunstein) é qualquer aspecto da **arquitetura da escolha** que muda o comportamento de forma previsível **sem proibir opções** e **sem alterar significativamente os incentivos** econômicos. É o **paternalismo libertário**: orienta, mas deixa a pessoa livre para escolher outra coisa.
+
+| É nudge | Não é nudge |
+|---|---|
+| Opção padrão de adesão, com saída livre | Proibir a escolha |
+| Lembrete por SMS do vencimento | Multa ou desconto relevante (é incentivo) |
+| "9 em cada 10 pessoas da sua cidade já pagaram" (norma social) | Obrigação legal |
+| Declaração **pré-preenchida** e formulário simples | Imposto adicional |
+
+Na **administração tributária**, nudges aumentam o cumprimento voluntário: cartas com **normas sociais**, mensagens que lembram o uso do tributo, pré-preenchimento e simplificação. O contrário do nudge é o **sludge**: atritos que dificultam fazer a coisa certa.
++++
+Três perguntas do problema econômico fundamental? :: O que, como e para quem produzir.
+No fluxo circular, o que as famílias oferecem às empresas? :: Fatores de produção, no mercado de fatores, em troca de renda.
+PIB é fluxo ou estoque? :: Fluxo: medido por período.
+Dívida pública é fluxo ou estoque? :: Estoque: medida em uma data; o déficit é o fluxo que a altera.
+Quem propôs a racionalidade limitada? :: Herbert Simon.
+Características do Sistema 1? :: Rápido, automático, intuitivo e sem esforço.
+O que é a heurística da disponibilidade? :: Julgar a frequência pela facilidade de lembrar exemplos.
+O que é ancoragem? :: Um número inicial, mesmo irrelevante, puxa a estimativa.
+O que diz a aversão à perda? :: A perda pesa mais que um ganho de mesmo valor, cerca de duas vezes.
+Na teoria do prospecto, como as pessoas reagem ao risco nas perdas? :: São propensas ao risco nas perdas e avessas ao risco nos ganhos.
+O que é viés do status quo? :: Preferência por manter a situação atual; explica a força da opção padrão.
+O que caracteriza um nudge? :: Muda o comportamento sem proibir opções nem alterar significativamente incentivos.
+Multa é nudge? :: Não: é incentivo econômico.
+O que é sludge? :: Atrito que dificulta a escolha desejável; o contrário do nudge.
+??? fgv 2
+Para aumentar a adesão de servidores a plano de previdência complementar, um órgão passou a inscrevê-los automaticamente, permitindo o cancelamento a qualquer tempo, sem custo. A adesão subiu de 30% para 85%. À luz da economia comportamental, o resultado é explicado principalmente
+= pelo viés do status quo, que torna eficaz a opção padrão, caracterizando um nudge.
+- pela aversão à perda, pois o servidor perderia a contribuição patronal ao cancelar.
+- pela heurística da representatividade, que leva a seguir estereótipos.
+- pelo comportamento de manada, pois a medida não alterou a opção individual.
+- por incentivo financeiro, que caracteriza paternalismo coercitivo.
+> A opção padrão explora a tendência a **manter** o estado atual. Como não proíbe nem muda incentivos, é **nudge** (paternalismo **libertário**).
+??? fgv 2
+Sobre os sistemas de pensamento descritos na economia comportamental, assinale a afirmativa correta.
+= O Sistema 1 é rápido e automático, e dele vêm os vieses quando o Sistema 2 só endossa a intuição.
+- O Sistema 2 é intuitivo e emocional, e o Sistema 1 é deliberado e lógico.
+- Os vieses decorrem de erros aleatórios, que se compensam na média.
+- O Sistema 2 não exige esforço e funciona continuamente em segundo plano, corrigindo cada intuição.
+- Heurísticas são sempre irracionais e devem ser abolidas das decisões.
+> Vieses são erros **sistemáticos**; heurísticas costumam ajudar, mas falham em casos previsíveis.
+??? fgv 2
+Uma administração tributária passou a enviar cartas informando que "9 em cada 10 contribuintes do seu município pagam o imposto em dia", e a inadimplência caiu. Essa estratégia é exemplo de
+= nudge baseado em norma social.
+- incentivo econômico, por alterar o custo do inadimplemento.
+- sanção premial, prevista no CTN.
+- heurística da ancoragem aplicada à base de cálculo.
+- sobrecarga de opções, por oferecer mais formas de pagamento.
+> Informar o que **os outros** fazem usa a tendência de seguir o grupo, sem mudar preço nem proibir nada.
+??? fgv 1
+Assinale a opção que apresenta apenas variáveis-estoque.
+= Dívida pública, estoque de capital e reservas internacionais.
+- PIB, dívida pública e investimento.
+- Déficit primário, consumo das famílias e população.
+- Exportações, riqueza e renda nacional.
+- Investimento, depreciação e moeda em circulação.
+> Estoque é medido **em uma data**; PIB, investimento, déficit, consumo, exportações, renda e depreciação são fluxos.

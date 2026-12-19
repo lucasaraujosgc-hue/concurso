@@ -86,7 +86,7 @@ export default function Aula({ id, bloco }: { id: string; bloco: string | null }
       </div>
     );
   const s = subjectOf(l.s);
-  const exams = EDITAIS.filter((e) => e.subjects.some((x) => x.topics.some((t) => t.l.includes(id)))).map((e) => e.curto);
+  const exams = EDITAIS.filter((e) => e.oculto !== 'sim' && e.subjects.some((x) => x.topics.some((t) => t.l.includes(id)))).map((e) => e.curto);
   const qn = Math.min(6, m.byLesson.get(id)?.length ?? 0);
   const toggle = (p: typeof panel) => setPanel((x) => (x === p ? '' : p));
 

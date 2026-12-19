@@ -6,7 +6,7 @@ import { Cab, Card, Chips, LevelTag, Meter, MixBar, MixKey, pct } from '../compo
 import { remedy } from '../lib/coach';
 import { br } from '../lib/dates';
 import { leiExam, leiModel } from '../lib/lei';
-import { alsoIn, examDate, examList, examState, markTopic, model, type ExamState, type SubjectState } from '../lib/engine';
+import { alsoIn, dateKind, examDate, examList, examState, markTopic, model, type ExamState, type SubjectState } from '../lib/engine';
 import { chance } from '../lib/report';
 import { useVersion } from '../lib/store';
 
@@ -38,7 +38,7 @@ export default function Edital({ id }: { id?: string }) {
             <h2>{e.nome}</h2>
             <p className="que">
               {bancaName(e.banca)}. Prova em {br(examDate(e.id))}
-              {m.s.dates?.[e.id] ? '' : ' (estimada)'}, {countdown(examDate(e.id))}.
+              {{ sua: '', edital: ' (data provável do edital)', estimada: ' (estimada)' }[dateKind(e.id, m.s)]}, {countdown(examDate(e.id))}.
             </p>
             <div className="par" style={{ marginTop: 18, maxWidth: 330 }}>
               <p>

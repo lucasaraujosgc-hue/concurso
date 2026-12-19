@@ -98,3 +98,11 @@ ba-icms-constituicao: cf 155 §2, 155 §3, 155 §4, 155 §5
 ba-ipva: cf 155 §6
 ba-itd: cf 155 §1
 igr-racial: cf 3, 4, 5 I, 5 XLI, 5 XLII, 7 XXX
+# Aulas novas, do edital de 18/12/2026
+con-estado: cf 1, 2, 14, 60 §4
+adm-orgaos: l9784 1; l14133 76
+dad-governanca: ctn 198; lgpd 46 a 49
+cont-entidade: l6404 243, 248 a 250
+aud-fiscal2: l9430 42; l6404 193, 195-A
+adu-normas: dl37 138 a 141; ra 98, 110 a 113, 299 a 306, 639 a 672, 706, 752 a 757
+adu-processos: dl1455 27 a 27-F; ra 673 a 676, 700, 731, 735 a 743, 768 a 790, 808 a 810

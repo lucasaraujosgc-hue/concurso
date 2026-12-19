@@ -1,5 +1,6 @@
 id: sefaz-ba
 nome: SEFAZ-BA, Auditor Fiscal (Administração Tributária)
+oculto: sim
 curto: SEFAZ-BA
 banca: ces
 situacao: Cesgranrio contratada em 11/12/2026, com 100 vagas previstas para auditor fiscal. O edital ainda não saiu e pode ser publicado a qualquer momento.

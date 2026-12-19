@@ -573,3 +573,291 @@ Bicicletas foram montadas no país Y com quadros, rodas e componentes do país X
 - originárias de Y, pois toda montagem confere nova individualidade ao produto.
 - de origem indeterminada, vedada a aplicação de medida de defesa comercial.
 > Lei 12.546/2011, art. 31. Z é só **procedência**. A montagem simples é operação insuficiente: caso típico de triangulação.
+
+=== adu-normas
+t: Normas especiais, mercadoria não identificada, prazos e os demais tributos do comércio exterior
+m: 45
+k: naufrágio, abandono, avaria, extravio, acréscimo, mercadorias presumidas idênticas, tráfego postal, cabotagem, importação sem licença, mercadoria não identificada, restituição, compensação, revisão aduaneira, decadência, prescrição, Cide-Combustíveis, AFRMM, Taxa de Utilização do Mercante, Siscomex, IPI na reforma
+f: Decreto 6.759/2009 (RA), arts. 98, 110 a 113, 299 a 306, 638 a 672, 706, 742 e 752 a 757; Lei 10.833/2003, arts. 67 e 68; Lei 10.893/2004; Lei 10.336/2001; LC 214/2025, art. 71; ADCT, art. 126
+---
+## O Título das "normas especiais" do RA
+O Regulamento Aduaneiro reúne, depois do despacho, seis situações que fogem da rotina. O edital cobra quatro pelo nome, e as outras duas aparecem junto.
+
+| Situação | Regra que cai |
+|---|---|
+| **Naufrágio e acidentes** (arts. 639 a 641) | A mercadoria vai para a RFB. O interessado é notificado e tem **60 dias** para despachar, sob pena de abandono. Quem a entrega ganha **10%** do valor da venda em hasta pública |
+| **Abandono** (arts. 642 a 648) | Prazos abaixo. O importador pode despachar **antes** de aplicado o perdimento, pagando tributos, juros e multa de mora |
+| **Avaria, extravio e acréscimo** (arts. 649 a 666) | Tributo exigido do **transportador** (até o fim da descarga) ou do **depositário** (depois) |
+| **Mercadorias presumidas idênticas** (art. 667) | Descritas de forma semelhante em declarações **do mesmo contribuinte**: presumem-se idênticas, salvo prova em contrário |
+| **Tráfego postal** (art. 668) | O controle aduaneiro de malas e remessas postais internacionais é da **RFB** |
+| **Cabotagem** (arts. 669 a 672) | Transporte entre portos e aeroportos **nacionais**. Mercadoria nacional ou nacionalizada em cabotagem **não** fica em recinto alfandegado, salvo autorização |
+
+### Abandono: os prazos que a banca troca
+| Prazo | Contado de |
+|---|---|
+| **90 dias** | Descarga; aviso de chegada da remessa postal no regime **comum** |
+| **45 dias** | Fim do prazo do **entreposto**; fim do prazo em recinto de **zona secundária**; chegada da **bagagem** |
+| **60 dias** | Notificação do caso de naufrágio; despacho **interrompido** por ação ou omissão do importador |
+| **30 dias** | Ciência da **relevação** do perdimento ou do direito de retomar o despacho, sem iniciá-lo |
+
+Bens de **órgãos públicos**, missões diplomáticas e organismos internacionais: **90 dias** da descarga. Nesse caso não há dano ao Erário: só **declaração de abandono** (art. 644, § 4º), e, se o órgão não agir, a RFB comunica o fato e representa ao **Ministério Público**.
+
+!! Abandono comum é **dano ao Erário** punido com **perdimento** (DL 1.455/1976, art. 23). O de bens de órgão público, missão diplomática e remessa do RTS caída em refugo **não**.
+
+### Avaria, extravio e acréscimo
+**Avaria** é prejuízo à mercadoria ou ao envoltório; **extravio**, qualquer falta (salvo erro inequívoco de expedição); **acréscimo**, excesso em relação ao manifesto. O responsável pelo extravio paga o tributo em **auto de infração**, dispensado se assumir o pagamento espontaneamente.
+
+- **Transportador** responde se houve substituição após o embarque, violação do volume ou peso inferior ao do conhecimento.
+- **Depositário** responde pelo que está sob sua custódia; volume recebido **sem ressalva ou protesto** presume a responsabilidade dele.
+- **Caso fortuito ou força maior** exclui a responsabilidade; protesto formado a bordo só vale se **ratificado pela autoridade judiciária**.
+- O imposto é calculado pelo **manifesto**; sem dados, pelo **volume idêntico da mesma partida**; havendo dúvida de classificação, a **alíquota mais elevada**; e a **isenção** da mercadoria não aproveita ao extravio.
+
+## Importação proibida ou sem licença
+- **Proibida:** a mercadoria é apreendida e sofre **perdimento**; não há como regularizar pagando.
+- **Sem licença de importação** (ou documento equivalente): multa de **30%** do valor aduaneiro, mínima de R$ 500. Embarque com a licença vencida há mais de **40 dias** conta como sem licença; até 20 dias, multa de 10%; de 20 a 40, de 20%.
+- Chefe de órgão público que promove importação **sem a licença exigível** comete **falta grave**, apurada em inquérito (art. 742).
+
+## Mercadoria não identificada (Lei 10.833, art. 67)
+Quando a mercadoria **sumiu ou foi consumida** e os documentos a descrevem **genericamente**, a lei arbitra tudo:
+
+| Item | Regra |
+|---|---|
+| **II** | Alíquota de **50%** |
+| **IPI** | Alíquota de **50%** |
+| **Base** | Média do **valor por quilo** das importações definitivas pela **mesma via** no **semestre anterior**, com frete e seguro, **mais dois desvios padrão** |
+| **Sem peso** | Peso líquido admitido na unidade de carga |
+| **IBS e CBS** | **Alíquotas-padrão** do destino da operação (LC 214, art. 71, § 2º) |
+
+E o inverso: mercadorias descritas de forma semelhante pelo **mesmo** contribuinte presumem-se **idênticas** (art. 68) e recebem o mesmo tratamento, inclusive para reclassificar declarações antigas.
+
+## Restituição e compensação (arts. 110 a 113)
+Cabe restituição do imposto pago a mais por **erro** de cálculo, de alíquota, de valor ou de quantidade; por **extravio ou avaria**; por isenção ou redução a que o importador já tinha direito; pela reforma da decisão condenatória; e pelo **retorno antecipado** de bem em admissão temporária para utilização econômica.
+
+- Devolve-se, na mesma proporção, **juros e multas** calculados sobre o imposto (art. 111).
+- Pode ser **de ofício**, a requerimento ou por **compensação** com débitos próprios de tributos da RFB, mas **não** com os tributos devidos no **registro da declaração** (art. 113, § 1º).
+- Protesto sobre quantidade, qualidade ou avaria: **antes da saída** da mercadoria do recinto.
+
+## Decadência e prescrição (DL 37, arts. 138 a 141)
+| Direito | Prazo e termo inicial |
+|---|---|
+| **Lançar o tributo** | 5 anos do **1º dia do exercício seguinte** (ou da decisão que anulou o lançamento por vício formal) |
+| **Lançar diferença** de tributo pago | 5 anos do **pagamento** |
+| **Drawback suspensão** | 5 anos do 1º dia do exercício seguinte ao dia posterior ao **30º dia da data-limite para exportar** |
+| **Impor penalidade** | 5 anos da **data da infração** |
+| **Pedir restituição** | 5 anos do pagamento indevido |
+| **Cobrar** o crédito | 5 anos da **constituição definitiva**; a prescrição pode ser reconhecida **de ofício** |
+| **Anular** decisão que negou restituição | **2 anos** |
+
+A prescrição **não corre** enquanto o processo depender de exigência a cargo do contribuinte, nem até a aduana ser informada da revogação de ordem judicial. A **revisão aduaneira** deve terminar em **5 anos** do registro da declaração.
+
+## Os demais tributos e taxas do comércio exterior
+| Tributo | Fato gerador | Quem paga | Cálculo |
+|---|---|---|---|
+| **IPI vinculado** | Desembaraço | Importador | Valor aduaneiro + II + encargos. A partir de **2027**, alíquotas **reduzidas a zero**, salvo produtos com industrialização incentivada na **Zona Franca**, e sem incidir junto com o Imposto Seletivo (ADCT, art. 126, III) |
+| **Imposto Seletivo** | Importação do bem prejudicial (mesmo momento da CBS) | Importador | Ad valorem: **valor aduaneiro + II**; pago no **registro** da declaração; suspenso nos regimes especiais; **isentos** a bagagem no RTE e a remessa no RTS (LC 214, arts. 434 e 435) |
+| **CBS e IBS** | Liberação no desembaraço | Importador; adquirente por conta e ordem é solidário | Valor aduaneiro + II, IS, Siscomex, AFRMM, Cide e direitos antidumping (LC 214, art. 69) |
+| **Cide-Combustíveis** | Importação de gasolina, diesel, querosenes, óleo combustível, GLP e álcool etílico combustível | Importador; adquirente por conta e ordem é **solidário** | **Alíquota específica** por unidade de medida; pago no **registro** da declaração |
+| **AFRMM** | Início efetivo da **descarga** em porto brasileiro | **Consignatário** do conhecimento; o dono da carga é solidário | Sobre o **frete aquaviário**: **8%** no longo curso e na cabotagem; **40%** na navegação fluvial e lacustre de granéis líquidos no Norte e Nordeste |
+| **Taxa do Siscomex** | **Registro** da declaração | Importador | R$ 30 por declaração e R$ 10 por adição, no texto legal; reajuste pelo Ministro só até a inflação (STF, Tema 1.085) |
+| **Taxa de Utilização do Mercante** | Emissão do **CE-Mercante** | Quem paga o AFRMM, no mesmo sistema | Teto de R$ 50 por conhecimento; o decreto fixou **R$ 20**; não incide sobre carga destinada ao exterior |
+
+=> Para a conta da base do IBS e da CBS na importação, lembre o que **entra** (II, IS, taxas, AFRMM, Cide, antidumping) e o que fica **fora** (IBS, CBS, IPI, ICMS e ISS).
++++
+Prazo do abandono contado da descarga? :: 90 dias.
+Prazo do abandono da bagagem? :: 45 dias da chegada ao País.
+Abandono de bens de órgão público é dano ao Erário? :: Não: há só declaração de abandono, e representação ao MP se o órgão não agir.
+Quem responde pelo extravio até o fim da descarga? :: O transportador. Depois, o depositário.
+Efeito de receber volume sem ressalva ou protesto? :: Presume a responsabilidade do depositário pelo extravio.
+O que são mercadorias presumidas idênticas? :: As descritas de forma semelhante em declarações do mesmo contribuinte, salvo prova em contrário.
+Alíquotas da mercadoria não identificada? :: 50% de II e 50% de IPI; IBS e CBS pelas alíquotas-padrão do destino.
+Base da mercadoria não identificada? :: Média do valor por quilo, pela mesma via, no semestre anterior, mais dois desvios padrão.
+Multa por importar sem licença? :: 30% do valor aduaneiro, mínima de R$ 500.
+Prazo para impor penalidade aduaneira? :: 5 anos da data da infração.
+Termo inicial para lançar diferença de tributo pago? :: A data do pagamento.
+Fato gerador do AFRMM? :: Início efetivo da descarga da embarcação em porto brasileiro.
+Contribuinte do AFRMM? :: O consignatário do conhecimento de embarque.
+Valor da Taxa de Utilização do Mercante? :: R$ 20 por CE-Mercante, com teto legal de R$ 50.
+Base do Imposto Seletivo ad valorem na importação? :: Valor aduaneiro mais o Imposto de Importação.
+Isenções do Imposto Seletivo na importação? :: Bagagem no regime de tributação especial e remessa no regime de tributação simplificada.
+??? fgv 2
+Mercadoria descarregada em porto alfandegado permaneceu no recinto sem que o importador iniciasse o despacho. Sobre o abandono, é correto afirmar que
+= ocorre após 90 dias da descarga, mas o despacho pode começar antes do perdimento, com tributos, juros e multa de mora.
+- se configura após 45 dias da descarga, e o perdimento é aplicado de imediato, sem possibilidade de despacho.
+- só se configura se o importador for notificado e deixar de agir em 60 dias.
+- não caracteriza dano ao Erário, sujeitando-se apenas à declaração de abandono.
+- impede, uma vez decorrido o prazo, qualquer pagamento dos tributos pelo importador.
+> RA, arts. 642, I, "a", e 643. O prazo de **45 dias** é do entreposto, da zona secundária e da bagagem; o de **60**, do naufrágio e da interrupção do despacho. Só o abandono de bens de **órgãos públicos** e similares não é dano ao Erário.
+??? fgv 2
+No curso de fiscalização, constatou-se que contêiner foi descarregado com peso inferior ao do conhecimento de carga, e não há elementos que identifiquem a mercadoria faltante, descrita genericamente nos documentos. Nessa situação,
+= o transportador responde, com II e IPI a 50% sobre a média do valor por quilo do semestre anterior, mais dois desvios padrão.
+- o depositário responde pelo extravio, e aplica-se a alíquota mais baixa entre as classificações possíveis.
+- não há tributo, pois o fato gerador do II exige a entrada física da mercadoria no território.
+- o importador responde pelo extravio, com base no valor de mercado da mercadoria nacional similar.
+- a responsabilidade é afastada pelo protesto formado a bordo, independentemente de ratificação judicial.
+> RA, arts. 98 e 661, III. Extravio é fato gerador do II (presume-se a entrada). Protesto a bordo só vale **ratificado** pelo juiz.
+??? fgv 2
+Sobre a decadência e a prescrição em matéria aduaneira, assinale a afirmativa correta.
+= O direito de impor penalidade extingue-se em cinco anos, contados da data da infração.
+- O direito de lançar diferença de tributo conta-se do primeiro dia do exercício seguinte ao do fato gerador, mesmo havendo pagamento parcial.
+- A prescrição da ação de cobrança não pode ser reconhecida de ofício pela autoridade aduaneira.
+- A ação anulatória da decisão que denega a restituição prescreve em cinco anos.
+- A revisão aduaneira pode ser concluída a qualquer tempo, enquanto não prescrita a cobrança.
+> DL 37, arts. 138 a 141; RA, arts. 638 e 752 a 757. Diferença de tributo conta do **pagamento**; anulatória, **2 anos**; revisão, **5 anos** do registro.
+??? fgv 3
+Uma importadora apurou crédito de Imposto de Importação pago a maior em declaração anterior e pretende usá-lo para quitar os tributos devidos no registro de nova declaração de importação. Esse procedimento é
+= vedado: o crédito compensa outros débitos próprios, mas não os tributos devidos no registro da declaração.
+- permitido, porque a compensação alcança quaisquer tributos administrados pela RFB, sem exceção.
+- permitido apenas se houver protesto prévio do importador, apresentado antes da saída da mercadoria.
+- vedado, porque o crédito de II só pode ser restituído em dinheiro, nunca compensado.
+- permitido, desde que o crédito decorra de extravio ou avaria.
+> RA, art. 113, § 1º, e Lei 9.430/1996, art. 74, § 3º, II.
+??? fgv 2
+Sobre o AFRMM e a Taxa de Utilização do Mercante, é correto afirmar que
+= o AFRMM incide sobre o frete aquaviário, nasce com o início da descarga e é devido pelo consignatário.
+- o AFRMM é taxa de polícia devida no registro da declaração de importação.
+- a Taxa de Utilização do Mercante incide sobre o valor aduaneiro da carga, à alíquota de 8%.
+- o AFRMM incide também sobre o frete aéreo, à alíquota de 10%.
+- a Taxa de Utilização do Mercante é devida no desembaraço, à razão de R$ 50 por adição.
+> Lei 10.893/2004, arts. 4º, 5º, 10 e 37. AFRMM é **Cide**; a TUM é devida na emissão do **CE-Mercante**, hoje R$ 20 por unidade.
+
+=== adu-processos
+t: Processos aduaneiros, sanções, relevação, representação penal e serviços aduaneiros
+m: 45
+k: infração aduaneira, graduação, perdimento de moeda, transporte rodoviário, retenção de veículo, sanção administrativa, advertência, suspensão, cassação, relevação, representação fiscal para fins penais, órgão público, antidumping, direitos compensatórios, consulta, classificação fiscal, verificação de origem, despachante aduaneiro, ajudante
+f: Decreto 6.759/2009 (RA), arts. 673 a 676, 700, 712, 731, 735 a 743, 768 a 790 e 808 a 810; DL 1.455/1976, arts. 27 a 27-F; Lei 10.833/2003, arts. 75 e 76; Lei 14.286/2021, art. 14; Lei 12.546/2011, arts. 28 a 45; Lei 9.019/1995
+---
+## Infração e penalidade (arts. 673 a 676)
+**Infração aduaneira** é toda ação ou omissão, **voluntária ou involuntária**, que desrespeite norma aduaneira. Salvo regra expressa, a responsabilidade **independe da intenção** e da extensão dos efeitos. Respondem quem concorre ou se **beneficia**, o dono e o consignatário do veículo, quem promove o despacho, e, nas operações **por conta e ordem** ou por **encomenda**, o importador **e** o adquirente ou encomendante.
+
+Penalidades, **separadas ou cumulativas**: perdimento do **veículo**, da **mercadoria** e da **moeda**, **multa** e **sanção administrativa**. Quem propõe a aplicação é o **Auditor-Fiscal**.
+
+## Os processos, um por um
+| Processo | Começa com | Defesa | Quem decide |
+|---|---|---|---|
+| **Crédito tributário e multas**, inclusive salvaguardas | Auto de infração | PAF (Decreto 70.235): 30 dias | DRJ e Carf |
+| **Perdimento** de mercadoria, veículo ou moeda | Auto de infração + **termo de apreensão** (e de guarda) | **20 dias**; recurso em **20 dias** | Duas instâncias da Receita (DL 1.455, arts. 27-A a 27-F, Lei 14.651/2023) |
+| **Perdimento simplificado** (mercadoria abaixo de US$ 500) | Edital por **20 dias** | Sem manifestação: abandono; com ela, rito comum | Não vale para importação **proibida** |
+| **Multa ao transportador rodoviário** | Auto de infração + **termo de retenção** do veículo | **20 dias**, efeito só **devolutivo** | Titular da unidade |
+| **Sanção administrativa** | Auto + termo de constatação | **20 dias**; recurso em **30 dias**, com efeito **suspensivo** | Superior hierárquico, em instância final |
+
+!! A revelia no perdimento autoriza a **destinação** da mercadoria logo; o mesmo ocorre depois da decisão de **primeira** instância desfavorável, mesmo com recurso pendente.
+
+### Transporte rodoviário de mercadoria sujeita a perdimento (Lei 10.833, art. 75)
+- Multa de **R$ 15 mil** ao transportador que leva mercadoria sujeita a perdimento sem identificar o dono, ou cuja quantidade **evidencia** a irregularidade; **R$ 30 mil** na **reincidência** com o mesmo veículo ou se o veículo foi **modificado** para esconder carga.
+- O veículo fica **retido**, mesmo que o infrator não seja o dono. Pagou ou ganhou: devolve-se. Não pagou em **45 dias**: **perdimento do veículo**.
+- A Receita representa ao órgão de transporte terrestre, e as autorizações de viagem internacional podem ser **canceladas**.
+
+### Perdimento de moeda
+Moeda nacional ou estrangeira **em espécie** que entra ou sai sem passar pelo sistema bancário, acima do limite do porte: perde-se o **excedente** (hoje, **US$ 10 mil** ou o equivalente, pela Lei 14.286/2021, art. 14; o RA ainda fala em R$ 10 mil, valor da lei revogada). Só **papel-moeda**: cheque e título de crédito não entram. Moeda que entra ou sai **sem viajante** que a porte: perdimento de **tudo**. O perdimento não afasta o **crime**.
+
+## Sanções administrativas (Lei 10.833, art. 76)
+Atingem quem atua no comércio exterior com **habilitação**: importadores e exportadores habilitados, transportadores, agentes de carga, depositários, despachantes, ajudantes, beneficiários de regimes.
+
+| Sanção | Exemplos de conduta |
+|---|---|
+| **Advertência** | Descumprir norma de segurança em recinto; atrasar a chegada do trânsito de forma **contumaz**; erro de tradução do manifesto que altere o tratamento; atrasar informações de carga mais de 3 vezes no mês |
+| **Suspensão** de até **12 meses** | **Reincidir** em conduta já advertida; atuar por quem está suspenso; **ceder senha** de sistema; despachante que importa ou exporta em nome próprio |
+| **Cancelamento ou cassação** | Somar mais de **12 meses** de suspensão em **3 anos**; embaraçar a fiscalização com informação ou documento **falso**; **agressão ou desacato**; condenação transitada por crime contra a administração ou a ordem tributária |
+
+A sanção fica anotada no registro e é **cancelada após 5 anos**. Advertência e suspensão: aplica o titular da unidade que apurou; cancelamento: quem concede a habilitação.
+
+## Relevação (arts. 736 a 739)
+O **Ministro da Fazenda**, em despacho fundamentado e **delegável**, pode relevar penalidade de infração que **não causou falta de tributo**, por:
+- **erro ou ignorância escusável** quanto à **matéria de fato**; ou
+- **equidade**, pelas circunstâncias do caso, inclusive ausência de dolo.
+
+| Relevação de | Preço |
+|---|---|
+| **Perdimento de mercadoria** | Multa de **1%** do valor aduaneiro; uma única vez por mercadoria e só antes da destinação |
+| **Perdimento de bens de viajante** | Tributos + multa de **100%** deles |
+| **Perdimento do veículo** rodoviário | **2 vezes** a multa aplicada, antes da destinação |
+
+## Representação fiscal para fins penais (arts. 740 e 741)
+O Auditor que encontra fato que configure, **em tese**, crime contra a ordem tributária, **contrabando**, **descaminho** ou crime contra a Fazenda formaliza a representação. Nos crimes **contra a ordem tributária**, ela só vai ao **Ministério Público** depois da **decisão final** no processo administrativo; se houver **parcelamento**, só após a **exclusão** do contribuinte.
+
+=> Descaminho é crime **formal** (STF e STJ): não depende do fim do processo fiscal, ao contrário da sonegação da Lei 8.137 (Súmula Vinculante 24).
+
+## Infrações de órgãos públicos (arts. 742 e 743)
+É **falta grave** do **chefe** do órgão da administração direta ou indireta promover importação **sem a licença** exigível, apurada em **inquérito**. Bens importados por órgão público e abandonados não geram perdimento, só declaração de abandono, com comunicação ao órgão e representação ao MP.
+
+## Antidumping, compensatórios e salvaguardas na aduana
+- O **Decom** investiga e o **Gecex** (Camex) aplica; à **Receita** cabe **cobrar** e, se for o caso, **restituir**.
+- São devidos no **registro** da declaração e cobrados **independentemente** dos tributos; pagar é condição para a mercadoria entrar no comércio.
+- Direitos **provisórios** podem ter a exigibilidade suspensa pela Camex com **garantia** do importador, e o desembaraço depende dela.
+- Valem para bens despachados a partir da **publicação** do ato; havendo **retroatividade**, o contribuinte é intimado a pagar em **30 dias**.
+- Exigência de ofício: **auto de infração** pelo rito do PAF; inadimplemento: inscrição em **Dívida Ativa**.
+
+## Consulta e classificação fiscal (art. 790; Lei 9.430, arts. 48 a 50)
+Consultas sobre interpretação da legislação e **classificação de mercadorias** são resolvidas em **instância única** na Receita, por unidade **central** (consulente de âmbito nacional) ou **regional** (os demais). A consulta eficaz, feita antes do fato, impede multa e procedimento sobre a matéria enquanto pendente; não suspende o prazo de pagamento do que o próprio consulente declarou devido.
+
+## Verificação de origem não preferencial (Lei 12.546, arts. 28 a 45)
+- A **Secex** verifica na fase de **licenciamento**, de ofício ou por denúncia; a **Receita**, durante o **despacho** ou em fiscalização posterior.
+- O produtor estrangeiro informa local, capacidade, processo e insumos; pode haver **visita**. Recusa ou obstrução **presume** que a mercadoria é originária do país **sob a medida**.
+- O **importador** responde **solidariamente** pelas informações do exportador.
+- Origem não comprovada: havendo **restrição quantitativa**, **devolução** ao exterior e multa de **R$ 5 mil por dia** até ela; nos demais casos, multa de **30%** do valor aduaneiro, sem prejuízo do **antidumping**.
+
+## Serviços aduaneiros: quem pode despachar (arts. 808 a 810)
+São atividades do despacho: preparar e apresentar documentos, **assinar** declarações e termos, **receber intimações** e autos, acompanhar a conferência e retirar a mercadoria desembaraçada.
+
+| Pode representar o interessado | Quando |
+|---|---|
+| **Dirigente ou empregado** com vínculo **exclusivo** | Operações da própria empresa, com mandato de plenos poderes |
+| **Servidor** designado | Órgão público, missão diplomática, organismo internacional |
+| **O próprio interessado** | Pessoa **física** |
+| **Despachante aduaneiro** | Em **qualquer** caso |
+
+Assinar **termo de responsabilidade** ou pedir **restituição** e **compensação** exige **cláusula expressa** no mandato. O despachante é pessoa física inscrita no registro da Receita, com pelo menos **2 anos** como **ajudante**, sem condenação a pena privativa de liberdade transitada em julgado, e aprovada em exame de qualificação.
++++
+Penalidades aduaneiras possíveis? :: Perdimento de veículo, de mercadoria e de moeda, multa e sanção administrativa, separadas ou cumuladas.
+Prazo de impugnação no perdimento? :: 20 dias; recurso à segunda instância também em 20 dias.
+Perdimento simplificado vale para quê? :: Mercadoria abaixo de US$ 500, exceto importação proibida.
+Multa ao transportador rodoviário de mercadoria sujeita a perdimento? :: R$ 15 mil; R$ 30 mil na reincidência ou com veículo modificado.
+Prazo para pagar a multa rodoviária antes do perdimento do veículo? :: 45 dias.
+Recurso contra sanção administrativa? :: 30 dias, com efeito suspensivo, à autoridade imediatamente superior.
+Quando a sanção é cancelada do registro? :: 5 anos após a aplicação definitiva.
+Relevação de perdimento de mercadoria custa quanto? :: Multa de 1% do valor aduaneiro, uma única vez e antes da destinação.
+Requisitos da relevação? :: Sem falta de tributo, por erro escusável quanto ao fato ou por equidade.
+Quando a representação penal por sonegação vai ao MP? :: Após a decisão final administrativa; com parcelamento, só após a exclusão.
+Quem cobra o direito antidumping? :: A Receita Federal, no registro da declaração de importação.
+Recusa do produtor em informar a origem gera o quê? :: Presunção de origem do país objeto da medida.
+Quem pode despachar em qualquer caso? :: O despachante aduaneiro.
+??? fgv 2
+Durante operação de vigilância, foi abordado caminhão que transportava grande quantidade de mercadoria estrangeira sem documentação, em volume que evidenciava destinação comercial. O transportador não é o proprietário do veículo. Nessa situação,
+= multa de R$ 15 mil ao transportador e retenção do veículo, ainda que de terceiro, até o pagamento ou decisão favorável.
+- o veículo não pode ser retido, porque o transportador não é o seu proprietário.
+- aplica-se diretamente a pena de perdimento do veículo, sem multa prévia.
+- a impugnação contra a retenção tem efeito suspensivo, liberando o veículo até o julgamento definitivo.
+- a multa é de R$ 30 mil, porque a quantidade transportada evidencia a irregularidade.
+> Lei 10.833/2003, art. 75; RA, arts. 731 e 781. R$ 30 mil é para **reincidência** ou veículo **modificado**. A impugnação tem efeito **devolutivo**; sem pagamento em 45 dias, vem o perdimento.
+??? fgv 2
+Uma empresa habilitada no Siscomex cedeu a senha de acesso ao sistema a pessoa não credenciada, que registrou declarações em seu nome. A sanção administrativa cabível é a
+= suspensão da habilitação, por até doze meses.
+- advertência, por se tratar de primeira infração.
+- cassação da habilitação, independentemente de reincidência.
+- multa de R$ 5 mil por declaração registrada.
+- perdimento das mercadorias declaradas.
+> Lei 10.833/2003, art. 76, II, "d". Delegar atribuição privativa, inclusive **cedendo senha**, leva à suspensão.
+??? fgv 3
+Sobre a relevação de penalidades aduaneiras, assinale a afirmativa correta.
+= O perdimento sem falta de tributo pode ser relevado com multa de 1% do valor aduaneiro, uma só vez e antes da destinação.
+- A relevação é ato privativo do Presidente da República, insuscetível de delegação.
+- A relevação alcança qualquer infração, inclusive as que resultaram em falta de recolhimento de tributo.
+- A relevação do perdimento de bens de viajante exige o pagamento de tributos acrescidos de multa de 50%.
+- O erro de direito, quando escusável, é fundamento suficiente para a relevação.
+> RA, arts. 712 e 736 a 738. O erro escusável deve ser quanto à **matéria de fato**; viajante: multa de **100%**; competência do **Ministro da Fazenda**, delegável.
+??? fgv 2
+Sobre o processo de aplicação da pena de perdimento de mercadoria, após a Lei nº 14.651/2023, é correto afirmar que
+= cabe impugnação em 20 dias e recurso em 20 dias, podendo haver destinação após a decisão desfavorável de primeira instância.
+- é julgado em instância única pelo Ministro da Fazenda, sem recurso, após impugnação apresentada em 20 dias.
+- segue o rito do Decreto nº 70.235/1972, com julgamento final pelo Carf.
+- a destinação da mercadoria só pode ocorrer após a decisão definitiva de segunda instância.
+- o prazo de impugnação é de 30 dias, contado da apreensão.
+> DL 1.455/1976, arts. 27-A a 27-D. A instância única do RA, art. 774, foi superada pela lei.
+??? fgv 2
+Na verificação de origem não preferencial, o produtor estrangeiro recusou-se a prestar as informações solicitadas. Em consequência, presume-se que a mercadoria
+= é originária do país objeto da medida, e o importador responde solidariamente.
+- tem origem indeterminada, vedada a aplicação de direitos antidumping.
+- é originária do país de procedência, onde ocorreu o embarque.
+- é originária do Brasil, se tiver sido montada no País.
+- é originária do país do importador, que passa a responder sozinho pela infração.
+> Lei 12.546/2011, arts. 34, § 3º, e 35.

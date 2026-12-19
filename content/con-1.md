@@ -565,3 +565,132 @@ Medida provisória publicada em 10 de outubro de 2026 majorou a alíquota do Imp
 - ser prorrogada uma única vez por 60 dias.
 - ser aprovada por maioria absoluta nas duas Casas.
 > Art. 62, § 2º. O IR não está entre as exceções. Quanto à noventena, o IR é dispensado dela (art. 150, § 1º).
+
+=== con-estado
+t: Teoria Geral do Estado, separação de poderes, hermenêutica constitucional, supremacia e hierarquia das normas
+m: 40
+k: Estado, povo, população, nação, território, soberania, Estado unitário, federação, confederação, república, monarquia, presidencialismo, parlamentarismo, democracia semidireta, separação de poderes, Montesquieu, funções típicas, funções atípicas, freios e contrapesos, hermenêutica, métodos de interpretação, unidade da Constituição, máxima efetividade, justeza, concordância prática, força normativa, interpretação conforme, mutação constitucional, supremacia, rigidez, revisão constitucional, hierarquia das normas, tratados de direitos humanos, supralegalidade
+f: CF/1988, arts. 1º, 2º, 5º, §§ 2º e 3º, 14, 18, 60 e 84; ADCT, art. 3º; STF, ADI 815 e RE 466.343
+---
+## O Estado e seus elementos
+**Estado** é a sociedade política organizada que exerce **poder soberano** sobre um **povo** em um **território**. Os elementos clássicos são três, e alguns autores somam a **finalidade** (o bem comum).
+
+| Elemento | Atenção |
+|---|---|
+| **Povo** | Conjunto de **nacionais**, vínculo **jurídico** com o Estado. Não confunda com **população** (todos os que estão no território, inclusive estrangeiros, dado **numérico**) nem com **nação** (comunidade de língua, história e cultura, vínculo **sociológico**) |
+| **Território** | Espaço onde vale a ordem jurídica: solo, subsolo, águas, espaço aéreo e, por extensão, navios e aeronaves de guerra |
+| **Soberania** | Poder supremo **na ordem interna** e independente **na ordem internacional**. Na federação, só o **Estado federal** é soberano; os entes têm **autonomia** |
+
+## Formas e regimes: o mapa
+| Classificação | Opções | Brasil |
+|---|---|---|
+| **Forma de Estado** (distribuição territorial do poder) | **Unitário**, **federado**, **confederação** | **Federação** (art. 1º), indissolúvel, formada por **desagregação** e **cooperativa** |
+| **Forma de governo** (quem governa e como o poder se transmite) | **República** (eletividade, temporariedade, responsabilidade) ou **monarquia** (hereditariedade, vitaliciedade) | **República** |
+| **Sistema de governo** (relação Executivo × Legislativo) | **Presidencialismo** ou **parlamentarismo** | **Presidencialismo** |
+| **Regime político** | Democrático (direto, representativo, **semidireto**) ou autocrático | **Democracia semidireta**: representantes eleitos **mais** plebiscito, referendo e iniciativa popular (art. 14) |
+
+!! **Confederação** nasce de **tratado** e admite **secessão**; **federação** nasce de **Constituição** e é **indissolúvel**. No Brasil, a forma federativa é **cláusula pétrea**; a república e o presidencialismo **não** são (foram confirmados em plebiscito em 1993).
+
+## Poderes e funções
+O poder do Estado é **uno**; o que se divide são as **funções**, entregues a órgãos independentes e harmônicos (art. 2º; Montesquieu, *O espírito das leis*, 1748). Cada Poder tem uma função **típica** e exerce outras de modo **atípico**.
+
+| Poder | Típicas | Atípicas (exemplos) |
+|---|---|---|
+| **Legislativo** | **Legislar** e **fiscalizar** (com o TCU) | Administrar seus serviços; **julgar** o Presidente por crime de responsabilidade (Senado) |
+| **Executivo** | **Administrar** | **Legislar** por medida provisória e lei delegada; julgar processos administrativos, sem definitividade |
+| **Judiciário** | **Julgar** com definitividade | Administrar (licitar, prover cargos); legislar no **regimento interno** |
+
+**Freios e contrapesos:** veto e derrubada do veto, controle de constitucionalidade, CPIs, impeachment, aprovação de ministros do STF pelo Senado. A separação dos Poderes é **cláusula pétrea** (art. 60, § 4º, III).
+
+## Hermenêutica constitucional
+### Métodos
+| Método | Ideia-chave | Autor |
+|---|---|---|
+| **Jurídico** (clássico) | A Constituição é uma lei: aplicam-se os elementos **gramatical, lógico, sistemático, histórico e teleológico** | Forsthoff, a partir de Savigny |
+| **Tópico-problemático** | Parte do **problema** concreto para a norma, por argumentos (*topoi*) | Viehweg |
+| **Hermenêutico-concretizador** | Parte da **norma** e da **pré-compreensão** do intérprete para o caso | Hesse |
+| **Científico-espiritual** | Lê a Constituição pelos **valores** subjacentes, como integração da comunidade | Smend |
+| **Normativo-estruturante** | **Norma não é texto**: resulta do programa normativo (texto) com o âmbito normativo (realidade) | Müller |
+
+### Princípios de interpretação
+| Princípio | Em uma frase |
+|---|---|
+| **Unidade** | Lê-se a Constituição como um todo, sem hierarquia entre normas **originárias** (não há norma originária inconstitucional, ADI 815) |
+| **Efeito integrador** | Prefere-se a solução que favorece a **integração** política e social |
+| **Máxima efetividade** | Dá-se à norma, sobretudo de direito fundamental, a **maior eficácia** possível |
+| **Justeza** (conformidade funcional) | O intérprete não pode **subverter** a repartição de funções |
+| **Concordância prática** (harmonização) | Em conflito, nenhum bem é **sacrificado por inteiro** |
+| **Força normativa** | Prefere-se a interpretação que dá **atualidade e eficácia** à Constituição (Hesse) |
+| **Interpretação conforme** | Diante de norma com **vários sentidos**, fica o compatível com a Constituição, sem contrariar o texto |
+
+**Mutação constitucional** é a mudança **informal** do sentido, sem alterar o texto; **reforma** é a mudança **formal**, por emenda ou revisão.
+
+## Supremacia, reforma e revisão
+- **Supremacia material:** a Constituição organiza o Estado e garante direitos. **Supremacia formal:** só existe em Constituição **rígida**, que exige processo mais difícil para mudar; é a base do **controle de constitucionalidade**.
+- **Emenda** (art. 60): três quintos, dois turnos, em cada Casa, respeitadas as cláusulas pétreas.
+- **Revisão** (ADCT, art. 3º): **uma única vez**, depois de **cinco anos** da promulgação, em sessão **unicameral**, por **maioria absoluta**. Ocorreu em 1993 e 1994 (seis emendas de revisão) e **não pode** se repetir.
+
+## Hierarquia das normas
+| Nível | Normas |
+|---|---|
+| **Constitucional** | Constituição, emendas e **tratados de direitos humanos aprovados como emenda** (três quintos, dois turnos; art. 5º, § 3º) |
+| **Supralegal** | **Demais tratados de direitos humanos** (STF, RE 466.343: daí a prisão do depositário infiel ser ilícita) |
+| **Legal** (atos primários) | Leis complementares, ordinárias e delegadas, medidas provisórias, decretos legislativos, resoluções, tratados comuns e o decreto **autônomo** (art. 84, VI) |
+| **Infralegal** | Decretos regulamentares, portarias, instruções normativas |
+
+!! Entre **lei complementar** e **lei ordinária** não há hierarquia, segundo o STF: há **campos de matéria** diferentes. Lei complementar que trata de tema de lei ordinária pode ser alterada por lei ordinária naquele ponto.
++++
+Povo, população e nação: diferença? :: Povo: vínculo jurídico (nacionais). População: dado numérico de quem está no território. Nação: vínculo sociológico.
+Quem é soberano na federação? :: Só o Estado federal; os entes têm autonomia.
+Confederação × federação? :: Confederação: tratado e direito de secessão. Federação: Constituição e indissolubilidade.
+República e presidencialismo são cláusulas pétreas? :: Não; a forma federativa é.
+Funções típicas do Legislativo? :: Legislar e fiscalizar.
+Exemplo de função atípica do Judiciário? :: Administrar (licitar, prover cargos) ou legislar no regimento interno.
+Método que parte do problema concreto? :: Tópico-problemático (Viehweg).
+Método que distingue norma e texto? :: Normativo-estruturante (Müller).
+O que é o princípio da justeza? :: O intérprete não pode subverter a repartição de funções da Constituição.
+O que é a concordância prática? :: Harmonizar bens em conflito sem sacrificar nenhum por inteiro.
+Mutação constitucional? :: Mudança informal de sentido, sem alteração do texto.
+Requisitos da revisão constitucional? :: Uma vez, após 5 anos, sessão unicameral, maioria absoluta (ADCT, art. 3º).
+Tratado de direitos humanos aprovado sem o rito de emenda tem qual hierarquia? :: Supralegal.
+Há hierarquia entre lei complementar e ordinária? :: Não, segundo o STF: campos materiais distintos.
+??? fgv 2
+Sobre os elementos do Estado e as formas de Estado e de governo, é correto afirmar que
+= na federação, apenas o Estado federal é soberano, cabendo aos entes federados autonomia.
+- povo e população são expressões sinônimas, pois ambos abrangem os estrangeiros residentes.
+- a confederação se forma por Constituição e veda o direito de secessão.
+- a forma republicana de governo é cláusula pétrea expressa na Constituição de 1988.
+- o regime adotado no Brasil é a democracia direta, pois admite plebiscito e referendo.
+> Brasil: democracia **semidireta**; república não está no art. 60, § 4º.
+??? fgv 2
+Ao editar medida provisória, o Presidente da República exerce função
+= atípica, de natureza legislativa.
+- típica, de natureza administrativa.
+- típica, de natureza legislativa, delegada pelo Congresso Nacional.
+- atípica, de natureza jurisdicional.
+- típica, de governo, insuscetível de controle.
+> O Executivo administra tipicamente; legislar por MP e lei delegada é **atípico**.
+??? fgv 3
+Diante de conflito entre a liberdade de imprensa e o direito à intimidade, o intérprete buscou solução que preservasse ao máximo ambos os direitos, sem anular nenhum deles. O princípio de interpretação constitucional aplicado é o da
+= concordância prática.
+- justeza ou conformidade funcional.
+- interpretação conforme a Constituição.
+- força normativa da Constituição.
+- efeito integrador.
+> Harmonizar sem sacrificar por inteiro é a **concordância prática**.
+??? fgv 2
+Segundo a jurisprudência do STF, tratado internacional de direitos humanos aprovado pelo Congresso Nacional pelo rito ordinário, antes ou depois da Emenda Constitucional nº 45/2004, tem hierarquia
+= supralegal, abaixo da Constituição e acima das leis ordinárias.
+- constitucional, por força do art. 5º, § 2º.
+- de lei ordinária, como qualquer tratado internacional.
+- de lei complementar, por tratar de direitos fundamentais.
+- supraconstitucional, por versar sobre direitos humanos.
+> RE 466.343. Só o aprovado com o rito do art. 5º, § 3º, equivale a **emenda**.
+??? fgv 2
+Sobre a revisão constitucional prevista no ADCT, assinale a afirmativa correta.
+= Ocorreu uma única vez, após cinco anos da promulgação, por maioria absoluta, em sessão unicameral.
+- Pode ser convocada a cada cinco anos, por iniciativa do Presidente da República, em sessão unicameral.
+- Exige três quintos dos votos, em dois turnos, em cada Casa.
+- Dispensa a observância das cláusulas pétreas.
+- Foi substituída pelo plebiscito de 1993, sem chegar a ocorrer.
+> ADCT, art. 3º. O rito de três quintos é o da **emenda** (art. 60).

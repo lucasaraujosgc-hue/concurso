@@ -921,3 +921,131 @@ Segundo o ITIL, a prática que busca restabelecer a operação normal do serviç
 - configuração.
 - capacidade.
 > Investigar a **causa** para evitar recorrência é gerenciamento de problemas.
+
+=== dad-governanca
+t: Governança de dados: papéis e modelos; big data e nuvem na prática; dados protegidos em painéis e em IA
+m: 40
+k: governança de dados, DAMA-DMBOK, conselho de dados, CDO, proprietário dos dados, data owner, curador, data steward, custodiante, centralizada, compartilhada, federada, data mesh, Hadoop, Spark, Kafka, arquitetura lambda, arquitetura kappa, medalhão, IaaS, PaaS, SaaS, AWS, Azure, Google Cloud, BigQuery, Databricks, classificação da informação, criptografia em repouso, criptografia em trânsito, TLS, VPN, segurança em nível de linha, rótulo de sensibilidade, vazamento em prompt, envenenamento de dados, vazamento de dados de treino
+f: Edital RFB (Fluência em Dados, itens 4, 9, 10, 16 a 19); DAMA-DMBOK 2; ABNT NBR ISO/IEC 27001 e 27002; LGPD; CTN, art. 198
+---
+## Governança: quem decide sobre o dado
+**Governança de dados** é o exercício de **autoridade, controle e decisão compartilhada** sobre os dados como ativo: políticas, padrões, definições, qualidade e acesso. A **gestão** executa; a **governança** define as regras e cobra.
+
+| Papel | Faz o quê |
+|---|---|
+| **Conselho ou comitê de governança** | Aprova políticas, prioridades e resolve conflitos |
+| **CDO** (*Chief Data Officer*) | Lidera a estratégia de dados da organização |
+| **Proprietário** (*data owner*) | Gestor de **negócio** que **responde** pelo dado: decide quem acessa e como classifica |
+| **Curador** (*data steward*) | Cuida da **definição**, da **qualidade** e dos **metadados** no dia a dia |
+| **Custodiante** (*data custodian*) | **TI**: armazena, protege, faz cópias e aplica os controles definidos |
+| **Consumidor** | Usa o dado conforme as regras |
+
+!! O **proprietário** é do negócio e **responde**; o **custodiante** é técnico e **guarda**. A banca inverte.
+
+### Três modelos de organização
+| Modelo | Como funciona | Vantagem | Risco |
+|---|---|---|---|
+| **Centralizado** | Uma unidade central define **e** executa | Padronização | Gargalo, distância do negócio |
+| **Compartilhado** (descentralizado ou replicado) | Cada área governa os próprios dados, com o mesmo modelo | Proximidade do negócio | Duplicidade e definições divergentes |
+| **Federado** | O centro fixa **políticas e padrões**; as áreas executam com **autonomia** | Equilíbrio | Exige coordenação forte |
+
+=> **Data mesh** leva o federado ao limite: cada domínio trata seus dados **como produto**, sob governança **federada** e automatizada.
+
+## Big data, da arquitetura à entrega
+| Peça | Exemplo | Para quê |
+|---|---|---|
+| Armazenamento distribuído | **HDFS**, armazenamento de objetos (S3, ADLS) | Guardar volumes enormes, baratos |
+| Processamento em lote | **MapReduce**, **Spark** | Transformar grandes massas |
+| Fluxo contínuo (*streaming*) | **Kafka**, Spark Streaming | Eventos em tempo quase real |
+| Consulta | Data warehouse, **lakehouse** | Análise com SQL |
+
+| Arquitetura | Ideia |
+|---|---|
+| **Lambda** | Duas trilhas: **lote** (precisa, lenta) e **velocidade** (rápida, aproximada), unidas na camada de servir |
+| **Kappa** | Só **fluxo**: reprocessa tudo reproduzindo o log de eventos |
+| **Medalhão** | Camadas **bronze** (bruto), **prata** (limpo) e **ouro** (pronto para negócio) |
+
+Big data conversa com **estatística** (inferência), **aprendizado de máquina** (modelos), **BI** (painéis) e **engenharia de dados** (pipelines).
+
+### Nuvem: modelos e plataformas
+| Serviço | O cliente gerencia | Exemplo |
+|---|---|---|
+| **IaaS** | Sistema operacional, aplicação e dados | Máquina virtual |
+| **PaaS** | Aplicação e dados | Banco gerenciado, Spark gerenciado |
+| **SaaS** | Só o uso e os dados | Planilha on-line, e-mail |
+
+Implantação: **pública**, **privada**, **híbrida** ou **multinuvem**.
+
+| Provedor | Lago de dados | Processamento | Data warehouse |
+|---|---|---|---|
+| **AWS** | S3 | EMR, Glue | Redshift (e Athena para consulta) |
+| **Microsoft Azure** | Data Lake Storage, **OneLake** (Fabric) | Databricks, Synapse | Synapse, **Fabric** |
+| **Google Cloud** | Cloud Storage | Dataproc, Dataflow | **BigQuery** |
+| Multinuvem | Databricks, Snowflake | Spark | Snowflake |
+
+## Classificação e proteção da informação
+**Classificar** é atribuir o nível de proteção conforme o **dano** que a divulgação causaria. Quem classifica é o **proprietário**. Níveis usuais nas empresas: **público**, **interno**, **confidencial** e **restrito**. No setor público há os graus da LAI (ultrassecreta, secreta e reservada), e dados de contribuintes têm **sigilo fiscal** (CTN, art. 198): não se classificam, já nascem protegidos.
+
+| Proteção | Como |
+|---|---|
+| **Em repouso** | Criptografia do disco ou do banco (por exemplo, **AES-256**), backups cifrados, chaves guardadas à parte (KMS, HSM) |
+| **Em trânsito** | **HTTPS** (TLS), **VPN**, transferência segura de arquivos |
+| **Acesso** | **Menor privilégio**, grupos em vez de pessoas, autenticação **multifator**, revisão periódica |
+
+### Compartilhar sem vazar
+- Arquivos e pastas: compartilhe com **pessoas ou grupos**, nunca "qualquer pessoa com o link"; prazo de expiração; proíba download quando bastar ver.
+- Painéis e relatórios: **segurança em nível de linha** (cada auditor vê só a sua carteira), dados **agregados** quando o detalhe não for necessário, **rótulos de sensibilidade** que acompanham a exportação.
+- Riscos clássicos: **vazamento**, **alteração indevida**, **acesso não autorizado**, **perda** e **uso inadequado**.
+
+## Dados e IA: onde mora o perigo
+| Risco | Exemplo | Defesa |
+|---|---|---|
+| **Vazamento em prompt** | Colar CPF, declaração ou dado sob sigilo numa IA pública | Só ferramentas **aprovadas**; **anonimizar** ou pseudonimizar; mínimo necessário |
+| **IA não autorizada** (*shadow AI*) | Servidor usa serviço externo por conta própria | Política clara, alternativa corporativa |
+| **Envenenamento de dados** | Exemplos falsos inseridos na base de treino | Controle de origem e de integridade |
+| **Vazamento entre conjuntos** | Dado de **teste** presente no **treino** infla o desempenho | Separar treino, validação e teste antes de tudo; versionar as bases |
+| **Viés** | Base histórica que reproduz discriminação | Avaliar resultados por grupo; supervisão humana |
++++
+Quem responde pelo dado e decide o acesso? :: O proprietário (data owner), do negócio.
+Quem cuida da definição, qualidade e metadados no dia a dia? :: O curador (data steward).
+Quem armazena e protege tecnicamente o dado? :: O custodiante, da TI.
+Como funciona a governança federada? :: O centro fixa políticas e padrões; as áreas executam com autonomia.
+Arquitetura com trilhas de lote e de velocidade? :: Lambda.
+Arquitetura só de fluxo, que reprocessa pelo log? :: Kappa.
+Camadas bronze, prata e ouro? :: Arquitetura medalhão: bruto, limpo e pronto para o negócio.
+Data warehouse do Google Cloud? :: BigQuery.
+Exemplo de criptografia em repouso e em trânsito? :: Repouso: AES-256 no disco ou banco. Trânsito: TLS (HTTPS) e VPN.
+O que é segurança em nível de linha? :: Cada usuário do painel vê só as linhas a que tem direito.
+O que é vazamento entre conjuntos de treino e teste? :: Dado de teste presente no treino, que infla o desempenho medido.
+??? fgv 2
+Em programa de governança de dados, o gestor da área de arrecadação responde pela base de pagamentos, define quem pode acessá-la e qual o seu nível de classificação; a equipe de TI mantém a base, executa cópias de segurança e aplica os controles de acesso definidos. Esses papéis correspondem, respectivamente, a
+= proprietário dos dados e custodiante.
+- custodiante e proprietário dos dados.
+- curador e consumidor.
+- encarregado e operador.
+- consumidor e curador.
+> O **proprietário** (negócio) responde e decide; o **custodiante** (TI) guarda e aplica os controles. Encarregado e operador são papéis da LGPD.
+??? fgv 2
+Uma organização instituiu escritório central que define políticas, padrões e glossário de dados, enquanto cada diretoria implementa as rotinas de qualidade e de acesso com autonomia, observando essas diretrizes. O modelo de governança adotado é o
+= federado.
+- centralizado.
+- compartilhado, sem coordenação central.
+- hierárquico de custódia.
+- ad hoc.
+> Federado: **centro** com políticas e padrões; **áreas** executam. No centralizado, o centro também executa.
+??? fgv 2
+Uma equipe precisa processar, em tempo quase real, transações recebidas como fluxo contínuo de eventos e, quando necessário, reprocessar todo o histórico reproduzindo o mesmo registro de eventos, sem manter uma trilha separada de processamento em lote. A arquitetura que atende a essa descrição é a
+= Kappa.
+- Lambda.
+- Medalhão.
+- OLTP.
+- cliente-servidor de duas camadas.
+> Lambda mantém **duas** trilhas (lote e velocidade); Kappa usa **só** o fluxo e reprocessa pelo log.
+??? fgv 1
+Um auditor pretende pedir a uma ferramenta pública de IA generativa um resumo de declaração de imposto de renda de contribuinte sob fiscalização. Considerando a segurança da informação, a conduta adequada é
+= usar só ferramenta aprovada pela instituição, sem inserir dados sob sigilo fiscal e com o mínimo necessário.
+- inserir os dados, desde que apague a conversa ao final.
+- inserir os dados, pois o sigilo fiscal não alcança o uso interno pelo próprio auditor.
+- substituir o nome do contribuinte por apelido e manter os demais dados, o que torna a informação anônima.
+- usar a ferramenta, desde que acessada por VPN.
+> CTN, art. 198, e diretrizes de uso de IA da Receita. Trocar só o nome não anonimiza; VPN protege o trânsito, não o destino.

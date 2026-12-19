@@ -745,3 +745,116 @@ Um sortido acondicionado para venda a retalho contém macarrão (70% do valor), 
 - a posição do produto de maior alíquota, em proteção ao interesse fazendário.
 - a posição residual do capítulo de preparações alimentícias diversas.
 > RGI **3b**. Só se recorre à 3c (última posição) se não for possível determinar a característica essencial.
+
+=== cin-sistema
+t: Sistema monetário internacional, acordos de pré-embarque e licenciamento, política comercial e recursos no exterior
+m: 40
+k: padrão-ouro, Bretton Woods, Triffin, Jamaica, trilema, câmbio flutuante, inspeção pré-embarque, licenciamento automático, licenciamento não automático, política comercial, ex-tarifário, Letec, tratamento administrativo, Radar, habilitação, comissão de agente, comissão de compra, disponibilidades no exterior, Lei 14.286, CBE
+f: Acordo sobre Inspeção Pré-Embarque e Acordo sobre Procedimentos para o Licenciamento de Importações (OMC, Decreto 1.355/1994); Lei 14.286/2021, arts. 11 e 14; IN RFB 1.984/2020; Acordo de Valoração Aduaneira, art. 8º
+---
+## Como o mundo trocou moedas: quatro fases
+| Fase | Regra | Por que acabou |
+|---|---|---|
+| **Padrão-ouro** (c. 1870–1914) | Moedas conversíveis em **ouro** a paridade fixa; o ouro que entra e sai ajusta preços e balanço (Hume) | A **Primeira Guerra**: países suspenderam a conversibilidade para financiar o esforço |
+| **Entreguerras** | Volta frustrada ao ouro, **desvalorizações competitivas** e protecionismo | Grande Depressão e Segunda Guerra |
+| **Bretton Woods** (1944–1971) | **Dólar conversível em ouro** (US$ 35 a onça) e demais moedas com paridade **fixa, mas ajustável**; criação do **FMI** e do **BIRD** | **Dilema de Triffin**: o mundo precisava de dólares, e quanto mais dólares, menor a confiança no ouro. Em **1971**, os EUA suspenderam a conversibilidade |
+| **Pós-Bretton Woods** | **Câmbio flutuante** generalizado (1973), legitimado pelo **Acordo da Jamaica** (1976); blocos como o **euro** (1999) | Vigente: cada país escolhe o regime |
+
+=> **Trilema** (Mundell): não se tem, ao mesmo tempo, **câmbio fixo**, **livre fluxo de capitais** e **política monetária autônoma**. Bretton Woods abriu mão dos capitais livres; o euro, da política monetária própria; o Brasil flutua o câmbio.
+
+## Dois acordos da OMC que o edital cita pelo nome
+### Inspeção pré-embarque
+Alguns países **importadores** contratam empresas privadas para conferir, **no país exportador**, preço, quantidade, qualidade e classificação **antes do embarque**. O acordo impõe limites a essa prática:
+- **Não discriminação**, transparência e sigilo das informações comerciais;
+- **Prazos** razoáveis, sem atrasos injustificados;
+- Verificação de **preço** com base em preços de bens idênticos ou similares exportados pelo mesmo país; é vedado usar o preço de venda no país **importador** ou o custo de produção como critério;
+- Disputas entre exportador e inspetora vão a **revisão independente**.
+
+### Licenciamento de importações
+Licença não pode virar barreira disfarçada: procedimentos **simples, transparentes e previsíveis**.
+
+| Licença | Para quê | Prazo de análise |
+|---|---|---|
+| **Automática** | Estatística e controle, sem restringir | Concedida em até **10 dias úteis** |
+| **Não automática** | Administrar restrições (cotas, controles sanitários) | Até **30 dias** (pedidos analisados por ordem de chegada) ou **60 dias** (analisados em conjunto) |
+
+No Brasil, o licenciamento é o **tratamento administrativo** da importação, hoje feito no Portal Único por **LPCO**: em regra a importação é **dispensada** de licença; algumas exigem licença **automática** e outras **não automática**, conforme o produto e o órgão anuente.
+
+## Política comercial brasileira em um quadro
+| Instrumento | Quem decide | Uso |
+|---|---|---|
+| **Alíquota do II e do IE** | **Gecex/Camex** | Dentro dos limites da lei; a CF dispensa lei e anterioridade (art. 153, § 1º) |
+| **Lista de exceções à TEC** e **Letec** | Gecex, nos limites do Mercosul | Alíquotas diferentes da TEC para alguns produtos |
+| **Ex-tarifário** | Gecex | Reduz o II de **bem de capital** ou de informática **sem produção nacional** |
+| **Defesa comercial** | Decom investiga, Gecex aplica | Antidumping, compensatório, salvaguarda |
+| **Apoio à exportação** | Vários | Drawback, financiamento (Proex, ACC e ACE), seguro de crédito, promoção (Apex-Brasil) |
+
+### Quem pode operar: habilitação no Siscomex (IN RFB 1.984/2020)
+| Modalidade | Para quem |
+|---|---|
+| **Pessoa física** | Importações de pessoa física |
+| **Expressa** | Pessoa jurídica de baixo risco (capital aberto, OEA, órgão público) ou com operações de até **US$ 50 mil** por semestre |
+| **Limitada** | Até **US$ 150 mil** por semestre, conforme a capacidade financeira |
+| **Ilimitada** | Acima disso, comprovada a capacidade financeira |
+
+## Comissão de agente
+Agente é quem aproxima comprador e vendedor e ganha **comissão**. Há duas, e a diferença cai em valoração:
+
+| Comissão | Quem contrata o agente | Entra no valor aduaneiro? |
+|---|---|---|
+| **De venda** | O **exportador** (representante dele no mercado de destino) | **Sim**, se paga pelo comprador e não incluída no preço (Acordo de Valoração, art. 8º) |
+| **De compra** | O **importador** (agente que o representa no exterior) | **Não** |
+
+Na **exportação** brasileira, a comissão ao agente no exterior é informada na declaração e pode ser paga de três formas: **remetida** depois do recebimento, **deduzida da fatura** (o importador paga o líquido) ou em **conta gráfica**.
+
+## Disponibilidades no exterior
+- O **exportador** pode manter **no exterior** os recursos recebidos pelas exportações de bens e de serviços (Lei 14.286/2021, art. 11), e usá-los lá, sem fechar câmbio para trazê-los.
+- Quem tem **ativos no exterior** acima do limite fixado pelo Banco Central entrega a declaração de **Capitais Brasileiros no Exterior (CBE)**, sem prejuízo do Imposto de Renda.
+- **Porte de moeda** em espécie na entrada ou saída do País: livre até **US$ 10 mil** ou o equivalente; acima disso, deve passar por instituição autorizada, sob pena de **perdimento do excedente** (art. 14).
+
+!! Exportar não obriga a trazer o dinheiro: a cobertura cambial obrigatória acabou. O que continua obrigatório é **declarar** e **tributar**.
++++
+Qual o mecanismo de ajuste do padrão-ouro? :: Fluxo de ouro entre países, que alterava preços e corrigia o balanço (Hume).
+O que foi o Dilema de Triffin? :: A liquidez mundial exigia mais dólares, o que minava a confiança na conversibilidade em ouro.
+Quando os EUA suspenderam a conversibilidade do dólar em ouro? :: Em 1971.
+O que diz o trilema de Mundell? :: Não há câmbio fixo, livre fluxo de capitais e política monetária autônoma ao mesmo tempo.
+Onde ocorre a inspeção pré-embarque? :: No país exportador, contratada pelo país importador.
+Critério vedado na verificação de preço do pré-embarque? :: O preço de venda no país importador e o custo de produção.
+Prazo da licença automática no acordo da OMC? :: Até 10 dias úteis.
+Prazos da licença não automática? :: 30 dias por ordem de chegada; 60 dias se analisados em conjunto.
+O que é o ex-tarifário? :: Redução do II de bem de capital ou de informática sem produção nacional, pelo Gecex.
+Comissão de compra entra no valor aduaneiro? :: Não. A de venda, paga pelo comprador, entra.
+Exportador precisa trazer as divisas para o Brasil? :: Não: pode mantê-las no exterior (Lei 14.286/2021, art. 11).
+Limite da habilitação limitada no Siscomex? :: Até US$ 150 mil por semestre.
+??? fgv 2
+Sobre a evolução do sistema monetário internacional, assinale a afirmativa correta.
+= Em Bretton Woods, o dólar era conversível em ouro, e as demais moedas tinham paridades fixas, mas ajustáveis.
+- O padrão-ouro vigorou de 1944 a 1971, com o FMI como garantidor das paridades.
+- O Acordo da Jamaica restabeleceu a conversibilidade do dólar em ouro após 1971.
+- O Dilema de Triffin decorre da escassez de ouro no padrão-ouro clássico.
+- O trilema indica ser possível combinar câmbio fixo, livre mobilidade de capitais e política monetária autônoma.
+> Bretton Woods: **padrão dólar-ouro**; Jamaica (1976) legitimou a **flutuação**; Triffin é o paradoxo do **dólar** como reserva.
+??? fgv 2
+Determinado país contratou empresa privada para verificar, no país exportador, preço e classificação das mercadorias antes do embarque. De acordo com o Acordo sobre Inspeção Pré-Embarque da OMC, essa empresa
+= não pode usar o preço de venda do produto no país importador como critério de verificação de preço.
+- pode adotar procedimentos distintos conforme a origem das mercadorias, para combater fraudes.
+- deve divulgar ao público as informações comerciais obtidas na inspeção.
+- pode recusar o embarque sem possibilidade de revisão.
+- deve basear a verificação de preço no custo de produção do exportador.
+> O acordo exige **não discriminação**, **sigilo** e **revisão independente**, e veda preço no importador e custo de produção como critérios.
+??? fgv 2
+Uma importadora brasileira paga comissão a agente que a representa no exterior na busca de fornecedores. Uma exportadora estrangeira, por sua vez, paga comissão ao seu representante comercial no Brasil, valor já embutido no preço. Na apuração do valor aduaneiro,
+= nenhuma deve ser acrescida: a de compra não integra o valor e a de venda já está no preço.
+- ambas devem ser acrescidas ao preço pago.
+- só a comissão de compra deve ser acrescida, por ser paga pelo importador.
+- só a comissão de venda deve ser acrescida, ainda que já incluída no preço.
+- as comissões são deduzidas do preço pago, por serem despesas após a importação.
+> Acordo de Valoração, art. 8º, 1, "a", i. Comissão de **compra** fica fora; a de **venda** entra quando paga pelo comprador e **não** incluída no preço.
+??? fgv 1
+De acordo com a Lei nº 14.286/2021, os recursos recebidos por exportadores brasileiros pelas exportações de mercadorias e serviços
+= podem ser mantidos em instituição financeira no exterior.
+- devem ingressar no País em até 360 dias, sob pena de multa.
+- só podem permanecer no exterior até 30% do valor exportado.
+- devem ser convertidos em reais na data do embarque.
+- podem ficar no exterior apenas se o exportador for habilitado como OEA.
+> Lei 14.286/2021, art. 11. Não há mais cobertura cambial obrigatória.

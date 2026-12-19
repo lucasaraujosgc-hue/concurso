@@ -15,6 +15,8 @@ const go = (days: number) => {
 };
 before(async () => {
   A = await boot();
+  // os testes de vários editais usam SEFAZ-BA e o municipal, que o app guarda ocultos
+  for (const e of A.content.EDITAIS) e.oculto = undefined;
   mock.timers.enable({ apis: ['Date'], now });
 });
 after(async () => {
@@ -336,6 +338,33 @@ test('edital priorizado: só ele entra no plano; o que é comum conta para todos
   assert.ok(trail().has(only) && E.model().by.get(both)!.w > 0);
   E.saveSettings({ focus: ['edital-que-saiu'] });
   assert.equal(E.model().exams[0].id, 'rfb', 'edital desconhecido volta ao padrão');
+});
+
+test('só a Receita aparece: edital oculto sai do foco salvo e das listas, e marcas do edital antigo continuam valendo', async () => {
+  const hidden = A.content.EDITAIS.filter((e) => e.id !== 'rfb');
+  for (const e of hidden) e.oculto = 'sim';
+  try {
+    await fresh({ focus: ['sefaz-ba', 'rfb'] });
+    const E = A.engine;
+    assert.deepEqual(E.settings().focus, ['rfb']);
+    assert.deepEqual(E.examList().map((e) => e.id), ['rfb']);
+    E.saveSettings({ focus: ['mun'] });
+    assert.deepEqual(E.settings().focus, ['rfb'], 'foco só em edital oculto volta para a Receita');
+    assert.equal(E.dateKind('rfb'), 'sua');
+    E.saveSettings({ dates: {} });
+    assert.equal(E.dateKind('rfb'), A.content.editalById.get('rfb')!.marcada === 'sim' ? 'edital' : 'estimada');
+    // item do edital provisório marcado como estudado por fora: as aulas dele continuam contadas
+    const [key, ids] = E.legacyTopicsForTest().find(([, l]) => l.includes('por-interpretacao'))!;
+    A.store.put(key, { ok: 1 });
+    assert.ok(ids.every((id) => E.model().outside.has(id)));
+    const rfb = E.model().exams[0];
+    const d = rfb.subjects.find((x) => x.topics.some((t) => t.l.includes('por-interpretacao')))!;
+    const t = d.topics.find((x) => x.l.length === 1 && x.l[0] === 'por-interpretacao')!;
+    E.markTopic('rfb', d, t, false);
+    assert.ok(!E.model().outside.has('por-interpretacao'), 'desmarcar no edital novo desmarca o antigo');
+  } finally {
+    for (const e of hidden) e.oculto = undefined;
+  }
 });
 
 test('data da prova: cada edital tem a sua, com reserva na data antiga', async () => {

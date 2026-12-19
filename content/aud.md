@@ -464,3 +464,148 @@ Uma empresa apresentou, em determinado dia, saldo inicial de caixa de R$ 8.000,0
 - credor de R$ 3.000,00.
 - devedor de R$ 17.000,00.
 > 8 + 18 − 33 = **−7**. O suprimento não comprovado é, por si, outra presunção: cuidado para não tributar em dobro o mesmo valor.
+
+=== aud-fiscal2
+t: Auditoria fiscal na prática: caixa, recebíveis, estoques, ativos, passivos, PL e importação
+m: 50
+k: teste de superavaliação, teste de subavaliação, vouching, rastreamento, recomposição de caixa, maior saldo credor, suprimento de caixa, origem e efetiva entrega, baixa fictícia, cotejamento de recebíveis, cartão de crédito, Pix, e-Financeira, custo de estoque, propriedade para investimento, intangível, passivo oculto, passivo fictício, subvenção governamental, reserva de incentivos fiscais, distribuição in natura, auditoria de importação
+f: Edital RFB (Auditoria, itens 1.5 e 2); NBC TA 330, 500 e 501; Decreto 9.580/2018 (RIR), arts. 293 e 528; Lei 9.430/1996, art. 42; Lei 6.404/1976, art. 195-A; Lei 14.789/2023; NBC TG 07, 16, 28 e 04
+---
+## Primeiro, a direção do teste
+O auditor fiscal desconfia de **duas** coisas opostas: ativo e receita **inflados** (para tomar empréstimo, distribuir lucro) ou **escondidos** (para pagar menos tributo). Cada risco pede um teste em uma direção.
+
+| Teste | Risco | Caminho | Afirmação principal |
+|---|---|---|---|
+| **Superavaliação** | Valor registrado que **não existe** | Do **registro** para o documento e o bem (*vouching*) | **Existência** e ocorrência |
+| **Subavaliação** | Algo que **existe** e **não foi registrado** | Do **documento** ou de **terceiros** para o registro (rastreamento) | **Integridade** |
+
+=> No Fisco, o teste mais rentável costuma ser o de **subavaliação de receitas** e de **passivos ocultos**: parte-se do que veio de fora (notas emitidas contra a empresa, extratos, informações de cartão, declarações de terceiros) e procura-se o registro.
+
+**Testes de observância** (de controle) verificam se o **controle interno** funciona e permitem reduzir os substantivos; **testes substantivos** (detalhe e analíticos) buscam **distorção relevante** nos saldos. Controle fraco: mais testes substantivos, mais perto da data-base e com amostra maior.
+
+## Caixa: a recomposição
+Refaça o caixa **em ordem cronológica**, como o Fisco o enxerga:
+1. Parta do saldo inicial comprovado.
+2. **Tire** os ingressos sem lastro: suprimentos sem prova de origem e entrega, empréstimos fictícios, vendas de bens que não ocorreram.
+3. **Ponha** as saídas que faltavam: pagamentos não escriturados, duplicatas pagas e não baixadas, compras sem nota descobertas.
+4. Onde o saldo ficar **negativo**, há **saldo credor**: presunção de receita omitida (RIR, art. 293).
+
+Tributa-se o **maior saldo credor** de cada período de apuração, e não a soma dos saldos diários, que contaria o mesmo dinheiro várias vezes.
+
+### Suprimentos sem comprovação
+Dinheiro que "entra" no caixa sem prova pode ser receita omitida voltando ao giro. O contribuinte precisa provar **duas** coisas, **cumulativamente**: a **origem** (o sócio tinha o dinheiro, pela declaração de renda dele) e a **efetiva entrega** (transferência bancária coincidente em data e valor).
+
+| Fachada | O que conferir |
+|---|---|
+| **Aumento de capital** em dinheiro | Capacidade financeira do sócio e o depósito correspondente |
+| **Adiantamento de clientes** | Contrato, entrega posterior e identidade do cliente |
+| **Empréstimo** de sócio ou de terceiro | Contrato, registro na declaração do mutuante, juros e devolução |
+| **Recebimento sem origem** | Documento da operação e do pagador |
+| **Venda de investimento ou de imobilizado** | Comprador real, preço compatível e baixa do bem |
+
+### Aquisições sem origem do dinheiro
+Mercadoria, bem ou serviço comprado e **não contabilizado**, sem prova de onde saiu o dinheiro, indica pagamento com recurso **fora** da escrita, isto é, receita omitida. A prova vem de fora: notas emitidas **contra** a empresa, extratos, transportadoras.
+
+## Recebíveis e receita
+- **Baixa fictícia** de títulos: a duplicata recebida é baixada como perda, devolução ou desconto, e o dinheiro fica fora da conta. Confira a perda com os requisitos do art. 9º da Lei 9.430, a devolução com a **nota de entrada** e o desconto com a política comercial.
+- **Cotejamento de recebíveis:** compare a receita escriturada com o que **terceiros** informaram ter repassado à empresa: administradoras de **cartão** e credenciadoras, **Pix** e contas de pagamento (e-Financeira), **marketplaces** e plataformas. Repasse maior que a receita declarada é indício objetivo de omissão.
+- **Depósitos bancários** de origem não comprovada, após **intimação**, presumem receita omitida (Lei 9.430, art. 42).
+
+## Estoques e custo
+Para pagar menos, a empresa **infla o custo**:
+
+| Manobra | Efeito no CMV | Efeito no lucro |
+|---|---|---|
+| Superavaliar o **estoque inicial** | Aumenta | Reduz |
+| Subavaliar o **estoque final** | Aumenta | Reduz |
+| Registrar **compras fictícias** | Aumenta | Reduz |
+| Lançar no custo gasto que não é de produção | Aumenta | Reduz |
+
+O inverso (superavaliar o **final**) **aumenta** o lucro: é o truque de quem quer parecer saudável. O teste é o **levantamento quantitativo** por produto e a conferência do **custo unitário** (NBC TG 16: impostos recuperáveis **fora** do custo; frete e seguro **dentro**).
+
+## Ativo não circulante
+| Conta | O que o auditor testa |
+|---|---|
+| **Participações** | Classificação: controlada e coligada (**influência significativa**, presumida a partir de **20%** do capital votante) vão por **equivalência**; as demais, por valor justo ou custo |
+| **Propriedade para investimento** | Imóvel para **renda ou valorização**, não para uso: método de **custo** ou de **valor justo**, este com variação no **resultado**. Imóvel de uso classificado como investimento foge da depreciação |
+| **Imobilizado** | **Ativo oculto** (bem em uso sem registro: cruzar com Detran, cartório, energia); **alienação fictícia** ou a pessoa ligada por preço irreal; depreciação **acima** da vida útil (superestimada) ou **abaixo** (subestimada) |
+| **Recuperabilidade** | Perda por desvalorização **superestimada** reduz o lucro; **subestimada** mantém ativo acima do recuperável |
+| **Intangível** | Gasto de **pesquisa** vai para o resultado; **desenvolvimento** só se ativa cumpridos os critérios; ágio gerado **internamente** não se reconhece; vida útil **indefinida** não se amortiza, mas se testa todo ano |
+
+## Passivo
+- **Falta de registro** de obrigações de curto prazo (passivo **oculto**): compras sem nota, salários e encargos não lançados. Teste de **subavaliação**: circularização de fornecedores, pagamentos posteriores à data-base.
+- **Passivo fictício:** obrigação inexistente ou **não comprovada** mantida no balanço. Presume receita omitida.
+- **Passivo já pago e não baixado:** o pagamento saiu por fora do caixa escriturado, porque ele "não tinha" saldo. Peça o **comprovante de quitação** e a **data**.
+
+## Patrimônio líquido
+- **Aumento de capital** sem prova de **origem e entrega** dos recursos: suprimento disfarçado.
+- **Reservas** constituídas fora da ordem e dos limites da Lei 6.404 (a legal antes das demais, limites do art. 193).
+- **Subvenção governamental lançada direto na reserva de incentivos fiscais:** pela NBC TG 07, a subvenção passa **primeiro pelo resultado**; só depois o lucro correspondente vai para a reserva (Lei 6.404, art. 195-A). Desde a **Lei 14.789/2023**, as subvenções integram a base do IRPJ e da CSLL; as de **investimento** dão direito a **crédito fiscal**, com habilitação prévia. Lançar no PL esconde receita.
+
+## Distribuição disfarçada de lucros e dividendos
+Além dos negócios com pessoa ligada em condição de favorecimento (RIR, art. 528), o edital destaca duas formas:
+- **Dividendo in natura** pago com bem avaliado **acima do mercado**: o sócio recebe menos do que a contabilidade diz, ou a empresa infla a distribuição para justificar saída de recursos. Avalia-se o bem pelo valor de mercado, e a diferença é ajustada.
+- **Dividendo em contrapartida a obrigação** do sócio (a empresa quita dívida pessoal dele e chama de dividendo): só é dividendo se houver **lucro apurado e deliberação**; sem isso, o pagamento é **rendimento** tributável do beneficiário ou despesa indedutível da empresa.
+
+Lucro distribuído **acima** do lucro apurado na escrituração não tem a isenção do art. 10 da Lei 9.249, e, desde 2026, valores acima de **R$ 50 mil por mês** da mesma empresa a uma pessoa física sofrem **retenção de 10%** (Lei 15.270/2025).
+
+## Importação
+| Risco | Teste |
+|---|---|
+| **Subfaturamento** | Comparar fatura, câmbio pago, preço de mercado e preço de transferência |
+| **Interposição fraudulenta** | Quem pagou? Origem dos recursos do importador e do real adquirente |
+| **Classificação** incorreta | NCM com alíquota menor, sem o produto corresponder |
+| **Custo do estoque** importado | Entram II, frete, seguro, armazenagem e despesas aduaneiras; tributos **recuperáveis** ficam fora |
+| **Momento** do registro | O controle passa conforme o **Incoterm**: mercadoria em trânsito pode já ser da empresa |
+| **Variação cambial** | Fornecedor em moeda estrangeira ajustado à taxa da data do balanço |
++++
+Teste de superavaliação parte de onde? :: Do registro contábil para o documento e o bem (vouching); testa a existência.
+Teste de subavaliação parte de onde? :: Do documento ou de terceiros para o registro; testa a integridade.
+O que se tributa na recomposição de caixa? :: O maior saldo credor de cada período, e não a soma dos saldos diários.
+O que o suprimento de caixa exige provar? :: Origem dos recursos e efetiva entrega, cumulativamente.
+Baixa fictícia de títulos é o quê? :: Baixar duplicata recebida como perda, devolução ou desconto inexistente, mantendo o dinheiro fora da conta.
+Superavaliar o estoque final faz o quê com o lucro? :: Aumenta o lucro, porque reduz o CMV.
+Passivo já pago e não baixado indica o quê? :: Pagamento feito com recurso fora do caixa escriturado: presunção de receita omitida.
+Subvenção governamental pode ir direto ao PL? :: Não: passa pelo resultado (NBC TG 07) e só depois o lucro vai à reserva de incentivos.
+Propriedade para investimento por valor justo: a variação vai para onde? :: Para o resultado do período.
+Gasto com pesquisa pode ser ativado? :: Não; só o de desenvolvimento, cumpridos os critérios.
+??? fgv 2
+Na recomposição do caixa de uma empresa, o auditor excluiu suprimentos de sócios sem comprovação de origem e incluiu pagamentos não escriturados, obtendo os seguintes saldos ao fim de cada dia do mês: −20, −35, +10, −15. Considerando a técnica usual da fiscalização, o valor presumido como receita omitida no período é
+= 35, correspondente ao maior saldo credor.
+- 70, correspondente à soma dos saldos credores.
+- 60, correspondente à soma dos saldos credores, deduzido o saldo devedor.
+- 15, correspondente ao último saldo credor do período.
+- 20, correspondente ao primeiro saldo credor apurado.
+> Somar os saldos diários tributaria o mesmo dinheiro mais de uma vez. Usa-se o **maior** saldo credor do período.
+??? fgv 2
+Para testar se todas as obrigações com fornecedores existentes na data do balanço estão registradas, o procedimento mais adequado é
+= examinar pagamentos posteriores à data-base e confirmações de fornecedores, de fora para dentro.
+- selecionar saldos registrados no razão de fornecedores e buscar as notas fiscais que os suportam.
+- recalcular a variação cambial dos fornecedores estrangeiros.
+- inspecionar fisicamente os estoques adquiridos no exercício.
+- obter carta de representação da administração, dispensando outros testes.
+> É teste de **subavaliação** (integridade): o risco é o passivo **oculto**, e o caminho vai de fora para dentro.
+??? fgv 2
+Uma empresa registrou, em seu balanço, um aumento de capital em dinheiro realizado por sócio cuja declaração de rendimentos não demonstra recursos compatíveis com o valor aportado. Na auditoria fiscal, essa situação
+= pode caracterizar suprimento sem comprovação e presumir receita omitida, salvo prova de origem e entrega.
+- é irrelevante para o Fisco, pois aumento de capital não transita pelo resultado.
+- configura distribuição disfarçada de lucros ao sócio, a ser adicionada ao lucro real do período.
+- autoriza a desconsideração da personalidade jurídica pela autoridade fiscal.
+- deve ser tratada como passivo fictício, independentemente de prova.
+> RIR/2018, art. 293. Origem **e** entrega, cumulativamente.
+??? fgv 3
+Uma indústria recebeu subvenção governamental e a lançou diretamente em conta de reserva de incentivos fiscais, no patrimônio líquido, sem trânsito pelo resultado. Sob a ótica contábil e fiscal, é correto afirmar que
+= contraria a NBC TG 07: a subvenção passa pelo resultado e, desde a Lei 14.789/2023, compõe a base do IRPJ e da CSLL.
+- o procedimento está correto, pois subvenções são contribuições de capital, sempre registradas no PL.
+- o procedimento está correto, desde que a subvenção seja para custeio.
+- a subvenção deve ser reconhecida como passivo até o fim do benefício, sem efeito no resultado.
+- a reserva de incentivos fiscais pode ser distribuída livremente aos sócios, sem tributação.
+> NBC TG 07; Lei 6.404, art. 195-A; Lei 14.789/2023.
+??? fgv 2
+Na auditoria do estoque de mercadorias, verificou-se que a empresa subavaliou o estoque final do exercício. Mantidas as demais contas, esse procedimento
+= aumentou o CMV e reduziu o lucro e o tributo do exercício.
+- reduziu o custo das mercadorias vendidas e aumentou o lucro do exercício.
+- não afetou o resultado, pois o estoque é conta patrimonial.
+- aumentou o lucro do exercício seguinte e o deste exercício.
+- equivale a superavaliar as compras, sem efeito no CMV.
+> CMV = EI + compras − EF. EF menor → CMV maior → lucro menor. O efeito se inverte no exercício seguinte.

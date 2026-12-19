@@ -1,5 +1,6 @@
 id: mun
 nome: Auditor Fiscal municipal (modelo genérico)
+oculto: sim
 curto: Municipal
 banca: ces
 situacao: Perfil montado com o que costuma cair em concursos de auditor fiscal municipal. Será trocado pelo edital da sua cidade quando ele sair.

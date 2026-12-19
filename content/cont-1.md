@@ -673,3 +673,100 @@ Uma empresa tem demonstrações com data-base de 31/12/2026, cuja emissão foi a
 - ser ajustadas quanto ao incêndio e apenas divulgar a condenação.
 - desconsiderar os dois eventos, por serem posteriores ao balanço.
 > CPC 24. A condenação evidencia obrigação que **já existia** em 31/12; o incêndio é condição nova.
+
+=== cont-entidade
+t: Entidade que reporta, demonstrações individuais, separadas e consolidadas (ITG 09) e adiantamento para aumento de capital
+m: 35
+k: entidade que reporta, pessoa jurídica, demonstrações consolidadas, não consolidadas, combinadas, demonstrações individuais, demonstrações separadas, ITG 09, ICPC 09, equivalência patrimonial, lucro não realizado, venda downstream, venda upstream, ágio por expectativa de rentabilidade futura, mais-valia, AFAC, adiantamento para futuro aumento de capital
+f: NBC TG Estrutura Conceitual (CPC 00 R2), cap. 3; ITG 09 (R2) (ICPC 09); NBC TG 18 (R4), NBC TG 35 e NBC TG 36 (R3); Lei 6.404/1976, arts. 243 e 248
+---
+## Entidade que reporta não é sinônimo de pessoa jurídica
+A **entidade que reporta** é a que é **obrigada** a elaborar demonstrações contábeis **ou decide** fazê-las. Pode ser uma entidade só, **parte** de uma entidade ou **várias** entidades juntas, e **não precisa ser pessoa jurídica** (Estrutura Conceitual, cap. 3).
+
+| Demonstrações | Quem compõe a entidade que reporta |
+|---|---|
+| **Consolidadas** | Controladora **e** controladas, como se fossem uma só |
+| **Não consolidadas** | Só a controladora |
+| **Combinadas** | Duas ou mais entidades **sem** relação de controladora e controlada entre si (por exemplo, sob controle comum) |
+
+Exemplos de entidade que reporta sem ser pessoa jurídica: um **grupo econômico** consolidado, uma **filial** que presta contas à matriz, um **fundo** de investimento.
+
+As demonstrações são feitas pela **perspectiva da entidade** como um todo, não de um grupo de investidores, para um **período** definido, normalmente com a premissa de **continuidade**.
+
+!! A banca escreve "a entidade que reporta é necessariamente uma pessoa jurídica" ou "demonstrações combinadas reúnem controladora e controladas". As duas estão erradas.
+
+## Individuais, separadas e consolidadas (ITG 09)
+| Demonstração | Investimento em controlada | Em coligada e controlada em conjunto |
+|---|---|---|
+| **Individual** (a da pessoa jurídica no Brasil) | **Equivalência patrimonial** | Equivalência patrimonial |
+| **Separada** (adicional, opcional) | Custo, valor justo ou equivalência | Custo, valor justo ou equivalência |
+| **Consolidada** | Não aparece: os saldos se somam linha a linha e o investimento é eliminado | Equivalência patrimonial |
+
+No Brasil, a individual da controladora já avalia as controladas por **equivalência**. Por isso, em regra, o **lucro líquido** e o **patrimônio líquido** da controladora na individual são **iguais** aos atribuíveis aos controladores na consolidada.
+
+### Lucros não realizados: a regra que mais cai
+| Operação | Na individual da controladora | Na consolidada |
+|---|---|---|
+| **Venda da controladora para a controlada** (*downstream*) com estoque ainda no grupo | Elimina-se **100%** do lucro não realizado | Elimina-se 100% |
+| **Venda da controlada para a controladora** (*upstream*) | Elimina-se a **parte da controladora** (pela equivalência) | Elimina-se 100%, com reflexo nos não controladores |
+| Qualquer venda **com coligada** ou controlada em conjunto | Elimina-se a **parte proporcional** à participação | Idem |
+
+**Exemplo.** A controladora (80%) vende à controlada, por 1.000, mercadoria que custou 600, e tudo continua no estoque da controlada no balanço. Lucro não realizado: **400**. Na individual da controladora, eliminam-se os **400** inteiros, e não 320, porque o lucro foi gerado pela própria controladora.
+
+### Ágio e mais-valia na individual
+Na compra de participação, o preço se divide em: valor patrimonial, **mais-valia** dos ativos líquidos (valor justo acima do contábil) e **ágio por expectativa de rentabilidade futura** (*goodwill*). Na **individual**, os três ficam dentro de **investimentos**; na **consolidada**, a mais-valia vai para os ativos correspondentes e o ágio para o **intangível**. Compra vantajosa: **ganho no resultado**, depois de revisar os valores.
+
+### Dividendos recebidos de investida por equivalência
+**Reduzem o investimento**; não são receita (a receita já entrou pela equivalência). Na investida avaliada pelo **custo**, o dividendo é **receita**.
+
+## Adiantamento para futuro aumento de capital (AFAC)
+Dinheiro que o sócio entrega **antes** de formalizado o aumento de capital.
+
+| Situação | Classificação |
+|---|---|
+| **Sem** possibilidade de devolução e conversão em quantidade **fixa** de ações | **Patrimônio líquido**, em conta própria, depois do capital |
+| Pode ser **devolvido** ou será convertido em quantidade **variável** de ações | **Passivo** |
+
+=> Para o Fisco, AFAC sem prova da **origem** e da **efetiva entrega** do dinheiro é suprimento de caixa suspeito, como o aumento de capital sem lastro.
++++
+Entidade que reporta precisa ser pessoa jurídica? :: Não: pode ser parte de uma entidade ou um conjunto de entidades.
+O que são demonstrações combinadas? :: As de duas ou mais entidades sem relação de controladora e controlada entre si.
+Como a controlada aparece na individual da controladora? :: Pela equivalência patrimonial.
+Lucro não realizado em venda da controladora para a controlada, na individual? :: Eliminado integralmente (100%).
+Lucro não realizado em venda da controlada para a controladora, na individual? :: Eliminada a parte da controladora.
+Lucro não realizado com coligada? :: Eliminado na proporção da participação, em qualquer sentido.
+Onde fica o ágio na individual? :: Dentro de investimentos; na consolidada, no intangível.
+Dividendo de investida avaliada por equivalência é receita? :: Não: reduz o investimento.
+Quando o AFAC vai para o PL? :: Quando não pode ser devolvido e será convertido em quantidade fixa de ações.
+??? fgv 2
+Sobre a entidade que reporta, segundo a Estrutura Conceitual, é correto afirmar que
+= pode ser parte de uma entidade ou abranger várias, sem precisar ser pessoa jurídica.
+- é sempre uma pessoa jurídica obrigada por lei a publicar demonstrações.
+- nas demonstrações combinadas, compreende a controladora e suas controladas.
+- nas demonstrações não consolidadas, compreende a controladora e as coligadas.
+- deve elaborar as demonstrações sob a perspectiva dos investidores controladores.
+> Estrutura Conceitual, cap. 3. Combinadas: entidades **sem** relação de controle entre si; perspectiva da **entidade**.
+??? fgv 3
+A Cia. Alfa detém 80% da Cia. Beta. Em dezembro, Alfa vendeu a Beta mercadorias por R$ 500.000, com custo de R$ 300.000, que permaneciam integralmente no estoque de Beta em 31/12. Na demonstração individual de Alfa, o lucro não realizado a ser eliminado é de
+= R$ 200.000.
+- R$ 160.000.
+- R$ 40.000.
+- R$ 400.000.
+- zero, pois a eliminação só ocorre na demonstração consolidada.
+> Venda **downstream** para controlada: elimina-se o lucro **inteiro** na individual (ITG 09). Os 80% valeriam para venda **upstream** ou para coligada.
+??? fgv 2
+Um sócio transferiu recursos à sociedade como adiantamento para futuro aumento de capital, com cláusula que permite a devolução caso o aumento não seja aprovado em assembleia. Esses recursos devem ser classificados
+= no passivo, pois há possibilidade de devolução.
+- no patrimônio líquido, como capital social subscrito.
+- no patrimônio líquido, como reserva de capital.
+- no resultado, como receita não operacional.
+- no ativo, como direito contra o sócio.
+> AFAC só é PL se **não** puder ser devolvido e converter-se em quantidade **fixa** de ações.
+??? fgv 2
+Na demonstração individual de uma controladora, o ágio por expectativa de rentabilidade futura pago na aquisição de controlada é apresentado
+= no grupo de investimentos, junto com o valor patrimonial e a mais-valia.
+- no intangível, separado do investimento.
+- no patrimônio líquido, como ajuste de avaliação patrimonial.
+- no resultado, como despesa do exercício da aquisição.
+- no ativo circulante, por ser realizável no curto prazo.
+> ITG 09: na **individual**, ágio no **investimento**; na **consolidada**, no **intangível**.

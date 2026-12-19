@@ -3,6 +3,8 @@
 import { BASE_QUESTIONS, EDITAIS, LESSONS, editalById, lessonById, subjectOf } from '../content';
 import { baseId, made } from '../content/geradas';
 import { hash } from '../content/parse';
+import { legacyTopics } from './legado';
+export { legacyTopics as legacyTopicsForTest };
 import type { Edital, EditalSubject, Lesson, Question } from '../content/types';
 import { bankQuestions } from './bank';
 import { addDays, diffDays, iso, parse, today } from './dates';
@@ -39,11 +41,15 @@ export const DEFAULTS: Settings = {
   size: 640,
   penWrites: true,
 };
+/** Edital que aparece no app: os ocultos ficam guardados, mas fora do foco e das listas. */
+export const visible = (e?: Edital) => !!e && e.oculto !== 'sim';
 export function settings(): Settings {
   const s: Settings = { ...DEFAULTS, ...get('settings') };
-  const focus = s.focus.filter((id) => editalById.has(id));
-  return { ...s, focus: focus.length ? focus : [EDITAIS.find((e) => DEFAULTS.focus.includes(e.id))?.id ?? EDITAIS[0].id] };
+  const focus = s.focus.filter((id) => visible(editalById.get(id)));
+  return { ...s, focus: focus.length ? focus : [(EDITAIS.find((e) => DEFAULTS.focus.includes(e.id) && visible(e)) ?? EDITAIS.find(visible) ?? EDITAIS[0]).id] };
 }
+/** Como a data da prova foi definida: por você, pelo edital publicado ou por estimativa. */
+export const dateKind = (id: string, s = settings()): 'sua' | 'edital' | 'estimada' => (s.dates?.[id] ? 'sua' : editalById.get(id)?.marcada === 'sim' ? 'edital' : 'estimada');
 export const saveSettings = (p: Partial<Settings>) => patch('settings', p);
 /** Data da prova de um edital: a sua, a estimada no próprio edital ou a das versões anteriores. Sem edital, a do principal. */
 export function examDate(id?: string, s = settings()): string {
@@ -249,7 +255,10 @@ export function model(): Model {
     });
   }
   const outside = new Set<string>();
-  if (list('top:').some(([, x]) => x.ok)) for (const e of EDITAIS) for (const d of e.subjects) for (const x of d.topics) if (get(topicKey(e.id, d.t, x.t))?.ok) x.l.forEach((id) => outside.add(id));
+  if (list('top:').some(([, x]) => x.ok)) {
+    for (const e of EDITAIS) for (const d of e.subjects) for (const x of d.topics) if (get(topicKey(e.id, d.t, x.t))?.ok) x.l.forEach((id) => outside.add(id));
+    for (const [k, ids] of legacyTopics()) if (get(k)?.ok) ids.forEach((id) => outside.add(id));
+  }
   const order = trailOrder(weights).map((l) => by.get(l.id)!);
   const units: Unit[] = [];
   const qById: Map<string, Question> = new Book(all.map((q) => [q.id, q]));
@@ -283,7 +292,7 @@ export function model(): Model {
 
 const size = (e: Edital) => e.subjects.reduce((a, d) => a + d.q, 0);
 /** Todos os editais, da prova mais próxima para a mais distante. */
-export const examsByDate = (s = settings()) => [...EDITAIS].sort((a, b) => examDate(a.id, s).localeCompare(examDate(b.id, s)) || size(b) - size(a));
+export const examsByDate = (s = settings()) => EDITAIS.filter(visible).sort((a, b) => examDate(a.id, s).localeCompare(examDate(b.id, s)) || size(b) - size(a));
 /** Editais em foco primeiro; depois os demais. */
 export const examList = (m = model()) => [...m.exams, ...examsByDate(m.s).filter((e) => !m.exams.includes(e))];
 /** Outros editais que cobram estas aulas (todas ou a maior parte): o progresso nelas conta para eles também. */
@@ -339,6 +348,7 @@ export function markTopic(e: string, d: EditalSubject, t: EditalSubject['topics'
         const key = topicKey(x.id, y.t, z.t);
         if (get(key)?.ok && z.l.some((id) => t.l.includes(id))) put(key, { ok: 0 });
       }
+  for (const [k, ids] of legacyTopics()) if (get(k)?.ok && ids.some((id) => t.l.includes(id))) put(k, { ok: 0 });
 }
 const ORDER: Level[] = ['novo', 'lendo', 'reforcar', 'consolidar', 'dominado'];
 const closeCover = (mix: Mix, sm: number, sw: number): Cover => ({ mix, cover: mix.reforcar + mix.consolidar + mix.dominado, dom: mix.dominado, m: sw ? sm / sw : null });

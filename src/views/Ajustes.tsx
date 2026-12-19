@@ -4,7 +4,7 @@ import { Foco } from '../components/Foco';
 import { Cab, Icon } from '../components/ui';
 import { login, logout, syncNow, useNet } from '../lib/api';
 import { hm } from '../lib/dates';
-import { examDate, examList, forecast, model, saveDate, saveSettings, settings } from '../lib/engine';
+import { dateKind, examDate, examList, forecast, model, saveDate, saveSettings, settings } from '../lib/engine';
 import { toast } from '../lib/router';
 import { dirtyCount, exportAll, importAll, useVersion } from '../lib/store';
 
@@ -31,7 +31,7 @@ export default function Ajustes() {
               <label className="row" key={e.id}>
                 <span className="grow">
                   {e.curto}
-                  {!s.dates?.[e.id] && <span className="dim sm"> (estimada)</span>}
+                  {dateKind(e.id, s) !== 'sua' && <span className="dim sm"> ({dateKind(e.id, s) === 'edital' ? 'data provável do edital' : 'estimada'})</span>}
                 </span>
                 <input type="date" style={{ width: 172 }} value={examDate(e.id)} onChange={(ev) => ev.target.value && saveDate(e.id, ev.target.value)} />
               </label>

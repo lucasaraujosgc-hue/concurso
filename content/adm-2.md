@@ -606,3 +606,106 @@ Constatado vício sanável de competência em ato administrativo estadual que n�
 - vedada, pois vício de competência nunca é sanável.
 - permitida, com efeitos apenas a partir da decisão.
 > Art. 41, parágrafo único. A lei federal não traz essa vedação expressa.
+
+=== adm-orgaos
+t: Órgãos públicos e uso de bens públicos por terceiros
+m: 35
+k: órgão público, teoria do órgão, imputação, Otto Gierke, capacidade processual, órgão independente, órgão autônomo, órgão superior, órgão subalterno, órgão simples, órgão composto, singular, colegiado, autorização de uso, permissão de uso, concessão de uso, concessão de direito real de uso, CDRU, cessão de uso, concessão de uso especial para fins de moradia, afetação, desafetação, alienação de bens públicos
+f: Edital RFB (Administrativo, itens 6 e 15); CF/1988, arts. 48, XI, 61, § 1º, II, "e", e 84, VI, "a"; Lei 9.784/1999, art. 1º, § 2º; Lei 14.133/2021, art. 76; Decreto-Lei 271/1967, art. 7º; Lei 9.636/1998, art. 18; MP 2.220/2001; STJ, Súmula 525
+---
+## Órgão público: o conceito
+**Órgão** é um **centro de competência** criado para exercer funções do Estado, ocupado por agentes, **sem personalidade jurídica** própria. Quando o agente atua, a vontade é **imputada** à pessoa jurídica a que o órgão pertence (**teoria do órgão**, de Otto Gierke), e não a ele nem ao órgão.
+
+| Teoria | Por que foi superada |
+|---|---|
+| **Mandato** (o agente é mandatário do Estado) | O Estado não tem vontade para outorgar mandato |
+| **Representação** (o agente representa o Estado, como um tutor) | Equipara o Estado a incapaz |
+| **Órgão** (imputação) | **Adotada**: a atuação do agente é atuação do próprio Estado |
+
+- Órgão surge da **desconcentração** (distribuição interna dentro da **mesma** pessoa); entidade, da **descentralização** (outra pessoa).
+- Lei 9.784, art. 1º, § 2º: órgão é unidade de atuação **sem personalidade**; entidade é unidade **com** personalidade.
+- **Criar e extinguir** órgão exige **lei** de iniciativa do chefe do Executivo; **organizar** o funcionamento, sem aumento de despesa nem criação ou extinção, pode ser por **decreto** (art. 84, VI, "a").
+- Órgão não tem personalidade, mas os **independentes e autônomos** têm **capacidade processual** para defender **prerrogativas institucionais** em juízo (por exemplo, a Câmara de Vereadores: STJ, Súmula 525).
+
+### Classificação (Hely Lopes Meirelles)
+| Critério | Tipos | Exemplos |
+|---|---|---|
+| **Posição estatal** | **Independentes**: previstos na Constituição, sem subordinação, no topo de cada Poder | Câmara, Senado, Presidência, tribunais, MP, Tribunais de Contas |
+| | **Autônomos**: cúpula da administração, subordinados aos independentes, com autonomia administrativa, financeira e técnica | **Ministérios**, secretarias estaduais, AGU |
+| | **Superiores**: direção e controle, **sem** autonomia | Gabinetes, secretarias-gerais, procuradorias administrativas, departamentos, coordenações |
+| | **Subalternos**: execução | Seções, portarias, seções de expediente |
+| **Estrutura** | **Simples** (sem outros órgãos dentro) e **compostos** (com órgãos menores) | Seção × Ministério |
+| **Atuação** | **Singulares** (decide um titular) e **colegiados** (decide o grupo) | Presidência × Carf, conselhos |
+| **Esfera** | **Centrais** (todo o território) e **locais** | Ministério × delegacia regional |
+
+!! Órgão **não** tem personalidade jurídica, **não** tem patrimônio próprio e **não** responde por danos: quem responde é a pessoa jurídica (art. 37, § 6º). A capacidade processual é exceção, só para defender **prerrogativas**.
+
+## Bens públicos: usos por terceiros
+O particular pode usar bem público de forma **privativa** por cinco instrumentos. O que muda é a **natureza** (ato ou contrato), a **precariedade** e o **interesse** predominante.
+
+| Instrumento | Natureza | Precário? | Interesse predominante | Exemplo |
+|---|---|---|---|---|
+| **Autorização de uso** | Ato unilateral, **discricionário** | **Sim** | Do **particular** | Fechar rua para festa, circo temporário |
+| **Permissão de uso** | Ato unilateral, discricionário | **Sim** | **Público e privado** | Banca de jornal, barraca de feira |
+| **Concessão de uso** | **Contrato** administrativo, em regra com licitação | **Não** (prazo e estabilidade) | Utilidade pública com exploração privada | Restaurante em aeroporto, box em mercado público |
+| **Concessão de direito real de uso** (CDRU) | Contrato que cria **direito real** resolúvel | Não | Urbanização, industrialização, regularização fundiária, cultivo | Terreno público para assentamento ou indústria |
+| **Cessão de uso** | Transferência gratuita ou em condições especiais | Não | Entre **órgãos e entidades públicas**, ou a entidades sem fins lucrativos de interesse público | Sala de prédio federal cedida a outro órgão |
+
+- A **CDRU** (Decreto-Lei 271/1967) é **transmissível** e registrada no cartório; se o imóvel ganhar **destino diverso** do contratado, ela se resolve e o bem volta.
+- Quem ocupou imóvel público urbano para moradia até 2016, nos requisitos da MP 2.220/2001, tem direito à **concessão de uso especial para fins de moradia**: é **direito** do ocupante, não favor discricionário.
+
+=> Truque de prova: **autorização** e **permissão** são **atos** e **precários** (revogáveis sem indenização, em regra); **concessão** é **contrato**. Entre as duas primeiras, o critério é o **interesse**: autorização, do particular; permissão, também da coletividade.
+
+## Alienar bem público (Lei 14.133, art. 76)
+Só se aliena bem **desafetado** (dominical), com **interesse público justificado** e **avaliação prévia**.
+
+| Bem | Requisitos |
+|---|---|
+| **Imóvel** da administração direta, autarquias e fundações | **Autorização legislativa** e licitação na modalidade **leilão** (salvo dispensa: dação em pagamento, doação e permuta entre órgãos públicos, investidura, regularização fundiária, entre outros) |
+| **Móvel** | Licitação na modalidade **leilão** (salvo dispensas, como doação para fins sociais e venda de ações em bolsa) |
+
+**Afetação** é dar ao bem uma destinação pública; **desafetação** é retirá-la, por lei, ato ou fato (um prédio destruído). O **uso comum** e o **uso especial** são inalienáveis enquanto afetados; os **dominicais** podem ser alienados nas condições da lei.
++++
+Teoria que explica a atuação do agente como do próprio Estado? :: Teoria do órgão (imputação), de Otto Gierke.
+Órgão tem personalidade jurídica? :: Não; pertence a uma pessoa jurídica.
+Criar órgão exige o quê? :: Lei; decreto só organiza, sem aumentar despesa nem criar ou extinguir.
+Órgão pode ir a juízo? :: Os independentes e autônomos, para defender prerrogativas institucionais.
+Exemplos de órgãos independentes? :: Casas legislativas, Presidência, tribunais, Ministério Público e Tribunais de Contas.
+Ministério é órgão de que tipo? :: Autônomo.
+Exemplo de órgão colegiado? :: Carf, conselhos e tribunais.
+Autorização × permissão de uso? :: Ambas atos precários; autorização no interesse do particular, permissão com interesse público.
+Concessão de uso é ato ou contrato? :: Contrato administrativo, não precário.
+O que é a CDRU? :: Concessão de direito real de uso: direito real resolúvel, transmissível, para urbanização, indústria ou regularização.
+Requisitos para alienar imóvel público da administração direta? :: Desafetação, interesse justificado, avaliação, autorização legislativa e leilão.
+??? fgv 2
+Sobre os órgãos públicos, assinale a afirmativa correta.
+= Órgãos independentes e autônomos, sem personalidade jurídica, têm capacidade processual para defender prerrogativas.
+- Os órgãos públicos possuem personalidade jurídica própria e respondem pelos danos que seus agentes causarem.
+- A criação de órgãos na administração federal pode ser feita por decreto do Presidente da República.
+- Os Ministérios são órgãos independentes, por estarem previstos na Constituição.
+- Pela teoria do mandato, adotada no Brasil, o agente público atua como mandatário do Estado.
+> Teoria do **órgão**; Ministérios são **autônomos**; criação por **lei** (art. 48, XI).
+??? fgv 2
+Determinado Município outorgou, por ato unilateral e precário, o uso de área de calçada para instalação de banca de jornal, atividade que atende ao interesse do permissionário e também ao da coletividade. O instrumento adequado é a
+= permissão de uso.
+- autorização de uso.
+- concessão de uso.
+- concessão de direito real de uso.
+- cessão de uso.
+> Ato **precário** com interesse **também público**: permissão. Autorização serve ao interesse predominante do **particular**; concessão é **contrato**.
+??? fgv 2
+A União pretende transferir a empresa privada, por prazo determinado e com direito real resolúvel e transmissível, terreno de sua propriedade para implantação de distrito industrial, com retorno do bem caso lhe seja dada destinação diversa. O instrumento adequado é a
+= concessão de direito real de uso.
+- autorização de uso.
+- permissão de uso.
+- cessão de uso.
+- doação com encargo, dispensada a licitação.
+> Decreto-Lei 271/1967, art. 7º.
+??? fgv 3
+Sobre a alienação de bens imóveis da administração direta, de acordo com a Lei nº 14.133/2021, é correto afirmar que
+= exige interesse justificado, avaliação prévia, autorização legislativa e leilão, salvo dispensas.
+- dispensa autorização legislativa quando o bem for dominical, bastando a avaliação prévia e o leilão.
+- é feita por concorrência, vedado o leilão para imóveis, e depende de avaliação e de lei autorizadora.
+- é permitida para bens de uso especial, independentemente de desafetação.
+- dispensa avaliação quando o adquirente for outro órgão público.
+> Lei 14.133, art. 76, I.
