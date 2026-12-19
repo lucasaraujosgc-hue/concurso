@@ -622,11 +622,12 @@ Quando a mercadoria **sumiu ou foi consumida** e os documentos a descrevem **gen
 
 | Item | Regra |
 |---|---|
-| **II** | Alíquota de **50%** |
-| **IPI** | Alíquota de **50%** |
-| **Base** | Média do **valor por quilo** das importações definitivas pela **mesma via** no **semestre anterior**, com frete e seguro, **mais dois desvios padrão** |
+| **Alíquota** | **Única de 80%**, em tributação simplificada, que cobre II, IPI, PIS/Pasep, Cofins e AFRMM |
+| **Base** | **Mediana** do **valor por quilo** das importações definitivas pela **mesma via** no **semestre anterior**, com frete e seguro |
 | **Sem peso** | Peso líquido admitido na unidade de carga |
 | **IBS e CBS** | **Alíquotas-padrão** do destino da operação (LC 214, art. 71, § 2º) |
+
+!! O RA, art. 98, ainda traz o texto antigo: 50% de II e 50% de IPI sobre a média mais dois desvios padrão. A Lei 13.043/2014 reescreveu o art. 67 da Lei 10.833, e a lei prevalece sobre o decreto.
 
 E o inverso: mercadorias descritas de forma semelhante pelo **mesmo** contribuinte presumem-se **idênticas** (art. 68) e recebem o mesmo tratamento, inclusive para reclassificar declarações antigas.
 
@@ -669,8 +670,8 @@ Abandono de bens de órgão público é dano ao Erário? :: Não: há só declar
 Quem responde pelo extravio até o fim da descarga? :: O transportador. Depois, o depositário.
 Efeito de receber volume sem ressalva ou protesto? :: Presume a responsabilidade do depositário pelo extravio.
 O que são mercadorias presumidas idênticas? :: As descritas de forma semelhante em declarações do mesmo contribuinte, salvo prova em contrário.
-Alíquotas da mercadoria não identificada? :: 50% de II e 50% de IPI; IBS e CBS pelas alíquotas-padrão do destino.
-Base da mercadoria não identificada? :: Média do valor por quilo, pela mesma via, no semestre anterior, mais dois desvios padrão.
+Alíquota da mercadoria não identificada? :: Única de 80%, em tributação simplificada (II, IPI, PIS/Pasep, Cofins e AFRMM); IBS e CBS pelas alíquotas-padrão do destino.
+Base da mercadoria não identificada? :: Mediana do valor por quilo das importações definitivas, pela mesma via, no semestre anterior, com frete e seguro.
 Multa por importar sem licença? :: 30% do valor aduaneiro, mínima de R$ 500.
 Prazo para impor penalidade aduaneira? :: 5 anos da data da infração.
 Termo inicial para lançar diferença de tributo pago? :: A data do pagamento.
@@ -689,12 +690,12 @@ Mercadoria descarregada em porto alfandegado permaneceu no recinto sem que o imp
 > RA, arts. 642, I, "a", e 643. O prazo de **45 dias** é do entreposto, da zona secundária e da bagagem; o de **60**, do naufrágio e da interrupção do despacho. Só o abandono de bens de **órgãos públicos** e similares não é dano ao Erário.
 ??? fgv 2
 No curso de fiscalização, constatou-se que contêiner foi descarregado com peso inferior ao do conhecimento de carga, e não há elementos que identifiquem a mercadoria faltante, descrita genericamente nos documentos. Nessa situação,
-= o transportador responde, com II e IPI a 50% sobre a média do valor por quilo do semestre anterior, mais dois desvios padrão.
+= o transportador responde, com alíquota única de 80% sobre a mediana do valor por quilo do semestre anterior.
 - o depositário responde pelo extravio, e aplica-se a alíquota mais baixa entre as classificações possíveis.
 - não há tributo, pois o fato gerador do II exige a entrada física da mercadoria no território.
 - o importador responde pelo extravio, com base no valor de mercado da mercadoria nacional similar.
 - a responsabilidade é afastada pelo protesto formado a bordo, independentemente de ratificação judicial.
-> RA, arts. 98 e 661, III. Extravio é fato gerador do II (presume-se a entrada). Protesto a bordo só vale **ratificado** pelo juiz.
+> Lei 10.833, art. 67 (redação da Lei 13.043/2014), e RA, art. 661, III. Extravio é fato gerador do II (presume-se a entrada). O RA, art. 98, ainda fala em 50% de II e de IPI, mas vale a lei. Protesto a bordo só vale **ratificado** pelo juiz.
 ??? fgv 2
 Sobre a decadência e a prescrição em matéria aduaneira, assinale a afirmativa correta.
 = O direito de impor penalidade extingue-se em cinco anos, contados da data da infração.
@@ -737,7 +738,7 @@ Penalidades, **separadas ou cumulativas**: perdimento do **veículo**, da **merc
 | **Crédito tributário e multas**, inclusive salvaguardas | Auto de infração | PAF (Decreto 70.235): 30 dias | DRJ e Carf |
 | **Perdimento** de mercadoria, veículo ou moeda | Auto de infração + **termo de apreensão** (e de guarda) | **20 dias**; recurso em **20 dias** | Duas instâncias da Receita (DL 1.455, arts. 27-A a 27-F, Lei 14.651/2023) |
 | **Perdimento simplificado** (mercadoria abaixo de US$ 500) | Edital por **20 dias** | Sem manifestação: abandono; com ela, rito comum | Não vale para importação **proibida** |
-| **Multa ao transportador rodoviário** | Auto de infração + **termo de retenção** do veículo | **20 dias**, efeito só **devolutivo** | Titular da unidade |
+| **Multa ao transportador rodoviário** | Auto de infração + **termo de retenção** do veículo | **20 dias**; recurso em **20 dias**; o veículo segue **retido** até a decisão final | Duas instâncias (Lei 10.833, art. 75, com a Lei 14.651/2023) |
 | **Sanção administrativa** | Auto + termo de constatação | **20 dias**; recurso em **30 dias**, com efeito **suspensivo** | Superior hierárquico, em instância final |
 
 !! A revelia no perdimento autoriza a **destinação** da mercadoria logo; o mesmo ocorre depois da decisão de **primeira** instância desfavorável, mesmo com recurso pendente.

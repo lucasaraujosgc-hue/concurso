@@ -435,6 +435,59 @@ export const PAGINAS: Record<string, string> = {
 1 Alíquotas e lucros distribuídos
 11 Rendimentos, lucro presumido e CSLL
 22 Retiradas, omissão, exterior e crimes`,
+  l4729: `
+# Sonegação fiscal
+1 Crime de sonegação fiscal`,
+  cp: `
+# Crimes contra o Fisco e a seguridade
+168-A Apropriação indébita previdenciária
+297 Falsificação de documento público
+313-A Dados falsos em sistema de informações
+316 Concussão e excesso de exação
+318 Facilitação de contrabando ou descaminho
+334 Descaminho e contrabando
+337-A Sonegação de contribuição previdenciária`,
+  l11107: `
+# Consórcios públicos
+1 Objetivos e protocolo de intenções
+5 Ratificação, personalidade e estatutos
+8 Contrato de rateio e controle
+11 Retirada, extinção e alteração
+13 Contrato de programa e convênios
+19 Disposições finais`,
+  l7689: `
+# CSLL
+1 Contribuição social sobre o lucro`,
+  l9718: `
+# PIS e Cofins cumulativos
+1 Base de cálculo e alíquotas`,
+  l10637: `
+# PIS não cumulativo
+1 Incidência, base e alíquota
+3 Créditos
+5 Isenções, contribuintes e apuração`,
+  l10833: `
+# Cofins não cumulativa
+1 Incidência, base e alíquota
+3 Créditos
+6 Isenções, exportação e apuração
+# Normas aduaneiras
+64 Arrolamento, valoração e mercadoria não identificada
+69 Multas por informação e classificação
+73 Responsabilidade do transportador e transporte rodoviário
+76 Sanções administrativas`,
+  l9393: `
+# ITR
+1 Fato gerador, imunidade e isenções
+4 Contribuinte, responsável e declarações
+10 Apuração, alíquotas e pagamento
+14 Fiscalização, administração e disposições finais`,
+  l10336: `
+# Cide-Combustíveis
+1 Instituição e destinação
+2 Contribuintes e fato gerador
+4 Base, alíquotas e créditos
+9 Disposições gerais`,
   lc123: `
 # Regras gerais
 1 Objeto e gestão do regime

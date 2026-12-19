@@ -12,7 +12,7 @@ con-ordem: cf 136 a 144-B, 170 a 181, 193 a 204
 # Administrativo
 adm-principios: cf 37 caput; l9784 2; lindb 20 a 30
 adm-atos: l9784 11 a 17, 50 a 55
-adm-organizacao: cf 37 XIX, 37 XX, 173, 175
+adm-organizacao: cf 37 XIX, 37 XX, 173, 175; l11107 1 a 20
 adm-servidores: l8112 1 a 182
 adm-processo: l9784 1 a 70
 adm-responsabilidade: cf 37 §6, 70, 74; lindb 28
@@ -39,23 +39,24 @@ tri-exclusao: ctn 175 a 193
 tri-administracao: ctn 194 a 208, 210; lc105 1 a 13
 tri-paf: ctn 208-A a 208-J, 211-B; paf 1 a 68; l9430 48 a 50
 tri-ldc: lc225 1 a 47; l8397 1 a 20
-tri-ilicito: l8137 1 a 23; ctn 137
+tri-ilicito: l8137 1 a 23; ctn 137; l4729 1 a 8; cp 316
 tri-reparticao: cf 157 a 162
 # Federais
 fed-irpf: cf 153 §2; ctn 43 a 45
 fed-irpj-real: l9249 1 a 13; l9430 1 a 24-C
 fed-irpj-presumido: l9430 25 a 27; l9249 15 a 20
-fed-csll: cf 195 §9; l9249 19 a 21
+fed-csll: cf 195 §9; l9249 19 a 21; l7689 1 a 8
 fed-ipi: cf 153 §3; ctn 46 a 51
-fed-outros: cf 153 §4, 153 §5, 177 §4; ctn 29 a 31, 63 a 67
+fed-outros: cf 153 §4, 153 §5, 177 §4; ctn 29 a 31, 63 a 67; l9393 1 a 22; l10336 1 a 11
 fed-simples: lc123 1 a 41
+fed-piscofins: cf 195 I b, 195 §12; l9718 2 a 8; l10637 1 a 12; l10833 1 a 16
 # Previdenciário
 prev-seguridade: cf 194 a 204; l8212 1 a 11
 prev-segurados: l8212 12 a 14; l8213 11 a 14
 prev-beneficiarios: l8213 15 a 17, 24 a 27-A
 prev-custeio: cf 195; l8212 15 a 27
 prev-salario: l8212 28; l8213 28 a 32
-prev-arrecadacao: l8212 30 a 48
+prev-arrecadacao: l8212 30 a 48; cp 168-A, 297, 337-A
 # Aduaneira
 adu-controle: dl37 33 a 43; ra 2 a 68
 adu-despacho: dl37 44 a 54; ra 542 a 579-A, 580 a 596, 638 a 648
@@ -63,7 +64,7 @@ adu-regimes: dl37 71 a 93; ra 307 a 403, 431 a 457
 adu-especiais: dl1455 9 a 22; ra 404 a 430, 458 a 541
 adu-tributos: dl37 1 a 32; ra 69 a 113, 212 a 236
 adu-simplificados: ra 98 a 102-A, 155 a 168
-adu-infracoes: dl37 94 a 141; dl1455 23 a 31; ra 673 a 782
+adu-infracoes: dl37 94 a 141; dl1455 23 a 31; ra 673 a 782; cp 318, 334, 334-A
 adu-facilitacao: lc225 33 a 39
 # Contabilidade e auditoria
 cont-estrutura: l6404 175 a 177
@@ -104,5 +105,5 @@ adm-orgaos: l9784 1; l14133 76
 dad-governanca: ctn 198; lgpd 46 a 49
 cont-entidade: l6404 243, 248 a 250
 aud-fiscal2: l9430 42; l6404 193, 195-A
-adu-normas: dl37 138 a 141; ra 98, 110 a 113, 299 a 306, 639 a 672, 706, 752 a 757
-adu-processos: dl1455 27 a 27-F; ra 673 a 676, 700, 731, 735 a 743, 768 a 790, 808 a 810
+adu-normas: dl37 138 a 141; ra 98, 110 a 113, 299 a 306, 639 a 672, 706, 752 a 757; l10833 66 a 70
+adu-processos: dl1455 27 a 27-F; ra 673 a 676, 700, 731, 735 a 743, 768 a 790, 808 a 810; l10833 72 a 76

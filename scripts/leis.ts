@@ -84,6 +84,7 @@ function paragraphs(src: string, kind: Fonte['kind']): { h?: number; t: string }
 function acts(note: string): { s: string; y: number }[] {
   return [...note.matchAll(ACT)].map((m) => ({ s: `${SHORT[m[1].toLowerCase()]} ${m[2].replace(/^(\d+)\.(\d{3})/, '$1.$2')}/${m[3]}`, y: Number(m[3]) }));
 }
+const firstAct = (note: string) => acts(note)[0]?.s;
 const thousands = (s: string) => s.replace(/(LC|EC|Lei|DL|MP|Decreto|AC|ECR) (\d{4,6})(?=\/|-)/, (_, k, n) => `${k} ${n.replace(/(\d)(?=(\d{3})+$)/g, '$1.')}`);
 
 function extract(f: Fonte, src: string, log: (m: string) => void): Item[] {
@@ -101,6 +102,8 @@ function extract(f: Fonte, src: string, log: (m: string) => void): Item[] {
   for (const { h, t: full } of paragraphs(src, f.kind)) {
     let t = full
       .replace(/^([IVXLC]+)\s+(?=[a-zà-ú])/u, '$1 - ')
+      // "XII-A *(Vide…)*": inciso que só tem a nota; sem o travessão, o "-A" viraria o texto do inciso XII
+      .replace(/^([IVXLC]+-[A-Z]{1,2})(?=\s+\*?\()/u, '$1 - ')
       .replace(/^Par[áa]gra[fg]o [úu]nico/, 'Parágrafo único')
       .replace(/^([a-z])(\d)\)\s*/, '$2. ');
     if (!t || /^[).;,-]$/.test(t)) continue;
@@ -352,6 +355,21 @@ for (const f of LEIS) {
     if (!it || !it.t.includes(t[0])) logs.push(`correção sem efeito: ${p}`);
     else it.t = it.t.replace(t[0], t[1]);
   }
+  for (const [p, t, last] of f.novo ?? []) {
+    const it = items.find((x) => x.p === p);
+    if (it) {
+      Object.assign(it, { t, off: false, last });
+      continue;
+    }
+    // depois do pai e do que já entrou dentro dele
+    const parent = p.replace(/\.[^.§]+$/, '');
+    let at = -1;
+    items.forEach((x, i) => {
+      if (x.p === parent || x.p.startsWith(`${parent}.`)) at = i;
+    });
+    if (at < 0) logs.push(`redação nova sem lugar: ${p}`);
+    else items.splice(at + 1, 0, { p, t, raw: t, last, h: items[at].h });
+  }
   if (f.arts) items = items.filter((x) => f.arts!.some(([a, b]) => artNum(artOf(x.p)) >= artNum(a) && artNum(artOf(x.p)) <= artNum(b)));
   if (process.env.REVER) for (const x of items) if (x.off && x.t.length > 25) console.log(`   fora: ${f.id} ${x.p} [${/\([^)]*(?:revogad|vetad)[^)]*\)/i.exec(x.raw)?.[0] ?? 'nota solta'}] ${x.t.slice(0, 90)}`);
   items = ordered(items);
@@ -390,7 +408,9 @@ for (const f of LEIS) {
     text += `\n=== ${p.k} | ${p.t} | ${p.h.filter(Boolean).join(' > ')}\n`;
     for (const a of p.arts)
       for (const x of a.items) {
-        const body = x.off ? (/vetad/i.test(x.raw) ? '(Vetado)' : '(Revogado)') : x.t;
+        // "(Vide LC 214/2025)": dispositivo cuja redação a cópia ainda não traz
+        const vide = !/revogad/i.test(x.raw) && /\bVide\b/i.test(x.raw) ? firstAct(x.raw) : undefined;
+        const body = x.off ? (/vetad/i.test(x.raw) ? '(Vetado)' : vide ? `(Vide ${vide})` : '(Revogado)') : x.t;
         text += `${label(x)}${body}${x.last && !x.off ? ` {${x.last}}` : ''}\n`;
         const obs = f.obs?.[x.p] ?? (x.off ? undefined : x.obs);
         if (obs) text += `~ ${obs}\n`;
