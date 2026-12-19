@@ -168,7 +168,7 @@ export function makePlan(x: PlanIn): Plan {
   if (x.lei && letters) {
     const lb = extra ? 8 : Math.max(0, x.goal * share.l - x.lei.done);
     const queue = x.lei.due + Math.min(x.lei.fresh, 8);
-    nT = Math.min(queue, 45, Math.max(x.lei.due >= 6 ? 10 : 0, Math.floor((x.lei.read.length && !heavy && x.lei.due <= 40 ? lb * 0.6 : lb) / PER_T)));
+    nT = Math.min(queue, 45, Math.max(x.lei.due >= 6 ? 10 : 0, Math.floor((x.lei.read.length && !heavy && x.lei.due <= 30 ? lb * 0.6 : lb) / PER_T)));
     if (heavy) nT = Math.min(nT, 12);
     if (nT >= 5 && left >= 5 && (lb >= 3 || x.lei.due >= 12))
       take(letra, {

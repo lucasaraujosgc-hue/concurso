@@ -211,7 +211,11 @@ test('seguindo o plano por dois meses, nada se acumula e o edital anda', async (
   const tail = letters.slice(-14).reduce((a, b) => a + b, 0) / 14;
   assert.ok(Math.max(...letters) <= 100 && tail <= 45, `trechos vencidos: ${letters.join(' ')}`);
   const lm = A.lei.leiModel();
-  assert.ok(lm.mix.novo < 0.8 && lm.mix.dominado > 0, `letra: ${JSON.stringify(lm.mix)}`);
+  // o que conta é a lei das aulas já estudadas: as outras ainda nem começaram
+  const seen = lm.focus.filter((x) => E.lesDoc(x.id).st);
+  const novo = seen.reduce((a, x) => a + x.mix.novo * x.ts.length, 0) / Math.max(1, seen.reduce((a, x) => a + x.ts.length, 0));
+  assert.ok(seen.length >= 10 && novo < 0.6, `aulas estudadas: ${seen.length}, trechos novos nelas: ${novo}`);
+  assert.ok(lm.mix.novo < 0.9 && lm.mix.dominado > 0, `letra: ${JSON.stringify(lm.mix)}`);
   // quem acerta 72% estudou um terço do edital, mas quase nada está dominado
   assert.ok(c.cover > 0.3 && c.dom < 0.1, `estudado ${c.cover}, dominado ${c.dom}`);
   assert.ok(E.sims().length >= 4);
