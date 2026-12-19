@@ -1,6 +1,6 @@
 // Sessões da Lei Seca: ler e testar os artigos de uma aula, rever o que vence, treinar por filtro e questões de prova.
 import { TRECHOS, leiById, lessonById, trechoById } from '../content';
-import { artOf, covers, type Cat, type Trecho } from '../content/leis';
+import { artOf, covers, parents, type Cat, type Trecho } from '../content/leis';
 import { autoTrechos } from './autotrecho';
 import { examItem, type ExamItem } from './exercicio';
 import { curated, dueTrechos, faixaText, freshTrechos, leiModel, leiNow, loadLei, nextPart, pageOf, partText, rank, trechoDoc, trechoOf, FIRST, type TrechoState } from './lei';
@@ -162,8 +162,14 @@ export async function buildLei(kind: LeiKind, arg: string, p: URLSearchParams): 
 
   // estilo prova: cinco alternativas de dispositivos diferentes, de preferência do mesmo capítulo
   await Promise.all([...new Set(pool.map((t) => t.lei))].slice(0, 8).map(loadLei));
-  const fits = pool.filter((t) => (leiNow(t.lei)?.disp.get(t.p)?.[1].length ?? 999) <= 330);
-  const alone = fits.filter((t) => !CONTEXT.test(leiNow(t.lei)!.disp.get(t.p)![1]));
+  // a alternativa é o dispositivo com a frase do caput que o introduz: precisa caber e fazer sentido sozinha
+  const textOf = (t: Trecho) => leiNow(t.lei)?.disp.get(t.p)?.[1] ?? '';
+  const leadOf = (t: Trecho) => parents(t.p).map((p) => leiNow(t.lei)?.disp.get(p)?.[1] ?? '').filter(Boolean).at(-1) ?? '';
+  const fits = pool.filter((t) => {
+    const s = textOf(t);
+    return !!s && !/:\s*$/.test(s) && s.length <= 330 && s.length + leadOf(t).length <= 420;
+  });
+  const alone = fits.filter((t) => !CONTEXT.test(textOf(t)) && !CONTEXT.test(leadOf(t)));
   const good = alone.length >= 15 ? alone : fits;
   const want = n || 8;
   const groups = new Map<string, Trecho[]>();
