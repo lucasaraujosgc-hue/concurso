@@ -12,6 +12,7 @@ Sistema de estudo para o concurso de **Auditor-Fiscal da Receita Federal** (FGV,
 - **Edital** com duas contas separadas, estudado e dominado, a lista dos assuntos por pontos a ganhar e, em cada disciplina, os outros concursos para os quais ela também conta.
 - **Desempenho**: indicador de preparação com faixa e limites declarados, relatórios por disciplina, assunto, banca e origem (inéditas separadas das repetidas), padrões de erro e relação entre confiança e acerto.
 - **Banco de questões**: de onde vem cada uma, banca, ano e situação (gabarito oficial, conferida, a conferir, autoral), com conferência das importadas e retirada das que têm problema.
+- **Discursiva**: 20 propostas inéditas no formato da prova (11 de Direito Tributário e 9 de Legislação Aduaneira), com caso, quesitos, espelho de correção, resposta-modelo e erros comuns. Escreve-se com a S Pen numa folha de 30 linhas numeradas, no tempo sugerido, com rascunho ao lado; o app conta as linhas usadas e avisa abaixo de 20 ou acima de 30. A correção é pelo espelho, item a item (completo, parcial ou faltou), mais a exposição, e os artigos citados abrem na lei seca. O plano sugere uma por semana, depois da aula principal de cada proposta, e devolve as de nota baixa dez dias depois.
 - **Lei seca**: o texto das normas do edital, organizado por norma, título e artigo, com a data do texto e a última alteração. Cada aula aponta os artigos que cobra. O treino usa os trechos que a banca costuma trocar (prazos, exceções, quem faz, pode ou deve, conceitos) em quatro exercícios de dificuldade crescente: completar, achar a troca, escrever de memória e questão no estilo da prova. Marcar como lido não basta: o trecho só é dominado com acertos em três dias diferentes, um deles sem alternativas. Há caneta sobre o texto, leitura em voz alta, índice de erro por artigo e um diagnóstico que separa o que você erra de conceito do que erra de letra.
 
 ## Como o sistema decide
@@ -26,6 +27,7 @@ Sistema de estudo para o concurso de **Auditor-Fiscal da Receita Federal** (FGV,
 | **Caderno de erros** | A questão volta em 1, 4 e 10 dias e sai com dois acertos marcados como certeza, ou três no total. Erro de assunto ainda não estudado espera a aula |
 | **Plano do dia** | Reparte os minutos entre teoria, revisão, questões e simulado conforme o prazo até a prova, o peso dos assuntos, o que está vencido e o que a última semana teve de menos. Se não dá para ver tudo, as aulas que mais pesam passam na frente da ordem da trilha |
 | **Preparação** | Domínio de cada assunto pelo peso na prova, somado aos simulados dos últimos 60 dias, com margem que diminui quando há mais evidência. Não considera concorrência, nota de corte, discursiva nem títulos |
+| **Discursiva** | Cada questão vale 30 pontos: 27 do espelho (completo vale o item inteiro, parcial a metade) e 3 da exposição (boa, regular ou fraca), peso estimado pelo app, já que o edital só manda considerar fluência e coerência. A média das três últimas notas por disciplina mostra se você passaria dos 30 de 60 que o edital exige. No plano, entra uma por semana (a cada 4 dias na reta final), fora do dia do simulado; a começada vem antes de tudo |
 | **Lei seca** | Trecho novo entra depois da aula que o cobra. Nível por evidência: novo, reforçar, consolidar e dominado (acertos em 3 dias diferentes desde o último erro, um deles sem alternativas, revisão em dia). Erro volta na mesma sessão e no dia seguinte. No plano, a lei leva de 13% a 22% do tempo, mais perto da prova; com mais de 30 trechos vencidos, esse tempo vai todo para a revisão antes de ler artigos novos |
 
 Essas contas estão em `src/lib/learn.ts`, `plan.ts` e `report.ts`, sem dependência da tela, e são cobertas por `npm test`.
@@ -145,6 +147,8 @@ Tudo é salvo primeiro no aparelho e sincronizado com o servidor (SQLite em `/da
 
 A versão 4 não muda o formato: acrescenta os registros da lei seca (`l:`), mesclados entre aparelhos como os de questões, e a tinta das páginas de lei.
 
+A versão 4.1 também não muda o formato: acrescenta as tentativas de discursiva (`dc:`), a tinta da folha (`ink:dc:`) e a do rascunho (`ink:dcr:`).
+
 A versão 3 não muda o formato. Ela acrescenta aos ajustes o edital em foco e uma data de prova por edital (a data única de antes continua valendo para quem não definiu outra). Aula que já tinha anotação à caneta mantém as letras e as medidas antigas, para a tinta não sair do lugar; as demais usam o visual novo.
 
 ## Lei seca: formato dos arquivos
@@ -160,6 +164,34 @@ Os trechos cobrados ficam em `content/letra/NORMA.md`, um por linha:
 ```
 
 Endereço do dispositivo, categoria (`p` prazo ou número, `e` exceção ou alcance, `v` pode, deve ou vedado, `c` quem faz, `d` conceito; `!` quando cai muito), as palavras exatas da lei, as trocas que a tornariam falsa e uma nota opcional. `content/letra/aulas.md` liga cada aula aos artigos que ela cobra. `npm run validate` confere se cada trecho existe no texto e aparece uma vez só.
+
+## Discursivas: formato do arquivo
+
+As propostas ficam em `content/discursivas/*.md`, uma depois da outra:
+
+```
+=== dt-sucessao | Sucessão empresarial: alcance e multas
+s: tri
+aulas: tri-responsabilidade
+min: 40
+---
+O caso, em parágrafos.
+
+a) Primeiro quesito?
+b) Segundo quesito?
+--- espelho
+a 4: O que a resposta precisa dizer, com o artigo (CTN, art. 133).
+a 5: Outro item do quesito a.
+b 3,5: Item do quesito b (vale meio ponto).
+--- modelo
+Resposta-modelo, em parágrafos.
+--- erros
+- Um erro comum e por que está errado.
+```
+
+`s` é a disciplina, `aulas` a aula principal e as complementares (a proposta entra no plano quando a principal foi estudada) e `min` o tempo sugerido. `npm run validate` confere que os quesitos vêm em ordem (a, b, c…), que cada um tem item no espelho, que o espelho soma 27 pontos, que a resposta-modelo cabe entre 20 e 30 linhas (72 letras por linha, parágrafo em linha nova) e que há pelo menos dois erros comuns. No espelho, todo artigo leva o nome da norma (`RA, art. 660`), para abrir no leitor da lei seca. Os casos são inventados: nenhuma questão de prova é reproduzida.
+
+A folha tem a proporção da folha de papel (linha útil 20 vezes mais larga que alta), para caber em cada linha mais ou menos o mesmo tanto de letra que na prova. As tentativas ficam em `dc:<id>`, a tinta da folha em `ink:dc:<id>` e a do rascunho em `ink:dcr:<id>`, sincronizadas como o resto.
 
 ## Créditos
 

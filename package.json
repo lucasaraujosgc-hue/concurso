@@ -1,6 +1,6 @@
 {
   "name": "trilha-fiscal",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "description": "Trilha Fiscal: PWA de estudo para concursos de auditor fiscal (SEFAZ-BA, Receita Federal e municipal), com material, anotações com caneta, questões, simulados e revisão espaçada.",
   "license": "UNLICENSED",

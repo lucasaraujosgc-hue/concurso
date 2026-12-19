@@ -178,6 +178,7 @@ test('seguindo o plano por dois meses, nada se acumula e o edital anda', async (
   const who = (i: number): [boolean, Conf] => (Math.random() < 0.72 ? [true, i % 3 ? 2 : 1] : [Math.random() < 0.2, 0]);
   let late = 0;
   let errors = 0;
+  let discs = 0;
   const letters: number[] = [];
   for (let d = 0; d < 60; d++) {
     const goal = E.settings().week[new Date(now).getDay()];
@@ -187,13 +188,22 @@ test('seguindo o plano por dois meses, nada se acumula e o edital anda', async (
       assert.ok(min <= goal * 1.15, `dia ${d}: plano de ${min} min para meta de ${goal}`);
       for (const i of g.items) {
         if (i.kind === 'nivel') continue;
-        E.count({ sec: i.min * 60, [{ aula: 'a', reforco: 'a', revisao: 'r', erros: 't', treino: 't', simulado: 'p', etapa: 'p', lei: 'l', letra: 'l' }[i.kind]]: i.min * 60 });
+        E.count({ sec: i.min * 60, [{ aula: 'a', reforco: 'a', revisao: 'r', erros: 't', treino: 't', simulado: 'p', etapa: 'p', lei: 'l', letra: 'l', discursiva: 'p' }[i.kind]]: i.min * 60 });
         if (i.part) A.store.patch(`les:${i.id}`, { st: 'lendo', pos: Math.min(0.95, (E.lesDoc(i.id).pos ?? 0) + 0.5) });
         else if (i.kind === 'aula' || i.kind === 'reforco') lesson(i.id, who);
         else if (i.kind === 'revisao') play(A.session.build('revisao', i.id, P({ c: 0.85 })), who);
         else if (i.kind === 'etapa') play(A.session.build('etapa', i.id, P()), who);
         else if (i.kind === 'simulado') play(A.session.build('prova', E.settings().focus[0], P({ n: 30 })), who);
         else if (i.kind === 'lei' || i.kind === 'letra') await playLei(i.kind === 'lei' ? 'aula' : 'revisao', i.id, P({ n: i.n ?? 0 }), () => Math.random() < 0.75);
+        else if (i.kind === 'discursiva') {
+          // escreve, entrega e corrige: notas entre metade e quase cheia
+          const [p, open] = i.id.split('/');
+          const at = open ?? A.disc.startAttempt(p, 'texto');
+          const d = A.content.discById.get(p)!;
+          const m = d.e.map(() => (Math.random() < 0.6 ? 2 : 1));
+          A.disc.saveDisc(at, { st: 'feita', t1: now, lin: 24, m, ex: 2, nota: A.disc.score(d, m, 2) });
+          discs++;
+        }
         else play(A.session.build(i.kind, 'x', P({ n: i.n })), who);
       }
     }
@@ -219,6 +229,8 @@ test('seguindo o plano por dois meses, nada se acumula e o edital anda', async (
   // quem acerta 72% estudou um terço do edital, mas quase nada está dominado
   assert.ok(c.cover > 0.3 && c.dom < 0.1, `estudado ${c.cover}, dominado ${c.dom}`);
   assert.ok(E.sims().length >= 4);
+  // com a matéria estudada, a discursiva entra no plano, cerca de uma por semana
+  assert.ok(discs >= 1 && discs <= 10, `${discs} discursivas em 60 dias`);
   assert.equal(E.routine().kept, E.routine().planned);
   assert.ok(E.streak() >= 50, 'domingo de folga não quebra a sequência');
 

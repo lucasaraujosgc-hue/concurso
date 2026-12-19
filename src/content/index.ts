@@ -1,5 +1,5 @@
 import data from 'virtual:content';
-import type { Check, Edital, Lesson, Origin, Question } from './types';
+import type { Check, Discursiva, Edital, Lesson, Origin, Question } from './types';
 import { GERADAS } from './geradas';
 import { SUBJECTS } from './subjects';
 
@@ -20,6 +20,9 @@ export const leiById = new Map(LEIS.map((l) => [l.id, l]));
 export const TRECHOS = data.trechos;
 export const trechoById = new Map(TRECHOS.map((t) => [t.id, t]));
 export const FAIXAS = new Map(data.faixas);
+/** Propostas de discursiva, com espelho e resposta-modelo. */
+export const DISCURSIVAS: Discursiva[] = data.discursivas;
+export const discById = new Map(DISCURSIVAS.map((d) => [d.id, d]));
 export { SUBJECTS };
 
 export const subjectOf = (id: string) => SUBJECTS[id] ?? { t: id, short: id, ink: 'azul' as const, off: 0 };

@@ -98,10 +98,36 @@ export interface Edital {
   subjects: EditalSubject[];
 }
 
+/**
+ * Proposta de discursiva: um caso, os quesitos, o espelho de correção com os pontos de cada resposta esperada,
+ * uma resposta-modelo que cabe em 20 a 30 linhas e os erros mais comuns. Textos já em HTML.
+ */
+export interface Discursiva {
+  id: string;
+  t: string;
+  /** disciplina (tri, adu) */
+  s: string;
+  /** aulas que ensinam o assunto */
+  aulas: string[];
+  /** minutos sugeridos para escrever, com o rascunho */
+  min: number;
+  /** enunciado, em parágrafos */
+  h: string[];
+  /** quesitos: letra e pergunta */
+  q: [string, string][];
+  /** espelho: letra do quesito, pontos e o que a resposta precisa ter */
+  e: [string, number, string][];
+  /** resposta-modelo, em parágrafos */
+  m: string[];
+  /** erros comuns */
+  x: string[];
+}
+
 export interface Content {
   lessons: Lesson[];
   editais: Edital[];
   banco: Question[];
+  discursivas: Discursiva[];
   /** Lei Seca: normas sem o texto, trechos cobrados e os artigos de cada aula */
   leis: LeiIndex[];
   trechos: Trecho[];

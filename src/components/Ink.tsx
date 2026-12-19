@@ -101,6 +101,8 @@ export function InkPage({
   children,
   maxScale = 1.2,
   onInk,
+  onDoc,
+  readOnly,
 }: {
   /** registro onde a tinta é guardada; sem id, é rascunho descartável */
   id?: string;
@@ -110,6 +112,10 @@ export function InkPage({
   children: ReactNode | ((old: boolean) => ReactNode);
   maxScale?: number;
   onInk?: (n: number) => void;
+  /** recebe os traços a cada mudança (a folha da discursiva conta as linhas escritas) */
+  onDoc?: (d: InkDoc) => void;
+  /** só para ler: a caneta não escreve nem apaga */
+  readOnly?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
@@ -171,6 +177,7 @@ export function InkPage({
       onChange: () => {
         lastBoard = b;
         onInk?.(b.size);
+        onDoc?.(b.save());
         clearTimeout(timer.current);
         timer.current = window.setTimeout(flush, 900);
       },
@@ -182,6 +189,7 @@ export function InkPage({
     boards.add(b);
     b.load(doc ?? undefined);
     onInk?.(b.size);
+    onDoc?.(b.save());
     const ro = new ResizeObserver(() => {
       setHeight(page.current?.offsetHeight ?? 0);
       b.layout();
@@ -220,7 +228,7 @@ export function InkPage({
 
   return (
     <div className="pg-caixa" ref={box} style={{ width: lw * scale, height: height ? height * scale : undefined }}>
-      <div className={'pg' + (t.any ? ' escreve' : '') + (old ? ' v1' : '') + (doc === undefined ? ' espera' : '')} ref={page} style={{ width: lw, transform: scale === 1 ? undefined : `scale(${scale})` }}>
+      <div className={'pg' + (t.any && !readOnly ? ' escreve' : '') + (old ? ' v1' : '') + (doc === undefined ? ' espera' : '') + (readOnly ? ' so-ler' : '')} ref={page} style={{ width: lw, transform: scale === 1 ? undefined : `scale(${scale})` }}>
         <div className="pg-under" ref={under} />
         {typeof children === 'function' ? children(old) : children}
         <div className="pg-over" ref={over} />

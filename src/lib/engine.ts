@@ -10,7 +10,8 @@ import { bankQuestions } from './bank';
 import { addDays, diffDays, iso, parse, today } from './dates';
 import { DAY, PASS, START, WEAK, errorStep, evidence, fade, levelOf, nextReview, redistribute, slackOf, spread, type Attempt, type Conf, type Level } from './learn';
 import { firstOf } from './migrate';
-import { makePlan, type Act, type Cand, type Plan, type PlanItem } from './plan';
+import { makePlan, type Act, type Cand, type Plan, type PlanIn, type PlanItem } from './plan';
+import { lastDays, nextDisc } from './discursiva';
 import { GUESS, chance, readiness, type Hit, type Ready } from './report';
 import { leiPlan } from './lei';
 import { DEVICE, get, getVersion, list, patch, put } from './store';
@@ -869,6 +870,7 @@ const HREF: Record<Cand['kind'], (i: PlanItem) => string> = {
   nivel: () => '/sessao/nivel',
   lei: (i) => `/letra/aula/${i.id}`,
   letra: (i) => `/letra/revisao?n=${i.n ?? 18}`,
+  discursiva: (i) => `/discursiva/${i.id}`,
 };
 /** minutos que faltam para fechar a aula, com as questões do fim */
 const CLOSE_MIN = 8;
@@ -902,6 +904,14 @@ export function nextLessons(n: number, short: boolean, m = model()): LessonState
     if (!q.length) queues.delete(s);
   }
   return out;
+}
+/** A discursiva do plano: a que ficou aberta ou a próxima proposta da matéria já estudada. */
+function discPlan(now: number): PlanIn['disc'] {
+  const n = nextDisc(now);
+  const next: Cand | null = n
+    ? { kind: 'discursiva', id: n.resume ? `${n.d.id}/${n.resume}` : n.d.id, t: `Discursiva: ${n.d.t}`, s: n.d.s, min: n.resume ? 20 : n.d.min, why: n.why }
+    : null;
+  return { wait: lastDays(now), next, open: !!n?.resume };
 }
 export function guide(m = model()): Guide {
   const t = today();
@@ -964,6 +974,7 @@ export function guide(m = model()): Guide {
     lessons,
     etapa: pend ? { kind: 'etapa', id: String(pend.n), t: `Avaliação da etapa ${pend.n}`, min: 35, why: 'Você carimbou todas as aulas dela: confira o que ficou' } : null,
     sim: lastSim ? Math.floor((now - lastSim.end) / DAY) : null,
+    disc: discPlan(now),
   });
   const items = p.items.map((i) => ({ ...i, href: HREF[i.kind](i) }));
   if (!m.order.some((x) => x.d.st) && !list('sim:').length)

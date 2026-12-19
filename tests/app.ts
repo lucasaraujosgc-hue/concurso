@@ -43,6 +43,8 @@ export async function boot() {
     lei: await load<typeof import('../src/lib/lei')>('/src/lib/lei.ts'),
     treino: await load<typeof import('../src/lib/sessaolei')>('/src/lib/sessaolei.ts'),
     exercicio: await load<typeof import('../src/lib/exercicio')>('/src/lib/exercicio.ts'),
+    disc: await load<typeof import('../src/lib/discursiva')>('/src/lib/discursiva.ts'),
+    leiui: await load<typeof import('../src/components/Lei')>('/src/components/Lei.tsx'),
   };
   return { ...app, close: () => vite.close() };
 }

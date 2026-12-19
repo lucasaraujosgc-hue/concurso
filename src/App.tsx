@@ -26,6 +26,9 @@ const LeiSeca = lazy(() => import('./views/Lei'));
 const Norma = lazy(() => import('./views/Norma'));
 const Leitor = lazy(() => import('./views/Norma').then((m) => ({ default: m.Leitor })));
 const Letra = lazy(() => import('./views/Letra'));
+const Discursivas = lazy(() => import('./views/Discursiva'));
+const DiscComecar = lazy(() => import('./views/Discursiva').then((m) => ({ default: m.Comecar })));
+const DiscTentativa = lazy(() => import('./views/Discursiva').then((m) => ({ default: m.Tentativa })));
 
 interface Item {
   h: string;
@@ -45,6 +48,7 @@ const NAV: Item[] = [
   { h: '/revisao', t: 'Revisão', i: 'refaz', m: ['revisao', 'revisar'] },
   { h: '/questoes', t: 'Questões', i: 'questoes', m: ['questoes', 'importar', 'banco'], small: ['simulados', 'resultado'] },
   { h: '/simulados', t: 'Simulados', i: 'simulado', m: ['simulados', 'resultado'], wide: true },
+  { h: '/discursiva', t: 'Discursiva', i: 'caneta', m: ['discursiva'], wide: true },
   { h: '/edital', t: 'Edital', i: 'edital', m: ['edital'], wide: true },
   { h: '/desempenho', t: 'Desempenho', i: 'desempenho', m: ['desempenho'], wide: true },
   { h: '/anotacoes', t: 'Anotações', i: 'notas', m: ['anotacoes'], wide: true },
@@ -95,6 +99,7 @@ function Mais() {
       'Praticar',
       [
         ['/simulados', 'simulado', 'Simulados', 'No formato e no tempo da prova'],
+        ['/discursiva', 'caneta', 'Discursiva', 'Tributário e Aduaneira, com espelho'],
         ['/sessao/erros', 'erros', 'Caderno de erros', er ? `${er} ${er === 1 ? 'questão' : 'questões'} para hoje` : 'Nada vencido hoje'],
         ['/banco', 'banco', 'Banco de questões', bad ? `${bad} com problema para rever` : 'Origem, banca, ano e conferência'],
         ['/importar', 'importar', 'Importar prova', 'PDF da prova e do gabarito'],
@@ -190,6 +195,12 @@ export default function App() {
     case 'letra':
       page = <Letra kind={id} arg={parts[2] ?? ''} params={params} />;
       full = true;
+      break;
+    case 'discursiva':
+      if (parts[2]) {
+        page = <DiscTentativa key={parts[2]} id={parts[2]} />;
+        full = true;
+      } else page = id ? <DiscComecar key={id} p={id} /> : <Discursivas />;
       break;
     case 'revisao':
       page = <RevisarLista />;

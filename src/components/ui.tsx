@@ -62,7 +62,7 @@ export const Marca = () => (
     <path d="m11.500 17.500 4 4 7.500-9" fill="none" stroke="#fff" strokeWidth="3.200" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-export const KIND_ICON: Record<Kind, string> = { reforco: 'alvo', revisao: 'refaz', erros: 'erros', aula: 'aula', treino: 'questoes', simulado: 'simulado', etapa: 'ok', nivel: 'ok', lei: 'lei', letra: 'lei' };
+export const KIND_ICON: Record<Kind, string> = { reforco: 'alvo', revisao: 'refaz', erros: 'erros', aula: 'aula', treino: 'questoes', simulado: 'simulado', etapa: 'ok', nivel: 'ok', lei: 'lei', letra: 'lei', discursiva: 'caneta' };
 export function Icon({ n }: { n: keyof typeof P | string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -71,7 +71,7 @@ export function Icon({ n }: { n: keyof typeof P | string }) {
   );
 }
 
-export const Html = ({ h, className, as: T = 'div' }: { h: string; className?: string; as?: 'div' | 'span' }) => <T className={className} dangerouslySetInnerHTML={{ __html: h }} />;
+export const Html = ({ h, className, as: T = 'div' }: { h: string; className?: string; as?: 'div' | 'span' | 'p' }) => <T className={className} dangerouslySetInnerHTML={{ __html: h }} />;
 
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
 

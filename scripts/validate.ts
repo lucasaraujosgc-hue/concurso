@@ -63,7 +63,7 @@ for (const l of content.lessons) {
 console.log('disciplina            aulas  horas  cards  questões');
 for (const [s, r] of by) console.log(`${(SUBJECTS[s]?.t ?? s).slice(0, 21).padEnd(22)}${String(r[0]).padStart(4)}${(r[1] / 60).toFixed(1).padStart(8)}${String(r[2]).padStart(7)}${String(r[3]).padStart(8)}`);
 const sum = [...by.values()].reduce<number[]>((a, r) => a.map((x, i) => x + r[i]), [0, 0, 0, 0]);
-console.log(`total: ${sum[0]} aulas, ${(sum[1] / 60).toFixed(0)} h, ${sum[2]} flashcards, ${sum[3]} questões próprias, ${content.banco.length} no banco, ${content.editais.length} editais`);
+console.log(`total: ${sum[0]} aulas, ${(sum[1] / 60).toFixed(0)} h, ${sum[2]} flashcards, ${sum[3]} questões próprias, ${content.banco.length} no banco, ${content.editais.length} editais, ${content.discursivas.length} discursivas`);
 if (!strict && warn.length) console.log(`\n${warn.length} avisos:\n- ${[...new Set(warn)].slice(0, 60).join('\n- ')}`);
 if (errors.length) {
   console.error(`\n${errors.length} erros:\n- ${errors.join('\n- ')}`);

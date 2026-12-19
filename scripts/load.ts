@@ -2,11 +2,13 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseEdital, parseExtras, parseLessons } from '../src/content/parse';
+import { parseDiscursivas } from '../src/content/discursiva';
+import { SUBJECTS } from '../src/content/subjects';
 import { find, gone, indexOf, parseFaixas, parseLei, parseTrechos, type Lei, type Trecho } from '../src/content/leis';
 import type { Content, Question } from '../src/content/types';
 
 /** Ordem das normas na tela. */
-const ORDEM = ['cf', 'ctn', 'paf', 'lc225', 'l8137', 'lc105', 'l8397', 'l6830', 'lc214', 'l9430', 'l9249', 'lc123', 'l8112', 'l9784', 'l14133', 'l8429', 'lindb', 'lai', 'lgpd', 'l8987', 'l11079', 'l12846', 'l8212', 'l8213', 'dl37', 'dl1455', 'ra', 'l6404'];
+const ORDEM = ['cf', 'ctn', 'paf', 'lc225', 'l8137', 'l4729', 'lc105', 'l8397', 'l6830', 'lc214', 'l9430', 'l9249', 'l7689', 'l9718', 'l10637', 'l10833', 'l9393', 'l10336', 'lc123', 'l8112', 'l9784', 'l14133', 'l8429', 'l11107', 'lindb', 'lai', 'lgpd', 'l8987', 'l11079', 'l12846', 'l8212', 'l8213', 'cp', 'dl37', 'dl1455', 'ra', 'l6404'];
 
 export function loadContent(root = process.cwd()): { content: Content; errors: string[]; files: string[]; leis: Lei[] } {
   const errors: string[] = [];
@@ -63,7 +65,26 @@ export function loadContent(root = process.cwd()): { content: Content; errors: s
   const aulas = join(letra, 'aulas.md');
   const faixas = existsSync(aulas) ? parseFaixas(read(aulas), order, (m) => errors.push(`letra/aulas.md: ${m}`)) : new Map();
   for (const id of faixas.keys()) if (!lessons.some((l) => l.id === id)) errors.push(`letra/aulas.md: aula inexistente: ${id}`);
-  return { content: { lessons, editais, banco, leis: leis.map(indexOf), trechos, faixas: [...faixas] }, errors, files, leis };
+  // Discursivas
+  const dDir = join(dir, 'discursivas');
+  const discursivas = (existsSync(dDir) ? readdirSync(dDir) : [])
+    .filter((f) => f.endsWith('.md'))
+    .sort()
+    .flatMap((f) => {
+      const ds = parseDiscursivas(read(join(dDir, f)), (m) => errors.push(`discursivas/${f}: ${m}`));
+      for (const d of ds) {
+        if (!SUBJECTS[d.s]) errors.push(`discursivas/${f}: ${d.id}: disciplina desconhecida (${d.s})`);
+        if (!d.aulas.length) errors.push(`discursivas/${f}: ${d.id}: sem aulas`);
+        for (const a of d.aulas) if (!lessons.some((l) => l.id === a)) errors.push(`discursivas/${f}: ${d.id}: aula inexistente ${a}`);
+      }
+      return ds;
+    });
+  const dIds = new Set<string>();
+  for (const d of discursivas) {
+    if (dIds.has(d.id)) errors.push(`discursivas: proposta repetida: ${d.id}`);
+    dIds.add(d.id);
+  }
+  return { content: { lessons, editais, banco, discursivas, leis: leis.map(indexOf), trechos, faixas: [...faixas] }, errors, files, leis };
 }
 
 const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim();

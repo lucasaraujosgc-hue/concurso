@@ -768,6 +768,12 @@ p > svg {
   min-height: 38px;
   padding: 4px 14px;
 }
+.chip svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: -4px;
+  margin-right: 4px;
+}
 .chip[aria-pressed='true'] {
   border-color: var(--fiscal);
   background: var(--fiscal);
@@ -3617,4 +3623,319 @@ button.ln {
 }
 .duas-barras > .num {
   font-weight: 650;
+}
+
+/* ---------- discursiva ---------- */
+.disc-regras {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+  line-height: 1.45;
+}
+.aviso-l {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: var(--amarela);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.aviso-l svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--amarela-b);
+}
+.disc {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  background: var(--papel);
+}
+.disc-tit {
+  font-size: 1.02rem;
+  margin: 0 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.disc-tempo {
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.disc-tempo.passou {
+  color: var(--carimbo);
+}
+.disc-corpo {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+}
+.disc.lado .disc-corpo {
+  grid-template: minmax(0, 1fr) / minmax(0, 0.7fr) minmax(0, 1.3fr);
+}
+.disc.corr.lado .disc-corpo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.disc-enun {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 18px 34px;
+}
+.disc.lado .disc-enun {
+  border-right: 1px solid var(--regua);
+}
+.disc-enun-in {
+  max-width: 680px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+.disc-enun-c {
+  display: flex;
+  flex-direction: column;
+  max-height: 42vh;
+  min-height: 0;
+  border-bottom: 2px solid var(--fiscal);
+  background: var(--folha);
+}
+.disc-enun-c.fechado {
+  max-height: none;
+}
+.disc-enun-b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 0;
+  background: transparent;
+  font-weight: 650;
+  text-align: left;
+}
+.disc-enun-c .disc-enun {
+  padding-top: 0;
+}
+.quesitos {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font: 400 1.1rem/1.5 var(--ler);
+  background: var(--zebra);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.disc-lado {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.disc-lado + .disc-lado {
+  border-left: 1px solid var(--regua);
+}
+.disc-folha,
+.disc-esp {
+  flex: 1;
+  min-height: 0;
+}
+.disc-esp {
+  padding: 16px 20px 60px;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.folha {
+  padding: 10px 18px 26px 46px;
+}
+.folha-cab {
+  font: 600 0.82rem/1.3 var(--ui);
+  color: var(--tinta2);
+  padding: 6px 0 10px;
+  border-bottom: 2px solid var(--regua);
+}
+.folha-l {
+  position: relative;
+  height: 42px;
+  border-bottom: 1px solid var(--regua);
+}
+.folha-l.min {
+  border-bottom: 2px solid color-mix(in srgb, var(--fiscal) 55%, var(--regua));
+}
+/* a linha 20, mínimo do edital, fica marcada na margem, longe da escrita */
+.folha-l.min .folha-n {
+  color: var(--fiscal);
+  font-weight: 800;
+}
+.folha-l.min::after {
+  content: 'mín.';
+  position: absolute;
+  left: -38px;
+  bottom: -13px;
+  width: 30px;
+  text-align: right;
+  font: 700 0.62rem/1 var(--ui);
+  color: var(--fiscal);
+}
+.folha-n {
+  position: absolute;
+  left: -36px;
+  bottom: 6px;
+  width: 26px;
+  text-align: right;
+  font: 500 0.78rem/1 var(--ui);
+  color: var(--apoio);
+}
+.pg.so-ler {
+  pointer-events: none;
+}
+.folha-txt {
+  max-width: 720px;
+  margin: 0 auto;
+  height: 100%;
+}
+.folha-txt textarea {
+  width: 100%;
+  min-height: calc(42px * 30 + 24px);
+  resize: vertical;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font: 400 1.08rem/42px var(--ler);
+  background-color: var(--folha);
+  background-image: repeating-linear-gradient(transparent 0 41px, var(--regua) 41px 42px);
+  background-position: 0 12px;
+  background-attachment: local;
+}
+.folha-txt textarea:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--fiscal);
+}
+.esp-mod .enun {
+  font-size: 1.06rem;
+}
+.folha-lida {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--folha);
+  border-radius: 14px;
+  padding: 16px 20px;
+  font: 400 1.08rem/1.65 var(--ler);
+  display: grid;
+  gap: 10px;
+}
+.disc-pe {
+  justify-content: flex-start;
+}
+.disc-pe > * {
+  max-width: none;
+}
+.disc-lin {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.disc-lin b {
+  font-size: 1.3rem;
+}
+.disc-lin .sm {
+  color: var(--tinta2);
+}
+.disc-lin.ok .sm {
+  color: var(--fiscal);
+  font-weight: 600;
+}
+.disc-lin.curta .sm,
+.disc-lin.longa .sm {
+  color: var(--carimbo);
+  font-weight: 600;
+}
+.disc-nota {
+  display: flex;
+  flex-direction: column;
+}
+.disc-nota b {
+  font-size: 1.35rem;
+}
+.esp-q {
+  display: grid;
+  gap: 12px;
+}
+.esp-q h3 {
+  font: 600 1.05rem/1.4 var(--ler);
+}
+.esp-item {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--folha);
+}
+.esp-t {
+  line-height: 1.5;
+}
+.esp-item .chip.nv-f[aria-pressed='true'] {
+  background: var(--n-ref);
+  border-color: var(--n-ref);
+}
+.esp-item .chip.nv-p[aria-pressed='true'] {
+  background: var(--n-con);
+  border-color: var(--n-con);
+  color: var(--tinta);
+}
+.esp-expo {
+  display: grid;
+  gap: 8px;
+}
+.esp-expo .chip {
+  display: grid;
+  text-align: left;
+  border-radius: 14px;
+  padding: 10px 14px;
+  gap: 2px;
+}
+.esp-mod {
+  background: var(--folha);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.esp-mod summary {
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 32px;
+}
+.esp-mod[open] summary {
+  margin-bottom: 10px;
+}
+.esp-mod ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+}
+.disc-res {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--menta);
+}
+.disc-res-n b {
+  font-size: 2rem;
+}
+.disc-res ul {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+}
+@media (max-width: 859px) {
+  .folha {
+    padding-left: 38px;
+  }
+  .disc-esp {
+    padding: 14px 14px 60px;
+  }
 }

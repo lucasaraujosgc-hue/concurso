@@ -208,11 +208,13 @@ const NAMES: [RegExp, string][] = [
   [/^(Decreto-Lei|DL) 37(\/1966)?\b/, 'dl37'],
   [/^(Decreto-Lei|DL) 1\.455(\/1976)?\b/, 'dl1455'],
   [/^(Regulamento Aduaneiro|RA|Decreto 6\.759(\/2009)?)\b/, 'ra'],
-  ...(['8.112', '9.784', '14.133', '8.429', '8.987', '11.079', '12.846', '8.212', '8.213', '8.137', '8.397', '9.430', '9.249', '6.404'] as const).map((n): [RegExp, string] => [new RegExp(`^Lei ${n.replace('.', '\\.')}(/\\d{4})?\\b`), 'l' + n.replace('.', '')]),
+  [/^(Código Penal|CP|Decreto-Lei 2\.848(\/1940)?)\b/, 'cp'],
+  ...(['8.112', '9.784', '14.133', '8.429', '8.987', '11.079', '12.846', '8.212', '8.213', '8.137', '8.397', '9.430', '9.249', '6.404', '4.729', '11.107', '7.689', '9.718', '10.637', '10.833', '9.393', '10.336'] as const).map((n): [RegExp, string] => [new RegExp(`^Lei ${n.replace('.', '\\.')}(/\\d{4})?\\b`), 'l' + n.replace('.', '')]),
 ];
-const LAWS = /(CF|Constituição(?: Federal)?|CTN|Código Tributário Nacional|LINDB|LAI|LGPD|LEF|PAF|RA|Regulamento Aduaneiro|(?:LC|Lei|Decreto-Lei|DL|Decreto)(?: nº)? [\d.]+(?:\/\d{4})?)/.source;
+const LAWS = /\b(CF|Constituição(?: Federal)?|CTN|Código Tributário Nacional|Código Penal|CP|LINDB|LAI|LGPD|LEF|PAF|RA|Regulamento Aduaneiro|(?:LC|Lei|Decreto-Lei|DL|Decreto)(?: nº)? [\d.]+(?:\/\d{4})?)/.source;
+const ART = /\d[\d.]*º?(?:-[A-Z])?/.source;
 /** Acha "CTN, art. 150, § 4º" e "art. 37, XIX, da CF" num texto e devolve os artigos que o app tem. */
-export function refsIn(html: string): { lei: string; a: string }[] {
+export function refsIn(html: string, max = 4): { lei: string; a: string }[] {
   const s = html.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
   const out: { lei: string; a: string }[] = [];
   const add = (name: string, a: string) => {
@@ -225,12 +227,20 @@ export function refsIn(html: string): { lei: string; a: string }[] {
     if (m[3] && Number.parseInt(m[3], 10) > 9) add(m[1], m[3]);
   }
   for (const m of s.matchAll(new RegExp(`arts?\\. (\\d[\\d.]*º?(?:-[A-Z])?)[^.;()]{0,60}? d[ao] ${LAWS}`, 'g'))) add(m[2], m[1]);
-  return out.slice(0, 4);
+  // num parêntese que cita uma norma, os artigos seguintes são dela, até aparecer outra: "(RA, art. 660, § 1º, e art. 661)"
+  for (const g of s.matchAll(/\(([^()]{1,300})\)/g)) {
+    let cur = '';
+    for (const m of g[1].matchAll(new RegExp(`${LAWS}|arts?\\. (${ART})`, 'g'))) {
+      if (m[1]) cur = m[1];
+      else if (cur) add(cur, m[2]);
+    }
+  }
+  return out.slice(0, max);
 }
 /** Botões para abrir, por cima da tela, os artigos citados numa explicação. */
-export function Citados({ h }: { h: string }) {
+export function Citados({ h, max }: { h: string; max?: number }) {
   const [at, setAt] = useState<{ lei: string; a: string } | null>(null);
-  const xs = refsIn(h);
+  const xs = refsIn(h, max);
   if (!xs.length) return null;
   return (
     <div className="citados">

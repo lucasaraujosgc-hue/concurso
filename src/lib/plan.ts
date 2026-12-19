@@ -4,8 +4,8 @@
 /** tipos de tempo: a = aula, r = revisão, t = questões, p = simulado, l = lei seca */
 export type Act = 'a' | 'r' | 't' | 'p' | 'l';
 /** `lei` é ler e testar os artigos de uma aula; `letra`, rever os trechos que vencem */
-export type Kind = 'reforco' | 'revisao' | 'erros' | 'aula' | 'treino' | 'simulado' | 'etapa' | 'nivel' | 'lei' | 'letra';
-export const ACT_OF: Record<Kind, Act> = { reforco: 'r', revisao: 'r', erros: 't', aula: 'a', treino: 't', simulado: 'p', etapa: 'p', nivel: 'p', lei: 'l', letra: 'l' };
+export type Kind = 'reforco' | 'revisao' | 'erros' | 'aula' | 'treino' | 'simulado' | 'etapa' | 'nivel' | 'lei' | 'letra' | 'discursiva';
+export const ACT_OF: Record<Kind, Act> = { reforco: 'r', revisao: 'r', erros: 't', aula: 'a', treino: 't', simulado: 'p', etapa: 'p', nivel: 'p', lei: 'l', letra: 'l', discursiva: 'p' };
 
 export interface Cand {
   id: string;
@@ -44,6 +44,8 @@ export interface PlanIn {
   etapa: Cand | null;
   /** dias desde o último simulado; null se nunca fez */
   sim: number | null;
+  /** discursiva: dias desde a última entregue (null se nunca) e a próxima proposta; `open` é uma já começada */
+  disc?: { wait: number | null; next: Cand | null; open?: boolean };
 }
 export interface PlanItem extends Cand {
   /** questões, quando a atividade tem tamanho variável */
@@ -142,10 +144,13 @@ export function makePlan(x: PlanIn): Plan {
     left -= i.min;
   };
 
+  // discursiva começada (escrita ou à espera da correção): termina-se antes de tudo o que for de prova
+  const dc = x.disc?.next;
+  if (dc && x.disc!.open && room >= 15) take(prova, dc);
   // simulado: um por semana, quando há base, tempo e nenhuma fila grande de revisões
   const ready = x.studied >= 12 || x.cover >= 0.2;
   const wait = x.sim ?? 99;
-  if (!extra && !heavy && ready && wait >= 7 && room >= 60 && (x.weekend || wait >= 14 || phase === 'final'))
+  if (!extra && !heavy && ready && wait >= 7 && left >= 60 && (x.weekend || wait >= 14 || phase === 'final'))
     take(prova, {
       kind: 'simulado',
       id: '',
@@ -153,7 +158,10 @@ export function makePlan(x: PlanIn): Plan {
       min: SIM,
       why: x.sim === null ? 'Você ainda não fez nenhum no formato da prova' : `O último foi há ${x.sim} dias`,
     });
-  else if (x.etapa && !heavy && room >= x.etapa.min) take(prova, x.etapa);
+  else if (x.etapa && !heavy && left >= x.etapa.min) take(prova, x.etapa);
+  // discursiva nova: uma por semana (a cada 4 dias na reta final), fora do dia do simulado e com tempo para escrever
+  const nova = dc && !x.disc!.open && !extra && !heavy && !prova.some((p) => p.kind === 'simulado');
+  if (nova && left >= dc.min + 5 && (x.disc!.wait ?? 99) >= (phase === 'final' ? 4 : 7)) take(prova, dc);
 
   let rb = Math.max(10, room * share.r);
   for (const c of due) {
