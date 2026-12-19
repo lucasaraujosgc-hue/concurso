@@ -16,7 +16,7 @@
 7 §1 v!: exclui > preserva | suspende | interrompe
 7 §1 e!: independentemente de intimação > desde que haja intimação | após a intimação
 7 §2 p!: 90 (noventa) dias > 60 (sessenta) dias | 120 (cento e vinte) dias | 30 (trinta) dias ~ Era de 60 dias até a LC 227/2026.
-7 §2 v: prorrogável, sucessivamente, > prorrogável uma única vez, | improrrogável,
+7 §2 v: prorrogável, sucessivamente, > prorrogável uma única vez,
 # Auto de infração e notificação de lançamento
 9 e!: distintos > reunidos em documento único | agrupados
 9 §1 e: de um único processo > de processos obrigatoriamente distintos | de até dois processos
@@ -100,6 +100,6 @@
 59 I d!: pessoa incompetente > pessoa suspeita | pessoa de jurisdição diversa ~ Incompetente é quem não é auditor. Auditor de outra jurisdição é competente (art. 9º, § 2º).
 59 II d!: preterição do direito de defesa > erro na capitulação legal | atraso no julgamento
 59 §1 e!: só prejudica os posteriores que dele diretamente dependam > prejudica todos os atos posteriores | prejudica os atos anteriores e os posteriores
-59 §3 v!: não a pronunciará > a pronunciará de imediato | a pronunciará, mandando repetir o ato, ~ Se o mérito favorece o sujeito passivo, julga-se o mérito em vez de anular.
+59 §3 v!: não a pronunciará nem mandará repetir o ato ou suprir-lhe a falta > a pronunciará e mandará repetir o ato ou suprir-lhe a falta | a pronunciará de imediato, sem apreciar o mérito ~ Se o mérito favorece o sujeito passivo, julga-se o mérito em vez de anular.
 60 v!: não importarão em nulidade > importarão em nulidade | importarão em nulidade relativa
 60 e: salvo se este lhes houver dado causa > ainda que este lhes tenha dado causa

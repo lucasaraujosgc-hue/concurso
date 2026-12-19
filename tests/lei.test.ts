@@ -152,6 +152,7 @@ test('estilo prova: cinco dispositivos diferentes, uma só alternativa destoa e 
       assert.ok(it.neg ? !!it.alts[it.right].wrong : !it.alts[it.right].wrong);
       for (const a of it.alts) {
         assert.ok(!/:\s*$/.test(a.s) && !a.s.includes('[…]'), `${lei}: "${a.s.slice(0, 80)}"`);
+        assert.ok(!/[,;]\s*[,.;:]/.test(a.s), `${lei}: pontuação dobrada em "${a.s.slice(0, 80)}"`);
         assert.ok(a.s.length <= 600, `${lei}: alternativa longa demais`);
       }
       itens++;

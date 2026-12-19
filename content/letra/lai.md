@@ -6,7 +6,7 @@
 3 II v!: independentemente de solicitações > mediante solicitação
 4 III p!: temporariamente > permanentemente
 4 IV d!: natural identificada ou identificável > natural ou jurídica identificada
-4 VII d!: produzida, expedida, recebida ou modificada por determinado indivíduo > não modificada, inclusive quanto à origem, ~ Autenticidade = autoria. Integridade = não foi alterada. Primariedade = veio da fonte.
+4 VII d!: produzida, expedida, recebida ou modificada por determinado indivíduo > coletada na fonte por determinado indivíduo ~ Autenticidade = autoria. Integridade = não foi alterada. Primariedade = veio da fonte.
 4 VIII d!: não modificada, inclusive quanto à origem, trânsito e destino > coletada na fonte, com o máximo de detalhamento possível
 4 IX d!: coletada na fonte > recebida de terceiros | já consolidada
 7 III e!: mesmo que esse vínculo já tenha cessado > desde que esse vínculo ainda exista

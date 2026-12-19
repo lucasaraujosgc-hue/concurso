@@ -21,7 +21,7 @@
 # Impostos, taxas e contribuição de melhoria
 19 d: a entrada destes no território nacional > o registro da declaração de importação | a compra destes no exterior | a saída destes do país de origem ~ O DL 37/1966, art. 23, fixa o momento: para consumo, o registro da declaração.
 29 d: por natureza, como definido na lei civil, > por natureza ou por acessão física, como definido na lei civil, | por destinação, como definido na lei civil, ~ ITR: só a terra. O IPTU alcança também a construção (art. 32).
-32 d: por natureza ou por acessão física > por natureza, excluída a acessão física, | por natureza, acessão física ou destinação
+32 d: por natureza ou por acessão física > por natureza, excluída a acessão física | por natureza, acessão física ou destinação
 32 §1 p!: dois > três | quatro | cinco ~ Meio-fio, água, esgoto, iluminação e escola ou posto a até 3 km: bastam dois.
 43 d!: econômica ou jurídica > econômica e jurídica | financeira e imediata | exclusivamente financeira
 43 §1 v!: independe > depende | resulta

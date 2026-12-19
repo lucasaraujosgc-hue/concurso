@@ -27,7 +27,7 @@
 5 LXXIII c!: qualquer cidadão > qualquer pessoa | qualquer associação | o Ministério Público ~ Cidadão é quem vota: pessoa jurídica não propõe (Súmula 365 do STF).
 5 LXXIII e!: salvo comprovada má-fé > ainda que comprovada má-fé | salvo se vencido
 5 LXXVII e!: "habeas-corpus" e "habeas-data" > "habeas-corpus" e mandado de segurança | "habeas-data" e mandado de injunção
-5 LXXVIII e: judicial e administrativo > judicial, mas não no administrativo, | exclusivamente judicial
+5 LXXVIII e: judicial e administrativo > judicial, mas não no administrativo | exclusivamente judicial
 5 §1 d!: aplicação imediata > aplicação diferida | eficácia limitada
 5 §3 p!: em dois turnos > em turno único | em três turnos
 5 §3 p!: três quintos > dois terços | maioria absoluta | três quartos
@@ -274,7 +274,7 @@
 167 III p!: maioria absoluta > maioria simples | dois terços de seus membros ~ Regra de ouro: crédito até o limite das despesas de capital.
 167 III d!: despesas de capital > despesas correntes | receitas correntes
 167 IV d!: impostos#1 > tributos | taxas ~ A vedação é para receita de impostos. Taxa e contribuição já nascem com destino.
-167 §3 d!: imprevisíveis e urgentes > previsíveis, porém urgentes, | insuficientemente dotadas
+167 §3 d!: imprevisíveis e urgentes > previsíveis, porém urgentes | insuficientemente dotadas
 167-A p!: 95% (noventa e cinco por cento) > 85% (oitenta e cinco por cento) | 90% (noventa por cento) | 100% (cem por cento)
 168 p!: até o dia 20 > até o dia 10 | até o quinto dia útil | até o último dia
 169 §3 I p!: vinte por cento > trinta por cento | dez por cento | vinte e cinco por cento

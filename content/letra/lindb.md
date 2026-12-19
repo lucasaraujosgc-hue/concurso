@@ -13,7 +13,7 @@
 6 §1 d!: consumado segundo a lei vigente ao tempo em que se efetuou > iniciado, ainda que não concluído, sob a lei anterior
 6 §3 d!: de que já não caiba recurso > de que ainda caiba recurso
 20 d!: as consequências práticas da decisão > as convicções pessoais do julgador
-20 c!: administrativa, controladora e judicial > administrativa e controladora, apenas,
+20 c!: administrativa, controladora e judicial > administrativa e controladora, apenas
 21 v!: deverá indicar de modo expresso > poderá indicar, se entender conveniente,
 22 d!: os obstáculos e as dificuldades reais do gestor > apenas a letra da norma violada
 22 §3 v!: serão levadas em conta na dosimetria > não interferem na dosimetria

@@ -19,7 +19,7 @@
 43 pu d: declaração negativa de carga > infração punida com perdimento
 # Imposto de importação
 69 pu e!: inclusive, sobre bagagem de viajante > salvo sobre bagagem de viajante
-70 e!: nacional ou nacionalizada exportada > nacionalizada exportada, excluída a nacional,
+70 e!: nacional ou nacionalizada exportada > nacionalizada exportada, excluída a nacional
 71 I d!: erro inequívoco ou comprovado de expedição > erro do importador na compra
 71 II p: após o desembaraço aduaneiro > antes do registro da declaração
 71 IV p!: antes do registro da declaração > após o desembaraço, registrada a declaração

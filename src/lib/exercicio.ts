@@ -69,7 +69,7 @@ export function exercise(t: Trecho, disp: Map<Path, Disp>, f: Form, seed: number
   // um texto a cada quatro vem igual à lei: senão bastaria procurar a troca
   if (f === 1 && r() >= 0.26) {
     ex.wrong = t.x[Math.floor(r() * t.x.length)];
-    ex.shown = w.text.slice(0, w.at) + ex.wrong + w.text.slice(w.at + t.w.length);
+    ex.shown = join(w.text.slice(0, w.at), ex.wrong, w.text.slice(w.at + t.w.length));
     ex.swap = [w.at, w.at + ex.wrong.length];
   }
   return ex;
@@ -97,6 +97,9 @@ export interface ExamItem {
   /** pede a alternativa incorreta */
   neg: boolean;
 }
+// a troca não deixa pontuação dobrada na emenda ("feriado,, no horário")
+const join = (a: string, x: string, b: string) => a + (/^\s*[,.;:]/.test(b) ? x.replace(/[,;]\s*$/, '') : x) + b;
+
 export function examItem(ts: Trecho[], text: (t: Trecho) => Map<Path, Disp> | undefined, seed: number): ExamItem | null {
   const r = dice(seed);
   const neg = r() < 0.35;
@@ -114,7 +117,7 @@ export function examItem(ts: Trecho[], text: (t: Trecho) => Map<Path, Disp> | un
     const change = neg ? i === right : i !== right;
     const x = t.x[Math.floor(r() * t.x.length)];
     const tail = d[1].slice(at + t.w.length).replace(/\s*[;:,](\s+(e|ou))?$/, '.');
-    const body = d[1].slice(0, at) + (change ? x : t.w) + tail;
+    const body = join(d[1].slice(0, at), change ? x : t.w, tail);
     return { id: t.id, s: pre + body, ...(change ? { wrong: x, right: t.w, at: pre.length + at } : {}) };
   });
   return alts.some((a) => !a) ? null : { alts: alts as Alternative[], right, neg };
