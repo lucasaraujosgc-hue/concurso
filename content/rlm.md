@@ -98,8 +98,8 @@ Sejam verdadeiras as premissas: "Se Carla é auditora, então Davi é analista";
 
 === rlm-argumentos
 t: Argumentos, diagramas lógicos e problemas de associação
-m: 45
-k: argumento válido, silogismo, modus ponens, modus tollens, falácia, diagramas lógicos, quantificadores, verdades e mentiras, associação lógica, sequências, princípio da casa dos pombos
+m: 60
+k: argumento válido, silogismo, modus ponens, modus tollens, falácia, diagramas lógicos, quantificadores, verdades e mentiras, associação lógica, sequências, princípio da casa dos pombos, orientação espacial, orientação temporal, calendário, relógio, fuso horário, cubo pintado, dado
 f: Edital RFB (RLM)
 ---
 ## Argumento válido
@@ -156,6 +156,23 @@ Monte uma **grade** (pessoas × características), marque as certezas, **elimine
 - Sequências: teste diferenças, razões, alternância de duas séries, soma dos anteriores (Fibonacci), número de letras.
 
 **Exemplo.** 1º/1/2027 é sexta-feira. Que dia será 1º/6/2027? Dias até lá: 31 + 28 + 31 + 30 + 31 = 151 = 7 × 21 + **4** → sexta + 4 = **terça-feira**.
+
+## Orientação temporal
+- **Bissexto:** divisível por **4**; os anos de século só se divisíveis por **400** (2000 foi; 2100 não será).
+- **Contar dias:** de 3 a 10 **inclusive** são 10 − 3 + **1** = 8 dias; "**depois de** 3" até 10 são 7.
+- **Ontem, anteontem, depois de amanhã:** fixe **hoje** e converta cada expressão em "hoje ± n". "O dia seguinte ao de depois de amanhã" = hoje + 3.
+- **Relógio:** ângulo entre os ponteiros às h horas e m minutos = |**30h − 5,5m**| (se passar de 180°, use 360° menos o valor). O ponteiro das horas anda 0,5° por minuto; o dos minutos, 6°.
+- **Fuso:** some a duração no horário de **partida** e só no fim converta para o fuso de **chegada**.
+
+**Exemplo.** Às 3h40: |90 − 220| = **130°**.
+
+## Orientação espacial
+- **Giros:** direita = sentido **horário**. A partir do norte: direita → leste; esquerda → oeste; meia-volta → sul. Anote a direção a cada giro, e não o lado.
+- **Mesa redonda:** "à direita de X" é do ponto de vista de **X**, sentado de frente para o centro. Com todos olhando para o centro, a direita de cada um fica no sentido **anti-horário**, visto de cima. Comece fixando quem tem mais pistas e quem está **em frente**.
+- **Dado comum:** faces opostas somam **7**. Em dados empilhados, as faces escondidas de cada par oposto somam 7.
+- **Cubo de aresta n pintado e cortado em n³ cubinhos:** 3 faces pintadas: **8** (vértices); 2 faces: **12(n − 2)** (arestas); 1 face: **6(n − 2)²**; nenhuma: **(n − 2)³**.
+- **Quadrados numa grade n × n:** 1² + 2² + ... + n².
+- **Espelho** troca esquerda e direita; **rotação** mantém a figura, só gira.
 +++
 O que torna um argumento válido? :: A conclusão é necessariamente verdadeira sempre que as premissas são verdadeiras.
 Modus tollens? :: p → q; não q; logo, não p.
@@ -164,6 +181,10 @@ De "algum A é B" e "todo B é C", conclui-se? :: Algum A é C.
 De "algum A é B" e "algum B é C"? :: Nada.
 Quantas pessoas garantem dois aniversários no mesmo mês? :: 13.
 Estratégia para verdades e mentiras? :: Achar a contradição: de duas falas opostas, exatamente uma é verdadeira.
+Fórmula do ângulo entre os ponteiros? :: |30h − 5,5m|; acima de 180°, use 360° menos o valor.
+2100 será bissexto? :: Não. Ano de século só é bissexto se divisível por 400.
+Cubo 3 × 3 × 3 pintado: cubinhos sem tinta? :: 1, pois (3 − 2)³ = 1.
+Faces opostas de um dado somam? :: 7.
 ??? fgv 2
 Considere como verdadeiras: "Todo auditor é concursado" e "Alguns contadores são auditores". Conclui-se, corretamente, que
 = alguns contadores são concursados.
@@ -188,11 +209,51 @@ Três colegas, Rui, Sara e Téo, trabalham em setores diferentes: cobrança, fis
 - Rui trabalha na cobrança e Téo, no julgamento.
 - Rui trabalha no julgamento e Sara, na cobrança.
 > Sara só pode estar na **cobrança**. Rui, não no julgamento, fica na **fiscalização**. Sobra o julgamento para Téo.
+??? fgv 2
+Uma auditora está de frente para o norte. Gira 90° para a direita, depois 180° e, em seguida, 90° para a esquerda. Ao final, ela está de frente para o
+= sul.
+- norte.
+- leste.
+- oeste.
+- nordeste.
+> Norte → direita: **leste** → meia-volta: **oeste** → esquerda: **sul**.
+??? fgv 2
+Um cubo de madeira de 4 cm de aresta teve todas as faces pintadas e foi cortado em cubinhos de 1 cm de aresta. O número de cubinhos com exatamente uma face pintada é
+= 24.
+- 8.
+- 16.
+- 36.
+- 48.
+> Uma face pintada: miolo de cada face, (4 − 2)² = 4, vezes 6 faces = **24**. Duas faces: 12 × 2 = 24; três: 8; nenhuma: 8. Total 64.
+??? fgv 2
+Se o dia de anteontem foi uma sexta-feira, o dia seguinte ao de depois de amanhã será
+= quarta-feira.
+- terça-feira.
+- segunda-feira.
+- quinta-feira.
+- domingo.
+> Anteontem = hoje − 2 = sexta → hoje é **domingo**. Depois de amanhã + 1 = hoje + 3 = **quarta**.
+??? fgv 3
+Um voo parte de Salvador às 22h40, no horário de Brasília, e dura 9 horas e 50 minutos. Em Lisboa, onde é 3 horas mais tarde que em Brasília, ele chega às
+= 11h30 do dia seguinte.
+- 8h30 do dia seguinte.
+- 5h30 do dia seguinte.
+- 11h30 do mesmo dia.
+- 10h30 do dia seguinte.
+> 22h40 + 9h50 = 8h30 do dia seguinte em Brasília; + 3 h = **11h30** em Lisboa.
+??? fgv 2
+O menor ângulo formado pelos ponteiros de um relógio às 3h40 mede
+= 130°.
+- 120°.
+- 140°.
+- 100°.
+- 150°.
+> |30 × 3 − 5,5 × 40| = |90 − 220| = **130°**. Quem dá 150° esquece que, em 40 minutos, o ponteiro das horas andou 20° além do 3.
 
 === rlm-conjuntos
 t: Conjuntos, equações, funções, geometria e plano cartesiano
-m: 50
-k: conjuntos, diagrama de Venn, equação do primeiro grau, equação do segundo grau, função afim, função quadrática, geometria plana, áreas, volumes, plano cartesiano, distância entre pontos, matrizes, sistemas lineares
+m: 60
+k: conjuntos, diagrama de Venn, equação do primeiro grau, equação do segundo grau, função afim, função quadrática, geometria plana, ângulos, triângulos, polígonos regulares, escala, Tales, áreas, volumes, plano cartesiano, distância entre pontos, matrizes, sistemas lineares
 f: Edital RFB (RLM)
 ---
 ## Conjuntos
@@ -244,6 +305,16 @@ $$ Soma das raízes = −b/a;   Produto = c/a
 
 **Unidades:** 1 m³ = **1.000 litros**; 1 hectare = **10.000 m²**; 1 litro = 1 dm³.
 
+### Ângulos e triângulos
+- **Complementares** somam 90°; **suplementares**, 180°; **opostos pelo vértice** são iguais.
+- Paralelas cortadas por transversal: **alternos** e **correspondentes** são iguais; **colaterais** somam 180°.
+- Triângulo: internos somam **180°**; o **ângulo externo** é igual à soma dos dois internos **não adjacentes**. Cada lado é **menor que a soma** dos outros dois (desigualdade triangular): 2, 3 e 6 não formam triângulo.
+- Maior lado opõe-se ao maior ângulo. Isósceles: ângulos da base iguais.
+- **Polígono regular** de n lados: ângulo externo = **360° ÷ n**; interno = 180° − externo.
+- **Teorema de Tales e sombras:** objetos verticais ao mesmo tempo têm alturas proporcionais às sombras.
+- **Escala** 1 : k: comprimentos multiplicam por k; **áreas**, por **k²**.
+- Círculo: **setor** de α graus tem área πr² × α ÷ 360; **arco**, 2πr × α ÷ 360.
+
 ## Plano cartesiano
 $$ Distância = √[(x₂ − x₁)² + (y₂ − y₁)²]
 $$ Coeficiente angular: m = (y₂ − y₁) ÷ (x₂ − x₁)
@@ -266,6 +337,10 @@ x do vértice da parábola? :: −b ÷ 2a.
 Se o lado dobra, a área fica multiplicada por quanto? :: Por 4 (razão ao quadrado).
 Condição para multiplicar matrizes? :: Número de colunas da primeira igual ao de linhas da segunda.
 Retas perpendiculares: relação entre os coeficientes? :: Produto igual a −1.
+Ângulo externo de um triângulo? :: Soma dos dois internos não adjacentes.
+Ângulo externo de polígono regular de n lados? :: 360° ÷ n.
+Escala 1 : 1.000: 1 cm² no mapa vale quanto? :: 100 m² (10 m × 10 m).
+Lados 2, 3 e 6 formam triângulo? :: Não: 6 é maior que 2 + 3.
 ??? ces 2
 Em uma pesquisa com 200 empresas, 120 declararam usar o sistema A; 90, o sistema B; e 30 não usam nenhum dos dois. O número de empresas que usam apenas o sistema A é
 = 80.
@@ -282,6 +357,30 @@ Um terreno retangular tem 600 m² de área. Se o comprimento excede a largura em
 - 120 m.
 - 98 m.
 > x(x + 10) = 600 → x = 20. Lados 20 e 30 → perímetro **100**.
+??? fgv 2
+Cada ângulo interno de um polígono regular mede 140°. O número de diagonais desse polígono é
+= 27.
+- 9.
+- 14.
+- 20.
+- 35.
+> Externo = 180° − 140° = 40° → n = 360 ÷ 40 = **9** lados. Diagonais: 9 × 6 ÷ 2 = **27**.
+??? fgv 2
+No mesmo instante, um poste de 3 m projeta sombra de 2 m e um prédio projeta sombra de 12 m. A altura do prédio é de
+= 18 m.
+- 8 m.
+- 16 m.
+- 24 m.
+- 36 m.
+> Proporção: 3/2 = h/12 → h = **18** m.
+??? fgv 2
+Na planta de um depósito, na escala 1 : 500, o piso é um retângulo de 8 cm por 5 cm. A área real do piso é de
+= 1.000 m².
+- 200 m².
+- 2.000 m².
+- 10.000 m².
+- 100 m².
+> Lados reais: 8 × 500 = 4.000 cm = 40 m; 5 × 500 = 2.500 cm = 25 m. Área = **1.000 m²**. Pela regra da escala: 40 cm² × 500² = 10.000.000 cm².
 ??? fgv 2
 A arrecadação diária de um posto, em milhares de reais, em função do número x de atendentes, é dada por A(x) = −x² + 16x − 28. A arrecadação máxima é de
 = 36 mil reais.

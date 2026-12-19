@@ -1,7 +1,7 @@
 === por-interpretacao
 t: Interpretação de textos, tipologia e gêneros
-m: 45
-k: interpretação de texto, compreensão, inferência, pressuposto, subentendido, tipologia textual, gênero textual, argumentação, funções da linguagem, discurso direto, discurso indireto, variação linguística, figuras de linguagem
+m: 55
+k: interpretação de texto, narração, descrição, foco narrativo, compreensão, inferência, pressuposto, subentendido, tipologia textual, gênero textual, argumentação, funções da linguagem, discurso direto, discurso indireto, variação linguística, figuras de linguagem
 f: Editais RFB e SEFAZ-BA; matriz FGV e Cesgranrio
 ---
 ## Compreender × interpretar
@@ -31,6 +31,28 @@ f: Editais RFB e SEFAZ-BA; matriz FGV e Cesgranrio
 | **Injuntivo** (instrucional) | Orienta, ordena | Imperativo, infinitivo |
 | **Dialogal** | Interlocutores | |
 
+### Narração
+**Elementos:** fato (enredo), **personagens**, **tempo**, **espaço** e **narrador**. Estrutura clássica: situação inicial → **complicação** → **clímax** → desfecho.
+
+| Foco narrativo | Marca | Pegadinha |
+|---|---|---|
+| **1ª pessoa, protagonista** | "Eu" vive a história | Só sabe o que sente e vê |
+| **1ª pessoa, testemunha** | "Eu" conta o que viu acontecer a outro | Continua sendo 1ª pessoa |
+| **3ª pessoa, observador** | Narra de fora, sem entrar na mente | Não revela pensamentos |
+| **3ª pessoa, onisciente** | Sabe o que os personagens pensam e sentem | "Ele temia que..." denuncia a onisciência |
+
+- **Tempo cronológico** (relógio, ordem linear) × **psicológico** (memória, fluxo de consciência). **Flashback** volta no tempo; *in medias res* começa no meio da ação.
+- **Verbos:** o **pretérito perfeito** faz a ação avançar ("chegou, abriu, chamou"); o **imperfeito** pinta o pano de fundo, o hábito e a ação em curso ("chovia", "todas as manhãs revisava").
+- Na **notícia** e no **relato** técnico também há narração: quem, o quê, quando, onde, como e por quê.
+
+### Descrição
+Retrato de um ser, objeto, lugar ou processo **num momento**, sem progressão temporal: a ordem das frases pode mudar sem mudar o sentido.
+- **Marcas:** verbos de **estado** (ser, estar, parecer, ficar) e de situação; **imperfeito** ou presente; **adjetivos** e locuções adjetivas; **enumeração**; comparações.
+- **Objetiva** (dados verificáveis: "galpão de 300 m², com duas portas") × **subjetiva** (impressão de quem descreve: "galpão sombrio, quase ameaçador").
+- **Pausa descritiva:** trecho descritivo dentro de uma narração; a ação para enquanto o narrador pinta a cena.
+
+!! Pegadinhas da FGV: (1) presença de **verbo de ação** não torna o texto narrativo, se as ações são habituais ou simultâneas e não há sequência (descrição de processo ou de rotina); (2) texto em **1ª pessoa** não é, por isso, subjetivo; (3) pergunta "**predominantemente**": quase todo texto mistura tipos, e vale o que **organiza** o texto.
+
 **Gênero** = forma social concreta (edital, e-mail, notícia, crônica, editorial). Um gênero pode misturar tipos. **Tipo** é limitado; **gênero** é aberto.
 
 **Argumentos:** de autoridade, exemplificação, dados, causa e consequência, comparação, contra-argumentação. A **FGV** pergunta muito: "o argumento se apoia em..." e "a **função** do exemplo é...".
@@ -59,6 +81,10 @@ Pressuposto × subentendido? :: Pressuposto: marcado na língua, não pode ser n
 Expositivo × argumentativo? :: Expositivo informa; argumentativo defende uma tese.
 Tipo × gênero? :: Tipo: estrutura linguística, em número limitado. Gênero: forma social concreta, em número aberto.
 "Pagarei" no discurso indireto vira? :: Pagaria (futuro do pretérito).
+Tempo verbal que faz a narração avançar? :: O pretérito perfeito. O imperfeito dá fundo, hábito e ação em curso.
+O que caracteriza a descrição? :: Retrato num momento, sem progressão temporal: verbos de estado, adjetivos, enumeração.
+Narrador que revela o que o personagem pensa é? :: Onisciente (3ª pessoa).
+Narrador em 1ª pessoa que conta o que aconteceu a outro é? :: Narrador-testemunha.
 Variação diafásica? :: A que depende da situação (formal ou informal).
 ??? fgv 2
 Leia o trecho.
@@ -88,6 +114,36 @@ Leia o trecho.
 - O auditor disse que entregava o relatório no dia seguinte.
 - O auditor disse que entregasse o relatório no dia seguinte.
 > Futuro do presente → futuro do pretérito; *amanhã* → *no dia seguinte*.
+??? fgv 2
+Leia o trecho.
+"O galpão era amplo e mal iluminado. As prateleiras, de metal enferrujado, subiam até o teto; no chão, caixas úmidas empilhavam-se sem ordem, e um cheiro de mofo tomava o ar."
+O trecho é predominantemente descritivo porque
+= apresenta o espaço num único momento, com verbos de estado e adjetivação.
+- narra ações sucessivas de personagens em ordem cronológica.
+- defende uma tese sobre a conservação de mercadorias.
+- instrui o leitor sobre como organizar um depósito.
+- reproduz a fala de um personagem em discurso direto.
+> "Subiam", "empilhavam-se" e "tomava" não são ações em sequência: as frases podem trocar de ordem sem que nada aconteça antes ou depois. Imperfeito, adjetivos ("amplo", "enferrujado", "úmidas") e ausência de personagens marcam a descrição.
+??? fgv 2
+Leia o trecho.
+"Às seis, o fiscal chegou ao porto. Conferiu os lacres, abriu o primeiro contêiner e encontrou caixas sem etiqueta. Chamou o despachante, que demorou uma hora para aparecer."
+A marca que caracteriza o trecho como narrativo é
+= a sequência de ações no pretérito perfeito, que faz o tempo avançar.
+- a presença de adjetivos que caracterizam o ambiente do porto.
+- o uso do presente do indicativo com valor atemporal.
+- a defesa explícita de um ponto de vista sobre a fiscalização.
+- o emprego de verbos no imperativo dirigidos ao leitor.
+> "Chegou, conferiu, abriu, encontrou, chamou": ações encadeadas, com marcadores de tempo ("às seis", "uma hora"). Trocar a ordem mudaria a história; na descrição, não.
+??? fgv 3
+Leia o trecho.
+"Eu ainda era estagiário quando vi o chefe guardar o processo na gaveta errada. Ele parecia calmo; mas eu, que conhecia a sala, sabia que ninguém o acharia ali."
+Sobre o trecho, é correto afirmar que
+= o narrador participa da cena e narra em primeira pessoa, sem acesso ao pensamento do chefe.
+- o narrador é onisciente, pois revela o que o chefe pensava.
+- o trecho é descritivo, pois o verbo "parecer" é de estado.
+- o narrador é observador em terceira pessoa, pois a ação principal é do chefe.
+- o tempo é psicológico, pois os fatos são narrados fora de ordem.
+> "Parecia calmo" mostra que ele vê o chefe **de fora**: se fosse onisciente, diria o que o chefe sentia. Contar o que outro faz não tira o narrador da 1ª pessoa.
 
 === por-coesao
 t: Coesão, coerência, semântica e conectores
