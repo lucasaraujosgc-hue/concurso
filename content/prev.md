@@ -55,6 +55,18 @@ Comissionado sem vínculo efetivo, temporário e empregado público: **RGPS** (C
 - **Autonomia** do Direito Previdenciário: científica e didática. Fonte principal: CF e lei. Competência legislativa: seguridade, **privativa da União**; **previdência social**, **concorrente** (CF, arts. 22, XXIII, e 24, XII).
 - **Aplicação no tempo:** benefício segue a lei vigente quando **preenchidos os requisitos** (***tempus regit actum***). Direito adquirido, sim; **direito adquirido a regime jurídico**, não. Pensão por morte: lei da data do **óbito** (Súmula 340 do STJ).
 - Na dúvida quanto à prova, **não** há *in dubio pro misero* absoluto: prevalecem os critérios legais.
+
+## Orientação dos tribunais (o que a FGV costuma pedir)
+| Decisão | O que fixou |
+|---|---|
+| **STF, Tema 503** (desaposentação, 2016) | Só **lei** pode criar benefício ou vantagem no RGPS; não há direito a "trocar" a aposentadoria por outra melhor |
+| **STF, Tema 1.095** (adicional de 25%, 2021) | O acréscimo da grande invalidez **não** se estende às demais aposentadorias sem lei (preexistência do custeio) |
+| **STF, ADI 2.110 e 2.111** (2024) | (1) A regra de transição do cálculo da Lei 9.876/1999 é **obrigatória**: o segurado não escolhe a mais vantajosa (fim da "revisão da vida toda"); (2) é **inconstitucional** exigir carência para o **salário-maternidade** |
+| **STJ, Súmula 340** | Pensão por morte segue a lei da data do **óbito** |
+| **TNU, Súmula 27** | O desemprego que prorroga o período de graça pode ser provado por **outros meios**, além do registro no Ministério do Trabalho |
+
+## EC 143/2026 em perguntas de prova
+O benefício, assistencial ou previdenciário, começa a ser pago a partir da data do **requerimento administrativo** (CF, art. 195, § 21). Se, na ação judicial, surgir documento ou fato decisivo que o INSS não examinou, o processo fica **suspenso** para a análise administrativa (§ 24). A perícia judicial usa os **mesmos instrumentos e critérios** da administrativa (§ 22), e o juiz que afasta o laudo do INSS precisa de fundamentação **expressa e específica** (§ 23).
 +++
 O que compõe a seguridade social? :: Saúde, previdência e assistência social.
 Qual área exige contribuição? :: Só a previdência.
@@ -63,6 +75,8 @@ Quem participa da gestão quadripartite? :: Trabalhadores, empregadores, aposent
 O que é preexistência do custeio? :: Nenhum benefício pode ser criado, majorado ou estendido sem fonte de custeio total.
 Ocupante só de cargo em comissão segue qual regime? :: RGPS.
 Previdência complementar é obrigatória? :: Não. É facultativa, autônoma e contratual.
+O segurado pode escolher a regra de cálculo mais vantajosa (revisão da vida toda)? :: Não. O STF (ADI 2.110 e 2.111, 2024) tornou obrigatória a regra de transição da Lei 9.876/1999.
+Desde a EC 143/2026, o benefício é pago a partir de quando? :: Da data do requerimento administrativo (CF, art. 195, § 21).
 ??? fgv 1
 Conforme a Constituição Federal, a administração da seguridade social tem caráter democrático e descentralizado, mediante gestão
 = quadripartite, com participação dos trabalhadores, dos empregadores, dos aposentados e do Governo nos órgãos colegiados.
@@ -87,6 +101,22 @@ Um cidadão exerce exclusivamente cargo em comissão em órgão federal. Outro �
 - Regime Geral, ambos.
 - regime complementar e ao regime próprio.
 > CF, art. 40: o regime próprio é só do servidor titular de cargo **efetivo**. Comissionado sem vínculo efetivo, temporário e empregado público vão para o **Regime Geral** (§ 13).
+??? fgv 2
+Aposentado do RGPS que continuou trabalhando pediu, na Justiça, para renunciar à aposentadoria e obter outra, mais vantajosa, com as contribuições feitas depois. Segundo o STF, o pedido
+= deve ser negado, pois só lei pode criar esse direito no RGPS.
+- deve ser acolhido, pois o segurado contribuiu depois de aposentado.
+- deve ser acolhido, desde que ele devolva os valores já recebidos.
+- deve ser acolhido só para o segurado que tiver mais de 70 anos.
+- deve ser negado, pois o aposentado não contribui ao voltar a trabalhar.
+> Tema 503 (desaposentação). E é falso que o aposentado "não contribui": o aposentado que volta a trabalhar **contribui** (Lei 8.212, art. 12, § 4º).
+??? fgv 2
+Segundo a Constituição, com a redação da EC 143/2026, em ação judicial de concessão de benefício previdenciário em que o segurado apresenta documento decisivo que não foi submetido ao INSS,
+= o processo é suspenso para que a administração analise o documento.
+- o juiz deve julgar improcedente o pedido, por falta de interesse de agir.
+- o documento é desconsiderado, por preclusão.
+- o juiz deve julgar o pedido de imediato, fixando o início do benefício na data da sentença.
+- o INSS perde o direito de contestar o pedido.
+> CF, art. 195, § 24. O início do pagamento segue a data do **requerimento administrativo** (§ 21).
 
 === prev-segurados
 t: Segurados do RGPS: categorias, filiação e inscrição
@@ -104,6 +134,18 @@ f: Leis 8.212/1991, arts. 12 a 14, e 8.213/1991, arts. 11 a 13; Decreto 3.048/19
 | **Contribuinte individual** | Por **conta própria** ou eventual | Autônomo, **empresário/sócio com pró-labore**, **MEI**, diarista até 2 dias, síndico **remunerado**, padre e pastor, médico residente, garimpeiro, produtor rural pessoa física com empregados permanentes ou área acima de 4 módulos |
 | **Avulso** | Sindicalizado ou não, presta serviço a **várias empresas**, sem vínculo, com **intermediação** do **OGMO** ou do **sindicato** | Estivador, conferente, movimentador de carga |
 | **Segurado especial** | **Produtor rural** (até **4 módulos fiscais**), **pescador artesanal**, **seringueiro/extrativista**, indígena, individualmente ou em **economia familiar**, e cônjuge, companheiro e filhos **maiores de 16 anos** que trabalhem com o grupo | Sem empregados permanentes; pode contratar até **120 pessoas/dia** por ano |
+
+### Casos de fronteira que a banca troca
+| Situação | Categoria | Onde |
+|---|---|---|
+| Brasileiro civil que trabalha **para a União** no exterior, em organismo oficial brasileiro ou internacional | **Empregado** | Lei 8.212, art. 12, I, "e" |
+| Brasileiro civil que trabalha no exterior para **organismo internacional** (sem ser pela União) | **Contribuinte individual** | art. 12, V, "e" |
+| Quem presta serviço no Brasil a **missão diplomática** ou repartição consular estrangeira | **Empregado** (salvo estrangeiro sem residência permanente ou amparado pela previdência do país) | art. 12, I, "d" |
+| Exercente de **mandato eletivo** sem regime próprio | **Empregado** | art. 12, I, "j" |
+| **Ministro de confissão religiosa** e membro de ordem religiosa | **Contribuinte individual** | art. 12, V, "c" |
+| **Diretor não empregado**, sócio-gerente e sócio cotista com remuneração | **Contribuinte individual** | art. 12, V, "f" |
+| Produtor rural **acima de 4 módulos** fiscais, ou com empregados permanentes | **Contribuinte individual** | art. 12, V, "a" |
+| **Estagiário** regular | **Facultativo** | Se o estágio desrespeita a lei: **empregado** |
 
 ## Facultativo
 Maior de **16 anos** que **não** exerça atividade remunerada que o torne obrigatório: dona de casa, **estudante**, **estagiário** regular, bolsista, desempregado, síndico **não remunerado**, presidiário sem trabalho remunerado.
@@ -135,6 +177,8 @@ Limite de área do segurado especial produtor rural? :: 4 módulos fiscais.
 Como se filia o facultativo? :: Com a inscrição e o primeiro pagamento sem atraso.
 Sócio que recebe pró-labore é qual segurado? :: Contribuinte individual.
 Servidor efetivo pode ser segurado facultativo do RGPS? :: Não, se participante de regime próprio.
+Ministro de confissão religiosa é qual segurado? :: Contribuinte individual.
+Brasileiro que trabalha para a União em organismo internacional no exterior é? :: Empregado (Lei 8.212, art. 12, I, "e").
 ??? fgv 2
 Considere: (1) Lúcia trabalha como cozinheira em residência particular, três vezes por semana, mediante salário; (2) Jorge é síndico de condomínio e recebe remuneração mensal; (3) Paulo é ocupante exclusivamente de cargo em comissão em autarquia federal. No RGPS, eles são segurados obrigatórios, respectivamente, nas categorias
 = empregado doméstico, contribuinte individual e empregado.
@@ -159,6 +203,14 @@ Perde a condição de segurado especial o produtor rural, em regime de economia 
 - explora atividade turística na propriedade por 60 dias no ano.
 - contrata trabalhadores por 100 pessoas/dia no ano civil.
 > O auxílio de empregados **permanentes** descaracteriza a economia familiar. O limite é de 120 pessoas/dia por ano, em períodos corridos ou intercalados.
+??? fgv 2
+Considere: (1) um padre que recebe da paróquia valores para a sua manutenção; (2) um vereador sem regime próprio de previdência; (3) um diretor de S.A. eleito pela assembleia, sem vínculo de emprego, que recebe remuneração. No RGPS, eles são, respectivamente,
+= contribuinte individual, empregado e contribuinte individual.
+- facultativo, contribuinte individual e empregado.
+- contribuinte individual, contribuinte individual e empregado.
+- empregado, empregado e contribuinte individual.
+- facultativo, empregado e empregado.
+> Lei 8.212, art. 12: ministro de confissão religiosa, V, "c"; mandato eletivo, I, "j"; diretor **não empregado**, V, "f". O diretor **empregado** seria empregado (I, "a").
 
 === prev-beneficiarios
 t: Qualidade de segurado, carência e dependentes
@@ -180,6 +232,10 @@ Mantém a qualidade, **sem contribuir**:
 
 A perda ocorre no dia seguinte ao término do prazo para recolher a contribuição do **mês seguinte** ao fim do período. Perder a qualidade não prejudica o direito adquirido a aposentadoria com requisitos já cumpridos.
 
+!! O acréscimo de 12 meses por **desemprego** exige comprovar a situação "pelo registro no órgão próprio" (art. 15, § 2º), mas a TNU aceita **outros meios** de prova (Súmula 27). Só a falta de anotação na carteira, porém, não basta. E o acréscimo por mais de **120 contribuições** exige que elas tenham sido pagas **sem perda** da qualidade de segurado no meio (§ 1º).
+
+**Exemplo:** empregado demitido em 10/3, com 8 anos de contribuição e sem prova de desemprego. Período de graça: 12 meses, até março do ano seguinte. A perda ocorre no dia seguinte ao fim do prazo de recolhimento da competência de **abril** do ano seguinte. Morrendo nesse intervalo, os dependentes têm direito à pensão.
+
 ## Carência (arts. 24 a 27)
 **Número mínimo de contribuições mensais** para ter o benefício.
 | Benefício | Carência |
@@ -192,7 +248,7 @@ A perda ocorre no dia seguinte ao término do prazo para recolher a contribuiç�
 
 **Dispensa de carência na incapacidade:** **acidente** de qualquer natureza, **doença do trabalho** e doenças **graves** listadas.
 
-Perdeu a qualidade e voltou? Precisa cumprir **metade** da carência para computar as anteriores, nos benefícios por incapacidade, maternidade e reclusão.
+Perdeu a qualidade e voltou? Precisa cumprir **metade** da carência, a partir da nova filiação, nos benefícios por incapacidade, no salário-maternidade e no auxílio-reclusão (art. 27-A). Para o salário-maternidade, essa exigência perdeu efeito desde que o STF afastou a carência do benefício.
 
 ## Dependentes (art. 16)
 | Classe | Quem | Dependência econômica |
@@ -218,6 +274,8 @@ Carência do auxílio por incapacidade temporária? :: 12 contribuições, dispe
 Pensão por morte exige carência? :: Não.
 Dependentes da 1ª classe precisam provar dependência econômica? :: Não. É presumida.
 Existindo filho menor, os pais recebem pensão? :: Não. A 1ª classe exclui as demais.
+O desemprego do art. 15, § 2º, só se prova pelo registro no Ministério do Trabalho? :: Não. A TNU (Súmula 27) aceita outros meios; a falta de anotação na carteira, sozinha, não basta.
+Mantém a qualidade sem limite de prazo quem recebe auxílio-acidente? :: Não. O art. 15, I, exclui o auxílio-acidente.
 ??? fgv 2
 Rita contribuiu por 15 anos, sem interrupção que acarretasse perda da qualidade de segurada, até ser demitida. Comprovou desemprego involuntário no órgão competente e não voltou a contribuir. Ela manterá a qualidade de segurada por
 = 36 meses.
@@ -242,6 +300,14 @@ Independe de carência a concessão de
 - auxílio-reclusão.
 - auxílio por incapacidade temporária decorrente de doença comum.
 > Art. 26, I. O auxílio-reclusão exige 24 contribuições desde 2019.
+??? fgv 3
+Pedro, segurado empregado, contribuiu por 8 anos, sem interrupção, e foi demitido. Não registrou o desemprego no órgão do Ministério do Trabalho, mas provou na Justiça, por testemunhas e pelo recebimento de seguro-desemprego, que continuou desempregado. Recebe, desde então, auxílio-acidente de acidente anterior. Quanto à qualidade de segurado, ele
+= a mantém por até 24 meses, pois o desemprego pode ser provado por outros meios, e o auxílio-acidente não a mantém sem limite.
+- a mantém sem limite de prazo, por estar em gozo de benefício.
+- a mantém por até 36 meses, pois tem mais de 120 contribuições.
+- a mantém por 12 meses, pois o desemprego só se prova pelo registro no órgão do Ministério do Trabalho.
+- perdeu-a no dia da demissão, por estar recebendo benefício.
+> 12 + 12 (desemprego, Súmula 27 da TNU) = 24. Oito anos são 96 contribuições: não passam de 120. Em gozo de benefício, sem limite, **exceto auxílio-acidente** (art. 15, I).
 
 === prev-custeio
 t: Custeio: contribuições da empresa, do trabalhador e outras fontes
@@ -274,9 +340,11 @@ Cada alíquota incide só sobre a **sua faixa**. Desconto máximo: cerca de R$ 9
 - **20%** sobre o salário de contribuição (regra);
 - **11%** do salário mínimo (plano simplificado, **sem** aposentadoria por tempo e sem contagem recíproca, salvo complementação);
 - **5%** do salário mínimo: **MEI** e facultativo de **baixa renda** (CadÚnico, trabalho doméstico em casa).
-- Contribuinte individual que presta serviço a **empresa**: ela **retém 11%** (dedução de 45% da contribuição patronal).
+- Contribuinte individual que presta serviço a **empresa**: ela **desconta 11%** da remuneração. Os 11% vêm dos 20% menos **45%** da contribuição patronal sobre essa remuneração (Lei 8.212, art. 30, § 4º): 20% − 45% × 20% = 11%.
 
-**Segurado especial:** percentual sobre a **receita bruta da comercialização** (alíquotas reduzidas pela Lei 13.606/2018), com possibilidade de contribuir facultativamente com 20%.
+**Exemplo:** autônomo recebe R$ 5.000,00 de uma empresa. A empresa paga 20% × 5.000 = R$ 1.000,00 de patronal e desconta 11% × 5.000 = **R$ 550,00** do autônomo. Se a remuneração passasse do teto, o desconto do segurado pararia no teto; a patronal, não.
+
+**Segurado especial e empregador rural pessoa física** (Lei 8.212, art. 25), no lugar da patronal sobre a folha: **1,2%** da receita bruta da comercialização (Lei 13.606/2018) + **0,1%** para acidentes do trabalho. O segurado especial pode, além disso, contribuir **facultativamente** como contribuinte individual (§ 1º), o que lhe dá direito a benefícios acima do mínimo. **Agroindústria** (art. 22-A): **2,5%** + **0,1%** da receita bruta, no lugar da patronal de 20% e do RAT.
 
 ## Empresa
 | Contribuição | Alíquota | Base |
@@ -317,6 +385,8 @@ Contribuição do empregador doméstico? :: 8% + 0,8% de RAT.
 Contribuição do clube de futebol? :: 5% da receita bruta, em substituição à patronal e ao RAT.
 Percentual sobre a folha em 2026 para setores desonerados? :: 10% (metade dos 20%).
 Quem cobre insuficiência financeira do RGPS? :: A União.
+Por que a retenção do contribuinte individual é de 11%? :: São 20% menos 45% da contribuição patronal (20%), conforme a Lei 8.212, art. 30, § 4º.
+Contribuição do segurado especial sobre a comercialização? :: 1,2% + 0,1% (acidentes) da receita bruta.
 ??? fgv 2
 Em determinado mês de 2026, uma empresa de risco médio, não optante pelo Simples nem pela CPRB, pagou R$ 100.000,00 a seus empregados e R$ 20.000,00 a contribuintes individuais. Com FAP igual a 1,5, a contribuição da empresa (patronal e RAT) é de
 = R$ 27.000,00.
@@ -341,6 +411,22 @@ Sobre as contribuições para a seguridade social, assinale a afirmativa correta
 - O empregador doméstico recolhe 20% sobre a remuneração do empregado.
 - O FAP pode elevar a alíquota do RAT em até cinco vezes.
 > Lei 8.212, art. 22, II. A patronal não tem teto; a receita é vinculada ao RGPS (art. 167, XI); doméstico: 8% + 0,8%; FAP vai de 0,5 a 2.
+??? fgv 2
+Um engenheiro, contribuinte individual, prestou serviços eventuais a uma empresa, sem vínculo de emprego, e recebeu R$ 6.000,00 no mês, sem outras remunerações. A empresa deve
+= descontar R$ 660,00 do engenheiro e recolher R$ 1.200,00 de contribuição própria.
+- descontar R$ 1.200,00 do engenheiro e nada recolher de contribuição própria.
+- descontar R$ 660,00 do engenheiro e nada recolher de contribuição própria.
+- nada descontar, pois o contribuinte individual recolhe por conta própria.
+- descontar R$ 1.200,00 do engenheiro e recolher R$ 660,00 de contribuição própria.
+> Segurado: 11% × 6.000 = 660 (Lei 8.212, art. 30, § 4º, e Lei 10.666/2003, art. 4º). Empresa: 20% × 6.000 = 1.200 (art. 22, III). Não há RAT sobre contribuinte individual.
+??? fgv 2
+Um pequeno agricultor, segurado especial, vendeu sua produção a uma cooperativa por R$ 50.000,00 no ano. A contribuição previdenciária sobre essa comercialização, incluída a parcela de acidentes do trabalho, é de
+= R$ 650,00.
+- R$ 600,00.
+- R$ 1.000,00.
+- R$ 10.000,00.
+- R$ 1.150,00.
+> Lei 8.212, art. 25: 1,2% + 0,1% = 1,3% × 50.000 = 650. Sem as contribuições a terceiros (Senar), que a questão não pediu.
 
 === prev-salario
 t: Salário de contribuição: o que entra e o que não entra
@@ -375,11 +461,13 @@ Salário, horas extras e adicionais (noturno, insalubridade, periculosidade, tra
 | **Alimentação** in natura, tíquete ou cartão | **Em dinheiro, integra** |
 | **Participação nos lucros (PLR)** conforme lei | |
 | **Diárias** para viagem | Desde 2017, qualquer valor |
-| **Ajuda de custo, prêmios e abonos** | Lei 13.467/2017 |
-| **Assistência médica** e odontológica; previdência complementar a **todos** | |
+| **Prêmios e abonos** | Lei 13.467/2017 (alínea "z") |
+| **Ajuda de custo** | Na Lei 8.212, só a de **parcela única** por mudança de local de trabalho (alínea "g"); a CLT, art. 457, § 2º, desde 2017 tira qualquer ajuda de custo da base de encargo previdenciário |
 | **Plano educacional**, nos limites legais | |
 | **Primeiros 15 dias** de afastamento por doença | STJ, Tema 738 |
-| **Auxílio-creche** até 5 anos | Súmula 310 do STJ |
+| **Reembolso-creche**, comprovado, até **6 anos** de idade da criança | Alínea "s"; Súmula 310 do STJ |
+| Previdência complementar e assistência médica **para todos** os empregados e dirigentes | Alíneas "p" e "q": se só a diretoria recebe, **integra** |
+| Complementação do auxílio-doença | Só se o direito for de **todos** os empregados (alínea "n") |
 
 ## Salário-maternidade: cuidado dobrado
 - **Cota patronal:** **não incide** (STF, **Tema 72**, 2020).
@@ -394,6 +482,8 @@ E sobre aviso-prévio indenizado? :: Não (STJ).
 Vale-alimentação em dinheiro integra? :: Sim. In natura, tíquete ou cartão, não.
 Incide cota patronal sobre salário-maternidade? :: Não (STF, Tema 72).
 Salário de contribuição do facultativo? :: O valor por ele declarado, entre o mínimo e o teto.
+Plano de saúde pago só aos diretores integra o salário de contribuição? :: Sim. A exclusão exige cobertura de todos os empregados e dirigentes (art. 28, § 9º, "q").
+Limite de idade do reembolso-creche que não integra? :: Seis anos (art. 28, § 9º, "s").
 ??? fgv 2
 Em um mês, um empregado recebeu: salário de R$ 4.000,00; horas extras de R$ 500,00; vale-transporte de R$ 300,00; participação nos lucros, paga conforme a lei, de R$ 2.000,00; e adicional noturno de R$ 200,00. Seu salário de contribuição é de
 = R$ 4.700,00.
@@ -418,6 +508,14 @@ Nos termos da Lei nº 8.212/1991, o salário de contribuição do segurado facul
 - à renda familiar per capita.
 - ao teto do Regime Geral, sempre.
 > Lei 8.212/1991, art. 28, IV. O facultativo não tem remuneração que sirva de base: ele **escolhe** o valor, entre o salário mínimo e o teto. A carteira de trabalho é a referência do empregado **doméstico**.
+??? fgv 3
+Uma empresa paga a todos os empregados plano de saúde e diárias de viagem; paga plano de previdência complementar só aos diretores empregados; e reembolsa, com comprovante, a creche dos filhos de até seis anos das empregadas. Integra o salário de contribuição
+= apenas a previdência complementar dos diretores.
+- apenas as diárias de viagem que passem de 50% da remuneração.
+- o plano de saúde e a previdência complementar.
+- apenas o reembolso-creche.
+- nenhuma das parcelas.
+> Art. 28, § 9º: plano de saúde para todos ("q"), diárias de qualquer valor desde 2017 ("h") e reembolso-creche até 6 anos ("s") ficam fora. A previdência complementar só fica fora se for oferecida à **totalidade** dos empregados e dirigentes ("p").
 
 === prev-arrecadacao
 t: Arrecadação, solidariedade, decadência, isenções e crimes previdenciários
@@ -430,9 +528,11 @@ f: Lei 8.212/1991, arts. 30 a 35 e 45; CP, arts. 168-A, 297, §§ 3º e 4º, e 3
 |---|---|
 | **Empresa** (próprias e descontadas) | **Dia 20** do mês seguinte (antecipa, se não útil) |
 | **Contribuinte individual** (conta própria) e **facultativo** | **Dia 15** do mês seguinte (prorroga) |
-| **Empregador doméstico** | **Dia 20** do mês seguinte |
+| **Empregador doméstico** | **Dia 20** do mês seguinte (art. 30, V, com a redação da Lei 14.438/2022) |
 | **13º salário** | **20 de dezembro** |
 | Clube de futebol (evento) | **2 dias úteis** após o evento |
+
+§§ O DAE do Simples Doméstico seguiu vencendo no **dia 7** depois de 2022, pela LC 150/2015, até a implantação do FGTS Digital. Não consegui confirmar o vencimento atual do DAE. Na prova, vale o texto da Lei 8.212: **dia 20**.
 
 A empresa deve: **descontar** a contribuição de empregados e avulsos e **reter 11%** dos contribuintes individuais; escriturar em títulos próprios; informar por **eSocial, EFD-Reinf e DCTFWeb** (declaração é confissão de dívida). O desconto do empregado **presume-se feito** oportunamente: a empresa não pode alegar omissão (art. 33, § 5º).
 
@@ -444,7 +544,14 @@ A **contratante** de serviços executados mediante **cessão de mão de obra** (
 ## Solidariedade
 - **Construção civil (art. 30, VI):** proprietário, incorporador, dono da obra ou condômino **com o construtor**, e estes com a subempreiteira. **Sem benefício de ordem**. Afasta-se com a retenção ou a comprovação do recolhimento.
 - **Grupo econômico** de **qualquer natureza** (art. 30, IX): solidário pelas obrigações **previdenciárias**. Compare com a regra geral, em que grupo econômico não basta.
-- **Administradores** de órgãos públicos em atraso, nas hipóteses da lei. Responsabilidade por **obras de pequeno valor** residenciais, sem mão de obra assalariada: isenta.
+- **Administradores** de órgãos públicos em atraso, nas hipóteses da lei.
+- **Obra residencial unifamiliar**, para uso próprio, de tipo econômico, feita **sem mão de obra assalariada**: nenhuma contribuição é devida (art. 30, VIII).
+
+| | **Retenção de 11%** (art. 31) | **Solidariedade na obra** (art. 30, VI) |
+|---|---|---|
+| Quem responde | O **contratante** da cessão de mão de obra ou da empreitada | Proprietário, incorporador, dono da obra ou condômino, **com o construtor** |
+| Natureza | **Substituição**: o tomador retém e recolhe em nome da prestadora | Responsabilidade **solidária**, sem benefício de ordem |
+| Como se livra | Retendo e recolhendo | Retendo ou provando o recolhimento |
 
 §§ STF, Tema 13: é inconstitucional a responsabilização **automática** dos sócios de limitada por dívidas previdenciárias (art. 13 da Lei 8.620/1993, revogado). Exige-se o art. 135 do CTN.
 
@@ -452,6 +559,12 @@ A **contratante** de serviços executados mediante **cessão de mão de obra** (
 **5 anos**, pelo CTN. **SV 8:** inconstitucionais os arts. 45 e 46 da Lei 8.212 (10 anos).
 - Indenização para **contagem recíproca** de tempo antigo: regra própria (art. 45-A).
 - Benefícios: **10 anos** de decadência para **revisar** o ato; **5 anos** para parcelas vencidas.
+
+| Situação | Início do prazo de 5 anos |
+|---|---|
+| Declarou (GFIP, DCTFWeb) e não pagou | Não há lançamento a fazer: a declaração **constitui** o crédito (Súmula 436 do STJ); corre a **prescrição** |
+| Pagou a menor, sem dolo | Data do **fato gerador** (CTN, art. 150, § 4º) |
+| Nada declarou nem pagou, ou houve dolo, fraude ou simulação | **1º dia do exercício seguinte** (CTN, art. 173, I; Súmula 555 do STJ) |
 
 ## Isenções (imunidade) e parcelamento
 - **Entidades beneficentes** certificadas (**Cebas**, LC 187/2021), de saúde, educação e assistência social: imunes às contribuições do empregador (não às **descontadas** dos empregados).
@@ -465,7 +578,7 @@ A **contratante** de serviços executados mediante **cessão de mão de obra** (
 | **Falsificação de documento público** (297, §§ 3º e 4º) | Inserir ou omitir dados em folha, CTPS ou documento contábil para a Previdência | 2 a 6 anos e multa | — |
 | **Estelionato previdenciário** (171, § 3º) | Fraudar para obter benefício | 1 a 5 anos, +1/3 | — |
 
-=> Diferença que a banca ama: no **168-A**, é preciso **pagar**; no **337-A**, basta **confessar e prestar informações**. Pela jurisprudência, o pagamento integral a qualquer tempo extingue a punibilidade em ambos — exceto do **devedor contumaz** (LC 225/2026). O dolo exigido é **genérico** (não precisa de *animus rem sibi habendi*).
+=> Diferença que a banca ama: no **168-A**, é preciso **pagar**; no **337-A**, basta **confessar e prestar informações**. Pela Lei 10.684/2003 (art. 9º) e pela jurisprudência, o pagamento integral a qualquer tempo extingue a punibilidade em ambos. A LC 225/2026 incluiu o § 2º no art. 69 da Lei 11.941/2009: o **devedor contumaz** não tem mais nem a suspensão pelo parcelamento nem a extinção pelo pagamento. O dolo exigido é **genérico** (não precisa de *animus rem sibi habendi*).
 +++
 Prazo de recolhimento da empresa? :: Dia 20 do mês seguinte.
 Prazo do contribuinte individual por conta própria? :: Dia 15 do mês seguinte.
@@ -474,6 +587,8 @@ Grupo econômico responde solidariamente por contribuições previdenciárias? :
 Prazo de decadência das contribuições? :: 5 anos (SV 8).
 Extinção da punibilidade no 168-A e no 337-A? :: 168-A: confessar e pagar antes da ação fiscal. 337-A: confessar antes da ação fiscal, sem exigir pagamento.
 Imunidade do Cebas alcança a contribuição descontada do empregado? :: Não.
+Prazo de recolhimento do empregador doméstico na Lei 8.212? :: Dia 20 do mês seguinte (Lei 14.438/2022).
+Contribuição declarada em DCTFWeb e não paga precisa de lançamento? :: Não. A declaração constitui o crédito (Súmula 436 do STJ).
 ??? fgv 2
 Uma empresa contratou prestadora de serviços de vigilância, mediante cessão de mão de obra, não optante pelo Simples Nacional. Ao receber nota fiscal de R$ 80.000,00, sem materiais, a contratante deverá
 = reter R$ 8.800,00 e recolher esse valor em nome da prestadora.
@@ -502,3 +617,19 @@ Está correto o que se afirma em
 - I e III, apenas.
 - I, II e III.
 > I: Lei 8.212/1991, art. 30, IX. II: art. 33, § 5º. III: errada, porque a **Súmula Vinculante 8** derrubou os dez anos; vale o prazo de **5 anos** do CTN, pois prazo de decadência tributária é matéria de lei complementar.
+??? fgv 2
+Em 2026, a fiscalização constatou que uma empresa não declarou nem recolheu contribuições previdenciárias sobre pagamentos a empregados feitos por fora da folha em março de 2020. O prazo para lançar essas contribuições
+= já se encerrou, pois correu de 1º/1/2021 a 31/12/2025.
+- encerrou-se em março de 2025, contado do fato gerador.
+- terminará em 2030, pelo prazo de dez anos da Lei 8.212.
+- não corre, pois o débito previdenciário é imprescritível.
+- só começa a correr com a ciência da fiscalização.
+> Sem declaração nem pagamento: CTN, art. 173, I (Súmula 555 do STJ). Fato gerador em 3/2020, lançamento possível a partir de 2020; prazo de 1º/1/2021 a 31/12/2025. Os dez anos caíram com a SV 8.
+??? fgv 2
+Uma pessoa física construiu, para morar, casa unifamiliar de padrão econômico, sem mão de obra assalariada, com a ajuda de parentes. Quanto às contribuições à seguridade social sobre a obra,
+= nenhuma é devida.
+- ela responde solidariamente com o construtor.
+- deve recolher 11% sobre o valor dos materiais.
+- deve recolher 20% sobre o valor estimado da mão de obra.
+- só é dispensada se a área for inferior a 70 m².
+> Lei 8.212, art. 30, VIII. A solidariedade do dono da obra (inciso VI) supõe construtor ou mão de obra contratada.
