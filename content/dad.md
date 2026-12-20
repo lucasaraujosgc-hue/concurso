@@ -357,6 +357,26 @@ f: Edital RFB (Fluência em Dados); Edital SEFAZ-BA (Informática)
 **Boas práticas:** título que diz a conclusão; pouca tinta sem dado (**Tufte**); cor com função; nada de 3D. **Enganos:** eixo truncado, escala dupla, período escolhido a dedo.
 ***Dashboard*:** visão rápida para monitorar. ***Storytelling*:** contexto, conflito, recomendação.
 
+### Bibliotecas de visualização (edital, item 3)
+| Linguagem | Biblioteca | Marca |
+|---|---|---|
+| **Python** | ***Matplotlib*** | A base: controle fino de cada elemento (*figure*, *axes*); estática |
+| | ***seaborn*** | Sobre o Matplotlib, gráficos **estatísticos** com pouco código (distribuições, correlação, `hue` por categoria) |
+| | ***Plotly*** | **Interativo** (zoom, *hover*); também em R e JavaScript |
+| **R** | ***ggplot2*** | **Gramática dos gráficos**: dados + estética (`aes`) + camadas geométricas (`geom_*`), somadas com `+` |
+| | ***Shiny*** | Painéis **web interativos** feitos em R |
+| **JavaScript** | ***D3.js*** | Liga **dados ao DOM** (SVG, HTML) da página; máximo controle, mais código |
+| | ***Chart.js*** | Gráficos prontos em *canvas*, simples de usar |
+
+**Exemplo em Python:**
+```
+import seaborn as sns
+sns.histplot(data=df, x="valor_declarado", hue="regime")
+```
+Histograma da variável, com uma cor por regime de tributação. Em R, o equivalente: `ggplot(df, aes(x = valor_declarado, fill = regime)) + geom_histogram()`.
+
+!! A banca troca papéis: o **ggplot2** é de **R** (não de Python); o **D3** manipula o **DOM** no navegador; o **seaborn** depende do **Matplotlib**. No Fabric, a visualização "oficial" é o **Power BI**, mas os *notebooks* aceitam as bibliotecas de Python.
+
 ## Big data
 **5 Vs:** **volume, velocidade, variedade**, veracidade, valor.
 - **Hadoop:** **HDFS** (armazena em blocos replicados) + **MapReduce** (processa em disco) + YARN. **Spark:** em **memória**, mais rápido; *DataFrames*, SQL, *streaming*, MLlib.
@@ -379,6 +399,9 @@ Tabela fato × dimensão? :: Fato: medidas. Dimensão: contexto (tempo, local, p
 Drill down? :: Aumentar o nível de detalhe.
 5 Vs do big data? :: Volume, velocidade, variedade, veracidade e valor.
 Armazenamento único do Microsoft Fabric? :: OneLake.
+ggplot2 é de qual linguagem e qual a ideia? :: R; gramática dos gráficos, em camadas somadas com +.
+D3.js faz o quê? :: Liga dados ao DOM da página (SVG e HTML), em JavaScript.
+seaborn depende de qual biblioteca? :: Matplotlib.
 DAX e M servem para quê? :: DAX: medidas e cálculos no modelo. M: transformação no Power Query.
 Banco gerenciado é IaaS, PaaS ou SaaS? :: PaaS.
 ??? fgv 2
@@ -405,6 +428,22 @@ Sobre arquiteturas de dados, é correto afirmar que, em um data lake,
 - o esquema é definido antes da carga dos dados.
 - não se admite o armazenamento de imagens e textos.
 > *Schema-on-read*. Sem governança e metadados, o *lake* vira *swamp*.
+??? fgv 2
+Uma equipe quer criar, em R, um gráfico declarado em camadas, com o mapeamento das variáveis feito por uma função de estética e as formas geométricas acrescentadas com o operador "+". A biblioteca adequada é
+= ggplot2.
+- Matplotlib.
+- D3.js.
+- seaborn.
+- Chart.js.
+> A gramática dos gráficos do **ggplot2**: `ggplot(dados, aes(...)) + geom_...()`. Matplotlib e seaborn são de Python; D3.js e Chart.js, de JavaScript.
+??? fgv 2
+Sobre bibliotecas de visualização de dados, assinale a afirmativa correta.
+= O D3.js associa dados a elementos do DOM para criar gráficos no navegador.
+- O ggplot2 é a biblioteca gráfica padrão da linguagem Python.
+- O seaborn substitui o Matplotlib e não depende dele para funcionar.
+- O Plotly só produz gráficos estáticos, para impressão.
+- O Chart.js é uma biblioteca do R para painéis interativos.
+> D3 = *Data-Driven Documents*. O ggplot2 é de R; o seaborn é construído sobre o Matplotlib; o Plotly é interativo; painel interativo em R é o Shiny.
 
 === dad-python
 t: Python, R e controle de versão
