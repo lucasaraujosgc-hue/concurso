@@ -18,6 +18,17 @@ Aquisição da **disponibilidade econômica** (dinheiro na mão) **ou jurídica*
 
 Sem **acréscimo patrimonial**, não há IR. Por isso, não incide sobre **indenização** por dano (recomposição) nem dano moral (Súmula 498 do STJ), férias não gozadas por necessidade do serviço (Súmula 125), **juros de mora** por atraso de remuneração (STF, Tema 808), nem sobre a **Selic** na repetição de indébito (Tema 962, para IRPJ/CSLL).
 
+## Regime de caixa × regime de competência (edital, item 1)
+| Quem | Regime | Base |
+|---|---|---|
+| **Pessoa física** | **Caixa**: o imposto é devido à medida que os rendimentos são **percebidos** | Lei 7.713/1988, art. 2º |
+| **Lucro real** | **Competência**: receita e despesa entram quando ocorrem, recebidas ou não | Escrituração comercial (Lei 6.404, art. 177) |
+| **Lucro presumido** | Competência, ou **caixa**, por opção, para as receitas recebidas | Regulamento (IN RFB 1.700/2017) |
+
+**Rendimentos recebidos acumuladamente (RRA)**, de anos anteriores e sujeitos à tabela progressiva (atrasados de aposentadoria, verbas trabalhistas): tributação **exclusiva na fonte**, no mês do recebimento, **separada** dos demais rendimentos, com a tabela multiplicada pelo **número de meses** a que se referem (Lei 7.713, art. 12-A). É a forma de não punir quem recebeu tudo de uma vez com a alíquota máxima, como o STF já havia exigido (Tema 368: alíquota do mês a que o valor se refere, e não a do total pago de uma vez).
+
+!! Pegadinha: a PF segue o caixa, mas o **fato gerador** é a **disponibilidade econômica ou jurídica** (CTN, art. 43). Crédito em conta à disposição do contribuinte já é disponibilidade, mesmo que ele não saque.
+
 A incidência **independe** da denominação da receita, da localização, da condição jurídica ou nacionalidade da fonte e da forma de percepção.
 
 ## Quem e como
@@ -88,6 +99,8 @@ A partir de quanto a tributação mínima (IRPFM) chega a 10%? :: Rendimentos an
 Até quanto o IRPF mensal é zerado? :: R$ 5.000 de rendimentos tributáveis (redutor de até R$ 312,89).
 Despesas médicas têm limite de dedução? :: Não.
 Quem recebe pensão alimentícia paga IR? :: Não (STF, ADI 5422).
+Regime do IRPF e do lucro real? :: IRPF: caixa (Lei 7.713, art. 2º). Lucro real: competência.
+Como se tributam rendimentos recebidos acumuladamente de anos anteriores? :: Exclusivamente na fonte, em separado, com a tabela multiplicada pelo número de meses (Lei 7.713, art. 12-A).
 Tributação exclusiva na fonte: exemplos? :: 13º salário, aplicações financeiras, JCP, prêmios e PLR.
 ??? fgv 2
 Em março de 2026, um sócio residente no Brasil recebeu R$ 70.000,00 de dividendos da empresa Alfa e R$ 45.000,00 da empresa Beta, relativos a lucros apurados em 2026. Nos termos da Lei nº 15.270/2025, o Imposto de Renda retido na fonte sobre esses valores totaliza
