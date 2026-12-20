@@ -11,170 +11,488 @@ parte: M1 | Módulo I, conhecimentos básicos | 50 | 170
 parte: M2 | Módulo II, conhecimentos específicos | 50 | 240
 ---
 # Língua Portuguesa | M1 | 10 | 1
-- 1 e 2. Compreensão e interpretação de textos; narração, descrição e argumentação @por-interpretacao
-- 3. Coerência e coesão: referenciação, conectores e progressão das ideias @por-coesao
-- 4. Semântica: sentido no contexto, sinonímia, antonímia, polissemia, sentido literal e figurado @por-coesao
-- 5. Morfologia: classes de palavras, formação e flexão, tempos e modos verbais @por-morfologia
-- 6.1 a 6.3. Sintaxe: frase, oração, período, termos, coordenação e subordinação @por-sintaxe
-- 6.4 a 6.6 e 8. Concordância, regência, colocação dos pronomes átonos e crase @por-concordancia @por-morfologia
-- 7 e 9. Ortografia, acentuação e pontuação @por-pontuacao
-- 10. Reescrita: substituição, deslocamento, paralelismo e preservação do sentido @por-coesao @por-sintaxe
-- 11. Variação linguística, níveis de formalidade e norma-padrão @por-interpretacao
+- 1. Compreensão e interpretação de textos de gêneros variados @por-interpretacao
+- 2.1. Tipos de organização textual: narração @por-interpretacao
+- 2.2. Tipos de organização textual: descrição @por-interpretacao
+- 2.3. Tipos de organização textual: argumentação @por-interpretacao @por-coesao
+- 3.1. Coerência e coesão: referência, substituição e repetição; conectores e relações de sentido; progressão das ideias (3.1.1 a 3.1.3) @por-coesao
+- 4.1. Semântica: sentido de palavras e expressões no contexto @por-coesao
+- 4.2. Semântica: sinonímia, antonímia e polissemia @por-coesao
+- 4.3. Semântica: sentido literal e figurado @por-coesao
+- 5.1. Morfologia: classes de palavras @por-morfologia
+- 5.2. Morfologia: formação e flexão das palavras @por-morfologia
+- 5.3. Morfologia: tempos e modos verbais @por-morfologia
+- 6.1. Sintaxe: frase, oração e período @por-sintaxe
+- 6.2. Sintaxe: termos da oração @por-sintaxe
+- 6.3. Sintaxe: coordenação e subordinação @por-sintaxe
+- 6.4. Concordância nominal e verbal @por-concordancia
+- 6.5. Transitividade e regência @por-concordancia
+- 6.6. Colocação dos pronomes átonos @por-morfologia
+- 7.1. Ortografia @por-pontuacao
+- 7.2. Acentuação gráfica @por-pontuacao
+- 8. Emprego do sinal indicativo de crase @por-concordancia
+- 9.1. Pontuação: emprego dos sinais @por-pontuacao
+- 9.2. Pontuação: efeitos de sentido @por-pontuacao
+- 10.1. Reescrita: substituição de palavras e trechos @por-coesao
+- 10.2. Reescrita: deslocamento e reorganização de estruturas @por-coesao @por-sintaxe
+- 10.3. Reescrita: paralelismo @por-coesao
+- 10.4. Reescrita: preservação e alteração de sentidos @por-coesao
+- 11.1. Variação linguística: níveis de formalidade @por-interpretacao
+- 11.2. Variação linguística: adequação à norma-padrão @por-interpretacao @por-pontuacao
 # Língua Inglesa | M1 | 6 | 1
-- 1, 1.2 e 1.3. Compreensão de textos: ideias principais e secundárias, informações explícitas e implícitas, inferências @ing-leitura @ing-textos
-- 1.1 e 1.4. Vocabulário e gramática em contexto; relações entre ideias e entre textos @ing-gramatica @ing-leitura @ing-textos
+- 1.1. Vocabulário e estruturas gramaticais do texto @ing-gramatica @ing-leitura
+- 1.2. Ideias principais e secundárias @ing-textos @ing-leitura
+- 1.3. Informações explícitas e implícitas; inferências @ing-leitura @ing-textos
+- 1.4. Relações entre ideias de um ou mais textos @ing-textos
 # Raciocínio Lógico-Matemático e Estatística | M1 | 6 | 1
-- 1.1. Lógica: proposições, conectivos, equivalências, quantificadores e predicados @rlm-logica
-- 1.6, 1.7 e 1.13. Relações arbitrárias, raciocínio verbal, sequencial, espacial e temporal; problemas de lógica @rlm-argumentos
-- 1.2, 1.8, 1.11 e 1.12. Conjuntos e diagramas, gráficos e tabelas, geometria básica e plano cartesiano @rlm-conjuntos
-- 1.3 a 1.5 e 1.9. Números, porcentagem, juros, proporcionalidade, medidas e problemas aritméticos @rlm-aritmetica @rlm-financeira
-- 1.10. Contagem e noções de probabilidade @rlm-contagem
-- 2.1. Estatística descritiva: tabelas, gráficos, tendência central, dispersão e posição @est-descritiva
-- 2.2. Probabilidade condicional, independência, Bayes; distribuições binomial, Poisson, normal e exponencial @est-probabilidade @est-distribuicoes
-- 2.3. Inferência: amostragem, estimação pontual e intervalar, testes de hipóteses, valor-p e poder do teste @est-inferencia
-- 2.4 e 2.5. Correlação, regressão linear simples e múltipla, regressão logística e séries temporais @est-regressao
+- 1.1. Lógica: proposições, conectivos, equivalências, quantificadores e predicados (1.1.1 a 1.1.5) @rlm-logica
+- 1.2. Conjuntos, operações e diagramas @rlm-conjuntos
+- 1.3. Números, porcentagem e juros @rlm-aritmetica @rlm-financeira
+- 1.4. Proporcionalidade direta e inversa @rlm-aritmetica
+- 1.5. Medidas de área, volume, massa e tempo (1.5.1 a 1.5.4) @rlm-conjuntos @rlm-aritmetica
+- 1.6. Relações arbitrárias entre entes fictícios: dedução de informações e avaliação das condições @rlm-argumentos
+- 1.7. Raciocínio verbal, matemático e sequencial; orientação espacial e temporal; formação de conceitos e discriminação de elementos (1.7.1 a 1.7.7) @rlm-argumentos
+- 1.8. Leitura de gráficos e tabelas @rlm-conjuntos @est-descritiva
+- 1.9. Problemas aritméticos, geométricos e matriciais @rlm-aritmetica @rlm-conjuntos
+- 1.10. Contagem e noções de probabilidade @rlm-contagem @est-probabilidade
+- 1.11. Geometria básica: ângulos, triângulos, polígonos, distâncias, proporcionalidade, perímetro e área (1.11.1 a 1.11.7) @rlm-conjuntos
+- 1.12. Plano cartesiano: coordenadas e distância (1.12.1 e 1.12.2) @rlm-conjuntos
+- 1.13. Problemas de lógica e raciocínio @rlm-argumentos @rlm-logica
+- 2.1. Estatística descritiva: tabelas, gráficos, tendência central, dispersão e posição (2.1.1 a 2.1.5) @est-descritiva
+- 2.2. Probabilidade condicional, independência, Bayes e distribuições binomial, Poisson, normal e exponencial (2.2.1 a 2.2.4) @est-probabilidade @est-distribuicoes
+- 2.3. Inferência: amostragem, estimação pontual e intervalar, testes de hipóteses, valor-p e poder do teste (2.3.1 a 2.3.6) @est-inferencia
+- 2.4. Correlação; regressão linear simples e múltipla; regressão logística para predição e classificação (2.4.1 a 2.4.3) @est-regressao
+- 2.5. Séries temporais: tendência, sazonalidade e previsão (2.5.1 a 2.5.3) @est-regressao
 # Direito Constitucional | M1 | 8 | 1
-- 1, 2, 3.6, 4, 9 e 10. Teoria Geral do Estado, poderes e funções, hermenêutica, supremacia, reforma e revisão, hierarquia das normas @con-estado
-- 3, 5 e 6. Teoria da Constituição, aplicabilidade das normas e poder constituinte @con-teoria
-- 7 e 11. Princípios constitucionais e princípios fundamentais da República @con-teoria
-- 8. Controle de constitucionalidade @con-controle
+- 1. Teoria Geral do Estado @con-estado
+- 2. Poderes do Estado e respectivas funções @con-estado
+- 3.1. Teoria da Constituição: conceito @con-teoria
+- 3.2. Teoria da Constituição: origens @con-teoria
+- 3.3. Teoria da Constituição: conteúdo e elementos @con-teoria
+- 3.4. Teoria da Constituição: estrutura @con-teoria
+- 3.5. Classificação das constituições @con-teoria
+- 3.6. Hermenêutica e interpretação constitucional @con-estado
+- 4. Supremacia da Constituição @con-estado
+- 5.1. Aplicabilidade: normas de eficácia plena, contida e limitada @con-teoria
+- 5.2. Normas programáticas @con-teoria
+- 6. Poder constituinte @con-teoria
+- 7. Princípios constitucionais @con-teoria
+- 8.1. Controle de constitucionalidade: conceito, espécies e modelos @con-controle
+- 8.2. Inconstitucionalidade por ação e por omissão @con-controle
+- 8.3. Controle difuso e concentrado @con-controle
+- 8.4. Competência dos tribunais no controle @con-controle
+- 8.5. Efeitos das decisões de controle @con-controle
+- 9. Emenda, reforma e revisão constitucional @con-estado @con-teoria
+- 10. Hierarquia das normas jurídicas @con-estado
+- 11. Princípios fundamentais da Constituição @con-teoria
 - 12. Direitos e garantias fundamentais @con-direitos
-- 13 e 13.1. Organização político-administrativa e repartição de competências @con-organizacao
-- 13.2 e 13.3. Administração pública e servidores públicos @con-administracao
-- 14.1. Poder Legislativo, fiscalização contábil, controle externo, TCU e processo legislativo @con-legislativo
-- 14.2 e 14.3. Poder Executivo e Poder Judiciário: STF, STJ, TRFs e juízes federais @con-executivo
-- 15 e 16. Funções essenciais à Justiça; defesa do Estado e das instituições democráticas @con-executivo @con-ordem
-- 17.1. Sistema Tributário Nacional e repartição das receitas tributárias @tri-reparticao @con-orcamento
+- 13.1. Organização do Estado: repartição de competências @con-organizacao
+- 13.2. Administração Pública: princípios e disposições gerais @con-administracao
+- 13.3. Servidores públicos @con-administracao
+- 14.1. Poder Legislativo: fiscalização contábil, controle externo, TCU e processo legislativo @con-legislativo
+- 14.2. Poder Executivo: Presidente, atribuições, responsabilidade e Ministros @con-executivo
+- 14.3. Poder Judiciário: STF, STJ, tribunais regionais federais e juízes federais @con-executivo
+- 15. Funções essenciais à Justiça @con-executivo
+- 16. Defesa do Estado e das instituições democráticas @con-ordem
+- 17.1. Sistema Tributário Nacional e repartição das receitas @tri-reparticao @tri-competencia
 - 17.2. Finanças públicas e orçamento @con-orcamento
-- 18 a 20. Ordem econômica e financeira, ordem social, disposições gerais e ADCT @con-ordem @ref-transicao
+- 18. Ordem econômica e financeira @con-ordem
+- 19. Ordem social @con-ordem @prev-seguridade
+- 20. Disposições gerais e ADCT @con-ordem @ref-transicao
 # Direito Administrativo | M1 | 8 | 1
-- 1 e 2. Princípios; poderes administrativos, uso e abuso do poder @adm-principios
-- 3. Ato administrativo: requisitos, atributos, anulação, revogação, convalidação, discricionariedade @adm-atos
-- 4 e 5. Organização administrativa, administração direta e indireta, consórcios públicos (Lei 11.107/2005) @adm-organizacao
-- 6. Órgãos públicos: conceito, natureza e classificação @adm-orgaos
-- 7 e 8. Servidores públicos e Lei 8.112/1990 @adm-servidores
+- 1. Princípios básicos da administração pública @adm-principios
+- 2.1. Poder hierárquico @adm-principios
+- 2.2. Poder disciplinar @adm-principios
+- 2.3. Poder regulamentar @adm-principios
+- 2.4. Poder de polícia @adm-principios
+- 2.5. Uso e abuso do poder @adm-principios
+- 3.1. Ato administrativo: conceito, requisitos e atributos @adm-atos
+- 3.2. Anulação, revogação e convalidação @adm-atos
+- 3.3. Discricionariedade e vinculação @adm-atos
+- 4.1. Administração direta e indireta @adm-organizacao
+- 4.2. Centralização e descentralização: autarquias, fundações, empresas públicas e sociedades de economia mista @adm-organizacao
+- 5. Consórcios públicos (Lei 11.107/2005) @adm-organizacao
+- 6.1. Órgãos públicos: conceito @adm-orgaos
+- 6.2. Órgãos públicos: natureza @adm-orgaos
+- 6.3. Órgãos públicos: classificação @adm-orgaos
+- 7.1. Agentes públicos: cargo @adm-servidores
+- 7.2. Agentes públicos: emprego público @adm-servidores
+- 7.3. Agentes públicos: função pública @adm-servidores
+- 8.1. Lei 8.112/1990: provimento, vacância, remoção, redistribuição e substituição @adm-servidores
+- 8.2. Lei 8.112/1990: vencimento, remuneração, férias, licenças, afastamentos e direito de petição @adm-servidores
+- 8.3. Lei 8.112/1990: deveres, proibições, acumulação, responsabilidades e penalidades @adm-servidores
+- 8.4. Lei 8.112/1990: processo administrativo disciplinar @adm-servidores
 - 9. Processo administrativo (Lei 9.784/1999) @adm-processo
-- 10 e 11. Controle da administração e responsabilidade extracontratual do Estado @adm-responsabilidade
+- 10.1. Controle administrativo @adm-responsabilidade
+- 10.2. Controle judicial @adm-responsabilidade
+- 10.3. Controle legislativo @adm-responsabilidade @con-legislativo
+- 11. Responsabilidade extracontratual do Estado @adm-responsabilidade
 - 12. Improbidade administrativa (Lei 8.429/1992) @adm-improbidade
 - 13. Licitações e contratos (Lei 14.133/2021) @adm-licitacoes @adm-contratos
-- 14. Serviços públicos e delegação: autorização, permissão e concessão @adm-servicos
-- 15. Bens públicos e utilização por terceiros @adm-servicos @adm-orgaos
-- 16 e 17. Intervenção do Estado na propriedade; terceiro setor @adm-servicos @adm-organizacao
-- 18 e 19. LGPD (Lei 13.709/2018) e Lei de Acesso à Informação (Lei 12.527/2011) @adm-lai-lgpd
+- 14.1. Serviços públicos: conceito, princípios, usuário e titularidade @adm-servicos
+- 14.2. Delegação: autorização, permissão e concessão @adm-servicos
+- 15.1. Bens públicos: regime, classificação, administração, aquisição e alienação @adm-servicos
+- 15.2. Uso de bens públicos por terceiros: autorização, permissão, concessão e cessão @adm-orgaos @adm-servicos
+- 16.1. Desapropriação @adm-servicos
+- 16.2. Servidão administrativa @adm-servicos
+- 16.3. Tombamento @adm-servicos
+- 16.4. Requisição administrativa @adm-servicos
+- 16.5. Ocupação temporária @adm-servicos
+- 16.6. Limitação administrativa @adm-servicos
+- 17.1. Terceiro setor: entes paraestatais @adm-organizacao
+- 18. Lei Geral de Proteção de Dados (Lei 13.709/2018) @adm-lai-lgpd
+- 19. Lei de Acesso à Informação (Lei 12.527/2011) @adm-lai-lgpd
 # Economia e Finanças Públicas | M1 | 6 | 1
-- 1.1 a 1.6. Microeconomia: conceitos, oferta e demanda, elasticidades, consumidor, produção, custos e concorrência perfeita @eco-micro @eco-comportamental
-- 1.7 a 1.9. Poder de mercado, eficiência, vantagem comparativa e falhas de mercado @eco-mercados
-- 1.10. Economia comportamental @eco-comportamental
-- 2.1 a 2.5. Contas nacionais, setor externo, inflação, moeda e política monetária @eco-macro
-- 2.6 a 2.9. Política fiscal, ciclos, modelo IS-LM e planos de estabilização @eco-islm
-- 2.10, 2.11 e 3. Resultados fiscais, dívida, regras fiscais; funções do Estado e financiamento público @eco-publicas
+- 1.1. Conceitos básicos de mercado e fluxos econômicos @eco-comportamental @eco-micro
+- 1.2. Demanda, oferta e deslocamentos @eco-micro
+- 1.3. Elasticidades da demanda e da oferta @eco-micro
+- 1.4. Teoria do consumidor e excedente do consumidor @eco-micro
+- 1.5. Teoria da produção e dos custos @eco-micro
+- 1.6. Mercados competitivos e equilíbrio @eco-micro @eco-mercados
+- 1.7. Poder de mercado: monopólio, monopsônio e oligopólio @eco-mercados
+- 1.8. Eficiência, livre comércio e vantagem comparativa @eco-mercados
+- 1.9. Falhas de mercado e papel do governo @eco-mercados
+- 1.10. Economia comportamental e vieses cognitivos @eco-comportamental
+- 2.1. Contas nacionais e agregados macroeconômicos @eco-macro
+- 2.2. Setor externo e balanço de pagamentos @eco-macro @cin-teorias
+- 2.3. Inflação e índices de preços @eco-macro
+- 2.4. Moeda e agregados monetários @eco-macro
+- 2.5. Política monetária e mecanismos de transmissão @eco-macro @eco-islm
+- 2.6. Política fiscal e seus efeitos @eco-islm
+- 2.7. Ciclos econômicos e estabilização @eco-islm
+- 2.8. Modelo IS-LM @eco-islm
+- 2.9. Planos de estabilização no Brasil @eco-islm
+- 2.10. Resultados fiscais e sustentabilidade da dívida pública @eco-publicas
+- 2.11. Regras fiscais e regime fiscal sustentável @eco-publicas
+- 3.1. Funções do Estado: alocativa, distributiva e estabilizadora @eco-publicas
+- 3.2. Financiamento do Estado: receitas, tributos e fontes não tributárias @eco-publicas
 # Administração Geral e Pública | M1 | 6 | 1
 - 1.1. Teorias da administração, funções administrativas e níveis de planejamento @agp-teorias @agp-planejamento
 - 1.2. Comportamento organizacional e gestão de pessoas @agp-comportamento @agp-pessoas
-- 1.3. Gestão por resultados, gestão de processos e gestão de riscos @agp-planejamento @agp-processos
+- 1.3. Gestão por resultados, de processos e de riscos @agp-planejamento @agp-processos
 - 2.1. Modelos de administração pública, governança, valor público, transparência e controle social @agp-publica @agp-politicas @agp-comportamento
 - 2.2. Governo digital, serviços com foco no usuário e inovação @agp-publica
 # Fluência em Dados | M1 | 10 | 1
-- 1 e 5. Conceitos (atributos, métricas, transformação) e qualidade de dados @dad-conceitos
-- 2 e 3. Análise de dados e visualização: Microsoft Fabric e bibliotecas de Python, R e JavaScript @dad-analise
-- 4. Governança de dados: conceitos, papéis e modelos @dad-governanca @dad-conceitos
-- 6 e 7. Versionamento de código; SQL, Python e R @dad-sql @dad-python
-- 8. Bancos de dados relacionais e não relacionais, modelagem e SGBDs @dad-banco
-- 9 e 10. Big data e computação em nuvem @dad-analise @dad-governanca
-- 11 e 12. Ciência de dados, inteligência artificial e aprendizado de máquina @dad-ia
-- 13 a 15. IA generativa, ética e governança da IA (Portaria RFB 647/2026) e linguagem natural @dad-ia-gen
-- 16 a 19. Segurança da informação, criptografia, engenharia social e segurança de dados em IA @dad-seguranca @dad-governanca
+- 1.1. Atributos de dados @dad-conceitos
+- 1.2. Métricas de dados @dad-conceitos
+- 1.3. Transformação de dados @dad-conceitos @dad-python
+- 2.1. Analytics: conceitos @dad-analise
+- 2.2. Agrupamentos @dad-analise @dad-sql
+- 2.3. Tendências @dad-analise
+- 2.4. Projeções @dad-analise
+- 3.1. Visualização: Microsoft Fabric @dad-analise
+- 3.2. Bibliotecas de visualização em Python, R e JavaScript @dad-analise
+- 4.1. Governança de dados: conceitos @dad-governanca @dad-conceitos
+- 4.2. Governança de dados: papéis @dad-governanca
+- 4.3. Governança centralizada, compartilhada e federada @dad-governanca
+- 5.1. Qualidade de dados: conceitos @dad-conceitos
+- 5.2. Dimensões da qualidade @dad-conceitos
+- 6.1. Versionamento de código: ferramentas @dad-python
+- 6.2. Versionamento de código: comandos @dad-python
+- 7.1. SQL @dad-sql
+- 7.2. Python @dad-python
+- 7.3. R @dad-python
+- 8.1. Bancos relacionais @dad-banco
+- 8.2. Bancos não relacionais @dad-banco
+- 8.3. Modelagem de dados @dad-banco
+- 8.4. SGBDs relacionais @dad-banco
+- 8.5. SGBDs NoSQL @dad-banco
+- 9.1. Big data: soluções @dad-analise @dad-governanca
+- 9.2. Big data e outras disciplinas @dad-analise
+- 9.3. Arquitetura de big data @dad-analise @dad-governanca
+- 9.4. Modelos de entrega de serviços de big data @dad-governanca
+- 10.1. Computação em nuvem: plataformas para big data @dad-governanca @dad-analise
+- 11.1. Ciência de dados: importância da informação @dad-ia
+- 11.2. Ciclo de vida da ciência de dados @dad-ia
+- 11.3. Papéis em projetos de ciência de dados @dad-ia
+- 12.1. Inteligência artificial e aprendizado de máquina @dad-ia
+- 13.1. IA generativa: modelos de linguagem de grande escala @dad-ia-gen
+- 13.2. Capacidades e limitações @dad-ia-gen
+- 13.3. Erro probabilístico, alucinação e viés algorítmico @dad-ia-gen
+- 13.4. Engenharia de prompts e verificação dos resultados @dad-ia-gen
+- 14.1. Ética da IA: transparência e explicabilidade @dad-ia-gen
+- 14.2. Mitigação de vieses @dad-ia-gen
+- 14.3. Supervisão humana e responsabilidade do agente público @dad-ia-gen
+- 14.4. Proteção de dados em sistemas de IA @dad-ia-gen @dad-seguranca
+- 14.5. Política de IA da Receita Federal (Portaria RFB 647/2026) @dad-ia-gen
+- 15. Processamento de linguagem natural @dad-ia-gen
+- 16.1. Confidencialidade, integridade, disponibilidade e autenticidade @dad-seguranca
+- 16.2. Classificação da informação @dad-seguranca
+- 16.3. Privacidade e proteção de dados @dad-seguranca @adm-lai-lgpd
+- 16.4. Controle de acesso @dad-seguranca
+- 16.5. Riscos em projetos orientados por dados @dad-seguranca @dad-governanca
+- 16.6. Compartilhamento seguro de arquivos e relatórios @dad-seguranca
+- 17.1. Criptografia em repouso e em trânsito @dad-seguranca
+- 17.2. HTTPS, VPN e armazenamento criptografado @dad-seguranca
+- 18.1. Engenharia social: manipulação para obter dados @dad-seguranca
+- 19.1. Riscos de inserir dados sensíveis em ferramentas de IA @dad-seguranca @dad-ia-gen
+- 19.2. Cuidados com bases de treinamento, teste e validação @dad-seguranca @dad-ia
 # Contabilidade Geral e Avançada | M2 | 12 | 2
-- 1. Estrutura conceitual, patrimônio, entidade que reporta, ativo, passivo e patrimônio líquido @cont-estrutura @cont-entidade
-- 2 a 5. Fatos contábeis, contas, escrituração, livros, SPED Contábil e balancete @cont-escrituracao
-- 6, 13 a 15. Instrumentos financeiros, debêntures, partes beneficiárias, operações financeiras e ajuste a valor presente @cont-instrumentos
-- 7, 16 e 17. Provisões e contingências, despesas e receitas antecipadas, folha de pagamento @cont-provisoes
-- 8 e 9. Participações societárias, equivalência patrimonial, ITG 09 e combinação de negócios @cont-participacoes @cont-entidade
-- 10 a 12. Redução ao valor recuperável, depreciação, amortização, exaustão e gastos com reparos @cont-imobilizado
+- 1.1. Patrimônio, ativo, passivo, situação líquida e equação fundamental @cont-estrutura
+- 1.2. Características qualitativas da informação contábil @cont-estrutura
+- 1.3. Entidade que reporta e pessoa jurídica @cont-entidade
+- 1.4. Ativos: conceito, classificação, mensuração e evidenciação @cont-estrutura
+- 1.5. Passivos: conceito, classificação, mensuração e evidenciação @cont-estrutura @cont-provisoes
+- 1.6. Patrimônio líquido: componentes, reservas e prejuízos @cont-pl
+- 2. Fatos contábeis e variações patrimoniais @cont-escrituracao
+- 3. Sistema e plano de contas @cont-escrituracao
+- 4. Escrituração, partidas dobradas, livros obrigatórios e SPED Contábil (4.1) @cont-escrituracao
+- 5. Balancete de verificação @cont-escrituracao
+- 6. Instrumentos financeiros @cont-instrumentos
+- 7. Provisões, passivos e ativos contingentes @cont-provisoes
+- 8. Participações societárias e equivalência patrimonial @cont-participacoes @cont-entidade
+- 9. Combinação de negócios, goodwill e compra vantajosa @cont-participacoes
+- 10. Redução ao valor recuperável @cont-imobilizado
+- 11. Depreciação, amortização e exaustão @cont-imobilizado
+- 12. Reparos, conservação e gastos de capital × gastos do período @cont-imobilizado
+- 13. Debêntures @cont-instrumentos
+- 14. Partes beneficiárias @cont-instrumentos @cont-pl
+- 15. Operações financeiras, variações monetárias e ajuste a valor presente @cont-instrumentos
+- 16. Despesas e receitas antecipadas @cont-provisoes @cont-entidade
+- 17. Folha de pagamento @cont-provisoes
 - 18. Operações com mercadorias e custo das vendas @cont-estoques
-- 19 e 21. Arrendamento mercantil e ativo intangível @cont-intangivel
-- 20, 23 e 24. Mantido para venda, operação descontinuada, propriedade para investimento, valor justo e subvenções @cont-cpcs
-- 1.6 e 22. Patrimônio líquido, apuração e distribuição do resultado, dividendos, JCP e reservas @cont-pl @cont-entidade
-- 25.1 a 25.3. Balanço patrimonial, DRE e resultado abrangente @cont-demonstracoes
-- 25.4 a 25.6. DMPL, DFC e DVA @cont-dfc-dva
+- 19. Arrendamento mercantil @cont-intangivel
+- 20. Ativo mantido para venda, operação descontinuada e propriedade para investimento @cont-cpcs @cont-imobilizado
+- 21. Ativo intangível @cont-intangivel
+- 22. Apuração e distribuição do resultado, dividendos, JCP e reservas @cont-pl
+- 23. Mensuração a valor justo e ativos líquidos @cont-cpcs @cont-participacoes
+- 24. Subvenções e assistências governamentais @cont-cpcs
+- 25.1. Balanço patrimonial @cont-demonstracoes
+- 25.2. Demonstração do resultado do exercício @cont-demonstracoes
+- 25.3. Demonstração do resultado abrangente @cont-demonstracoes
+- 25.4. Demonstração das mutações do patrimônio líquido @cont-dfc-dva
+- 25.5. Demonstração dos fluxos de caixa @cont-dfc-dva
+- 25.6. Demonstração do valor adicionado @cont-dfc-dva
 - 26. Políticas contábeis, mudança de estimativa e retificação de erro @cont-cpcs
 - 27. Análise das demonstrações contábeis @cont-analise
 # Auditoria | M2 | 10 | 2
-- 1 e 1.1. Conceitos e normas de auditoria (NBC TA e NBC PA) @aud-normas @aud-planejamento
-- 1.2 a 1.7. Amostragem, testes de observância e substantivos, sub e superavaliação, evidências e procedimentos @aud-evidencia @aud-fiscal2
-- 1.8 e 1.9. Documentação e relatório de auditoria @aud-evidencia @aud-relatorio
-- 2.1, 2.6 e 2.7. Fraudes na escrita, ocultação de receitas, custos superavaliados e distribuição disfarçada de lucros @aud-fiscal @aud-planejamento
-- 2.2. Ativo circulante: caixa, suprimentos sem origem, baixas fictícias, recebíveis e estoques @aud-fiscal2 @aud-fiscal
-- 2.3 a 2.5. Ativo não circulante, passivos e patrimônio líquido @aud-fiscal2 @aud-fiscal
-- 2.8. Auditoria em operações de importação @aud-fiscal2 @aud-fiscal
+- 1.1. Normas brasileiras de auditoria (NBC TA e NBC PA) @aud-normas @aud-planejamento
+- 1.2. Amostragem em auditoria (NBC TA 530) @aud-evidencia
+- 1.3. Testes de observância @aud-evidencia
+- 1.4. Testes substantivos @aud-evidencia
+- 1.5. Testes de subavaliação e superavaliação @aud-evidencia @aud-fiscal2
+- 1.6. Evidências de auditoria @aud-evidencia
+- 1.7. Procedimentos de auditoria @aud-evidencia @aud-planejamento
+- 1.8. Documentação de auditoria @aud-evidencia
+- 1.9. Relatório de auditoria @aud-relatorio
+- 2.1. Fraudes na escrita contábil @aud-fiscal @aud-planejamento
+- 2.2. Ativo circulante: caixa, suprimentos, recebíveis e estoques @aud-fiscal2 @aud-fiscal
+- 2.3. Ativo não circulante: investimentos, imobilizado e intangível @aud-fiscal2
+- 2.4. Passivo circulante e não circulante @aud-fiscal2 @aud-fiscal
+- 2.5. Patrimônio líquido: capital, reservas e subvenções @aud-fiscal2
+- 2.6. Contas de resultado: receitas e despesas @aud-fiscal @aud-fiscal2
+- 2.7. Distribuição disfarçada de lucros @aud-fiscal
+- 2.8. Operações de importação @aud-fiscal2
 - 3. Sigilo das operações de instituições financeiras (LC 105/2001) @aud-fiscal
 # Direito Tributário | M2 | 12 | 2
-- 1, 4, 5 e 6. Competência tributária e tributos da União, dos Estados, do Distrito Federal e dos Municípios @tri-competencia @ref-constituicao @ref-patrimonio
+- 1. Competência tributária @tri-competencia
 - 2.1. Imunidades @tri-imunidades
 - 2.2. Princípios constitucionais tributários @tri-principios
 - 3. Tributo: conceito, espécies, elementos e classificação @tri-conceito
-- 7. Legislação tributária: fontes, vigência, aplicação, interpretação e integração @tri-legislacao
-- 8 e 9. Obrigação principal e acessória e fato gerador @tri-obrigacao
-- 10 e 11. Sujeição ativa e passiva, solidariedade, capacidade e domicílio tributário @tri-sujeicao
-- 12. Responsabilidade tributária: sucessores, terceiros, infrações e substituição @tri-responsabilidade
-- 13.1 a 13.3. Crédito tributário, lançamento e suas alterações @tri-lancamento
+- 4. Tributos de competência da União @tri-competencia @ref-constituicao
+- 5. Tributos de competência dos Estados e do Distrito Federal @tri-competencia @ref-patrimonio
+- 6. Tributos de competência dos Municípios @tri-competencia @ref-patrimonio
+- 7.1. Fontes do direito tributário @tri-legislacao
+- 7.2. Vigência da legislação tributária @tri-legislacao
+- 7.3. Aplicação da legislação tributária @tri-legislacao
+- 7.4. Interpretação e integração @tri-legislacao
+- 8. Obrigação principal e acessória @tri-obrigacao
+- 9. Fato gerador @tri-obrigacao
+- 10.1. Sujeição ativa e passiva: solidariedade @tri-sujeicao
+- 10.2. Capacidade tributária @tri-sujeicao
+- 11. Domicílio tributário @tri-sujeicao
+- 12.1. Responsabilidade tributária: conceito @tri-responsabilidade
+- 12.2. Responsabilidade dos sucessores @tri-responsabilidade
+- 12.3. Responsabilidade de terceiros @tri-responsabilidade
+- 12.4. Responsabilidade por infrações @tri-responsabilidade
+- 12.5. Substituição tributária @tri-responsabilidade
+- 13.1. Crédito tributário: conceito @tri-lancamento
+- 13.2. Constituição do crédito tributário @tri-lancamento
+- 13.3. Lançamento: modalidades e alteração @tri-lancamento
 - 13.4. Suspensão da exigibilidade @tri-suspensao
-- 13.5. Extinção do crédito tributário, decadência e prescrição @tri-extincao @tri-decadencia
-- 13.6 e 15. Exclusão do crédito; garantias e privilégios @tri-exclusao
+- 13.5. Extinção do crédito tributário (com decadência e prescrição) @tri-extincao @tri-decadencia
+- 13.6. Exclusão do crédito tributário @tri-exclusao
 - 14. Pagamento indevido, repetição do indébito e compensação @tri-extincao
-- 16 e 17. Fiscalização, dívida ativa, certidões negativas e sigilo fiscal @tri-administracao
-- 18 e 21. Código de Defesa do Contribuinte (LC 225/2026) e ação cautelar fiscal (Lei 8.397/1992) @tri-ldc
+- 15. Garantias e privilégios do crédito tributário @tri-exclusao
+- 16.1. Administração tributária: fiscalização @tri-administracao
+- 16.2. Dívida ativa @tri-administracao
+- 16.3. Certidões negativas @tri-administracao
+- 17. Sigilo fiscal @tri-administracao
+- 18. Código de Defesa do Contribuinte (LC 225/2026) @tri-ldc
 - 19. Processo administrativo fiscal (Decreto 70.235/1972) @tri-paf
-- 20. Ilícito tributário e crimes contra a ordem tributária (Leis 8.137/1990 e 4.729/1965) @tri-ilicito
+- 20. Ilícito tributário administrativo e penal; crimes contra a ordem tributária @tri-ilicito
+- 21. Ação cautelar fiscal (Lei 8.397/1992) @tri-ldc
 - 22. Tributação no regime falimentar @tri-exclusao
-- 23. Planejamento tributário: elisão e evasão, abuso de formas e interpretação econômica @tri-ilicito
+- 23.1. Planejamento tributário: elisão e evasão @tri-ilicito
+- 23.2. Abuso de formas @tri-ilicito
+- 23.3. Interpretação econômica do direito tributário @tri-ilicito @tri-legislacao
 # Direito Previdenciário | M2 | 10 | 2
-- 1 a 3. Seguridade social: conceitos, evolução, saúde, previdência e assistência, princípios e aplicação da legislação @prev-seguridade
-- 3.3, 4, 5.1 e 5.2. Regimes previdenciários, problemas estruturais, princípios do RGPS, CNPS e orientação dos tribunais @prev-seguridade @prev-segurados
-- 5.3 a 5.6. Relação previdenciária: filiação, inscrição, carência e segurados obrigatórios e facultativos @prev-segurados @prev-beneficiarios
-- 5.7 e 5.8. Qualidade de segurado, período de graça e dependentes @prev-beneficiarios
-- 6 e 7. Trabalhadores excluídos do RGPS; empresa e empregador doméstico @prev-segurados @prev-custeio
-- 8.1 a 8.3. Fontes de custeio e contribuições sociais @prev-custeio
+- 1. Aspectos teóricos e conceituais da seguridade e da previdência @prev-seguridade
+- 2.1. Seguridade social: origem e evolução no Brasil @prev-seguridade
+- 2.2. Saúde, previdência e assistência social @prev-seguridade
+- 2.3. Organização e princípios constitucionais @prev-seguridade
+- 3.1. Legislação previdenciária: conteúdo, fontes e autonomia @prev-seguridade
+- 3.2. Aplicação das normas e direito intertemporal @prev-seguridade
+- 3.3. Orientação dos tribunais superiores @prev-seguridade @prev-beneficiarios
+- 4. Modelos, regimes previdenciários e previdência complementar @prev-seguridade
+- 4.1. Problemas estruturais da previdência social @prev-seguridade
+- 5.1. RGPS: princípios e objetivos @prev-seguridade
+- 5.2. Conselho Nacional de Previdência Social (CNPS) @prev-seguridade
+- 5.3. Organização da seguridade e plano de custeio (Lei 8.212/1991) @prev-custeio
+- 5.4. Filiação, inscrição e carência @prev-segurados @prev-beneficiarios
+- 5.5. Segurados obrigatórios @prev-segurados
+- 5.6. Empregado, contribuinte individual, MEI, avulso, doméstico, especial e facultativo @prev-segurados
+- 5.7. Qualidade de segurado, manutenção, perda e período de graça @prev-beneficiarios
+- 5.8. Dependentes @prev-beneficiarios
+- 6. Trabalhadores excluídos do RGPS @prev-segurados
+- 7. Empresa e empregador doméstico @prev-custeio @prev-segurados
+- 8.1. Fontes de custeio e natureza das contribuições @prev-custeio
+- 8.2. Receitas da União @prev-custeio
+- 8.3. Contribuições por categoria de contribuinte @prev-custeio
 - 8.4. Prescrição e decadência @prev-arrecadacao
 - 8.5. Salário de contribuição @prev-salario
-- 8.6 e 9. Arrecadação e recolhimento; responsabilidade solidária na construção civil, cessão de mão de obra e grupo econômico @prev-arrecadacao @prev-custeio
-- 10 e 11. Isenções e parcelamentos; infrações e crimes contra a seguridade social @prev-arrecadacao
+- 8.6. Arrecadação e recolhimento @prev-arrecadacao
+- 9.1. Responsabilidade solidária: construção civil, cessão de mão de obra e grupo econômico @prev-arrecadacao @prev-custeio
+- 10. Isenções e parcelamentos @prev-arrecadacao
+- 11. Ilícito previdenciário e crimes contra a seguridade social @prev-arrecadacao
 # Legislação Tributária | M2 | 12 | 2
-- 1.1 a 1.3. Imposto de Renda: princípios, conceito de renda e tributação das pessoas físicas @fed-irpf
-- 1.4.1 a 1.4.7 e 1.4.12 a 1.4.14. IRPJ: fato gerador, sujeitos, base, despesas, lucro real, presumido e arbitrado, fonte e apuração @fed-irpj-real @fed-irpj-presumido
-- 1.4.8 a 1.4.11. Lucros no exterior, preços de transferência, equivalência patrimonial e reorganizações societárias @fed-ir-internacional
-- 2. Contribuição Social sobre o Lucro Líquido @fed-csll
-- 3. PIS/Pasep e Cofins: regimes cumulativo e não cumulativo @fed-piscofins
-- 4. Imposto sobre Produtos Industrializados @fed-ipi
-- 5 a 7. IOF, ITR e Cide-Combustíveis @fed-outros
-- 8.1 a 8.5. CBS: princípios, hipóteses de incidência, imunidades, fato gerador e local da operação @ref-panorama @ref-constituicao @ref-incidencia @ref-imunidades
-- 8.6 a 8.8. CBS: base de cálculo, alíquotas e sujeição passiva @ref-base @ref-sujeitos @ref-diferenciados
-- 8.9 a 8.12. CBS: extinção dos débitos, pagamento indevido, ressarcimento e regimes de apuração @ref-split
-- 8.13 a 8.16. CBS: não cumulatividade, devolução, cancelamento, correção do débito e uso ou consumo pessoal @ref-creditos
-- 9. Imposto Seletivo @ref-seletivo
-- 10. Simples Nacional @fed-simples @ref-simples
+- 1.1. Imposto de Renda: princípios e regras constitucionais @fed-irpf
+- 1.2. Conceito de renda e proventos, disponibilidade e acréscimo patrimonial (1.2.1 a 1.2.3) @fed-irpf
+- 1.3. Pessoa física: fato gerador, sujeitos, base, deduções, exclusiva, carnê-leão, definitiva e ajuste (1.3.1 a 1.3.9) @fed-irpf
+- 1.4.1. Pessoa jurídica: fato gerador @fed-irpj-real
+- 1.4.2. Pessoa jurídica: sujeição passiva @fed-irpj-real
+- 1.4.3. Pessoa jurídica: base de cálculo @fed-irpj-real
+- 1.4.4. Despesas dedutíveis e indedutíveis @fed-irpj-real
+- 1.4.5. Lucro real @fed-irpj-real
+- 1.4.6. Lucro presumido @fed-irpj-presumido
+- 1.4.7. Lucro arbitrado @fed-irpj-presumido
+- 1.4.8. Lucros, rendimentos e ganhos de capital no exterior @fed-ir-internacional
+- 1.4.9. Preços de transferência @fed-ir-internacional
+- 1.4.10. Investimentos avaliados pela equivalência patrimonial @fed-ir-internacional
+- 1.4.11. Reorganizações societárias @fed-ir-internacional
+- 1.4.12. Tributação na fonte @fed-irpj-presumido @fed-irpf
+- 1.4.13. Regime de caixa e de competência @fed-irpf @fed-irpj-real
+- 1.4.14. Apuração @fed-irpj-real
+- 2. CSLL: princípios, fato gerador, sujeição passiva, base e apuração (2.1 a 2.5) @fed-csll
+- 3.1. Contribuições sociais: princípios e regras constitucionais @fed-piscofins @tri-conceito
+- 3.2. PIS/Pasep e Cofins: regimes cumulativo e não cumulativo (3.2.1 a 3.2.3) @fed-piscofins
+- 4. IPI: princípios, fato gerador, sujeição passiva, base e apuração (4.1 a 4.5) @fed-ipi
+- 5. IOF: princípios, fato gerador, sujeição passiva, base e apuração (5.1 a 5.5) @fed-outros
+- 6. ITR: princípios, fato gerador, sujeição passiva, base e apuração (6.1 a 6.5) @fed-outros
+- 7. Cide-Combustíveis: princípios, fato gerador, sujeição passiva, base e apuração (7.1 a 7.5) @fed-outros
+- 8.1. CBS: princípios e regras constitucionais @ref-constituicao @ref-panorama
+- 8.2. CBS: hipóteses de incidência @ref-incidencia
+- 8.3. CBS: imunidades @ref-imunidades
+- 8.4. CBS: fato gerador @ref-incidencia
+- 8.5. CBS: local da operação @ref-incidencia
+- 8.6. CBS: base de cálculo @ref-base
+- 8.7. CBS: alíquotas @ref-base @ref-diferenciados @ref-especificos @ref-cesta-cashback
+- 8.8. CBS: sujeição passiva @ref-sujeitos
+- 8.9. CBS: extinção dos débitos @ref-split
+- 8.10. CBS: pagamento indevido ou a maior @ref-creditos @ref-split
+- 8.11. CBS: ressarcimento @ref-creditos
+- 8.12. CBS: regimes de apuração @ref-split
+- 8.13. CBS: não cumulatividade @ref-creditos
+- 8.14. CBS: devolução e cancelamento @ref-creditos @ref-cesta-cashback
+- 8.15. CBS: correção do valor do débito @ref-split
+- 8.16. CBS: bens e serviços de uso ou consumo pessoal @ref-creditos
+- 9. Imposto Seletivo: princípios, fato gerador, sujeição passiva, base e apuração (9.1 a 9.5) @ref-seletivo
+- 10.1. Simples Nacional: microempresa e empresa de pequeno porte @fed-simples
+- 10.2. Simples Nacional: inscrição e baixa @fed-simples
+- 10.3. Simples Nacional: abrangência, vedações, alíquotas, recolhimento, repasse, créditos, obrigações, exclusão, fiscalização, omissão de receita, acréscimos e processos (10.3.1 a 10.3.13) @fed-simples @ref-simples
 # Comércio Internacional | M2 | 12 | 2
-- 1.1 a 1.3. Teorias do comércio, política econômica em economias abertas e mercados internacionais @cin-teorias
-- 1.4 e 1.5. Balanço de pagamentos e evolução do sistema monetário internacional @cin-teorias @cin-sistema
-- 2.1. GATT, protecionismo, barreiras comerciais e desenvolvimento @cin-omc @cin-teorias
-- 2.2. Integração econômica, Mercosul e acordo Mercosul e União Europeia @cin-mercosul
-- 2.3.1 a 2.3.5. OMC: acordo constitutivo, GATT 1994, barreiras técnicas, antidumping e valoração aduaneira @cin-omc
-- 2.3.6 a 2.3.12. Inspeção pré-embarque, origem, licenciamento, subsídios, salvaguardas, facilitação e desafios da OMC @cin-sistema @cin-omc
-- 2.4. OMA: Sistema Harmonizado, Convenção de Quioto Revisada e Marco SAFE @cin-omc @cin-incoterms
-- 3. Políticas de comércio exterior, órgãos intervenientes e aspectos administrativos @cin-sistema @adu-controle
-- 4. Câmbio, pagamentos internacionais, comissão de agentes, disponibilidades no exterior e seguros @cin-cambio @cin-sistema
-- 5. Logística internacional, Incoterms, tipos de carga e operadores logísticos @cin-incoterms
+- 1.1. Teorias do comércio internacional @cin-teorias
+- 1.2. Política econômica em economias abertas @cin-teorias
+- 1.3. Mercados internacionais @cin-teorias
+- 1.4. Balanço de pagamentos @cin-teorias
+- 1.5. Evolução do sistema monetário internacional @cin-sistema
+- 2.1. GATT, protecionismo, barreiras comerciais e desenvolvimento (2.1.1 a 2.1.3) @cin-omc @cin-teorias
+- 2.2.1. Zona de preferência, área de livre comércio e união aduaneira @cin-mercosul
+- 2.2.2. Acordos de integração na América Latina @cin-mercosul
+- 2.2.3. Mercosul: estrutura, tratados, protocolos, TEC e regime de origem @cin-mercosul
+- 2.2.4. Acordo Mercosul e União Europeia @cin-mercosul
+- 2.3.1. OMC: acordo constitutivo @cin-omc
+- 2.3.2. GATT 1994 @cin-omc
+- 2.3.3. Barreiras técnicas ao comércio @cin-omc
+- 2.3.4. Antidumping @cin-omc @adu-facilitacao
+- 2.3.5. Valoração aduaneira @cin-omc @adu-tributos
+- 2.3.6. Inspeção pré-embarque @cin-sistema
+- 2.3.7. Regras de origem @cin-omc @adu-facilitacao
+- 2.3.8. Licenciamento de importações @cin-sistema
+- 2.3.9. Subsídios e medidas compensatórias @cin-omc
+- 2.3.10. Salvaguardas @cin-omc
+- 2.3.11. Facilitação do comércio @cin-omc
+- 2.3.12. Desafios institucionais da OMC @cin-omc
+- 2.4.1. OMA: Sistema Harmonizado @cin-incoterms @cin-omc
+- 2.4.2. Convenção de Quioto Revisada @cin-omc
+- 2.4.3. Marco SAFE @cin-omc
+- 3.1. Políticas de comércio exterior do Brasil @cin-sistema
+- 3.2. Órgãos nacionais intervenientes @cin-sistema @adu-controle
+- 3.3. Aspectos administrativos da exportação e da importação @cin-sistema
+- 4.1. Pagamentos internacionais e mercado de câmbio @cin-cambio
+- 4.2. Determinação da taxa de câmbio @cin-cambio
+- 4.3. Modalidades de pagamento @cin-cambio
+- 4.4. Comissão de agentes @cin-cambio
+- 4.5. Disponibilidades no exterior @cin-cambio
+- 4.6. Pagamentos na exportação e na importação @cin-cambio
+- 4.7. Seguros internacionais @cin-cambio
+- 5.1. Sistema de transporte internacional @cin-incoterms
+- 5.2. Incoterms @cin-incoterms
+- 5.3. Tipos de carga @cin-incoterms
+- 5.4. Operadores logísticos internacionais @cin-incoterms
 # Legislação Aduaneira | M2 | 12 | 2
-- 1 e 2. Jurisdição aduaneira, recintos, sujeitos do comércio exterior e controle de veículos @adu-controle
-- 3.1. Despacho de importação e de exportação, Portal Único, casos especiais e auditoria posterior @adu-despacho
-- 3.2. Normas especiais: abandono, mercadorias presumidas idênticas, tráfego postal e importação não autorizada @adu-normas @adu-despacho
-- 4.1.1 e 4.1.2. Trânsito aduaneiro, admissão temporária e exportação temporária @adu-regimes
-- 4.1.3 a 4.1.5. Depósitos, entrepostos, loja franca, drawback, Recof, aperfeiçoamento e Repetro @adu-especiais @adu-regimes
-- 4.2. Zona Franca de Manaus, áreas de livre comércio e ZPE @adu-especiais @ref-comex
-- 5.1 e 5.2. Imposto de Importação e Imposto de Exportação @adu-tributos
-- 5.3. IPI, Imposto Seletivo, CBS, Cide-Combustíveis, AFRMM e taxas no comércio exterior @adu-tributos @ref-comex @adu-normas
-- 5.4 a 5.6. RTE, RTS, RTU, mercadorias não identificadas, extravio, acréscimo, restituição e compensação @adu-simplificados @adu-normas
-- 6. Infrações e penalidades: perdimento, multas, sanções, denúncia espontânea, relevação e representação penal @adu-infracoes @adu-processos
+- 1.1. Território aduaneiro @adu-controle
+- 1.2. Locais e recintos alfandegados @adu-controle
+- 1.3. Sujeitos do comércio exterior: administração aduaneira, órgãos e pessoas intervenientes, coordenação (1.3.1 a 1.3.4) @adu-controle
+- 2. Controle aduaneiro de veículos @adu-controle
+- 3.1.1. Despacho de importação @adu-despacho
+- 3.1.2. Despacho de exportação @adu-despacho
+- 3.1.3. Novos procedimentos e Portal Único @adu-despacho
+- 3.1.4. Casos especiais de despacho @adu-despacho @adu-simplificados
+- 3.1.5. Auditoria posterior à liberação @adu-despacho
+- 3.2.1. Abandono de mercadoria @adu-despacho @adu-normas
+- 3.2.2. Mercadorias presumidas idênticas @adu-normas
+- 3.2.3. Tráfego postal @adu-normas @adu-simplificados
+- 3.2.4. Importação não autorizada @adu-normas
+- 4.1.1. Trânsito aduaneiro @adu-regimes
+- 4.1.2. Admissão e exportação temporárias @adu-regimes
+- 4.1.3. Depósito: entrepostos, depósito especial, afiançado, franco, DAC e loja franca @adu-especiais
+- 4.1.4. Aperfeiçoamento: drawback, Recof, aperfeiçoamento ativo e passivo @adu-regimes @adu-especiais
+- 4.1.5. Repetro @adu-especiais
+- 4.2.1. Zona Franca de Manaus @adu-especiais @ref-comex
+- 4.2.2. Áreas de livre comércio @adu-especiais
+- 4.2.3. Zonas de processamento de exportação @adu-especiais
+- 5.1. Imposto de Importação @adu-tributos
+- 5.2. Imposto de Exportação @adu-tributos
+- 5.3.1. IPI vinculado à importação @adu-tributos
+- 5.3.2. Imposto Seletivo na importação @ref-comex @ref-seletivo
+- 5.3.3. CBS na importação e na exportação @ref-comex @ref-imunidades
+- 5.3.4. Cide-Combustíveis na importação @adu-normas
+- 5.3.5. AFRMM @adu-normas
+- 5.3.6. Taxa de utilização do Siscomex @adu-normas
+- 5.3.7. Taxa de utilização do Mercante @adu-normas
+- 5.4.1. Regime de Tributação Especial (RTE) @adu-simplificados
+- 5.4.2. Regime de Tributação Simplificada (RTS) @adu-simplificados
+- 5.4.3. Regime de Tributação Unificada (RTU) @adu-simplificados
+- 5.4.4. Mercadorias não identificadas @adu-normas
+- 5.5. Extravio e acréscimo @adu-normas
+- 5.6. Restituição e compensação @adu-normas
+- 6.1. Infração e graduação das penalidades @adu-infracoes
+- 6.2. Denúncia espontânea e autorregularização @adu-infracoes
+- 6.3. Perdimento de mercadoria, veículo e moeda @adu-infracoes
+- 6.4. Multas @adu-infracoes
+- 6.5. Sanções administrativas @adu-processos
+- 6.6. Relevação de penalidades @adu-processos
+- 6.7. Representação fiscal para fins penais @adu-processos
+- 6.8. Infrações de órgãos da administração pública @adu-processos @adu-infracoes
 - 7. Decadência e prescrição em matéria aduaneira @adu-normas
-- 8. Processos aduaneiros: salvaguardas, perdimento, sanções, antidumping, consulta e origem não preferencial @adu-processos @adu-facilitacao
-- 9 e 10. Atividades relacionadas aos serviços aduaneiros, OEA e Programa Remessa Conforme @adu-processos @adu-facilitacao @adu-simplificados
+- 8.1. Processo de salvaguardas @adu-processos @adu-facilitacao
+- 8.2. Processo de perdimento @adu-processos
+- 8.3. Transporte rodoviário de mercadoria sujeita a perdimento @adu-processos @adu-infracoes
+- 8.4. Sanções aos intervenientes @adu-processos
+- 8.5. Direitos antidumping e compensatórios @adu-facilitacao
+- 8.6. Processo de consulta @adu-facilitacao
+- 8.7. Verificação de origem não preferencial @adu-facilitacao
+- 9. Atividades relacionadas aos serviços aduaneiros @adu-processos
+- 10.1. Operador Econômico Autorizado (OEA) @adu-facilitacao
+- 10.2. Programa Remessa Conforme @adu-simplificados @adu-facilitacao
