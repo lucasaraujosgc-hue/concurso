@@ -148,7 +148,7 @@ Sobre o trecho, é correto afirmar que
 === por-coesao
 t: Coesão, coerência, semântica e conectores
 m: 50
-k: coesão referencial, coesão sequencial, coerência, anáfora, catáfora, conectores, conjunções, sinônimo, antônimo, polissemia, denotação, conotação, parônimos, homônimos, reescrita, paráfrase, ambiguidade, pronome relativo
+k: coesão referencial, coesão sequencial, coerência, anáfora, catáfora, conectores, conjunções, sinônimo, antônimo, polissemia, denotação, conotação, parônimos, homônimos, reescrita, paráfrase, ambiguidade, pronome relativo, voz passiva, paralelismo, oração reduzida, nominalização
 f: Editais RFB e SEFAZ-BA
 ---
 ## Coesão × coerência
@@ -211,6 +211,23 @@ A preposição pedida pelo verbo vem **antes**: "a lei **a que** me refiro", "o 
 "O auditor encontrou o contador **em sua sala**." Sala de quem? Corrija com *dele, deste, na sala do contador*.
 
 **Reescrita** mantém correção **e** sentido. Confira: (1) conectivo da mesma **relação**; (2) **tempo e voz** verbais; (3) posição de **só, também, apenas**; (4) alcance das **restritivas**; (5) concordância e regência.
+
+## Reescrita: o que preserva e o que quebra
+| Transformação | Preserva quando | Quebra quando |
+|---|---|---|
+| **Ativa → passiva** | O tempo e o modo ficam no auxiliar: *a Receita **autuou** a empresa* → *a empresa **foi** autuada pela Receita* | O tempo muda (*foi* → *era*, *tinha sido*) ou o verbo é intransitivo |
+| **Passiva sintética → analítica** | *Analisaram-se os processos* → *os processos **foram** analisados* (concordância com o sujeito paciente) | *Analisou-se os processos*: o verbo deveria ir ao plural |
+| **Oração desenvolvida → reduzida** | *Quando terminou a auditoria* → *Terminada a auditoria* | A relação muda (tempo vira condição) ou o sujeito fica ambíguo |
+| **Troca de conectivo** | Mesma relação e o modo verbal ajustado (*embora* + subjuntivo) | *Mas* → *pois*; *embora* → *porque* |
+| **Deslocamento** | Adjunto adverbial muda de lugar, com vírgula se longo | *Só*, *até*, *também*, *apenas* mudam de alvo: *só ele leu* ≠ *ele só leu* |
+| **Adjetiva com e sem vírgula** | Mantida a pontuação | Explicativa (com vírgula: todos) vira restritiva (sem vírgula: só alguns) |
+| **Nominalização** | *A empresa recorreu porque discordou* → *Por discordar, a empresa recorreu* | O agente some e fica ambíguo |
+
+### Paralelismo
+Itens coordenados devem ter a **mesma estrutura** (sintático) e a **mesma natureza** de sentido (semântico).
+- ✗ *O auditor pediu os livros e que a empresa explicasse as diferenças.* → ✓ *pediu os livros e as explicações* ou *pediu que a empresa entregasse os livros e explicasse as diferenças*.
+- Correlações fixas: **não só... mas também**; **tanto... quanto**; **seja... seja**; **quer... quer**; **ora... ora**. Misturar (*não só... como também* é aceito; *não só... e*, não).
+- ✗ *Gosta de fiscalizar e de futebol* mistura ação e objeto: quebra semântica.
 +++
 Que relação expressa "embora"? E "porém"? :: Concessão; adversidade.
 "Desde que" com subjuntivo e com indicativo? :: Condição; tempo.
@@ -221,6 +238,9 @@ Retificar × ratificar? :: Corrigir × confirmar.
 Infligir × infringir? :: Aplicar pena × violar norma.
 "À medida que" × "na medida em que"? :: Proporção × causa.
 Quando "pois" é conclusivo? :: Quando vem depois do verbo.
+Na passagem da ativa para a passiva, onde fica o tempo verbal? :: No auxiliar "ser": autuou → foi autuada.
+"Analisou-se os processos" está certo? :: Não: analisaram-se os processos (passiva sintética concorda com o sujeito).
+Paralelismo sintático? :: Termos coordenados com a mesma estrutura: substantivo com substantivo, oração com oração.
 ??? fgv 2
 "Embora a arrecadação tenha crescido, o déficit persiste." A reescrita que preserva o sentido e a correção gramatical é:
 = A arrecadação cresceu; o déficit, no entanto, persiste.
@@ -245,6 +265,30 @@ Assinale a opção em que a palavra destacada foi empregada com adequação de s
 - O pedido foi DIFERIDO ontem e já produz efeitos favoráveis ao requerente.
 - A empresa movimentou quantia VULTUOSA sem emitir notas.
 > *Ilidir* = refutar. Corretas seriam: *ratificou*, *infringir*, *deferido*, *vultosa*.
+??? fgv 2
+"A fiscalização apreendeu as mercadorias no porto." Passando a frase para a voz passiva analítica, com correção e sem alterar o sentido, obtém-se:
+= As mercadorias foram apreendidas pela fiscalização no porto.
+- As mercadorias eram apreendidas pela fiscalização no porto.
+- Apreendeu-se as mercadorias pela fiscalização no porto.
+- As mercadorias tinham sido apreendidas no porto.
+- A fiscalização foi apreendida pelas mercadorias no porto.
+> Perfeito *apreendeu* → *foram apreendidas* (perfeito do auxiliar), particípio concordando com o sujeito paciente. *Eram* muda o tempo; *apreendeu-se as* erra a concordância (seria *apreenderam-se*), e a passiva sintética não aceita agente.
+??? fgv 2
+Assinale a frase em que o paralelismo foi respeitado.
+= O relatório recomendou a revisão dos contratos e a suspensão dos pagamentos.
+- O relatório recomendou a revisão dos contratos e que os pagamentos fossem suspensos.
+- O auditor não só revisou os contratos e suspendeu os pagamentos.
+- A empresa tanto atrasou as declarações como também o recolhimento dos tributos.
+- O fiscal pediu os livros, as notas e que a contadora comparecesse.
+> Dois substantivos coordenados (*a revisão* e *a suspensão*). As demais misturam substantivo e oração, ou quebram a correlação (*não só... mas também*; *tanto... quanto* ou *como*).
+??? fgv 3
+"Os servidores, que tinham mais de dez anos de casa, receberam a gratificação." Retiradas as vírgulas, a frase
+= passa a indicar que só parte dos servidores recebeu a gratificação.
+- mantém o sentido, pois as vírgulas são facultativas.
+- passa a ter erro de concordância.
+- passa a indicar que todos tinham mais de dez anos de casa.
+- passa a ter oração adverbial, e não adjetiva.
+> Com vírgulas, a oração é **explicativa**: todos os servidores tinham mais de dez anos. Sem vírgulas, **restritiva**: só os que tinham mais de dez anos receberam.
 
 === por-morfologia
 t: Classes de palavras, verbos e formação de palavras
