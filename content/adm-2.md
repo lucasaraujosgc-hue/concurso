@@ -365,6 +365,14 @@ Vedações: valor inferior a **R$ 10 milhões**; prazo menor que **5** ou maior 
 | **Tombamento** | Valor histórico, artístico; móvel ou imóvel | Em regra, não |
 | **Desapropriação** | **Supressiva**; aquisição **originária** | **Prévia, justa, em dinheiro** |
 
+**Tombamento (DL 25/1937):**
+- Pode ser **voluntário** (o dono pede ou concorda) ou **compulsório**; **provisório** (já produz efeitos desde a **notificação**) ou **definitivo** (inscrição no **Livro do Tombo** e, se imóvel, registro no cartório).
+- O bem não pode ser destruído, demolido ou mutilado; reparar, pintar ou restaurar exige **autorização** do órgão de patrimônio (art. 17). Sem autorização, os **vizinhos** não podem construir o que impeça ou reduza a **visibilidade** do bem (art. 18).
+- O dono **continua** dono e pode **vender** o bem: o direito de **preferência** do poder público (art. 22) foi **revogado** pelo CPC/2015 (art. 1.072, I). Sobrou a preferência no **leilão judicial**: a União, os Estados e os Municípios, nessa ordem, arrematam em igualdade de oferta (CPC, art. 892, § 3º). Se o dono não tem recursos para conservar, avisa o órgão, que executa a obra.
+- Competência **comum** dos entes para proteger o patrimônio (CF, art. 23, III). Sem indenização, salvo se o tombamento **esvaziar** o valor econômico do bem.
+
+**Servidão × limitação:** a servidão recai sobre imóvel **determinado** e é **direito real** (o poder público usa o bem: passagem de dutos, placas); a limitação é **geral** e **abstrata** (todos os imóveis da zona), uma obrigação de não fazer.
+
 **Desapropriação:**
 - **Fundamentos:** necessidade, **utilidade pública** (decreto caduca em **5 anos**), **interesse social** (**2 anos**).
 - **Sancionatórias:** urbana (títulos da dívida **pública**), rural (títulos da dívida **agrária**), **confisco** por cultivo de plantas psicotrópicas ou **trabalho escravo** (sem indenização — art. 243).
@@ -380,6 +388,9 @@ PPP patrocinada × administrativa? :: Patrocinada: tarifa do usuário mais contr
 Valor e prazo da PPP? :: Mínimo de R$ 10 milhões; de 5 a 35 anos.
 Bem dominical pode sofrer usucapião? :: Não. Nenhum bem público.
 Requisição administrativa: pressuposto e indenização? :: Iminente perigo público; indenização posterior, se houver dano.
+Tombamento provisório produz efeitos? :: Sim, desde a notificação, como o definitivo (salvo a transcrição).
+O poder público tem preferência na venda de bem tombado? :: Na venda voluntária, não (art. 22 do DL 25/1937 revogado pelo CPC/2015). No leilão judicial, sim (CPC, art. 892, § 3º).
+Servidão × limitação administrativa? :: Servidão: direito real sobre imóvel determinado. Limitação: geral e abstrata.
 Caducidade do decreto de utilidade pública? :: 5 anos (interesse social: 2 anos).
 Quem legisla sobre desapropriação? :: A União.
 ??? fgv 2
@@ -398,6 +409,14 @@ Diante de enchente de grandes proporções, a autoridade municipal utilizou, por
 - limitação administrativa, sem direito a indenização.
 - desapropriação indireta, com indenização em títulos públicos.
 > CF, art. 5º, XXV: iminente perigo público, indenização **ulterior**, se houver dano.
+??? fgv 2
+Um casarão particular foi tombado definitivamente pelo órgão federal de patrimônio. Sobre os efeitos do tombamento, é correto afirmar que o proprietário
+= pode vender o imóvel, mas não pode reformá-lo sem autorização do órgão.
+- perde a propriedade, que passa à União, com indenização prévia em dinheiro.
+- só pode vendê-lo depois de oferecê-lo, com preferência, ao poder público.
+- pode demolir o imóvel, desde que construa outro no mesmo estilo.
+- fica dispensado de conservá-lo, cabendo sempre ao Estado o custeio das obras.
+> O tombamento **restringe**, mas não retira a propriedade. A preferência do art. 22 do DL 25/1937 foi revogada pelo CPC/2015. Obras dependem de autorização (art. 17); a conservação é do dono, que avisa o órgão se não tiver recursos.
 ??? fgv 2
 Em relação aos bens públicos, é correto afirmar que
 = os dominicais podem ser alienados, na forma da lei, mas não usucapidos.

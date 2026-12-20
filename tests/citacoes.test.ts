@@ -39,6 +39,7 @@ test('citações: o extrator acha os formatos usados nas aulas', () => {
   // o ADCT tem numeração própria, e a Constituição de um Estado não é a CF
   assert.deepEqual(r('CF, ADCT, art. 92-A'), []);
   assert.deepEqual(r('art. 289 da Constituição da Bahia'), []);
+  assert.deepEqual(r('CPC, art. 892, § 3º'), []);
   // norma que o app não tem: a citação é achada, mas sem id
   assert.deepEqual(r('Lei 8.080/1990, art. 2º'), ['undefined 2']);
 });

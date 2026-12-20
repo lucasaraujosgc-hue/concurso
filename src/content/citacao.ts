@@ -22,9 +22,9 @@ export const NAMES: [RegExp, string][] = [
     (n): [RegExp, string] => [new RegExp(`^Lei( nº)? ${n.replace('.', '\\.')}(/\\d{4})?\\b`), 'l' + n.replace('.', '')],
   ),
 ];
-/** Nome de norma. "Constituição da Bahia" e "Constituição Estadual" não são a CF. */
+/** Nome de norma. "Constituição da Bahia" e "Constituição Estadual" não são a CF; "CPC" não é o CP. */
 export const LAWS =
-  /\b(CF|Constituição(?: Federal)?(?! (?:d[aoe]s? |Estadual|estadual))|CTN|Código Tributário Nacional|Código Penal|CP|LINDB|LAI|LGPD|LEF|PAF|RA|Regulamento Aduaneiro|(?:LC|Lei|Decreto-Lei|DL|Decreto)(?: nº)? [\d.]+(?:\/\d{4})?)/
+  /\b(CF|Constituição(?: Federal)?(?! (?:d[aoe]s? |Estadual|estadual))|CTN|Código Tributário Nacional|Código Penal|CP|LINDB|LAI|LGPD|LEF|PAF|RA|Regulamento Aduaneiro|(?:LC|Lei|Decreto-Lei|DL|Decreto)(?: nº)? [\d.]+(?:\/\d{4})?)\b/
     .source;
 const ART = /\d[\d.]*º?(?:-[A-Z])?/.source;
 
