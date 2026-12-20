@@ -21,8 +21,8 @@ parte: M2 | Módulo II, conhecimentos específicos | 50 | 240
 - 10. Reescrita: substituição, deslocamento, paralelismo e preservação do sentido @por-coesao @por-sintaxe
 - 11. Variação linguística, níveis de formalidade e norma-padrão @por-interpretacao
 # Língua Inglesa | M1 | 6 | 1
-- 1, 1.2 e 1.3. Compreensão de textos: ideias principais e secundárias, informações explícitas e implícitas, inferências @ing-leitura
-- 1.1 e 1.4. Vocabulário e gramática em contexto; relações entre ideias e entre textos @ing-gramatica @ing-leitura
+- 1, 1.2 e 1.3. Compreensão de textos: ideias principais e secundárias, informações explícitas e implícitas, inferências @ing-leitura @ing-textos
+- 1.1 e 1.4. Vocabulário e gramática em contexto; relações entre ideias e entre textos @ing-gramatica @ing-leitura @ing-textos
 # Raciocínio Lógico-Matemático e Estatística | M1 | 6 | 1
 - 1.1. Lógica: proposições, conectivos, equivalências, quantificadores e predicados @rlm-logica
 - 1.6, 1.7 e 1.13. Relações arbitrárias, raciocínio verbal, sequencial, espacial e temporal; problemas de lógica @rlm-argumentos
