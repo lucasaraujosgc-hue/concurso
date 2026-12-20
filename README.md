@@ -61,7 +61,9 @@ O que você não conferir na hora entra como **a conferir**. Em **Questões → 
 
 Dois limites: figuras e fórmulas em imagem não vêm junto (a questão aparece marcada na conferência), e PDF escaneado precisa passar antes por um OCR.
 
-As provas das bancas não estão no repositório: elas têm dono, e a importação é para o seu estudo. Boas fontes para começar:
+**Provas oficiais da FGV:** no topo da tela de importar há uma lista (Receita Federal 2022/23, SEFAZ-MG, SEFAZ-AM e SEFAZ-ES). Um toque em **Trazer** faz o servidor baixar a prova e o gabarito no site da banca (rota `/api/pdf-url`, que só aceita os sites das bancas) e a leitura segue igual. A lista fica em `src/content/provas.ts`. Em **Simulados → Provas da banca, na íntegra**, cada prova importada pode ser refeita como caiu: mesma ordem de questões e de alternativas, 3 minutos por questão, nota por disciplina.
+
+O repositório é público, então guarda só os links: o texto das provas, que tem dono, vai para o seu banco, na sua VPS. Outras fontes:
 
 - **Cesgranrio** (cesgranrio.org.br, concursos encerrados): provas de contabilidade, direito e auditoria.
 - **FGV Conhecimento** (conhecimento.fgv.br/concursos): Receita Federal 2022/23 e fiscos estaduais e municipais.

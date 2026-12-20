@@ -5,6 +5,7 @@ import type { Question } from '../content/types';
 import { answer, buildExam, dueErrors, finishLesson, finishReview, lessonQuestions, model, openErrors, pick, qDoc, subjOf, PASS } from './engine';
 import { grade, type Conf } from './learn';
 import { get, put } from './store';
+import type { BankDoc } from './bank';
 
 export type Kind = 'aula' | 'revisao' | 'treino' | 'erros' | 'livre' | 'etapa' | 'nivel' | 'prova';
 export interface Section {
@@ -38,6 +39,8 @@ export interface Session {
   limit?: number;
   used: number;
   secs?: Section[];
+  /** seção de cada questão, quando elas não vêm agrupadas (prova da banca refeita na ordem original) */
+  sx?: number[];
   e?: string;
   u?: number;
   cards?: number;
@@ -127,6 +130,33 @@ export function create(kind: Kind, arg: string, t: string, ids: string[], extra:
   };
 }
 
+/** Ordem original das alternativas de uma questão importada: no banco, a correta vem primeiro. */
+const original = (c: number, n: number) => Array.from({ length: n }, (_, i) => (i === c ? 0 : i < c ? i + 1 : i));
+
+/** Refazer uma prova importada inteira, na ordem da banca, com as alternativas na ordem original e 3 minutos por questão. */
+function redo(arg: string): Session | string {
+  const id = arg.slice(6);
+  const d = get<BankDoc>(`bank:${id}`);
+  if (!d || d.del) return 'Prova não encontrada no banco.';
+  const { qById } = model();
+  const qs = [...d.qs].sort((a, z) => a.n - z.n).filter((q) => qById.has(`${id}.${q.n}`));
+  if (qs.length < 5) return 'Esta prova tem poucas questões válidas no banco.';
+  // as questões ficam na ordem da banca; sx diz a seção (disciplina) de cada uma, para a correção
+  const secs: Section[] = [];
+  const sx = qs.map((q) => {
+    const s = q.l ? lessonById.get(q.l)?.s : q.s;
+    const t = s ? subjectOf(s).t : 'Outros assuntos';
+    let j = secs.findIndex((x) => x.t === t);
+    if (j < 0) j = secs.push({ t, part: '', n: 0, p: 1, miss: 0 }) - 1;
+    secs[j].n++;
+    return j;
+  });
+  const ses = create('prova', arg, d.t, qs.map((q) => `${id}.${q.n}`), { e: arg, secs, sx, limit: qs.length * 180 });
+  // exercícios gerados não existem aqui: a ordem das questões é a do create, e cada uma volta para a ordem da banca
+  ses.ord = qs.map((q) => original(q.c, q.a.length));
+  return ses;
+}
+
 /** Cria a sessão pedida pela rota /sessao/:kind/:arg?… Devolve um texto quando não há questões. */
 export function build(kind: Kind, arg: string, p: URLSearchParams): Session | string {
   const m = model();
@@ -167,6 +197,7 @@ export function build(kind: Kind, arg: string, p: URLSearchParams): Session | st
     }
     return create(kind, arg, 'Teste de nivelamento', ids, { secs, limit: ids.length * 120 });
   }
+  if (kind === 'prova' && arg.startsWith('banco.')) return redo(arg);
   if (kind === 'prova') {
     const e = editalById.get(arg);
     if (!e) return 'Edital não encontrado.';
@@ -221,8 +252,9 @@ export function finish(s: Session): string | null {
     if (s.ans[i] !== null) answer(id, s.ans[i] === 0, s.ans[i]!, s.sec[i], s.conf[i]);
   });
   let k = 0;
-  const secs = (s.secs ?? []).map((x) => {
-    const ok = s.ans.slice(k, k + x.n).filter((a) => a === 0).length;
+  const secs = (s.secs ?? []).map((x, j) => {
+    // sem sx, as seções vêm em blocos seguidos
+    const ok = s.sx ? s.ans.filter((a, i) => s.sx![i] === j && a === 0).length : s.ans.slice(k, k + x.n).filter((a) => a === 0).length;
     k += x.n;
     return { ...x, ok };
   });

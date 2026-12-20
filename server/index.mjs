@@ -85,15 +85,40 @@ const pdftotext = (args, buf) =>
     p.stdin.on('error', () => {});
     p.stdin.end(buf);
   });
-api.post('/pdf', requireAuth, express.raw({ type: 'application/pdf', limit: '40mb' }), async (req, res) => {
-  if (!Buffer.isBuffer(req.body) || req.body.subarray(0, 1024).indexOf('%PDF') < 0) return res.status(400).json({ error: 'O arquivo não é um PDF.' });
+async function extract(buf, res) {
+  if (!Buffer.isBuffer(buf) || buf.subarray(0, 1024).indexOf('%PDF') < 0) return res.status(400).json({ error: 'O arquivo não é um PDF.' });
   try {
-    const [flow, raw] = await Promise.all([pdftotext([], req.body), pdftotext(['-raw'], req.body)]);
+    const [flow, raw] = await Promise.all([pdftotext([], buf), pdftotext(['-raw'], buf)]);
     if (raw.replace(/\s/g, '').length < 20) return res.status(422).json({ error: 'Este PDF é uma imagem escaneada, sem texto. Use o PDF original da banca ou cole o texto.' });
     res.json({ flow, raw });
   } catch (e) {
     const missing = e?.code === 'ENOENT';
     res.status(missing ? 501 : 422).json({ error: missing ? 'O leitor de PDF (poppler-utils) não está instalado no servidor. Cole o texto da prova.' : 'Não consegui ler este PDF. Cole o texto da prova.' });
+  }
+}
+api.post('/pdf', requireAuth, express.raw({ type: 'application/pdf', limit: '40mb' }), (req, res) => extract(req.body, res));
+
+/** Baixa a prova direto do site da banca. Só aceita os sites das bancas, para o servidor não buscar qualquer endereço. */
+const HOSTS = new Set(['conhecimento.fgv.br', 'www.cesgranrio.org.br', 'cesgranrio.org.br', 'www.concursosfcc.com.br']);
+const MAX = 40 * 1024 * 1024;
+api.post('/pdf-url', requireAuth, express.json({ limit: '4kb' }), async (req, res) => {
+  let url;
+  try {
+    url = new URL(String(req.body?.url ?? ''));
+  } catch {
+    return res.status(400).json({ error: 'Endereço inválido.' });
+  }
+  if (url.protocol !== 'https:' || !HOSTS.has(url.hostname)) return res.status(400).json({ error: 'Só baixo provas dos sites das bancas.' });
+  try {
+    const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(60_000), headers: { 'User-Agent': 'Mozilla/5.0 TrilhaFiscal' } });
+    if (!HOSTS.has(new URL(r.url).hostname)) return res.status(400).json({ error: 'A banca redirecionou para outro site.' });
+    if (!r.ok) return res.status(502).json({ error: r.status === 404 ? 'A banca tirou este arquivo do ar (erro 404).' : `O site da banca respondeu com erro ${r.status}.` });
+    if (Number(r.headers.get('content-length') ?? 0) > MAX) return res.status(413).json({ error: 'Arquivo grande demais.' });
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length > MAX) return res.status(413).json({ error: 'Arquivo grande demais.' });
+    await extract(buf, res);
+  } catch (e) {
+    res.status(502).json({ error: e?.name === 'TimeoutError' ? 'O site da banca demorou demais para responder.' : 'Não consegui baixar o arquivo do site da banca.' });
   }
 });
 

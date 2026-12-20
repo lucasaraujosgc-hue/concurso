@@ -3,6 +3,7 @@ import { Roseta, Vinheta } from '../components/art';
 import { Chart } from '../components/charts';
 import { da, face } from '../components/Foco';
 import { Bar, Cab, Card, Chips, SubNav, pct } from '../components/ui';
+import { bankDocs } from '../lib/bank';
 import { br, brShort, hm, iso } from '../lib/dates';
 import { examList, model, qDoc } from '../lib/engine';
 import { go } from '../lib/router';
@@ -23,6 +24,15 @@ export default function Simulados() {
   const past = list<SimDoc>('sim:').sort((a, b) => b[1].end - a[1].end);
   const line = past.filter(([, d]) => d.kind === 'prova' && d.e === e?.id).reverse().slice(-12);
   const lessons = new Set(e?.subjects.flatMap((s) => s.topics.flatMap((t) => t.l)));
+  const provas = bankDocs()
+    .map(([k, d]) => {
+      const id = k.slice(5);
+      const n = d.qs.filter((q) => m.qById.has(`${id}.${q.n}`)).length;
+      const last = past.find(([, x]) => x.e === `banco.${id}`)?.[1];
+      return { id, t: d.t, n, last };
+    })
+    .filter((p) => p.n >= 5)
+    .sort((a, z) => a.t.localeCompare(z.t));
   const fresh = m.questions.filter((q) => q.l && lessons.has(q.l) && !qDoc(q.id).h).length;
   return (
     <main className="main">
@@ -87,6 +97,30 @@ export default function Simulados() {
               />
             </Card>
           )}
+          <Card t="Provas da banca, na íntegra">
+            {provas.length ? (
+              <div className="stack">
+                <p className="dim">A prova como caiu: mesma ordem de questões e de alternativas, 3 minutos por questão.</p>
+                {provas.map((p) => (
+                  <div key={p.id} className="row wrap">
+                    <span className="grow" style={{ minWidth: 180 }}>
+                      {p.t}
+                      <span className="sm dim" style={{ display: 'block' }}>
+                        {p.n} questões{p.last ? `, última vez ${pct(p.last.score)}` : ''}
+                      </span>
+                    </span>
+                    <button className="btn mini" onClick={() => go(`/sessao/prova/banco.${p.id}?novo=${Date.now().toString(36)}`)}>
+                      {p.last ? 'Refazer' : 'Fazer'}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="dim">
+                Traga as provas oficiais da FGV em <a href="#/importar">Importar</a>: elas aparecem aqui para você refazer com cronômetro.
+              </p>
+            )}
+          </Card>
           <Card t="Teste de nivelamento">
             <p className="dim">Três questões por disciplina, para medir o ponto de partida. O resultado calibra o treino e mostra quais aulas você pode marcar como já sabidas.</p>
             <a className="btn" href="#/sessao/nivel">

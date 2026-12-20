@@ -1,7 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { BANCAS, LESSONS, lessonById, subjectOf } from '../content';
+import { PROVAS, type ProvaOficial } from '../content/provas';
 import type { Origin } from '../content/types';
 import { QuestionEditor } from '../components/QuestionEditor';
+import { bankDocs } from '../lib/bank';
 import { Cab, Icon, SubNav } from '../components/ui';
 import { api, useNet } from '../lib/api';
 import { issues, print } from '../lib/bank';
@@ -32,6 +34,8 @@ export default function Importar() {
   const [keys, setKeys] = useState<{ ks: KeyVersion[]; hint: number; on: number }>({ ks: [], hint: -1, on: -1 });
   const [busy, setBusy] = useState('');
   const [err, setErr] = useState('');
+  /** prova oficial em importação: guarda o endereço no banco, para a lista saber o que já veio */
+  const [src, setSrc] = useState('');
   const file = useRef<HTMLInputElement>(null);
   const keyFile = useRef<HTMLInputElement>(null);
   const classify = useMemo(() => classifier(LESSONS), []);
@@ -39,18 +43,12 @@ export default function Importar() {
 
   async function pdf(f: File, what: 'prova' | 'gabarito') {
     setErr('');
+    setSrc('');
     setBusy(what === 'prova' ? 'Lendo a prova…' : 'Lendo o gabarito…');
     try {
       const r = await api<{ flow: string; raw: string }>('/pdf', { method: 'POST', body: f, headers: { 'Content-Type': 'application/pdf' } });
-      // o gabarito pode ser curto; a prova, não
-      if (what === 'prova' && r.raw.replace(/\s/g, '').length < 120) setErr('Este PDF só tem a imagem das páginas, sem texto para ler. Procure o arquivo original no site da banca ou passe-o antes por um aplicativo de OCR.');
-      else if (what === 'gabarito') {
-        setKey(r.raw);
-        if (!parseKeys(r.raw).length) setErr('Li o PDF, mas não reconheci um gabarito nele. Cole no formato 1-A 2-C 3-B.');
-      }
-      else {
-        // as bancas diagramam em colunas: fica a ordem de leitura que rende mais questões completas
-        setText(bestText([r.raw, r.flow]).text);
+      const got = take(r, what);
+      if (got && what === 'prova') {
         const name = f.name.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ');
         if (!t) setT(name);
         const g = guessInfo(name + '\n' + r.raw);
@@ -63,7 +61,46 @@ export default function Importar() {
     }
     setBusy('');
   }
-  function read() {
+  /** Texto lido do PDF: a prova vira texto corrido; o gabarito, o texto cru. Devolve o texto, ou nada se o PDF não serve. */
+  function take(r: { flow: string; raw: string }, what: 'prova' | 'gabarito'): string | undefined {
+    // o gabarito pode ser curto; a prova, não
+    if (what === 'prova' && r.raw.replace(/\s/g, '').length < 120) {
+      setErr('Este PDF só tem a imagem das páginas, sem texto para ler. Procure o arquivo original no site da banca ou passe-o antes por um aplicativo de OCR.');
+      return;
+    }
+    if (what === 'gabarito') {
+      setKey(r.raw);
+      if (!parseKeys(r.raw).length) setErr('Li o PDF, mas não reconheci um gabarito nele. Cole no formato 1-A 2-C 3-B.');
+      return r.raw;
+    }
+    // as bancas diagramam em colunas: fica a ordem de leitura que rende mais questões completas
+    const x = bestText([r.raw, r.flow]).text;
+    setText(x);
+    return x;
+  }
+  /** Prova da lista oficial: o servidor baixa a prova e o gabarito no site da banca, e a leitura segue sozinha. */
+  async function oficial(p: ProvaOficial) {
+    setErr('');
+    setBusy(`Baixando ${p.t}…`);
+    try {
+      const url = (u: string) => api<{ flow: string; raw: string }>('/pdf-url', { method: 'POST', body: JSON.stringify({ url: u }), headers: { 'Content-Type': 'application/json' } });
+      const [pr, gb] = await Promise.all([url(p.prova), url(p.gab)]);
+      const x = take(pr, 'prova');
+      const k = take(gb, 'gabarito');
+      setT(p.t);
+      setB(p.b);
+      setYear(String(p.year));
+      setO(p.o);
+      setSrc(p.prova);
+      if (x) read(x, k ?? '');
+    } catch (e: any) {
+      setErr(`${e.message} Se o site da banca estiver fora do ar, baixe os PDFs pelo navegador e use os botões abaixo.`);
+    }
+    setBusy('');
+  }
+  function read(text0 = text, key0 = key) {
+    const text = text0;
+    const key = key0;
     const qs = parseExam(text);
     if (!qs.length) return setErr('Não encontrei questões numeradas com alternativas (A) a (E) neste texto.');
     const ks = parseKeys(key, qs.length);
@@ -98,6 +135,7 @@ export default function Importar() {
       b,
       o,
       year: Number(year) || undefined,
+      ...(src ? { src } : {}),
       xs,
       qs: ready.map((r) => ({ n: r.n, q: r.q, a: r.a, c: r.c!, l: r.l, s: r.s, x: r.x?.trim() ? xs.indexOf(r.x) : undefined, v: r.ok ? 1 : 0 })),
     });
@@ -114,6 +152,7 @@ export default function Importar() {
           {err}
         </p>
       )}
+      {!rows && <Oficiais busy={!!busy || !canPdf} go={(p) => void oficial(p)} />}
       {!rows ? (
         <div className="caixa stack">
           <div className="campo">
@@ -167,7 +206,7 @@ export default function Importar() {
               <input type="number" inputMode="numeric" value={year} onChange={(e) => setYear(e.target.value)} />
             </label>
           </div>
-          <button className="btn p" disabled={text.trim().length < 80} onClick={read}>
+          <button className="btn p" disabled={text.trim().length < 80} onClick={() => read()}>
             Ler questões
           </button>
         </div>
@@ -255,5 +294,47 @@ export default function Importar() {
         </>
       )}
     </main>
+  );
+}
+
+/** Provas oficiais da FGV: um toque e o servidor busca a prova e o gabarito no site da banca. */
+function Oficiais({ busy, go: pick }: { busy: boolean; go: (p: ProvaOficial) => void }) {
+  const done = new Set(bankDocs().flatMap(([, d]) => (d.src ? [d.src] : [])));
+  const groups = [...new Set(PROVAS.map((p) => p.c))];
+  return (
+    <details className="caixa" style={{ marginBottom: 14 }} open={PROVAS.some((p) => !done.has(p.prova))}>
+      <summary>
+        <strong>Provas oficiais da FGV</strong>{' '}
+        <span className="sm dim">
+          {done.size ? `${PROVAS.filter((p) => done.has(p.prova)).length} de ${PROVAS.length} já no seu banco` : 'o servidor baixa a prova e o gabarito no site da banca'}
+        </span>
+      </summary>
+      <div className="stack" style={{ marginTop: 10 }}>
+        {groups.map((c) => (
+          <div key={c}>
+            <p className="sm dim" style={{ marginBottom: 6 }}>
+              {c}
+            </p>
+            {PROVAS.filter((p) => p.c === c).map((p) => (
+              <div key={p.id} className="row wrap" style={{ padding: '6px 0', borderTop: '1px solid var(--regua)' }}>
+                <span className="grow" style={{ minWidth: 200 }}>
+                  {p.t.replace(/^[^,]+, /, '')}
+                </span>
+                {done.has(p.prova) ? (
+                  <span className="sm" style={{ color: 'var(--fiscal)' }}>
+                    No banco
+                  </span>
+                ) : (
+                  <button className="btn mini" disabled={busy} onClick={() => pick(p)}>
+                    <Icon n="importar" /> Trazer
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        ))}
+        <p className="sm dim">Depois de trazer, confira as questões e salve. Para refazer a prova inteira, com cronômetro, vá em Simulados.</p>
+      </div>
+    </details>
   );
 }

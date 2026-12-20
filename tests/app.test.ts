@@ -443,3 +443,24 @@ test('exercício com números novos: cada sessão sorteia, o histórico é um s�
   assert.deepEqual(doc.ids, s.ids);
   assert.ok(doc.ids.every((id: string) => E.model().qById.get(id)!.a.length === 5));
 });
+
+test('prova da banca refeita: ordem original de questões e alternativas, nota por disciplina', async () => {
+  await fresh();
+  const alt = (n: number) => ['primeira', 'segunda', 'terceira', 'quarta', 'quinta'].map((x) => `${x} alternativa da questão ${n}`);
+  const qs = [3, 1, 2, 5, 4, 6].map((n) => ({ n, q: `Enunciado número ${n}, longo o bastante para valer.`, a: alt(n), c: n % 5, s: n <= 3 ? 'por' : 'aud' }));
+  A.store.put('bank:p1', { t: 'Prova da banca', b: 'fgv', o: 'fiscal', qs, at: 1 });
+  const s = made(A.session.build('prova', 'banco.p1', P()));
+  assert.deepEqual(s.ids, ['p1.1', 'p1.2', 'p1.3', 'p1.4', 'p1.5', 'p1.6']);
+  assert.equal(s.limit, 6 * 180);
+  // a alternativa mostrada em cada posição é a da prova: no banco, a correta é a primeira
+  const m = A.engine.model();
+  s.ids.forEach((id, i) => {
+    const q = m.qById.get(id)!;
+    assert.deepEqual(s.ord[i].map((j) => q.a[j]), alt(i + 1), id);
+  });
+  // acerta só as de Português (1 a 3)
+  const { sim } = play(s, (i) => [i < 3, 2]);
+  const doc = A.store.get(`sim:${sim}`);
+  assert.equal(doc.e, 'banco.p1');
+  assert.deepEqual(doc.secs.map((x: any) => [x.n, x.ok]), [[3, 3], [3, 0]]);
+});

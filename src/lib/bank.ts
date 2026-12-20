@@ -28,6 +28,8 @@ export interface BankDoc {
   /** textos de apoio, cada um usado por uma ou mais questões */
   xs?: string[];
   qs: BankQuestion[];
+  /** endereço do PDF no site da banca, quando veio da lista de provas oficiais */
+  src?: string;
   del?: 1;
   at: number;
 }
