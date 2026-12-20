@@ -287,3 +287,115 @@ Uma microempresa foi excluída de ofício do Simples Nacional por prática reite
 - doze meses seguintes.
 - trinta e seis meses anteriores à exclusão.
 > LC 123/2006, art. 29, § 1º: **3** anos; **10**, se houver **artifício, ardil** ou outro meio fraudulento. Outras causas: embaraço, interposta pessoa, contrabando e despesas 20% acima dos ingressos.
+
+=== fed-irpj-real
+??? fgv 3
+Uma empresa do lucro real anual apurou lucro contábil antes do IRPJ e da CSLL de R$ 500.000,00. Na apuração, registrou despesas com brindes de R$ 5.000,00, com alimentação dos sócios de R$ 12.000,00 e com doação a entidade sem os requisitos legais de R$ 8.000,00; resultado positivo de equivalência patrimonial de R$ 60.000,00; e dividendos recebidos de R$ 15.000,00. Tem prejuízo fiscal acumulado de R$ 400.000,00. O IRPJ do ano, com o adicional, é de
+= R$ 54.750,00.
+- R$ 88.500,00.
+- R$ 47.250,00.
+- R$ 7.500,00.
+- R$ 61.500,00.
+> Adições (Lei 9.249, art. 13, IV, VI e VII): 25.000. Exclusões: 75.000. Lucro ajustado: 450.000. Compensação até 30%: 135.000. Lucro real: 315.000. IRPJ: 15% = 47.250 + adicional de 10% sobre 75.000 (o que passa de 240.000 no ano) = **54.750**. Sem compensar, 88.500; compensando tudo, 7.500.
+??? fgv 2
+Uma empresa do lucro real anual apurou base de cálculo da CSLL ajustada de R$ 450.000,00, antes de compensações, e tem base de cálculo negativa de anos anteriores de R$ 400.000,00. A CSLL do ano, à alíquota de 9%, é de
+= R$ 28.350,00.
+- R$ 40.500,00.
+- R$ 4.500,00.
+- R$ 31.500,00.
+- R$ 24.300,00.
+> Compensação da base negativa até 30%: 135.000. Base: 315.000 × 9% = **28.350**. A CSLL não tem adicional.
+??? fgv 2
+Em março de 2025, uma empresa comercial optante pelo lucro real anual, com pagamento por estimativa, teve receita bruta de vendas de R$ 1.000.000,00 e receitas financeiras de R$ 20.000,00. O IRPJ mensal por estimativa, com o adicional, foi de
+= R$ 23.000,00.
+- R$ 12.000,00.
+- R$ 15.000,00.
+- R$ 21.000,00.
+- R$ 25.000,00.
+> Base: 8% × 1.000.000 + 20.000 (as receitas financeiras entram inteiras) = 100.000. IRPJ: 15.000 + 10% × (100.000 − 20.000) = **23.000**. Em 2025 ainda não havia o acréscimo de presunção da LC 224/2025.
+
+=== fed-irpj-presumido
+??? fgv 3
+No terceiro trimestre de 2026, uma prestadora de serviços em geral do lucro presumido, com receita anual inferior a R$ 5 milhões, teve receita de serviços de R$ 600.000,00, rendimentos de aplicações financeiras de R$ 30.000,00 e ganho de capital de R$ 50.000,00 na venda de um veículo do imobilizado. O IRPJ do trimestre, com o adicional, é de
+= R$ 62.000,00.
+- R$ 40.800,00.
+- R$ 49.200,00.
+- R$ 69.000,00.
+- R$ 54.000,00.
+> Base: 32% × 600.000 = 192.000 + 30.000 + 50.000 = 272.000 (rendimentos e ganho de capital entram inteiros). IRPJ: 15% = 40.800 + 10% × (272.000 − 60.000) = 21.200 → **62.000**.
+??? fgv 2
+Em 2025, a fiscalização arbitrou o lucro de uma empresa comercial cuja receita bruta do trimestre, conhecida, foi de R$ 1.000.000,00. Sem outras receitas, o IRPJ do trimestre, com o adicional, é de
+= R$ 18.000,00.
+- R$ 14.400,00.
+- R$ 12.000,00.
+- R$ 20.000,00.
+- R$ 34.800,00.
+> Arbitrado com receita conhecida: percentual do presumido + 20% → 8% × 1,2 = 9,6% → base 96.000. IRPJ: 14.400 + 10% × (96.000 − 60.000) = **18.000**. Pelo presumido (8%), seriam 12.000 + 2.000 = 14.000.
+
+=== fed-csll
+??? fgv 3
+No terceiro trimestre de 2026, uma empresa comercial do lucro presumido teve receita bruta de vendas de R$ 2.000.000,00. Considerando o acréscimo de 10% da LC nº 224/2025 sobre a parcela que exceder R$ 1.250.000,00 no trimestre, a CSLL do trimestre é de
+= R$ 22.410,00.
+- R$ 21.600,00.
+- R$ 23.760,00.
+- R$ 13.410,00.
+- R$ 57.600,00.
+> Base: 1.250.000 × 12% + 750.000 × 13,2% = 150.000 + 99.000 = 249.000 × 9% = **22.410**. Sem o acréscimo: 240.000 × 9% = 21.600.
+
+=== fed-irpf
+??? fgv 2
+Uma pessoa física vendeu, por R$ 900.000,00, um imóvel adquirido por R$ 600.000,00. Desconsiderando fatores de redução e isenções, o imposto sobre o ganho de capital é de
+= R$ 45.000,00.
+- R$ 82.500,00.
+- R$ 135.000,00.
+- R$ 66.000,00.
+- R$ 60.000,00.
+> Ganho: 300.000, tributado em separado, à alíquota de **15%** (até R$ 5 milhões, Lei 13.259/2016) = 45.000. Não entra na tabela progressiva nem no ajuste anual. 82.500 aplicaria 27,5%.
+
+=== fed-piscofins
+??? fgv 3
+Uma empresa comercial do lucro presumido teve, no mês, vendas de R$ 500.000,00, com ICMS destacado de R$ 90.000,00; vendas canceladas de R$ 10.000,00 (ICMS já estornado); e receitas financeiras de R$ 20.000,00. O total de PIS e Cofins cumulativos do mês é de
+= R$ 14.600,00.
+- R$ 18.250,00.
+- R$ 15.330,00.
+- R$ 37.000,00.
+- R$ 14.965,00.
+> Base: 500.000 − 10.000 − 90.000 = 400.000 (ICMS fora, Tema 69). No cumulativo, a base é a receita bruta da atividade: receita financeira de empresa comercial fica fora. 400.000 × 3,65% = **14.600**.
+??? fgv 3
+Uma empresa comercial do lucro real teve, no mês, vendas de R$ 1.000.000,00 com ICMS de R$ 180.000,00 e receitas financeiras de R$ 50.000,00. Comprou mercadorias para revenda por R$ 600.000,00, com ICMS de R$ 108.000,00, e pagou energia elétrica de R$ 20.000,00 (já sem ICMS), aluguel do prédio a pessoa jurídica de R$ 30.000,00 e salários de R$ 100.000,00. A Cofins não cumulativa do mês é de
+= R$ 23.128,00.
+- R$ 21.128,00.
+- R$ 15.528,00.
+- R$ 26.928,00.
+- R$ 36.808,00.
+> Débitos: 820.000 × 7,6% = 62.320 + 4% × 50.000 = 2.000 → 64.320. Créditos: (492.000 + 20.000 + 30.000) × 7,6% = 41.192. Cofins: **23.128**. Erros comuns: esquecer a receita financeira (21.128), tomar crédito dos salários, pagos a pessoa física (15.528), creditar só as mercadorias (26.928), manter o ICMS na base do débito (36.808).
+
+=== fed-ipi
+??? fgv 2
+No mês, um industrial vendeu produtos por R$ 200.000,00, com desconto incondicional de R$ 20.000,00 na nota, à alíquota de 10%. Adquiriu insumos com IPI destacado de R$ 12.000,00 e tinha saldo credor de R$ 3.000,00 do mês anterior. O IPI a recolher é de
+= R$ 3.000,00.
+- R$ 5.000,00.
+- R$ 6.000,00.
+- R$ 8.000,00.
+- zero, com saldo credor de R$ 1.000,00.
+> Base: 200.000 − 20.000 = 180.000 (o desconto incondicional não integra a base, STF, Tema 84). Débito: 18.000; créditos: 12.000 + 3.000. A recolher: **3.000**. Incluindo o desconto, seriam 5.000.
+
+=== fed-outros
+??? fgv 3
+Um imóvel rural tem 1.000 ha, dos quais 200 ha são de preservação permanente e reserva legal e 50 ha são ocupados por benfeitorias úteis e necessárias. No ano anterior, 600 ha foram efetivamente utilizados. O VTN é de R$ 2.000.000,00. O VTNt e o grau de utilização são, respectivamente,
+= R$ 1.600.000,00 e 80%.
+- R$ 2.000.000,00 e 60%.
+- R$ 1.600.000,00 e 75%.
+- R$ 1.500.000,00 e 80%.
+- R$ 1.600.000,00 e 60%.
+> Lei 9.393, art. 10, § 1º. Área tributável: 1.000 − 200 = 800 → VTNt = 2.000.000 × 800/1.000 = 1.600.000. Área aproveitável: 1.000 − 200 − 50 = 750 → GU = 600/750 = **80%**. 75% divide pela área tributável; 60%, pela total.
+
+=== fed-simples
+??? fgv 3
+Uma empresa comercial do Simples Nacional (Anexo I) teve receita bruta de R$ 600.000,00 nos 12 meses anteriores e receita de R$ 50.000,00 no mês. Para essa faixa, a alíquota nominal é de 9,5% e a parcela a deduzir, de R$ 13.860,00. O valor devido no mês é de
+= R$ 3.595,00.
+- R$ 4.750,00.
+- R$ 3.460,00.
+- R$ 3.150,00.
+- R$ 3.890,00.
+> LC 123, art. 18, § 1º-A: alíquota efetiva = (600.000 × 9,5% − 13.860) ÷ 600.000 = 43.140 ÷ 600.000 = 7,19%. Devido: 50.000 × 7,19% = **3.595**. Aplicar a nominal daria 4.750.
