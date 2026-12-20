@@ -338,6 +338,24 @@ $$ Valor depreciável = Custo − Valor residual
 
 **Amortização** = intangíveis. **Exaustão** = recursos **naturais** (minas, florestas).
 
+### Exaustão
+Calcula-se pela **produção**: quota do período = volume **extraído** no período ÷ volume **total estimado** da reserva. Se o direito de exploração tem **prazo** menor que o necessário para esgotar a reserva, usa-se o **prazo** (o critério que esgota primeiro).
+
+**Exemplo.** Mina comprada por R$ 2.000.000, reserva estimada de 500.000 t, contrato de exploração de 10 anos. No ano, extraíram-se 60.000 t. Pela produção: 60.000 ÷ 500.000 = 12% → **R$ 240.000**. Pelo prazo seriam 10% ao ano; vale a maior taxa, a que esgota antes: **12%**.
+
+### Gastos com reparos, peças e componentes (CPC 27)
+| Gasto | Tratamento |
+|---|---|
+| Manutenção e reparo do dia a dia (mão de obra, peças pequenas) | **Despesa** |
+| Substituição de **componente** relevante (motor de avião, revestimento de forno) | **Capitaliza** a peça nova e **baixa** o valor contábil da substituída |
+| **Inspeção geral** periódica relevante (condição para continuar operando) | **Capitaliza**, e baixa o que restar da inspeção anterior |
+| Peça **sobressalente** e equipamento de reserva usados por **mais de um período** | **Imobilizado**; senão, **estoque** |
+| Reforma que **aumenta** a vida útil ou a capacidade | **Capitaliza** |
+
+**Componentização:** parte de custo significativo em relação ao total, com vida útil diferente, é **depreciada separadamente** (avião: fuselagem e motores).
+
+=> Pegadinha: a capitalização de uma substituição sempre vem com a **baixa** da peça antiga, mesmo que ela não estivesse registrada à parte: estima-se o seu valor pelo custo da nova.
+
 ## Teste de recuperabilidade — *impairment* (CPC 01)
 $$ Valor recuperável = o MAIOR entre valor justo líquido de venda e valor em uso
 
@@ -350,6 +368,8 @@ $$ Valor recuperável = o MAIOR entre valor justo líquido de venda e valor em u
 - Não se aplica a estoques, tributos diferidos, valor justo de propriedade para investimento, entre outros.
 
 **Exemplo.** Valor contábil 80.000; valor justo líquido 65.000; valor em uso 70.000 → recuperável **70.000** → perda **10.000**.
+
+**Depois da perda:** a depreciação dos anos seguintes parte do **novo** valor contábil (70.000), pela vida útil restante. Se, adiante, o recuperável subir para 90.000 quando o valor contábil sem a perda seria 75.000, a reversão fica limitada a **75.000**.
 
 ## Baixa e venda
 **Ganho ou perda** = valor de venda − valor contábil → **outras receitas ou despesas** (não é receita bruta).
@@ -370,6 +390,9 @@ Mudança na vida útil é tratada como? :: Mudança de estimativa, com efeito pr
 Treinamento de funcionários entra no custo da máquina? :: Não. É despesa.
 Resultado na venda de imobilizado vai para onde? :: Outras receitas ou outras despesas.
 Propriedade para investimento a valor justo é depreciada? :: Não; a variação vai para o resultado.
+Como se calcula a exaustão? :: Volume extraído ÷ reserva estimada, ou pelo prazo de exploração, se ele esgotar primeiro.
+Substituição de componente relevante? :: Capitaliza a peça nova e baixa o valor contábil da substituída.
+Peça sobressalente usada por mais de um período é? :: Imobilizado; senão, estoque.
 ??? ces 2
 Uma empresa adquiriu uma máquina por R$ 200.000,00, pagou R$ 10.000,00 de frete, R$ 15.000,00 de instalação e R$ 5.000,00 de treinamento dos operadores. A vida útil é de 10 anos, e o valor residual, de R$ 25.000,00. Pelo método linear, a depreciação anual é de
 = R$ 20.000,00.
@@ -402,6 +425,22 @@ Uma empresa vendeu, por R$ 38.000,00, um veículo adquirido por R$ 80.000,00, co
 - perda de R$ 10.000,00, em outras despesas.
 - ganho de R$ 38.000,00, em outras receitas.
 > Valor contábil = 80 − 48 = 32 mil. 38 − 32 = **6 mil** de ganho.
+??? fgv 2
+Uma mineradora adquiriu direitos de exploração de uma jazida por R$ 3.000.000,00, com reserva estimada de 1.200.000 toneladas e prazo de exploração superior ao necessário para esgotá-la. No primeiro ano, extraiu 180.000 toneladas. A exaustão do ano é de
+= R$ 450.000,00.
+- R$ 300.000,00.
+- R$ 180.000,00.
+- R$ 600.000,00.
+- R$ 250.000,00.
+> 180.000 ÷ 1.200.000 = 15% × 3.000.000 = **450.000**. O prazo não limita, pois a reserva se esgota antes.
+??? fgv 3
+Uma companhia aérea substituiu o motor de uma aeronave por um novo, de R$ 4.000.000,00. O motor antigo não estava registrado como componente separado; estima-se que o seu valor contábil, na data, fosse de R$ 900.000,00. Segundo o CPC 27, a companhia deve
+= ativar o motor novo e baixar R$ 900.000,00 do valor da aeronave.
+- lançar R$ 4.000.000,00 como despesa de manutenção do período.
+- ativar o motor novo, sem baixar parte alguma do valor da aeronave.
+- ativar só a diferença, R$ 3.100.000,00, somando-a ao custo da aeronave.
+- registrar o motor novo como estoque de peças de reposição da empresa.
+> Substituição de componente relevante: capitaliza a parte nova e **baixa** o valor contábil da parte substituída, ainda que estimado (CPC 27, itens 13 e 70).
 
 === cont-intangivel
 t: Intangível e arrendamentos (CPC 04 e CPC 06)
@@ -546,6 +585,19 @@ $$ Custo efetivo = juros contratuais + custos de transação − prêmio
 
 **Exemplo.** Emissão de R$ 1.000.000, juros de 10%, custos de R$ 30.000. Entrada de caixa: 970.000. Passivo inicial: **970.000**. Despesa do período = taxa efetiva × saldo (maior que 10%).
 
+## Operações financeiras do dia a dia
+| Operação | Na contratação | Ao longo do prazo |
+|---|---|---|
+| **Desconto de duplicatas** | D Caixa (líquido) e D **Encargos a apropriar** (retificadora) / C **Duplicatas descontadas** (**passivo**) | D Despesa financeira / C Encargos a apropriar, *pro rata* |
+| **Empréstimo prefixado** | D Caixa / C Empréstimos (valor total) e D Juros a apropriar (retificadora) | D Despesa financeira / C Juros a apropriar |
+| **Aplicação prefixada** com IR na fonte | D Aplicação / C Caixa | D Aplicação / C Receita financeira; no resgate, IR retido: D IR a recuperar (ou despesa, se não compensável) |
+
+**Desconto de duplicatas:** o banco tem **direito de regresso** contra a empresa, que não transfere os riscos do recebível: por isso o desconto é **empréstimo** garantido (**passivo**), e as duplicatas continuam no ativo até o cliente pagar. Pela prática antiga, eram retificadora de clientes: alternativa com esse lançamento está desatualizada. Se o cliente não paga, a empresa devolve o dinheiro ao banco.
+
+**Exemplo.** Duplicatas de R$ 50.000 descontadas 60 dias antes do vencimento; juros e tarifas de R$ 3.000. Na contratação: D Caixa 47.000; D Encargos a apropriar 3.000 / C Duplicatas descontadas 50.000. No fim do 1º mês: despesa financeira de **1.500**. No vencimento, cliente paga: D Duplicatas descontadas / C Clientes 50.000.
+
+**Factoring sem regresso** (cessão definitiva, com transferência dos riscos): baixa o recebível; a diferença é **despesa** na data.
+
 ## Debênture conversível
 **Instrumento composto:** separa-se o **passivo** (valor presente dos fluxos, à taxa de título sem conversão) e o **PL** (residual: opção de conversão).
 +++
@@ -554,6 +606,8 @@ Onde fica a variação do valor justo no VJORA? :: Em outros resultados abrangen
 Baixa de cliente incobrável já provisionado afeta o resultado? :: Não.
 Custos de transação na emissão de debêntures? :: Reduzem o passivo e vão ao resultado pela taxa efetiva.
 Custos de emissão de ações? :: Reduzem o patrimônio líquido.
+Duplicatas descontadas ficam onde no balanço? :: No passivo, como empréstimo; as duplicatas seguem no ativo.
+Encargos do desconto de duplicatas vão ao resultado quando? :: Ao longo do prazo, como despesa financeira pro rata.
 AVP de venda a prazo: o que vira receita financeira? :: A diferença entre o valor nominal e o valor presente, com o passar do tempo.
 Ações designadas em VJORA: ganho vai ao resultado na venda? :: Nunca. Só os dividendos passam pelo resultado.
 ??? fgv 2
@@ -580,6 +634,14 @@ Uma empresa iniciou o exercício com saldo de R$ 12.000,00 em perdas estimadas c
 - R$ 19.000,00.
 - R$ 3.000,00.
 > Saldo após baixas: 12 − 9 = 3 mil. Complemento: 10 − 3 = **7 mil**.
+??? fgv 2
+Em 1º de março, uma empresa descontou em banco, com direito de regresso, duplicatas de R$ 80.000,00 que vencem em 30 de abril, e recebeu R$ 76.000,00 líquidos. Em 31 de março, data do balancete, o passivo líquido do desconto e a despesa financeira de março são, respectivamente,
+= R$ 78.000,00 e R$ 2.000,00.
+- zero, pois as duplicatas foram baixadas, e R$ 4.000,00.
+- R$ 76.000,00 e zero, pois a despesa só vem no vencimento.
+- R$ 80.000,00 e R$ 4.000,00.
+- zero, pois o desconto retifica clientes, e R$ 2.000,00.
+> Com regresso, o risco fica com a empresa: é empréstimo. Os R$ 4.000 de encargos são apropriados em dois meses: 2.000 em março. Saldo líquido do passivo em 31/3: 80.000 − 2.000 = 78.000.
 
 === cont-provisoes
 t: Provisões, contingências e folha de pagamento
