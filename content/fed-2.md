@@ -13,7 +13,7 @@ Contribuição para a **seguridade social**, incidente sobre o **lucro** das pes
 
 ## Alíquotas
 **9%** para as pessoas jurídicas em geral. Alíquotas **maiores** para o setor financeiro:
-- **Bancos:** **20%** e, a partir de **1º/4/2027**, **25%** (Lei 15.588/2026, publicada em 16/12/2026).
+- **Bancos** de qualquer espécie: **20%** e, a partir de **1º/4/2027**, **25%** (Lei 15.588, de 15/12/2026, publicada em 16/12/2026). Com IRPJ e adicional, a carga nominal sobre o lucro chega a **50%**. As demais instituições financeiras não mudaram com essa lei.
 - ***Fintechs* e outras instituições:** elevação escalonada pela LC 224/2025.
 
 => A Lei 15.588 ilustra a noventena: 90 dias da publicação terminariam em 16/3/2027. A lei preferiu o primeiro dia do **quarto mês** seguinte, 1º/4/2027. A anterioridade **anual** não seria exigida.
@@ -27,6 +27,17 @@ Contribuição para a **seguridade social**, incidente sobre o **lucro** das pes
 
 A opção feita para o IRPJ **vincula** a CSLL. A CSLL **não é dedutível** do próprio cálculo nem do IRPJ (STF, Tema 75).
 
+## CSLL × IRPJ: o que a banca troca
+| | **IRPJ** | **CSLL** |
+|---|---|---|
+| Alíquota | 15% + **adicional de 10%** sobre o que passar de R$ 20.000/mês | **9%**, sem adicional (bancos: 20%, e 25% desde 1º/4/2027) |
+| Anterioridade | Só **anual**: o IR é exceção à noventena (CF, art. 150, § 1º) | Só **nonagesimal** |
+| Presumido: comércio e indústria | 8% | 12% |
+| Presumido: serviços em geral | 32% | 32% |
+| Arbitrado | Presumido + 20% | Os mesmos 12% ou 32% |
+| Compensação de prejuízo / base negativa | Até 30% do lucro ajustado | Até 30% |
+| Destino | Repartido com Estados e Municípios (FPE, FPM) | **Seguridade social**, sem repartição |
+
 ## Diferenças de ajuste em relação ao IRPJ
 Nem toda adição do IRPJ vale para a CSLL: depende de previsão legal. Ex.: multas punitivas e doações seguem, hoje, regras convergentes, mas **CSLL** na base da CSLL não é "adição": a base já parte do resultado **antes** da própria contribuição.
 
@@ -39,6 +50,8 @@ Alíquota geral da CSLL e a dos bancos? :: 9%. Bancos: 20%, e 25% a partir de 1�
 Qual anterioridade se aplica à CSLL? :: Só a nonagesimal.
 Lucro de exportação é imune à CSLL? :: Não. A imunidade é da receita (STF, Tema 8).
 Base da CSLL no presumido, para comércio e serviços? :: 12% e 32%.
+A CSLL tem adicional de alíquota? :: Não. O adicional de 10% é só do IRPJ.
+No arbitrado, a CSLL tem acréscimo de 20% no percentual? :: Não. Continua 12% ou 32%.
 Limite da compensação de base negativa? :: 30%.
 ??? fgv 2
 Uma empresa exportadora pleiteia não pagar a CSLL sobre o lucro decorrente de suas receitas de exportação, com fundamento na imunidade do art. 149, § 2º, I, da Constituição. Segundo o STF, o pleito é
@@ -64,6 +77,22 @@ Lei publicada em 1º de outubro de 2026 majorou a alíquota da CSLL. A nova alí
 - imediatamente.
 - somente após noventa dias contados de 1º de janeiro de 2027.
 > Art. 195, § 6º: 90 dias, sem anterioridade anual. Contados de 1º/10, completam-se em 30/12/2026.
+??? fgv 2
+Uma empresa do lucro real apurou, no ano, lucro ajustado de R$ 1.000.000,00 para fins de CSLL, antes da compensação, e tem base negativa de anos anteriores de R$ 600.000,00. A CSLL devida, à alíquota de 9%, é de
+= R$ 63.000,00.
+- R$ 36.000,00.
+- R$ 90.000,00.
+- R$ 54.000,00.
+- R$ 27.000,00.
+> Compensação limitada a 30% × 1.000.000 = 300.000. Base = 700.000 × 9% = **63.000**. O saldo de 300.000 da base negativa fica para os anos seguintes. Quem compensa os 600.000 chega a 36.000.
+??? fgv 2
+Sobre a CSLL, assinale a afirmativa correta.
+= Não tem adicional de alíquota, e sua majoração observa apenas a anterioridade nonagesimal.
+- Tem adicional de 10% sobre a base que exceder R$ 20.000,00 por mês, como o IRPJ.
+- No lucro arbitrado, os percentuais de presunção são acrescidos de 20%, como no IRPJ.
+- É dedutível da sua própria base de cálculo e da do IRPJ.
+- Tem a arrecadação repartida com os Estados, pelo Fundo de Participação.
+> O adicional e o acréscimo de 20% no arbitrado são do IRPJ. A CSLL não é dedutível (Tema 75) e vai para a seguridade.
 
 === fed-piscofins
 t: PIS/Pasep e Cofins: cumulativo, não cumulativo e a despedida em 2027
@@ -84,11 +113,20 @@ Incidem sobre a **receita** ou o **faturamento**. Serão **extintas em 1º/1/202
 
 Receitas **financeiras** no regime não cumulativo: **0,65%** e **4%** (Decreto 8.426/2015).
 
+### Lucro real, mas regime cumulativo (Lei 10.833, art. 10)
+O regime segue a **receita**, e não só a empresa. Ficam no cumulativo, entre outras:
+- **por causa de quem é:** empresas do lucro **presumido** ou **arbitrado**; optantes do **Simples**; **imunes** a impostos; órgãos públicos, autarquias e fundações públicas; **cooperativas**, salvo as de produção agropecuária; bancos e demais instituições do art. 3º, §§ 6º, 8º e 9º, da Lei 9.718;
+- **por causa da receita:** **telecomunicações**; transporte **coletivo** de passageiros; **educação** (infantil, fundamental, médio e superior); *call center* e telemarketing; **construção civil** por empreitada ou administração; parques temáticos, **hotelaria** e feiras; agências de **viagem**; desenvolvimento e licenciamento de **software**; venda de **participações societárias**.
+
+Empresa com receitas nos dois regimes apura os créditos por **apropriação direta** (contabilidade de custos integrada) ou por **rateio** proporcional à receita bruta de cada regime (art. 3º, § 8º).
+
 ## O que NÃO integra a base
-- **ICMS** destacado na nota (STF, **Tema 69**, "tese do século", efeitos desde 15/3/2017);
+- **ICMS** destacado na nota (STF, **Tema 69**, "tese do século", efeitos desde 15/3/2017); desde a Lei 14.592/2023, isso está **na lei** (Lei 10.833, art. 1º, § 3º, XIII);
 - **ISS** (STF, **Tema 118**, 21/10/2026; a modulação ficou para os embargos);
 - **crédito presumido de ICMS** (STF, **Tema 843**, 7/10/2026);
-- exportações; vendas canceladas e descontos incondicionais; venda de ativo não circulante; dividendos e equivalência positiva; IPI e ICMS-ST cobrados como substituto.
+- exportações; vendas canceladas e descontos incondicionais; venda de ativo **não circulante** (investimento, imobilizado, intangível); reversão de provisões; dividendos e equivalência positiva; ganhos de **valor justo** (art. 1º, § 3º, VIII); IPI e ICMS-ST cobrados como substituto.
+
+**Exportação** (Lei 10.833, art. 6º): a Cofins **não incide** sobre exportação de mercadorias, serviço a residente no exterior com **ingresso de divisas** e venda a **comercial exportadora** com fim específico de exportação. Quem exporta **mantém** os créditos e pode descontá-los das vendas internas, **compensá-los** com outros tributos ou, ao fim do trimestre, pedir **ressarcimento** em dinheiro. A comercial exportadora que comprou com esse fim **não** apura créditos vinculados (§ 4º).
 
 §§ STJ, Tema 1.125: o ICMS-ST não compõe a base do PIS e da Cofins do **contribuinte substituído**.
 
@@ -97,14 +135,22 @@ Lista legal: bens para **revenda**; bens e serviços usados como **insumo**; **e
 
 **Insumo (STJ, Tema 779):** aferido pelos critérios de **essencialidade ou relevância** para o desenvolvimento da atividade econômica. Nem o conceito restrito do IPI (integração física), nem o amplo do IRPJ (toda despesa necessária).
 
-**Não geram crédito:** mão de obra paga a **pessoa física**; bens e serviços **não sujeitos** ao pagamento da contribuição; regra da alíquota zero na entrada.
+**Não geram crédito** (art. 3º, §§ 2º e 3º):
+- mão de obra paga a **pessoa física**;
+- bens e serviços **não sujeitos** ao pagamento da contribuição (alíquota zero, por exemplo), e os isentos quando revendidos ou usados em produto com saída isenta, de alíquota zero ou não tributada;
+- o **ICMS** que incidiu na **compra** (Lei 14.592/2023): é o espelho do Tema 69, já que, se o ICMS sai da base do débito, sai também da base do crédito;
+- compras de pessoa jurídica **do exterior** e despesas pagas a ela: o crédito de importação vem da **Lei 10.865/2004**, se pagos o PIS e a Cofins-Importação.
+
+**Exemplo.** Indústria do lucro real compra insumo por R$ 100.000,00, com R$ 18.000,00 de ICMS destacado. Crédito de Cofins: (100.000 − 18.000) × 7,6% = **R$ 6.232,00**, e não 7.600.
+
+Bem **furtado, roubado, destruído** ou que perdeu valor: o crédito é **estornado** (art. 3º, § 13).
 
 Vendas com suspensão, isenção, alíquota zero ou não incidência **não impedem** a manutenção dos créditos vinculados (Lei 11.033, art. 17).
 
 ## Regimes especiais
 - **Monofásico** (concentrado): fabricante ou importador de combustíveis, medicamentos, autopeças, pneus, bebidas e cosméticos paga alíquota maior, e a **revenda tem alíquota zero**. O revendedor não toma crédito na aquisição (STJ, Tema 1.093).
 - **Substituição tributária:** cigarros.
-- **Importação:** regra de 2,1% e 9,65% para bens; base = valor aduaneiro.
+- **Importação** (Lei 10.865/2004): regra de 2,1% e 9,65% para bens; base = **valor aduaneiro**, sem o ICMS e sem as próprias contribuições (STF, Tema 1, RE 559.937). Gera crédito para quem está no não cumulativo.
 - **PIS sobre folha (1%):** entidades sem fins lucrativos não imunes. **Pasep** sobre receitas de entes públicos (1%).
 
 ## Transição para a CBS
@@ -119,6 +165,9 @@ Conceito de insumo segundo o STJ? :: Essencialidade ou relevância para a ativid
 Salário pago a empregado gera crédito? :: Não (mão de obra de pessoa física).
 Quando PIS e Cofins são extintos? :: Em 1º de janeiro de 2027.
 Crédito presumido de ICMS integra a base do PIS/Cofins? :: Não (STF, Tema 843).
+O ICMS pago na compra entra no crédito de PIS/Cofins? :: Não, desde a Lei 14.592/2023.
+Empresa do lucro real com receita de telecomunicações: qual regime para essa receita? :: Cumulativo (Lei 10.833, art. 10).
+Exportador não cumulativo perde os créditos? :: Não: desconta, compensa ou pede ressarcimento trimestral.
 ??? fgv 2
 A empresa Beta, tributada pelo lucro real, obteve em um mês receita bruta de vendas de R$ 1.000.000,00, com ICMS destacado de R$ 200.000,00, e adquiriu insumos que geram crédito no valor líquido de R$ 400.000,00. Considerando apenas esses dados, o valor da Cofins a recolher é de
 = R$ 30.400,00.
@@ -143,6 +192,30 @@ Para fins de creditamento no regime não cumulativo do PIS e da Cofins, o STJ de
 - da lista taxativa fixada em instrução normativa da Receita Federal.
 - do percentual de participação do item no custo total de produção.
 > REsp 1.221.170 (Tema 779). Exemplo: EPI é insumo por relevância (imposição legal).
+??? fgv 3
+Uma indústria do lucro real adquiriu, de fornecedor nacional, matéria-prima por R$ 200.000,00, com ICMS destacado de R$ 24.000,00, e pagou R$ 30.000,00 de salários aos operários da produção. O crédito de Cofins não cumulativa do mês, considerando apenas esses dados, é de
+= R$ 13.376,00.
+- R$ 15.200,00.
+- R$ 17.480,00.
+- R$ 15.656,00.
+- R$ 11.096,00.
+> (200.000 − 24.000) × 7,6% = **13.376**. Salário a pessoa física não gera crédito (art. 3º, § 2º, I), e o ICMS da compra sai da base desde a Lei 14.592/2023 (§ 2º, III). Sem tirar o ICMS: 15.200.
+??? fgv 2
+Uma empresa tributada pelo lucro real tem receitas de venda de mercadorias e de serviços de telecomunicações. Quanto ao PIS e à Cofins, ela
+= apura as vendas no não cumulativo e a telefonia no cumulativo.
+- apura todas as receitas no não cumulativo, pois está no lucro real.
+- apura todas as receitas no cumulativo, pois uma delas é cumulativa.
+- escolhe, a cada ano, o regime aplicável a todas as suas receitas.
+- não pode tomar créditos sobre nenhum custo, por ter receitas mistas.
+> Lei 10.833, art. 10, VIII: a receita de telecomunicações fica no cumulativo. Os créditos dos custos comuns são apropriados por apropriação direta ou rateio (art. 3º, § 8º).
+??? fgv 2
+Uma indústria do regime não cumulativo exporta toda a produção. Quanto aos créditos de PIS e Cofins vinculados às exportações, ela
+= pode compensá-los com tributos federais ou pedir o ressarcimento.
+- perde os créditos, pois as receitas de exportação não são tributadas.
+- só pode usá-los para abater o PIS e a Cofins de importações futuras.
+- deve estorná-los integralmente, pois a exportação é isenta.
+- pode transferi-los livremente a terceiros, sem nenhuma restrição.
+> Lei 10.833, art. 6º, §§ 1º e 2º. É a forma de desonerar de fato a exportação: sem isso, o crédito acumularia sem uso.
 
 === fed-ipi
 t: IPI: industrialização, créditos e o papel da Zona Franca

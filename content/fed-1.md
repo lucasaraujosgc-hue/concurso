@@ -250,7 +250,16 @@ f: Leis 9.249/1995, 9.430/1996, 9.718/1998 e 8.981/1995; LC 224/2025; LC 239/202
 | 2026 | **LC 224/2025** | **10%** | 32% → **35,2%** |
 | A partir de 2027 | **LC 239/2026** | **20%** | 32% → **38,4%** |
 
-Só sobre a **parcela** da receita bruta **anual** que exceder **R$ 5 milhões**. A LC 224 tratou o presumido como benefício fiscal sujeito ao corte linear. Para a CSLL, respeita-se a noventena: o novo percentual começa em 1º/3/2027. Há ações no STF contra a medida (ADIs 7.936, 7.944 e 7.982): **acompanhe**.
+Só sobre a **parcela** da receita bruta **anual** que exceder **R$ 5 milhões**; na apuração trimestral, o limite é de **R$ 1,25 milhão** por trimestre (IN RFB 2.305/2025). O acréscimo é **relativo** (32% × 1,2 = 38,4%), e não em pontos percentuais. **Ganhos de capital** e receitas **financeiras** não sofrem acréscimo: continuam somados integralmente. A LC 224 tratou o presumido como benefício fiscal sujeito ao corte linear. A LC 239 foi publicada em 24/11/2026: o IRPJ muda em 1º/1/2027; a CSLL, por causa da noventena, em **1º/3/2027**.
+
+| Percentual sobre o excedente | Regra | 2026 (LC 224) | 2027 (LC 239) |
+|---|---|---|---|
+| IRPJ, comércio e indústria | 8% | 8,8% | 9,6% |
+| IRPJ, transporte de passageiros | 16% | 17,6% | 19,2% |
+| IRPJ e CSLL, serviços em geral | 32% | 35,2% | 38,4% |
+| CSLL, comércio e indústria | 12% | 13,2% | 14,4% |
+
+Há ações no STF contra a medida (ADIs 7.936, 7.944 e 7.982): **acompanhe**.
 
 **Exemplo (2026).** Prestadora de serviços com R$ 6 milhões no ano: 5 milhões × 32% = 1.600.000; 1 milhão × 35,2% = 352.000 → base do IRPJ = **R$ 1.952.000**.
 
@@ -277,6 +286,8 @@ Limite de receita do lucro presumido? :: R$ 78 milhões no ano anterior.
 Percentual de presunção do IRPJ para serviços em geral e para comércio? :: 32% e 8%.
 Percentual da CSLL para comércio? :: 12%.
 Acréscimo de presunção em 2026 e a partir de 2027? :: 10% (LC 224/2025) e 20% (LC 239/2026), sobre a receita anual acima de R$ 5 milhões.
+Limite trimestral do acréscimo de presunção? :: R$ 1,25 milhão de receita por trimestre (IN RFB 2.305/2025).
+O acréscimo da LC 224/239 alcança ganho de capital? :: Não. Ganhos de capital e receitas financeiras seguem somados integralmente.
 Percentual do arbitrado para comércio, com receita conhecida? :: 9,6% (8% + 20%).
 Lucro arbitrado é penalidade? :: Não. É forma de apurar a base de cálculo.
 ??? fgv 2
@@ -303,6 +314,14 @@ A fiscalização constatou que a escrituração de uma empresa tributada pelo lu
 - exigir multa isolada, vedada a apuração do imposto.
 - aguardar a reconstituição da escrita pelo prazo mínimo de um ano.
 > Escrita **imprestável** leva ao **lucro arbitrado** (Lei 8.981/1995, art. 47). Como a receita é conhecida, usam-se os percentuais do presumido **mais 20%** (Lei 9.249/1995, art. 16): no comércio, 9,6%. Não é punição: a multa vem à parte.
+??? fgv 3
+Em 2027, uma empresa comercial do lucro presumido teve, no primeiro trimestre, receita bruta de vendas de R$ 2.000.000,00. Considerando a LC nº 239/2026 e o limite trimestral de R$ 1.250.000,00, o IRPJ do trimestre, com o adicional, é de
+= R$ 37.000,00.
+- R$ 34.000,00.
+- R$ 42.400,00.
+- R$ 25.800,00.
+- R$ 40.000,00.
+> Base: 1.250.000 × 8% = 100.000 + 750.000 × 9,6% = 72.000 → **172.000**. IRPJ: 15% = 25.800; adicional: 10% × (172.000 − 60.000) = 11.200. Total **37.000**. Sem o acréscimo (8% sobre tudo): 160.000 de base e 34.000 de imposto.
 
 === fed-ir-internacional
 t: IRPJ avançado: exterior, preços de transferência, equivalência e reorganizações
