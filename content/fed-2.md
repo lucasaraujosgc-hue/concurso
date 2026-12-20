@@ -113,6 +113,16 @@ Incidem sobre a **receita** ou o **faturamento**. Serão **extintas em 1º/1/202
 
 Receitas **financeiras** no regime não cumulativo: **0,65%** e **4%** (Decreto 8.426/2015).
 
+### Fato gerador, contribuinte e apuração (edital 3.2.2 e 3.2.3)
+| | **Cumulativo** | **Não cumulativo** |
+|---|---|---|
+| Fato gerador | Auferir **faturamento** = **receita bruta** do art. 12 do DL 1.598/1977 (Lei 9.718, art. 3º): venda de bens, serviços e demais receitas da **atividade** | Auferir o **total das receitas**, qualquer que seja a denominação ou a classificação contábil (Lei 10.833, art. 1º) |
+| Contribuinte | Pessoa jurídica de direito privado e equiparada (Lei 9.718, art. 2º) | A pessoa jurídica que aufere as receitas (Lei 10.833, art. 5º) |
+| Apuração e pagamento | **Mensal**, até o **dia 25** do mês seguinte | **Mensal**, até o **dia 25** do mês seguinte (Lei 10.833, art. 11; Lei 10.637, art. 10) |
+
+- **Responsáveis:** o substituto tributário (cigarros, por exemplo) e o tomador que **retém** na fonte as contribuições sobre serviços de outra pessoa jurídica.
+- No **cumulativo**, receita **financeira** de empresa comercial ou industrial não entra (não é da atividade); no **não cumulativo**, entra (às alíquotas de 0,65% e 4%).
+
 ### Lucro real, mas regime cumulativo (Lei 10.833, art. 10)
 O regime segue a **receita**, e não só a empresa. Ficam no cumulativo, entre outras:
 - **por causa de quem é:** empresas do lucro **presumido** ou **arbitrado**; optantes do **Simples**; **imunes** a impostos; órgãos públicos, autarquias e fundações públicas; **cooperativas**, salvo as de produção agropecuária; bancos e demais instituições do art. 3º, §§ 6º, 8º e 9º, da Lei 9.718;
@@ -168,6 +178,8 @@ Crédito presumido de ICMS integra a base do PIS/Cofins? :: Não (STF, Tema 843)
 O ICMS pago na compra entra no crédito de PIS/Cofins? :: Não, desde a Lei 14.592/2023.
 Empresa do lucro real com receita de telecomunicações: qual regime para essa receita? :: Cumulativo (Lei 10.833, art. 10).
 Exportador não cumulativo perde os créditos? :: Não: desconta, compensa ou pede ressarcimento trimestral.
+Fato gerador do PIS/Cofins cumulativo × não cumulativo? :: Faturamento (receita bruta) × total das receitas auferidas.
+Prazo de pagamento do PIS e da Cofins? :: Até o dia 25 do mês seguinte.
 ??? fgv 2
 A empresa Beta, tributada pelo lucro real, obteve em um mês receita bruta de vendas de R$ 1.000.000,00, com ICMS destacado de R$ 200.000,00, e adquiriu insumos que geram crédito no valor líquido de R$ 400.000,00. Considerando apenas esses dados, o valor da Cofins a recolher é de
 = R$ 30.400,00.

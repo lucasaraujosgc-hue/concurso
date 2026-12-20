@@ -533,6 +533,23 @@ Participantes: **tomador** (importador), **banco emissor**, **banco avisador**, 
 
 => AC**C** = **C**ontrato, mercadoria ainda em **C**asa. AC**E** = **E**mbarcada.
 
+## Comissão de agentes (edital 4.4)
+O **agente** (representante comercial no exterior) aproxima exportador e importador e recebe **comissão**, em regra um percentual do valor da venda. Formas de pagamento ao agente do exportador:
+| Forma | Como funciona |
+|---|---|
+| **Deduzida da fatura** (conta gráfica) | O importador paga o valor **líquido** e entrega a comissão ao agente; o câmbio da exportação é feito pelo líquido |
+| **A remeter** | O exportador recebe o valor cheio e depois **remete** a comissão ao agente, por câmbio |
+| **Paga no exterior** | Com recursos que o exportador mantém fora do país |
+
+A comissão é informada na **DU-E**. O **IRRF** sobre comissões pagas por exportadores a agentes no exterior tem **alíquota zero** (Lei 9.481/1997, art. 1º, II).
+
+!! No **valor aduaneiro** da importação: **comissão de venda** paga pelo comprador **entra**; **comissão de compra** (paga ao agente do próprio importador) **não entra** (Acordo de Valoração, art. 8.1.a.i).
+
+## Disponibilidades no exterior (edital 4.5)
+- O exportador **pode manter no exterior** os recursos recebidos das exportações de bens e serviços (Lei 11.371/2006, art. 1º, com a redação da Lei 14.286/2021). Não há obrigação de trazer as divisas nem prazo para isso: a antiga "cobertura cambial" acabou.
+- Quem tem bens e valores fora do país, inclusive esses recursos, declara ao **Banco Central** a **CBE** (Capitais Brasileiros no Exterior): **anual**, se o total em 31/12 for de **US$ 1 milhão** ou mais; **trimestral**, a partir de **US$ 100 milhões** (Resolução BCB 279/2022).
+- Manter recursos fora não dispensa a **tributação**: o lucro da exportação entra no IRPJ e na CSLL normalmente; o que muda é só o câmbio.
+
 ## Seguro de transporte internacional
 Quem contrata é quem corre o risco ou quem o Incoterm obriga (CIF e CIP obrigam o **vendedor**).
 
@@ -557,6 +574,10 @@ ACC × ACE? :: ACC: antes do embarque. ACE: depois do embarque.
 Na carta de crédito, o que o banco examina? :: Os documentos, não a mercadoria.
 Na cobrança documentária, o banco garante o pagamento? :: Não. É mandatário; só controla a entrega dos documentos.
 Avaria grossa × particular? :: Grossa: sacrifício voluntário, rateado por todos. Particular: acidental, suportada pelo dono.
+Comissão de compra entra no valor aduaneiro? :: Não. A comissão de venda paga pelo comprador entra.
+IRRF sobre comissão paga pelo exportador a agente no exterior? :: Alíquota zero (Lei 9.481/1997, art. 1º, II).
+Exportador precisa trazer as divisas ao Brasil? :: Não. Pode mantê-las no exterior (Lei 11.371/2006, art. 1º).
+Limites da declaração de capitais brasileiros no exterior (CBE)? :: Anual a partir de US$ 1 milhão; trimestral a partir de US$ 100 milhões.
 Risco por forma de pagamento? :: Antecipado: importador. Conta aberta: exportador. Carta de crédito: equilibrado.
 ??? fgv 2
 Em certo período, a taxa de câmbio passou de R$ 5,00 para R$ 5,50 por dólar, a inflação interna foi de 10% e a externa, nula. É correto afirmar que, em termos reais, a taxa de câmbio
@@ -590,6 +611,22 @@ Durante uma tempestade, o comandante mandou lançar ao mar dez contêineres para
 - será coberto apenas se contratada a cláusula A do seguro de carga.
 - não será indenizado, por se tratar de força maior.
 > Houve sacrifício **voluntário** em benefício **comum**. A avaria grossa está coberta até pela cláusula mínima (C).
+??? fgv 2
+Uma empresa brasileira importou máquinas por US$ 500.000,00. Pagou, além do preço, comissão de US$ 10.000,00 ao agente que a representou na compra e US$ 15.000,00 de comissão de venda devida ao agente do vendedor, que este repassou ao comprador. Desprezados frete e seguro, o valor aduaneiro é de
+= US$ 515.000,00.
+- US$ 500.000,00.
+- US$ 510.000,00.
+- US$ 525.000,00.
+- US$ 490.000,00.
+> Acordo de Valoração, art. 8.1.a.i: soma-se a comissão de **venda** suportada pelo comprador (15.000) e exclui-se a comissão de **compra** (10.000).
+??? fgv 2
+Sobre as receitas de exportação de uma empresa brasileira, segundo a legislação cambial em vigor, é correto afirmar que
+= podem ser mantidas no exterior, sem prazo para ingresso no país.
+- devem ingressar no país em até 360 dias do embarque.
+- só podem ficar no exterior até 30% do valor exportado.
+- ficam isentas do IRPJ enquanto mantidas no exterior.
+- devem ser convertidas em reais na data do embarque.
+> Lei 11.371/2006, art. 1º, na redação da Lei 14.286/2021. Os recursos lá fora entram na CBE ao Banco Central, se o total passar de US$ 1 milhão, e o lucro é tributado normalmente.
 
 === cin-incoterms
 t: Incoterms 2020, contratos, logística e classificação de mercadorias
@@ -656,6 +693,46 @@ No Brasil desde 2014 (**Decreto 8.327/2014**). Aplica-se à venda de **mercadori
 - ***Master*** (armador para o agente) e ***house*** (agente para o importador) surgem na carga consolidada. Quem separa é o **desconsolidador**.
 - **Sobre-estadia:** *demurrage* pelo uso do contêiner ou do navio além do prazo livre. Frete ***prepaid*** é pago na origem; ***collect***, no destino.
 
+### Sistema de transporte (edital 5.1)
+| Modal | Quando compensa | Limite |
+|---|---|---|
+| **Marítimo** | Grandes volumes e granéis, menor custo por tonelada; leva a maior parte do comércio exterior brasileiro, em peso | Lento; depende de portos |
+| **Aéreo** | Carga de **alto valor** e baixo peso, urgente ou perecível | Frete caro; limite de volume |
+| **Rodoviário** | **Porta a porta**, curta e média distância; Mercosul | Custo por tonelada alto em longas distâncias |
+| **Ferroviário** | Granéis em longas distâncias | Malha pequena e bitolas diferentes |
+| **Dutoviário** | Líquidos e gases | Rota fixa |
+
+- **Longo curso:** entre portos brasileiros e estrangeiros. **Cabotagem:** entre portos **brasileiros**, pela costa ou vias interiores (Lei 9.432/1997).
+- **Linha regular** (*liner*): rotas e escalas fixas, frete tabelado, carga geral e contêiner. **Navio *tramp*:** sem rota fixa, **afretado** para granéis: por **viagem**, por **tempo** ou a **casco nu** (o afretador assume o navio e a tripulação).
+- **Frete marítimo** = frete básico + adicionais: **BAF** (combustível), **CAF** (variação cambial), **THC** (movimentação no terminal). Cobra-se por **peso ou medida** (W/M): 1 tonelada ou 1 m³, **o que der mais**.
+- **Intermodal:** vários modais com **contratos e documentos separados**, cada transportador responde pelo seu trecho. **Multimodal:** **um** contrato, **um** conhecimento e **um** responsável, o **OTM**, por toda a viagem.
+
+### Tipos de carga (edital 5.3)
+| Tipo | Exemplos | Observação |
+|---|---|---|
+| **Carga geral solta** (*break bulk*) | Caixas, fardos, peças avulsas | Mais manuseio, mais avaria |
+| **Carga geral unitizada** | **Contêiner**, *pallet*, *big bag* | Menos manuseio e furto |
+| **Granel sólido** | Soja, minério, açúcar | Sem embalagem, em porões |
+| **Granel líquido** | Petróleo, suco, químicos | Navio-tanque ou contêiner-tanque |
+| **Neogranel** | Veículos, bobinas, chapas | Muitas unidades iguais, sem contêiner |
+| **Frigorificada** | Carnes, frutas | Contêiner ***reefer*** |
+| **Perigosa** | Inflamáveis, corrosivos | Classes da ONU; código **IMDG** no marítimo |
+
+**Contêiner:** 20 pés = **1 TEU**; 40 pés = 2 TEU. Tipos: *dry* (comum), *high cube* (mais alto), *reefer*, *open top* (carga alta), *flat rack* (carga larga ou pesada), *tank*. **FCL** (*full container load*): contêiner de um só embarcador. **LCL** (*less than container load*): carga **consolidada** de vários, com BL *master* e *house*.
+
+### Operadores logísticos (edital 5.4)
+| Operador | Papel |
+|---|---|
+| **Armador** | Dono ou explorador do navio; emite o BL *master* |
+| **NVOCC** | Transportador **sem navio**: compra espaço do armador, consolida e emite o BL *house* em nome próprio |
+| **Agente de carga** (*freight forwarder*) | Organiza o transporte, contrata frete, consolida e desconsolida |
+| **OTM** | Operador de **transporte multimodal**: um contrato, responsabilidade de ponta a ponta (Lei 9.611/1998) |
+| **Despachante aduaneiro** | Representa importador ou exportador no **despacho** |
+| **Operador portuário** e **depositário** | Movimentam e guardam a carga em porto e **recinto alfandegado** |
+| ***Courier*** (remessa expressa) | Transporte porta a porta de documentos e encomendas, com despacho simplificado |
+
+=> O NVOCC **é transportador** perante o embarcador (responde pela carga); o agente de carga atua, em regra, como **intermediário**.
+
 ## Sistema Harmonizado (SH) e NCM
 O **SH** é da **OMA**: **6 dígitos**, 21 seções e 96 capítulos em uso (o 77 está reservado). A versão vigente é a de **2022**; a próxima valerá em 1º/1/2028. A **NCM** acrescenta **2 dígitos** do Mercosul.
 
@@ -699,6 +776,35 @@ O que o Incoterm não define? :: Transferência da propriedade, forma de pagamen
 Termos exclusivos do transporte aquaviário? :: FAS, FOB, CFR e CIF.
 No CIF, quando o risco passa ao comprador? :: Com a mercadoria a bordo, no porto de embarque.
 Seguro no CIF e no CIP? :: CIF: cobertura mínima (ICC C). CIP: cobertura ampla (ICC A).
+Intermodal × multimodal? :: Intermodal: vários contratos e documentos. Multimodal: um contrato, um conhecimento e o OTM responsável por tudo.
+O que é NVOCC? :: Transportador sem navio, que consolida cargas e emite o BL house.
+Frete por W/M? :: Cobra-se por tonelada ou por metro cúbico, o que der mais.
+Longo curso × cabotagem? :: Entre portos do Brasil e do exterior × entre portos brasileiros.
+1 TEU equivale a? :: Um contêiner de 20 pés.
+??? fgv 2
+Um exportador contratou um único operador, com um só conhecimento de transporte, para levar sua carga da fábrica, em Goiás, por caminhão e navio, até o armazém do comprador em Roterdã. Essa operação caracteriza transporte
+= multimodal, e o operador responde pela carga em todo o percurso.
+- intermodal, e cada transportador responde pelo seu trecho.
+- multimodal, mas o armador responde sozinho pelo trecho marítimo.
+- de cabotagem, por envolver mais de um modal.
+- intermodal, por haver um só contrato de transporte.
+> Lei 9.611/1998: contrato e conhecimento únicos, com o **OTM** responsável do início ao fim. No intermodal há vários contratos e documentos.
+??? fgv 2
+Uma carga de 8 toneladas ocupa 12 m³. A tarifa do frete marítimo é de US$ 60,00 por unidade, cobrada por peso ou medida (W/M). O frete básico é de
+= US$ 720,00.
+- US$ 480,00.
+- US$ 600,00.
+- US$ 1.200,00.
+- US$ 360,00.
+> W/M cobra o que der mais: 8 t ou 12 m³ → **12** × 60 = 720. Adicionais como BAF e THC viriam à parte.
+??? fgv 2
+Uma empresa que não possui navios compra espaço de armadores, consolida cargas de vários embarcadores em contêineres e emite, em nome próprio, os conhecimentos de transporte a cada um deles. Essa empresa é
+= um NVOCC.
+- um armador.
+- um operador portuário.
+- um despachante aduaneiro.
+- um depositário de recinto alfandegado.
+> *Non-Vessel Operating Common Carrier*: transportador sem navio. Emite o BL **house**; o armador emite o **master** em nome do NVOCC.
 Único termo em que o vendedor faz o desembaraço de importação? :: DDP.
 Único termo em que o vendedor descarrega no destino? :: DPU.
 Estrutura da NCM? :: 8 dígitos: 6 do Sistema Harmonizado e 2 do Mercosul (item e subitem).
