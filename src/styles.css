@@ -1537,6 +1537,11 @@ a.passo:hover {
 .dias .futuro {
   background: none;
 }
+/* antes do começo da contagem: nem cumprido, nem perdido */
+.dias .antes {
+  background: none;
+  opacity: 0.45;
+}
 .dias .v1 {
   background: color-mix(in srgb, var(--fiscal) 30%, var(--folha));
   color: var(--tinta);

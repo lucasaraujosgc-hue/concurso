@@ -263,6 +263,53 @@ test('data da prova vencida: avisa e não encurta as revisões', async () => {
   assert.equal(A.engine.guide().phase, 'base');
 });
 
+test('recomeçar a contagem: metas, sequência e atrasos partem do começo; o que foi estudado continua valendo', async () => {
+  await fresh();
+  const E = A.engine;
+  // uma semana de estudo, depois dez dias parado, com as revisões vencendo
+  const ids = E.model().order.filter((x) => x.w1 > 0 && x.avail >= 6).slice(0, 5).map((x) => x.l.id);
+  for (const id of ids) {
+    lesson(id);
+    E.count({ sec: 7200 });
+    go(1);
+  }
+  go(10);
+  let r = E.routine();
+  assert.ok(r.idle! >= 10 && r.planned > r.kept);
+  assert.ok(E.dueReviews().some((x) => x.late > 0));
+  assert.ok(A.coach.alerts().some((a) => a.id === 'parado'));
+
+  // à noite, a contagem passa a valer a partir de amanhã: nada é falta nem atraso
+  E.saveSettings({ start: A.dates.addDays(A.dates.today(), 1) });
+  r = E.routine();
+  assert.deepEqual([r.idle, r.planned, r.kept, r.streak, r.day.goal, r.week.due, r.week.done, r.last.goal], [0, 0, 0, 0, 0, 0, 0, 0]);
+  assert.ok(!E.dueReviews().some((x) => x.late > 0));
+  assert.deepEqual(A.coach.alerts().map((a) => a.id).filter((id) => id !== 'prazo'), []);
+  assert.ok(ids.every((id) => state(id).studied), 'o estudo de antes continua valendo');
+  assert.equal(E.guide().extra, true, 'antes do começo, o dia é livre');
+
+  // primeiro dia: as revisões vencidas antes são do dia, não atrasadas, e podem ser repartidas
+  go(1);
+  r = E.routine();
+  assert.deepEqual([r.idle, r.planned, r.streak, r.week.due, r.week.done], [1, 0, 0, 0, 0]);
+  assert.equal(r.week.goal, 120 * 3 + 180, 'a meta da semana começa na quarta');
+  const due = E.dueReviews();
+  assert.ok(due.length >= 4 && due.every((x) => !x.late), 'nada atrasado no primeiro dia');
+  const al = A.coach.alerts().find((a) => a.id === 'revisoes');
+  assert.ok(al && !al.hard && al.t.includes('acumuladas'), JSON.stringify(al));
+  assert.ok(!E.guide().extra);
+  E.count({ sec: 7200 });
+  r = E.routine();
+  assert.deepEqual([r.streak, r.kept, r.planned, r.week.done], [1, 1, 1, 120]);
+
+  // três dias depois, sem estudar: o atraso conta do começo, e não do vencimento antigo
+  go(3);
+  r = E.routine();
+  assert.equal(r.idle, 3);
+  assert.ok(E.dueReviews().every((x) => x.late <= 3));
+  assert.ok(A.coach.alerts().some((a) => a.id === 'revisoes' && a.t.includes('atrasadas')));
+});
+
 test('abrir com dados da versão anterior: converte, regrava e não perde registro', async () => {
   await fresh();
   const id = pickLesson();

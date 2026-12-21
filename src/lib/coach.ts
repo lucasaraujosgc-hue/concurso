@@ -26,14 +26,21 @@ export function alerts(m: Model = model()): Alert[] {
   const r = routine(m);
   const f = forecast(m);
   const e = m.exams[0];
-  const late = dueReviews(m).filter((x) => x.late > 0);
+  const due = dueReviews(m);
+  const late = due.filter((x) => x.late > 0);
+  // o que venceu antes do começo da contagem não é atraso, mas pesa no dia: dá para repartir também
+  const from = m.s.start ?? '';
+  const old = from && from <= today() ? due.filter((x) => !x.late && x.due! < from) : [];
+  const pile = late.length + old.length;
   const day = m.s.week.reduce((a, b) => a + b, 0) / Math.max(1, m.s.week.filter(Boolean).length);
-  if (late.length >= 4 && late.length * 10 > day * 0.3)
+  if (pile >= 4 && pile * 10 > day * 0.3)
     out.push({
       id: 'revisoes',
       hard: late.length * 10 > day,
-      t: `${late.length} revisões atrasadas`,
-      sub: 'O plano de hoje já traz as mais urgentes. As outras podem ser repartidas pelos próximos dias.',
+      t: old.length ? `${pile} revisões acumuladas` : `${late.length} revisões atrasadas`,
+      sub: old.length
+        ? 'Vêm de antes do começo da contagem e não contam como atraso. O plano de hoje traz as mais urgentes; as outras podem ser repartidas pelos próximos dias.'
+        : 'O plano de hoje já traz as mais urgentes. As outras podem ser repartidas pelos próximos dias.',
       act: 'Repartir',
       run: 'repartir',
     });

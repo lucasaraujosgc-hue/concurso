@@ -7,8 +7,8 @@ import { Bar, Card, Chips, Delta, Icon, KIND_ICON, Meter, MixKey, pct, useMedia 
 import { useNet } from '../lib/api';
 import { alerts, recommend, resume, trainSubject } from '../lib/coach';
 import { dueTrechos } from '../lib/lei';
-import { addDays, br, brShort, hm, iso, longDate, today } from '../lib/dates';
-import { dateKind, days, doneToday, dueErrors, dueReviews, examList, examState, forecast, guide, hits, model, ready, reinforcements, routine, sims, spreadBacklog, timeBySubject, weekKey, type GuideItem, type Model, type Routine } from '../lib/engine';
+import { addDays, br, brShort, hm, iso, longDate, relative, today } from '../lib/dates';
+import { dateKind, days, doneToday, dueErrors, dueReviews, examList, examState, forecast, goalOn, guide, hits, model, ready, reinforcements, routine, sims, spreadBacklog, timeBySubject, weekKey, type GuideItem, type Model, type Routine } from '../lib/engine';
 import { trend } from '../lib/report';
 import { toast } from '../lib/router';
 import { loadSession } from '../lib/session';
@@ -196,19 +196,23 @@ function Goals({ r, m }: { r: Routine; m: Model }) {
   const t = today();
   const ds = days();
   const mon = weekKey(Date.now());
+  const from = m.s.start ?? '';
   const week = Array.from({ length: 7 }, (_, i) => addDays(mon, i)).map((d) => {
     const w = new Date(d + 'T12:00').getDay();
-    const goal = m.s.week[w] || 0;
+    // antes do começo da contagem, o dia não tem meta nem conta minuto
+    if (d < from) return { k: d, t: WD[w], goal: 0, done: 0, now: d === t, tip: `${DIA[w]}: antes do começo da contagem` };
+    const goal = goalOn(d, m.s);
     const done = Math.round((ds.get(d)?.sec ?? 0) / 60);
     return { k: d, t: WD[w], goal, done, now: d === t, tip: `${DIA[w]}: ${hm(done)}${goal ? ` de ${hm(goal)}` : ', dia livre'}` };
   });
   const { goal, done } = r.day;
+  const off = from && t < from ? `começa ${relative(from)}` : 'dia livre';
   return (
     <section className="caixa stack" aria-label="Metas">
       <div className="metas">
-        <Anel v={goal ? done / goal : done ? 1 : 0} label={goal ? `Hoje: ${hm(done)} de ${hm(goal)}` : `Hoje: ${hm(done)}, dia livre`}>
+        <Anel v={goal ? done / goal : done ? 1 : 0} label={goal ? `Hoje: ${hm(done)} de ${hm(goal)}` : `Hoje: ${hm(done)}, ${off}`}>
           <b className="num">{hm(done)}</b>
-          <span className="dim sm">{goal ? (done >= goal ? 'meta cumprida' : `de ${hm(goal)}`) : 'dia livre'}</span>
+          <span className="dim sm">{goal ? (done >= goal ? 'meta cumprida' : `de ${hm(goal)}`) : off}</span>
         </Anel>
         <div>
           <Semana days={week} />
@@ -221,7 +225,15 @@ function Goals({ r, m }: { r: Routine; m: Model }) {
         <span className="figura" style={{ width: 34, height: 34 }}>
           <Icon n="fogo" />
         </span>
-        <span className="grow">{r.streak > 1 ? `${r.streak} dias seguidos de estudo` : r.streak === 1 ? 'Um dia de estudo: volte amanhã e vira sequência' : 'Estude hoje para começar uma sequência'}</span>
+        <span className="grow">
+          {r.streak > 1
+            ? `${r.streak} dias seguidos de estudo`
+            : r.streak === 1
+              ? 'Um dia de estudo: volte amanhã e vira sequência'
+              : from && t < from
+                ? `A sequência começa a contar ${relative(from)}`
+                : 'Estude hoje para começar uma sequência'}
+        </span>
         <a href="#/ajustes">Ajustar metas</a>
       </p>
     </section>
@@ -294,7 +306,15 @@ function Next({ g, extra, m }: { g?: GuideItem; extra: boolean; m: Model }) {
     <section className={'agora-c bloco-cor ' + (g.s ? subjectOf(g.s).ink : face(m.exams[0].id)[1])} aria-label="Próxima atividade">
       <Roseta />
       <div>
-        {extra && <p className="nota">{m.s.week[new Date().getDay()] ? 'Meta de hoje cumprida. Se quiser seguir:' : 'Dia livre na sua agenda. Se quiser estudar:'}</p>}
+        {extra && (
+          <p className="nota">
+            {m.s.start && today() < m.s.start
+              ? `A contagem começa ${relative(m.s.start)}. Se quiser estudar hoje:`
+              : m.s.week[new Date().getDay()]
+                ? 'Meta de hoje cumprida. Se quiser seguir:'
+                : 'Dia livre na sua agenda. Se quiser estudar:'}
+          </p>
+        )}
         <h2>{g.t}</h2>
         <p className="que">
           {kind}
@@ -511,6 +531,13 @@ function Habit({ m, r }: { m: Model; r: Routine }) {
           const x = ds.get(d);
           const min = (x?.sec ?? 0) / 60;
           const goal = m.s.week[new Date(d + 'T12:00').getDay()] || 60;
+          // antes do começo da contagem, o dia aparece apagado: nem cumprido, nem perdido
+          if (m.s.start && d < m.s.start)
+            return (
+              <span key={d} className={'antes' + (d === t ? ' agora' : '')} title={`${br(d)}: antes do começo da contagem`}>
+                {Number(d.slice(8))}
+              </span>
+            );
           return (
             <span key={d} className={(min >= goal ? 'v2' : min >= 10 || (x?.q ?? 0) >= 10 ? 'v1' : '') + (d === t ? ' agora' : d > t ? ' futuro' : '')} title={`${br(d)}: ${hm(min)}, ${x?.q ?? 0} questões`}>
               {Number(d.slice(8))}

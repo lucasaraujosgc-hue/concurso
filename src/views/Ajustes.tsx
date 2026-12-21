@@ -3,7 +3,7 @@ import { BANCO } from '../content';
 import { Foco } from '../components/Foco';
 import { Cab, Icon } from '../components/ui';
 import { login, logout, syncNow, useNet } from '../lib/api';
-import { hm } from '../lib/dates';
+import { addDays, hm, today } from '../lib/dates';
 import { dateKind, examDate, examList, forecast, model, saveDate, saveSettings, settings } from '../lib/engine';
 import { toast } from '../lib/router';
 import { dirtyCount, exportAll, importAll, useVersion } from '../lib/store';
@@ -66,6 +66,15 @@ export default function Ajustes() {
                 ? 'Dá tempo de terminar e revisar.'
                 : `${f.reach < 0.98 ? `Neste ritmo, você chega à prova com cerca de ${Math.round(f.reach * 100)}% do edital principal estudado, começando pelo que mais pesa. ` : ''}Para terminar três semanas antes, seriam ${hm(f.need)} por semana.`}
           </p>
+          <label className="row">
+            <span className="grow">
+              Contar metas e atrasos a partir de
+              <span className="dim sm" style={{ display: 'block' }}>
+                Os dias anteriores não contam como falta nem quebram a sequência. Aulas, questões e revisões feitas antes continuam valendo.
+              </span>
+            </span>
+            <input type="date" style={{ width: 172 }} value={s.start ?? ''} max={addDays(today(), 60)} onChange={(ev) => ev.target.value && saveSettings({ start: ev.target.value })} />
+          </label>
         </section>
 
         <section className="caixa stack">

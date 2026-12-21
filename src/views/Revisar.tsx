@@ -36,7 +36,7 @@ export function RevisarLista() {
           {x.m !== null && <>, domínio de {pct(x.m)}</>}
         </span>
       </span>
-      <span className={'min' + (x.late ? ' tarde' : '')}>{x.due ? (x.over && !x.late ? 'hoje' : relative(x.due)) : ''}</span>
+      <span className={'min' + (x.late ? ' tarde' : '')}>{x.due ? (x.due > t ? relative(x.due) : x.late ? relative(addDays(t, -x.late)) : 'hoje') : ''}</span>
     </a>
   );
   return (

@@ -33,6 +33,11 @@ export interface Settings {
   size: number;
   penWrites: boolean;
   ready?: boolean;
+  /**
+   * Começo da contagem: metas, dias cumpridos, sequência e atrasos só contam a partir deste dia. O que foi
+   * estudado antes continua valendo; só deixa de pesar como falta ou como atraso.
+   */
+  start?: string;
 }
 export const DEFAULTS: Settings = {
   focus: ['rfb'],
@@ -41,6 +46,8 @@ export const DEFAULTS: Settings = {
   theme: 'claro',
   size: 640,
   penWrites: true,
+  // os dias de teste do app, antes do estudo de verdade, não contam como falta
+  start: '2026-12-22',
 };
 /** Edital que aparece no app: os ocultos ficam guardados, mas fora do foco e das listas. */
 export const visible = (e?: Edital) => !!e && e.oculto !== 'sim';
@@ -52,6 +59,8 @@ export function settings(): Settings {
 /** Como a data da prova foi definida: por você, pelo edital publicado ou por estimativa. */
 export const dateKind = (id: string, s = settings()): 'sua' | 'edital' | 'estimada' => (s.dates?.[id] ? 'sua' : editalById.get(id)?.marcada === 'sim' ? 'edital' : 'estimada');
 export const saveSettings = (p: Partial<Settings>) => patch('settings', p);
+/** Minutos previstos para o dia: zero nas folgas da agenda e antes do começo da contagem. */
+export const goalOn = (d: string, s = settings()) => (s.start && d < s.start ? 0 : s.week[parse(d).getDay()] || 0);
 /** Data da prova de um edital: a sua, a estimada no próprio edital ou a das versões anteriores. Sem edital, a do principal. */
 export function examDate(id?: string, s = settings()): string {
   const k = id ?? s.focus[0];
@@ -235,7 +244,8 @@ export function model(): Model {
     const m = e.m === null ? null : e.m * ret;
     const x = { st: d.st, m, n: e.n, days: e.days, avail: qs.length };
     const lvl = levelOf(x);
-    const over = d.due && d.st === 'feita' ? Math.max(0, diffDays(d.due, t)) : 0;
+    // o atraso conta a partir do começo da contagem: revisão vencida antes dele vale como vencida no primeiro dia
+    const over = d.due && d.st === 'feita' ? Math.max(0, diffDays(s.start && d.due < s.start ? s.start : d.due, t)) : 0;
     by.set(l.id, {
       l,
       d,
@@ -477,13 +487,13 @@ export function sumDays(from: string, to: string, ds = days()): Day {
   return t;
 }
 const counts = (d?: Day) => !!d && (d.sec >= 600 || d.q >= 10 || d.lq >= 15 || d.les > 0 || d.rev > 0);
-/** Dias seguidos de estudo. Dia de folga na sua agenda não quebra a sequência. */
-export function streak(ds = days(), week = settings().week) {
+/** Dias seguidos de estudo. Dia de folga na sua agenda não quebra a sequência; a conta não passa do começo da contagem. */
+export function streak(ds = days(), week = settings().week, from = settings().start ?? '') {
   const busy = week.some(Boolean);
   let d = today();
   let n = 0;
   if (!counts(ds.get(d))) d = addDays(d, -1);
-  for (let i = 0; i < 400; i++) {
+  for (let i = 0; i < 400 && d >= from; i++) {
     if (counts(ds.get(d))) n++;
     else if (!busy || week[parse(d).getDay()]) break;
     d = addDays(d, -1);
@@ -511,10 +521,13 @@ export interface Routine {
 export function routine(m = model(), ds = days()): Routine {
   const t = today();
   const wk = m.s.week;
-  const goalOf = (d: string) => wk[parse(d).getDay()] || 0;
+  // antes do começo da contagem não há meta, minuto que conte nem dia perdido
+  const from = m.s.start ?? '';
+  const goalOf = (d: string) => goalOn(d, m.s);
   const mon = weekKey(Date.now());
-  const min = (a: string, b: string) => Math.round(sumDays(a, b, ds).sec / 60);
-  const firstDay = [...ds.keys()].sort()[0];
+  const min = (a: string, b: string) => Math.round(sumDays(a < from ? from : a, b, ds).sec / 60);
+  const first = [...ds.keys()].sort()[0];
+  const firstDay = first && first < from ? from : first;
   let kept = 0;
   let planned = 0;
   for (let i = 27; i >= 0; i--) {
@@ -523,19 +536,25 @@ export function routine(m = model(), ds = days()): Routine {
     planned++;
     if (counts(ds.get(d))) kept++;
   }
-  const lastDay = [...ds].filter(([d, x]) => d <= t && counts(x)).map(([d]) => d).sort().at(-1);
+  const studied = [...ds].filter(([d, x]) => d <= t && counts(x)).map(([d]) => d).sort().at(-1);
+  // quem recomeça a contar está como quem estudou na véspera do começo
+  const lastDay = studied && studied < from ? addDays(from, -1) : studied;
   const total = wk.reduce((a, b) => a + b, 0);
   const prev = addDays(mon, -7);
   return {
     day: { goal: goalOf(t), done: min(t, t) },
     // `due`: o que a agenda previa até hoje, desde o primeiro dia de estudo
-    week: { goal: total, done: min(mon, t), due: Array.from({ length: diffDays(mon, t) }, (_, i) => addDays(mon, i)).reduce((a, d) => a + (firstDay && d >= firstDay ? goalOf(d) : 0), 0) },
+    week: {
+      goal: Array.from({ length: 7 }, (_, i) => goalOf(addDays(mon, i))).reduce((a, b) => a + b, 0),
+      done: min(mon, t),
+      due: Array.from({ length: diffDays(mon, t) }, (_, i) => addDays(mon, i)).reduce((a, d) => a + (firstDay && d >= firstDay ? goalOf(d) : 0), 0),
+    },
     last: { goal: firstDay && firstDay <= prev ? total : 0, done: min(prev, addDays(mon, -1)) },
     month: min(t.slice(0, 8) + '01', t),
-    streak: streak(ds, wk),
+    streak: streak(ds, wk, from),
     kept,
     planned,
-    idle: lastDay ? diffDays(lastDay, t) : null,
+    idle: lastDay ? Math.max(0, diffDays(lastDay, t)) : null,
   };
 }
 /** O que já foi concluído hoje: aulas carimbadas, revisões e provas, na ordem em que aconteceram. */
@@ -918,7 +937,8 @@ export function guide(m = model()): Guide {
   const now = Date.now();
   const wd = new Date().getDay();
   const e = m.exams[0];
-  const week = sumDays(addDays(t, -6), t);
+  // a mistura da última semana não olha para antes do começo da contagem
+  const week = sumDays([addDays(t, -6), m.s.start ?? ''].sort()[1], t);
   const worth = (x: LessonState) => (x.w1 >= 0.004 ? `Vale ${(x.w1 * 100).toFixed(1).replace('.', ',')}% dos pontos da prova (${e.curto})` : 'Próxima aula da trilha');
   const todo = m.order.filter((x) => !x.d.st || x.d.st === 'lendo');
   const open = todo.filter((x) => x.d.st === 'lendo' && (x.d.pos ?? 0) > 0.02 && now - (x.d.at ?? 0) < 14 * DAY).sort((a, b) => (b.d.at ?? 0) - (a.d.at ?? 0));
@@ -944,7 +964,7 @@ export function guide(m = model()): Guide {
   const errors = dueErrors(m).length;
   const lei = leiPlan(m);
   const p = makePlan({
-    goal: m.s.week[wd] || 0,
+    goal: goalOn(t, m.s),
     done: Math.round((days().get(t)?.sec ?? 0) / 60),
     weekend: wd === 0 || wd === 6,
     daysLeft,
