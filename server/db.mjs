@@ -3,6 +3,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { mergeDoc } from '../shared/merge.mjs';
+import { isProgress } from '../shared/progress.mjs';
 
 export const DATA_DIR = process.env.DATA_DIR || join(process.cwd(), 'data');
 mkdirSync(DATA_DIR, { recursive: true });
@@ -50,13 +51,16 @@ const MAX_REPLY = 6 * 1024 * 1024;
  * Recebe os registros alterados no aparelho, mescla e devolve o que mudou desde `rev`.
  * Cada gravação ganha um número crescente, então o aparelho só baixa o que ainda não viu.
  */
-export function sync(rev, docs) {
+export function sync(rev, docs, gen = 0) {
   const echo = new Map();
+  const reset = resetInfo();
   db.exec('BEGIN IMMEDIATE');
   try {
     let next = maxRev.get().r;
     for (const d of docs) {
       if (!d || typeof d.k !== 'string' || !KEY.test(d.k) || typeof d.v !== 'object' || d.v === null) throw new Error('Registro inválido');
+      // aparelho que ainda não soube do progresso zerado não devolve o que foi apagado
+      if (gen < reset.gen && isProgress(d.k) && (d.v.at ?? 0) < reset.at) continue;
       const cur = getDoc.get(d.k)?.v;
       const sent = JSON.stringify(d.v);
       const merged = cur ? JSON.stringify(mergeDoc(d.k, JSON.parse(cur), d.v)) : sent;
@@ -84,7 +88,32 @@ export function sync(rev, docs) {
     out.push({ k: r.k, v: JSON.parse(r.v) });
   }
   if (!more && last < maxRev.get().r) more = true;
-  return { rev: last, docs: out, more };
+  return { rev: last, docs: out, more, reset };
+}
+
+const getReset = () => {
+  const v = kvGet('reset');
+  return v ? JSON.parse(v) : { gen: 0, at: 0 };
+};
+/** Quantas vezes o progresso foi zerado (`gen`) e quando (`at`). */
+export const resetInfo = getReset;
+
+const allKeys = db.prepare('SELECT k FROM docs');
+const delDoc = db.prepare('DELETE FROM docs WHERE k = ?');
+/** Apaga o progresso no servidor; os aparelhos apagam o deles ao sincronizar. */
+export function resetProgress() {
+  const info = { gen: getReset().gen + 1, at: Date.now() };
+  let n = 0;
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for (const { k } of allKeys.all()) if (isProgress(k)) n += Number(delDoc.run(k).changes);
+    kvSet('reset', JSON.stringify(info));
+    db.exec('COMMIT');
+  } catch (e) {
+    db.exec('ROLLBACK');
+    throw e;
+  }
+  return { ...info, n };
 }
 
 export const docCount = () => countDocs.get().n;

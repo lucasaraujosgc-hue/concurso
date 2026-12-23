@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { applySync, dirtyCount, getRev, setOnDirty, setRev, takeDirty } from './store';
+import { applySync, dirtyCount, dropProgress, getGen, getRev, setOnDirty, setRev, takeDirty } from './store';
 
 const TOKEN = 'tf.token';
 export interface Status {
@@ -72,12 +72,14 @@ export async function syncNow(): Promise<boolean> {
   try {
     for (let i = 0; i < 200; i++) {
       const docs = await takeDirty();
-      const r = await api<{ rev: number; docs: { k: string; v: any }[]; more: boolean }>('/sync', {
+      const r = await api<{ rev: number; docs: { k: string; v: any }[]; more: boolean; reset?: { gen: number; at: number } }>('/sync', {
         method: 'POST',
-        body: JSON.stringify({ rev: getRev(), docs: docs.map(({ k, v }) => ({ k, v })) }),
+        body: JSON.stringify({ rev: getRev(), gen: getGen(), docs: docs.map(({ k, v }) => ({ k, v })) }),
       });
       await applySync(docs, r.docs);
       setRev(r.rev);
+      // o progresso foi zerado em outro aparelho: apaga aqui o que é de antes
+      if (r.reset && r.reset.gen > getGen()) await dropProgress(r.reset.at, r.reset.gen);
       if (!r.more && (!dirtyCount() || !docs.length)) break;
     }
     localStorage.setItem('tf.last', String(Date.now()));
@@ -102,4 +104,18 @@ export function startSync() {
     clearTimeout(timer);
     void (net.status ? syncNow() : refresh().then(() => syncNow()));
   });
+}
+
+/**
+ * Zera o progresso: primeiro no servidor (senão a sincronização traria tudo de volta), depois no aparelho.
+ * Sem servidor configurado, zera só o aparelho.
+ */
+export async function resetProgress(): Promise<number> {
+  const s = net.status ?? (await refresh());
+  if (s?.authed) {
+    const r = await api<{ gen: number; at: number }>('/reset', { method: 'POST' });
+    return dropProgress(r.at + 1, r.gen);
+  }
+  if (s && !s.setup && s.authRequired) throw new Error('Entre com a senha antes de zerar: o servidor também guarda o progresso.');
+  return dropProgress(Date.now() + 1, getGen());
 }

@@ -25,7 +25,9 @@ const memory: Plugin = {
          export const readRow = async (k) => (R.has(k) ? c(R.get(k)) : undefined);
          export const readMany = async (ks) => ks.filter((k) => R.has(k)).map((k) => c(R.get(k)));
          export const writeRows = async (rs) => { for (const r of rs) R.set(r.k, c(r)); };
-         export const clearAll = async () => R.clear();`
+         export const clearAll = async () => R.clear();
+         export const deleteRows = async (ks) => { for (const k of ks) R.delete(k); };
+         export const allKeys = async () => [...R.keys()];`
       : undefined,
 };
 

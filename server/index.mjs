@@ -9,7 +9,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { docCount, kvGet, kvSet, sync } from './db.mjs';
+import { docCount, kvGet, kvSet, resetProgress, sync } from './db.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -73,10 +73,13 @@ api.post('/login', express.json({ limit: '4kb' }), (req, res) => {
 });
 
 api.post('/sync', requireAuth, express.json({ limit: '40mb' }), (req, res) => {
-  const { rev, docs } = req.body ?? {};
+  const { rev, docs, gen } = req.body ?? {};
   if (!Number.isInteger(rev) || rev < 0 || !Array.isArray(docs)) return res.status(400).json({ error: 'Pedido inválido' });
-  res.json(sync(rev, docs));
+  res.json(sync(rev, docs, Number.isInteger(gen) ? gen : 0));
 });
+
+/** Zera o progresso (aulas, respostas, dias, simulados…) e mantém ajustes, notas e provas importadas. */
+api.post('/reset', requireAuth, (_req, res) => res.json(resetProgress()));
 
 /** Extrai o texto de um PDF de prova. Dois modos, porque as bancas usam duas colunas. */
 const pdftotext = (args, buf) =>

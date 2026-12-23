@@ -512,3 +512,24 @@ test('prova da banca refeita: ordem original de questões e alternativas, nota p
   assert.equal(doc.e, 'banco.p1');
   assert.deepEqual(doc.secs.map((x: any) => [x.n, x.ok]), [[3, 3], [3, 0]]);
 });
+
+test('zerar o progresso no aparelho: aulas, respostas e dias somem; ajustes, notas e provas ficam', async () => {
+  await fresh();
+  const E = A.engine;
+  const id = E.model().order.find((x) => x.w1 > 0 && x.avail >= 6)!.l.id;
+  lesson(id);
+  E.count({ sec: 1800 });
+  A.store.put('note:' + id, { t: 'minha nota' });
+  A.store.put('bank:p1', { t: 'Prova', b: 'FGV', qs: [] });
+  assert.ok(state(id).studied && A.store.list('q:').length && A.store.list('day:').length);
+  localStorage.setItem('tf.ses', '{}');
+  await new Promise((r) => setTimeout(r, 50));
+  const n = await A.store.dropProgress(Date.now() + 1, 1);
+  assert.ok(n > 5);
+  for (const p of ['les:', 'q:', 'day:', 'cad:', 'sim:']) assert.equal(A.store.list(p).length, 0, p);
+  assert.ok(!state(id).studied);
+  assert.equal(A.store.get('note:' + id)?.t, 'minha nota');
+  assert.ok(A.store.get('bank:p1') && E.settings().ready);
+  assert.equal(localStorage.getItem('tf.ses'), null);
+  assert.equal(A.store.getGen(), 1);
+});

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { BANCO } from '../content';
 import { Foco } from '../components/Foco';
 import { Cab, Icon } from '../components/ui';
-import { login, logout, syncNow, useNet } from '../lib/api';
+import { login, logout, resetProgress, syncNow, useNet } from '../lib/api';
 import { addDays, hm, today } from '../lib/dates';
 import { dateKind, examDate, examList, forecast, model, saveDate, saveSettings, settings } from '../lib/engine';
 import { toast } from '../lib/router';
@@ -197,6 +197,32 @@ export default function Ajustes() {
                 }}
               />
             </label>
+          </div>
+        </section>
+
+        <section className="caixa stack">
+          <h2>Zerar o progresso</h2>
+          <p className="sm dim">
+            Apaga aulas estudadas, questões respondidas, revisões, caderno de erros, simulados feitos, lei seca, discursivas e as marcas do edital, aqui e no
+            servidor; os outros aparelhos apagam ao sincronizar. Ficam os ajustes, as notas e a tinta das aulas e as provas importadas. A contagem de metas
+            recomeça hoje.
+          </p>
+          <div className="row wrap">
+            <button
+              className="btn"
+              onClick={async () => {
+                if (!window.confirm('Zerar todo o progresso? Isso não tem volta, a não ser por uma cópia de segurança baixada antes.')) return;
+                try {
+                  const n = await resetProgress();
+                  saveSettings({ start: today() });
+                  toast(`Progresso zerado: ${n} ${n === 1 ? 'registro apagado' : 'registros apagados'}.`);
+                } catch (x: any) {
+                  toast(x.message);
+                }
+              }}
+            >
+              Zerar progresso
+            </button>
           </div>
         </section>
 

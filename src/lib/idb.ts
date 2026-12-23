@@ -64,3 +64,16 @@ export async function clearAll() {
   tx.objectStore('docs').clear();
   await new Promise<void>((ok) => (tx.oncomplete = () => ok()));
 }
+export async function deleteRows(keys: string[]) {
+  if (!keys.length) return;
+  const tx = (await open()).transaction('docs', 'readwrite');
+  const st = tx.objectStore('docs');
+  for (const k of keys) st.delete(k);
+  await new Promise<void>((ok, fail) => {
+    tx.oncomplete = () => ok();
+    tx.onerror = tx.onabort = () => fail(tx.error);
+  });
+}
+export async function allKeys(): Promise<string[]> {
+  return (await wait((await open()).transaction('docs').objectStore('docs').getAllKeys())) as string[];
+}

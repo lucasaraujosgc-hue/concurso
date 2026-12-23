@@ -5,7 +5,8 @@
 import { useSyncExternalStore } from 'react';
 import { mergeDoc } from '../../shared/merge.mjs';
 import { today } from './dates';
-import { clearAll, inkKeys, loadLight, readMany, readRow, writeRows, type Row } from './idb';
+import { isProgress } from '../../shared/progress.mjs';
+import { allKeys, clearAll, deleteRows, inkKeys, loadLight, readMany, readRow, writeRows, type Row } from './idb';
 import { SCHEMA, upgrade } from './migrate';
 
 const mem = new Map<string, any>();
@@ -192,6 +193,29 @@ export async function importAll(data: any) {
   onDirty?.();
   return rows.length;
 }
+/** Quantas vezes o progresso foi zerado, como o aparelho sabe. */
+const GEN = 'tf.reset';
+export const getGen = () => Number(localStorage.getItem(GEN)) || 0;
+/**
+ * Apaga do aparelho o progresso gravado antes de `before` (aulas, respostas, dias, simulados, cadernos,
+ * lei seca, discursivas, marcas do edital) e as sessões em andamento. Ajustes, notas e provas ficam.
+ */
+export async function dropProgress(before: number, gen: number) {
+  while (flushing || queue.length) await new Promise((r) => setTimeout(r, 30));
+  const rows = await readMany((await allKeys()).filter(isProgress));
+  const keys = rows.filter((r) => (r.v?.at ?? 0) < before).map((r) => r.k);
+  await deleteRows(keys);
+  for (const k of keys) {
+    mem.delete(k);
+    inks.delete(k);
+    dirty.delete(k);
+  }
+  for (const k of ['tf.ses', 'tf.lei', 'tf.cartoes']) localStorage.removeItem(k);
+  localStorage.setItem(GEN, String(gen));
+  emit();
+  return keys.length;
+}
+
 export async function wipe() {
   await clearAll();
   mem.clear();
